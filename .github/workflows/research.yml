@@ -1,0 +1,48 @@
+name: Research checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  protocol:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check the graph, examples, cohort and source metadata
+        run: |
+          python3 -B tools/plan.py check
+          python3 -B tools/oracle.py
+          python3 -B -m unittest discover -s tests -v
+          python3 -B tools/plan.py verify A01
+          python3 -B tools/plan.py verify A02
+
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      JULIA_DEPOT_PATH: ${{ github.workspace }}/.julia-depot/beforeit
+      JULIA_LOAD_PATH: '@:@stdlib'
+      JULIA_NUM_PRECOMPILE_TASKS: 2
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Verify the Julia runtime used for the reference benchmark
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 https://julialang-s3.julialang.org/bin/linux/x64/1.10/julia-1.10.11-linux-x86_64.tar.gz -o julia.tar.gz
+          echo 'fb49c6b174600cd2051e37ba3f7330f8acf06dd00bce609bab6611387fdb37bf  julia.tar.gz' | sha256sum -c -
+          tar -xzf julia.tar.gz
+          echo "$PWD/julia-1.10.11/bin" >> "$GITHUB_PATH"
+      - name: Install the locked benchmark dependencies
+        run: |
+          julia --startup-file=no --threads=1 --project=benchmarks/beforeit -e 'import Pkg; Pkg.instantiate(); Pkg.precompile()'
+          git diff --exit-code -- benchmarks/beforeit/Manifest.toml
+      - name: Replay Italy and check Austria against the bundled MATLAB outputs
+        run: python3 -B tools/plan.py verify A03

@@ -1,0 +1,408 @@
+{
+  "metadata_checked_date": "2026-12-26",
+  "sources": [
+    {
+      "source_id": "cpi-ca-all",
+      "publisher_id": "18-10-0004-01",
+      "publisher": "Statistics Canada",
+      "url": "https://www150.statcan.gc.ca/n1/en/catalogue/1810000401",
+      "terms": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+      "rights": "open_with_conditions",
+      "parameter_role": "National deflator and inflation comparison",
+      "gap": "Validate actual row coverage, release vintages and local component alternatives during C01.",
+      "series_resolution": "verified_vector",
+      "cube_start": "1914-01-01",
+      "cube_end": "2026-11-01",
+      "cube_release": "2026-12-14T08:30",
+      "frequency_code": 6,
+      "wds_response_sha256": "e3dfea7e55a2ef9bb899aae6d978d7b9f08d0db18d284bba8c95c21241c30b98",
+      "public_artifacts": [
+        "metadata",
+        "instructions"
+      ]
+    },
+    {
+      "source_id": "gdp-expenditures",
+      "publisher_id": "36-10-0104-01",
+      "publisher": "Statistics Canada",
+      "url": "https://www150.statcan.gc.ca/n1/en/catalogue/3610010401",
+      "terms": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+      "rights": "open_with_conditions",
+      "parameter_role": "Macroeconomic flow validation",
+      "gap": "Resolve real household consumption and GDP vectors. Do not sum chained volumes.",
+      "series_resolution": "table_only",
+      "cube_start": "1961-01-01",
+      "cube_end": "2026-07-01",
+      "cube_release": "2026-11-30T08:30",
+      "frequency_code": 9,
+      "wds_response_sha256": "8813dc7e82adb77e7f016a09e01656859aed95e5b649f3ef2afe90d7e558485a",
+      "public_artifacts": [
+        "metadata",
+        "instructions"
+      ]
+    },
+    {
+      "source_id": "gdp-vintages",
+      "publisher_id": "36-10-0431-01",
+      "publisher": "Statistics Canada",
+      "url": "https://www150.statcan.gc.ca/n1/en/catalogue/3610043101",
+      "terms": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+      "rights": "open_with_conditions",
+      "parameter_role": "As-of GDP validation",
+      "gap": "Resolve initial and subsequent vintage vectors. Table range does not establish vintage availability.",
+      "series_resolution": "table_only",
+      "cube_start": "1961-01-01",
+      "cube_end": "2026-07-01",
+      "cube_release": "2026-12-07T08:30",
+      "frequency_code": 9,
+      "wds_response_sha256": "8813dc7e82adb77e7f016a09e01656859aed95e5b649f3ef2afe90d7e558485a",
+      "public_artifacts": [
+        "metadata",
+        "instructions"
+      ]
+    },
+    {
+      "source_id": "labour-force",
+      "publisher_id": "14-10-0287-01",
+      "publisher": "Statistics Canada",
+      "url": "https://www150.statcan.gc.ca/n1/en/catalogue/1410028701",
+      "terms": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+      "rights": "open_with_conditions",
+      "parameter_role": "Unemployment moments",
+      "gap": "Resolve population, geography and seasonal adjustment. Unemployment stocks do not identify transitions.",
+      "series_resolution": "table_only",
+      "cube_start": "1976-01-01",
+      "cube_end": "2026-11-01",
+      "cube_release": "2026-12-04T08:30",
+      "frequency_code": 6,
+      "wds_response_sha256": "8813dc7e82adb77e7f016a09e01656859aed95e5b649f3ef2afe90d7e558485a",
+      "public_artifacts": [
+        "metadata",
+        "instructions"
+      ]
+    },
+    {
+      "source_id": "wages",
+      "publisher_id": "14-10-0063-01",
+      "publisher": "Statistics Canada",
+      "url": "https://www150.statcan.gc.ca/n1/en/catalogue/1410006301",
+      "terms": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+      "rights": "open_with_conditions",
+      "parameter_role": "Nominal earnings moments",
+      "gap": "Resolve industry, hourly rate and employment universe. Hours, taxes, transfers and disposable earnings require additional sources.",
+      "series_resolution": "table_only",
+      "cube_start": "1997-01-01",
+      "cube_end": "2026-11-01",
+      "cube_release": "2026-12-04T08:30",
+      "frequency_code": 6,
+      "wds_response_sha256": "8813dc7e82adb77e7f016a09e01656859aed95e5b649f3ef2afe90d7e558485a",
+      "public_artifacts": [
+        "metadata",
+        "instructions"
+      ]
+    },
+    {
+      "source_id": "household-debt-service",
+      "publisher_id": "11-10-0065-01",
+      "publisher": "Statistics Canada",
+      "url": "https://www150.statcan.gc.ca/n1/en/catalogue/1110006501",
+      "terms": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+      "rights": "open_with_conditions",
+      "parameter_role": "Debt service calibration",
+      "gap": "Resolve principal, interest and denominator. A ratio of totals does not give household-level incidence.",
+      "series_resolution": "table_only",
+      "cube_start": "1990-01-01",
+      "cube_end": "2026-07-01",
+      "cube_release": "2026-12-11T08:30",
+      "frequency_code": 9,
+      "wds_response_sha256": "8813dc7e82adb77e7f016a09e01656859aed95e5b649f3ef2afe90d7e558485a",
+      "public_artifacts": [
+        "metadata",
+        "instructions"
+      ]
+    },
+    {
+      "source_id": "household-sector",
+      "publisher_id": "38-10-0235-01",
+      "publisher": "Statistics Canada",
+      "url": "https://www150.statcan.gc.ca/n1/en/catalogue/3810023501",
+      "terms": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+      "rights": "open_with_conditions",
+      "parameter_role": "Balance sheet and leverage moments",
+      "gap": "Separate households from non-profit institutions and stocks from flows.",
+      "series_resolution": "table_only",
+      "cube_start": "1990-01-01",
+      "cube_end": "2026-07-01",
+      "cube_release": "2026-12-11T08:30",
+      "frequency_code": 9,
+      "wds_response_sha256": "8813dc7e82adb77e7f016a09e01656859aed95e5b649f3ef2afe90d7e558485a",
+      "public_artifacts": [
+        "metadata",
+        "instructions"
+      ]
+    },
+    {
+      "source_id": "household-wealth-distribution",
+      "publisher_id": "36-10-0660-01",
+      "publisher": "Statistics Canada",
+      "url": "https://www150.statcan.gc.ca/n1/en/catalogue/3610066001",
+      "terms": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+      "rights": "open_with_conditions",
+      "parameter_role": "Liquidity and housing leverage margins",
+      "gap": "Cube begins in 2010. Joint dependence across margins requires separate evidence.",
+      "series_resolution": "table_only",
+      "cube_start": "2010-01-01",
+      "cube_end": "2025-10-01",
+      "cube_release": "2026-04-13T08:30",
+      "frequency_code": 9,
+      "wds_response_sha256": "8813dc7e82adb77e7f016a09e01656859aed95e5b649f3ef2afe90d7e558485a",
+      "public_artifacts": [
+        "metadata",
+        "instructions"
+      ]
+    },
+    {
+      "source_id": "household-income-distribution",
+      "publisher_id": "36-10-0662-01",
+      "publisher": "Statistics Canada",
+      "url": "https://www150.statcan.gc.ca/n1/en/catalogue/3610066201",
+      "terms": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+      "rights": "open_with_conditions",
+      "parameter_role": "Income and consumption margins",
+      "gap": "Cube begins in 2020, outside the training and development windows.",
+      "series_resolution": "table_only",
+      "cube_start": "2020-01-01",
+      "cube_end": "2025-10-01",
+      "cube_release": "2026-04-13T08:30",
+      "frequency_code": 9,
+      "wds_response_sha256": "8813dc7e82adb77e7f016a09e01656859aed95e5b649f3ef2afe90d7e558485a",
+      "public_artifacts": [
+        "metadata",
+        "instructions"
+      ]
+    },
+    {
+      "source_id": "household-spending",
+      "publisher_id": "11-10-0223-01",
+      "publisher": "Statistics Canada",
+      "url": "https://www150.statcan.gc.ca/n1/en/catalogue/1110022301",
+      "terms": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+      "rights": "open_with_conditions",
+      "parameter_role": "Spending by income margins",
+      "gap": "Cube begins in 2010 and ends in 2023. Verify survey-wave frequency and item series gaps.",
+      "series_resolution": "table_only",
+      "cube_start": "2010-01-01",
+      "cube_end": "2023-01-01",
+      "cube_release": "2026-09-18T08:30",
+      "frequency_code": 12,
+      "wds_response_sha256": "8813dc7e82adb77e7f016a09e01656859aed95e5b649f3ef2afe90d7e558485a",
+      "public_artifacts": [
+        "metadata",
+        "instructions"
+      ]
+    },
+    {
+      "source_id": "needs-basket",
+      "publisher_id": "11-10-0066-01",
+      "publisher": "Statistics Canada",
+      "url": "https://www150.statcan.gc.ca/n1/en/catalogue/1110006601",
+      "terms": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+      "rights": "open_with_conditions",
+      "parameter_role": "Regional needs thresholds",
+      "gap": "Cube begins in 2002. Preserve basket base and reference-family definition.",
+      "series_resolution": "table_only",
+      "cube_start": "2002-01-01",
+      "cube_end": "2025-01-01",
+      "cube_release": "2026-04-29T09:23",
+      "frequency_code": 12,
+      "wds_response_sha256": "8813dc7e82adb77e7f016a09e01656859aed95e5b649f3ef2afe90d7e558485a",
+      "public_artifacts": [
+        "metadata",
+        "instructions"
+      ]
+    },
+    {
+      "source_id": "supply-and-use",
+      "publisher_id": "36-10-0478-01",
+      "publisher": "Statistics Canada",
+      "url": "https://www150.statcan.gc.ca/n1/en/catalogue/3610047801",
+      "terms": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+      "rights": "open_with_conditions",
+      "parameter_role": "Production constraints",
+      "gap": "Cube begins in 2010 and ends in 2023. Resolve commodity and sector dimensions.",
+      "series_resolution": "table_only",
+      "cube_start": "2010-01-01",
+      "cube_end": "2023-01-01",
+      "cube_release": "2026-11-05T08:30",
+      "frequency_code": 12,
+      "wds_response_sha256": "8813dc7e82adb77e7f016a09e01656859aed95e5b649f3ef2afe90d7e558485a",
+      "public_artifacts": [
+        "metadata",
+        "instructions"
+      ]
+    },
+    {
+      "source_id": "business-dynamics",
+      "publisher_id": "33-10-0270-01",
+      "publisher": "Statistics Canada",
+      "url": "https://www150.statcan.gc.ca/n1/en/catalogue/3310027001",
+      "terms": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+      "rights": "open_with_conditions",
+      "parameter_role": "Business entry and exit diagnostics",
+      "gap": "Cube starts in 2015. Separate reopenings and first entries.",
+      "series_resolution": "table_only",
+      "cube_start": "2015-01-01",
+      "cube_end": "2026-09-01",
+      "cube_release": "2026-12-21T08:30",
+      "frequency_code": 6,
+      "wds_response_sha256": "8813dc7e82adb77e7f016a09e01656859aed95e5b649f3ef2afe90d7e558485a",
+      "public_artifacts": [
+        "metadata",
+        "instructions"
+      ]
+    },
+    {
+      "source_id": "policy-rate",
+      "publisher_id": "V39079",
+      "publisher": "Bank of Canada",
+      "url": "https://www.bankofcanada.ca/valet/series/V39079/json",
+      "terms": "https://www.bankofcanada.ca/terms/",
+      "rights": "terms_apply",
+      "parameter_role": "Policy transmission covariate",
+      "gap": "Resolve coverage and publication dates and choose an explicit business-day weighting rule.",
+      "frequency": "Business daily",
+      "unit": "Percent",
+      "metadata_response_sha256": "0d9a705527b87c2d6a9c93e045fabb81c4422b3cd2174ff4129287e5e6848271",
+      "public_artifacts": [
+        "metadata",
+        "instructions"
+      ]
+    },
+    {
+      "source_id": "lending-rates",
+      "publisher_id": "A4",
+      "publisher": "Bank of Canada",
+      "url": "https://www.bankofcanada.ca/rates/banking-and-financial-statistics/interest-rates-for-new-and-existing-lending-by-chartered-banks/",
+      "terms": "https://www.bankofcanada.ca/terms/",
+      "rights": "terms_apply",
+      "parameter_role": "New and outstanding lending price moments",
+      "gap": "Resolve product and term series, vintages and volume weights. Some categories begin in July 2016 and certain institutions are excluded.",
+      "public_artifacts": [
+        "metadata",
+        "instructions"
+      ]
+    },
+    {
+      "source_id": "lending-volumes",
+      "publisher_id": "A4",
+      "publisher": "Bank of Canada",
+      "url": "https://www.bankofcanada.ca/rates/banking-and-financial-statistics/funds-advanced-and-outstanding-balances-for-new-and-existing-lending-by-chartered-banks/",
+      "terms": "https://www.bankofcanada.ca/terms/",
+      "rights": "terms_apply",
+      "parameter_role": "Origination flow and outstanding stock moments",
+      "gap": "Resolve product and term series. Separate draws, renewals and refinancing from new borrowers.",
+      "public_artifacts": [
+        "metadata",
+        "instructions"
+      ]
+    },
+    {
+      "source_id": "mortgage-delinquency",
+      "publisher_id": "Mortgage Delinquency Rate: Canada, Provinces and CMAs",
+      "publisher": "CMHC",
+      "url": "https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-data/data-tables/mortgage-and-debt/mortgage-delinquency-rate-canada-provinces-cmas",
+      "terms": null,
+      "rights": "unresolved",
+      "parameter_role": "Historical arrears check",
+      "gap": "Confirm reporting breaks, lender coverage, denominator and third-party Equifax terms before using or redistributing.",
+      "public_artifacts": [
+        "metadata",
+        "instructions"
+      ]
+    },
+    {
+      "source_id": "sfs-pumf",
+      "publisher_id": "13M0006X",
+      "publisher": "Statistics Canada",
+      "url": "https://www150.statcan.gc.ca/n1/en/catalogue/13M0006X",
+      "terms": "https://www.statcan.gc.ca/en/terms-conditions/open-licence-faq",
+      "rights": "open_with_conditions",
+      "parameter_role": "Family balance-sheet moments",
+      "gap": "Listed waves span 1999–2023. Repeated cross-sections cannot identify within-family transitions. Keep microdata external to Git.",
+      "public_artifacts": [
+        "metadata",
+        "instructions"
+      ]
+    },
+    {
+      "source_id": "sfs-confidential",
+      "publisher_id": "SFS confidential microdata",
+      "publisher": "Statistics Canada",
+      "url": "https://www.statcan.gc.ca/en/microdata",
+      "terms": "https://www.statcan.gc.ca/en/microdata",
+      "rights": "restricted",
+      "parameter_role": "Authorized joint-distribution sensitivity",
+      "gap": "Availability and permitted outputs remain subject to provider approval.",
+      "instructions": "Apply through Statistics Canada secure access for approved research. Have an authorized replicator run the code and follow provider disclosure review for any aggregates. See https://www.statcan.gc.ca/en/microdata",
+      "public_artifacts": [
+        "instructions"
+      ]
+    },
+    {
+      "source_id": "sme-financing",
+      "publisher_id": "Survey on Financing and Growth of SMEs, 2023",
+      "publisher": "ISED",
+      "url": "https://ised-isde.canada.ca/site/sme-research-statistics/en/survey-data-and-analysis/survey-financing-and-growth-small-and-medium-enterprises/summary-survey-financing-and-growth-small-and-medium-enterprises-2023",
+      "terms": null,
+      "rights": "unresolved",
+      "parameter_role": "Credit application and approval moments",
+      "gap": "One named wave only. Resolve harmonized historical waves and data terms.",
+      "public_artifacts": [
+        "metadata",
+        "instructions"
+      ]
+    },
+    {
+      "source_id": "venture-investment",
+      "publisher_id": "DSD_VC@DF_VC_INV",
+      "publisher": "OECD",
+      "url": "https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.SDD.TPS&df%5Bds%5D=dsDisseminateFinalDMZ&df%5Bid%5D=DSD_VC%40DF_VC_INV",
+      "terms": null,
+      "rights": "unresolved",
+      "parameter_role": "Venture deployment comparisons",
+      "gap": "Resolve Canada coverage, stage definitions and item-level reuse rights.",
+      "public_artifacts": [
+        "metadata",
+        "instructions"
+      ]
+    },
+    {
+      "source_id": "durable-goods",
+      "publisher_id": "unresolved",
+      "publisher": null,
+      "url": null,
+      "terms": null,
+      "rights": "unresolved",
+      "parameter_role": "Product exposure, repair and retirement",
+      "gap": "No linked stock-by-age and repair exposure source identified. Mechanism remains exploratory.",
+      "public_artifacts": [
+        "metadata",
+        "instructions"
+      ]
+    },
+    {
+      "source_id": "beforeit-zenodo",
+      "publisher_id": "18698434",
+      "publisher": "Zenodo",
+      "url": "https://zenodo.org/records/18698434",
+      "terms": null,
+      "rights": "unresolved",
+      "parameter_role": "Upstream calibration artifact",
+      "gap": "Dataset rights and contents require independent verification. Code licence is a separate question.",
+      "public_artifacts": [
+        "metadata",
+        "instructions"
+      ]
+    }
+  ]
+}

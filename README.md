@@ -4,7 +4,7 @@
 
 Assume reliable everyday payments on a capable second layer. Start the investigation where an abstract monetary rule becomes concrete. A family loses income just as a loan payment comes due. Who takes the loss, who still gets credit tomorrow, and does the answer change if the settlement asset cannot expand?
 
-This is a **research design and planning toolkit**. It includes independently checkable financial examples and a work queue. The economic simulator, calibrated estimates and preregistered tests are future work. Nothing in this repository establishes that either monetary standard improves welfare.
+This is a **research design and planning toolkit**. It includes worked financial examples, a source inventory and an executable benchmark. The economic simulator, calibrated estimates and preregistered tests are future work. Nothing in this repository establishes that either monetary standard improves welfare.
 
 [Read the full plan](PLAN.md) · [Inspect the scientific protocol](docs/RESEARCH.md) · [Start an implementation task](AGENTS.md)
 
@@ -23,6 +23,24 @@ python3 -B tools/plan.py show A01
 python3 -B tools/oracle.py
 python3 -B -m unittest discover -s tests -v
 ```
+
+## First research checks
+
+| Work | What can be verified | What remains open |
+|---|---|---|
+| [A01 · Study definitions](protocol/definitions/README.md) | A two-household example keeps rejected applicants in the denominator and allocates a short payment by creditor rank. | Economic review of the cohort, priority and forecast split. |
+| [A02 · Canadian sources](evidence/catalog/README.md) | The inventory checks 60 monthly reference dates from the national all-items CPI series. It retains no observation values. | Independent data stewardship review, vintage and member-level coverage. |
+| [A03 · BeforeIT benchmark](benchmarks/beforeit/README.md) | The bundled Italy and Austria comparisons passed an independent computational replay. | Historical forecast validation and evidence for the proposed policy comparisons. |
+
+Run the first two checks with Python alone. For the third, first follow the [Julia environment instructions](benchmarks/beforeit/README.md).
+
+```sh
+python3 -B tools/plan.py verify A01
+python3 -B tools/plan.py verify A02
+python3 -B tools/plan.py verify A03
+```
+
+The [review register](protocol/reviewed.json) records accepted tasks only. The queue lists work with satisfied prerequisites until its review passes. A passing fixture alone cannot authorize the next stage.
 
 ## Reading guide
 

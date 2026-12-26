@@ -8,7 +8,7 @@ This distinction matters for interpretation. A conventional economy and a Bitcoi
 
 [Poledna et al. (2023)](https://doi.org/10.1016/j.euroecorev.2022.104306) report competitive forecasting performance in a small open economy with heterogeneous firms and households. [An Italy and Austria study (2025)](https://doi.org/10.1016/j.econmod.2025.107046) found that increasing agent counts did not improve forecast accuracy in its tests. Neither study validates decades of adaptation to a new global currency. Budget for repeated trials and alternative behavioural rules before increasing population size.
 
-**Evidence status.** This review checked the release tag against the [commit](https://github.com/bancaditalia/BeforeIT.jl/commit/f1fea1d4e6ab02f9240074895557207392f2a470), inspected the source and read the published examples. The commands below are a proposed replication protocol. No package build, forecast replication, data download, new simulation or local performance measurement underlies this chapter.
+**Evidence status.** The [bundled replication](../benchmarks/beforeit/README.md) now records the separate Italy and Austria checks. The original design review checked the release tag against the [commit](https://github.com/bancaditalia/BeforeIT.jl/commit/f1fea1d4e6ab02f9240074895557207392f2a470), inspected the source and read the published examples. The commands below describe the initial example. Use the linked runner and its locked dependencies for the reproducible comparison.
 
 ## First replication on a CPU
 

@@ -1,1 +1,9 @@
-{}
+{
+  "A03": {
+    "decision": "pass",
+    "builder": "beforeit-builder-agent",
+    "reviewer": "independent-replication-agent",
+    "revision": "307038204ec3e7b6284c8ea74a3159961af6110b",
+    "evidence": "benchmarks/beforeit/README.md"
+  }
+}

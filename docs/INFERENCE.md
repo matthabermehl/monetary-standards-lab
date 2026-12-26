@@ -41,18 +41,28 @@ Separately change the equations governing expectations, selection, underwriting,
 
 For each independent world run a Bitcoin standard and a fiat union, each with two separately priced contracts. **C** amortizes at a fixed rate over 40 quarters. **X** caps payments at 27% of verified earnings, with the same base term and up to 20 extra quarters. Fix the term pool's starting resources, cost schedules, underwriting information and investment mandate across arms. Charge each arm its actual verification and servicing costs. The focal pool originates once at quarter zero. Other intermediaries may continue lending. Use the [same primitive draws](COMPUTE.md) across arms, allowing employment, prices, take-up and default to diverge.
 
+The primary comparison tests the **cap and extension together**. A win for the package cannot establish that the cap alone helps. Retain both equal-maturity checks as exploratory and report any reversal.
+
+**Feasibility before inference.** At commitment, each required investor must prefer the offered terms to its best accessible alternative under the stated pricing assumptions. Use only information then available. If a tranche refuses, remove its funds and record any resulting rationing. Retain the world and every eligible need when nobody subscribes. An unfunded pool has zero funded approvals and still incurs binding costs. Never count a comparison financed by a forced subscription as feasible. A realized loss on a voluntary investment remains in the sample.
+
 Freeze a nonempty eligible cohort with one need per household before quotes. Keep discouraged applicants, refusals, displacements and bankruptcies. Follow original people for quarters 1–60 even after loan closure. Define the following numbers within each world and monetary standard. Average worlds with equal weight. All thresholds are proposed design choices in fractions, so 0.0025 means 0.25 percentage points.
 
 | Test | World statistic | Required one-sided bound on its expectation | Maximum distance from estimate to bound |
 |---|---|---|---|
 | Essential shortfall | S(C) − S(X) | Lower > 0.0025 | 0.00125 |
 | Funded approval | A(X) − A(C) | Lower ≥ −0.01 | 0.005 |
-| Participation | V(X) relative to holding cash, per eligible household | Lower ≥ 0 | 0.0025 × L* |
+| Investor value | Net real flows above custody for X, divided by eligible households and L* | Lower ≥ 0 | 0.0025 |
 | Liquidity | I(X) − I(C) | Upper ≤ 0.005 | 0.0025 |
 
 - **S** averages [normalized unmet needs](RESEARCH.md) over original people and quarters with equal weights, equivalent to discount factor one. Fix basket weights before treatment. **A** counts approved advances actually settled at origination divided by all eligible needs. Separately show offers and take-up.
 - **V** consolidates the entire funding stack. Compare real investor cash flows net of costs and losses with custody of the same starting funds in the same price path. Use unit real weights as in [Credit](CREDIT.md). Eliminate internal transfers. At quarter 60 include liquidated residual net assets once. Assign zero proceeds to unsold claims, deduct outstanding binding costs and publish open estate counts, face amounts and sensitivity to later recoveries. Report C's value and the X–C difference separately. A pool making no offers still incurs its fixed costs. Check each tranche's willingness to subscribe and sensitivity to saver marginal utility. L* is a fixed positive training estimate of mean requested principal per eligible household in reference baskets.
 - **I** equals one for any missed binding pool settlement from commitment through quarter 60, including a committed advance, servicing invoice or declared payout. A rollover supplies no cash. Investors have no par guarantee. A low return alone creates no breach. If both funds cover every possible obligation by construction, prove the invariant and label this constraint mechanically satisfied. Retain its error allocation unused. Make no claim about runnable banks. An observed zero count alone cannot establish that invariant.
+
+### Two checks on investor value
+
+In a one-period synthetic example with unit weights and constant prices, the pool and custody each start with a contribution of 100. The pool returns 105 and custody returns 100. The incremental cash flow is 5. With two eligible households and a training mean request of 50, the normalized statistic is 5 / (2 × 50) = 0.05. The input to normalization already includes the custody subtraction.
+
+Now suppose a subscriber could obtain 110 elsewhere with identical timing and risk. The same offer falls short by 5 despite beating custody. Record the refusal before allocating credit. Positive total surplus across other investors cannot supply that subscriber's funds.
 
 ## 5. Determine how many worlds the study needs
 

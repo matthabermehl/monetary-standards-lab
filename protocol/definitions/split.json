@@ -1,0 +1,17 @@
+{
+  "status": "proposed",
+  "roles": {
+    "train": {"years": [1997, 2014], "use": "Fit parameters and benchmark baselines."},
+    "development": {"years": [2015, 2019], "use": "Compare training fits, model forms and numerical settings."},
+    "stress": {"years": [2020, 2021], "use": "Replay pandemic scenarios after freezing the design."},
+    "evaluation": {"years": [2022, 2025], "use": "Score all available eligible origins once under the frozen protocol."}
+  },
+  "forecast_scoring": {
+    "horizons_quarters": [1, 4],
+    "origin_and_all_forecast_quarters_within_scored_window": true
+  },
+  "approval": {
+    "role": "economist",
+    "decision": "pending"
+  }
+}
