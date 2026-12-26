@@ -53,6 +53,7 @@ class LoanState:
     arrears_ticks: int = 0
     accrual_carry_ticks: Fraction = Fraction(0)
     closure: str | None = None
+    arrears_carry_ticks: Fraction = Fraction(0)
 
 
 @dataclass(frozen=True, slots=True)
@@ -66,6 +67,7 @@ class Payment:
     loss_ticks: int
     terminal_rounding_ticks: Fraction
     negative_amortization: bool
+    arrears_rounding_ticks: Fraction
 
 
 @dataclass(frozen=True, slots=True)
@@ -114,9 +116,12 @@ def advance(state: LoanState, quarter: int, earnings_ticks: int, available_ticks
         required = round(state.base_instalment * earnings_ticks / terms.reference_earnings_ticks)
     else:
         required = instalment
-    owed = min(due_balance, required + round(state.arrears_ticks * (1 + terms.rate)))
+    opening_memo = state.arrears_ticks + state.arrears_carry_ticks
+    exact_owed = min(exact_due_balance, required + opening_memo * (1 + terms.rate))
     if terms.design == "level" and quarter == terms.amortization_quarters:
-        owed = due_balance
+        exact_owed = exact_due_balance
+    owed = round(exact_owed)
+    memo_residual = exact_owed - owed
     payment = min(max(available_ticks, 0), owed)
     if ceiling is not None:
         payment = min(payment, ceiling)
@@ -138,7 +143,12 @@ def advance(state: LoanState, quarter: int, earnings_ticks: int, available_ticks
     # At exit from servicing the sub-tick residual leaves the live accrual carry.
     remaining_carry = residual if closure is None else Fraction(0)
     terminal_rounding = residual - remaining_carry
-    next_state = LoanState(terms, state.base_instalment, quarter, balance,
-                           arrears if balance else 0, remaining_carry, closure)
+    memo_carry = memo_residual if closure is None and arrears else Fraction(0)
+    memo_rounding = memo_residual - memo_carry
+    next_state = LoanState(terms=terms, base_instalment=state.base_instalment, quarter=quarter,
+                           balance_ticks=balance, arrears_ticks=arrears if balance else 0,
+                           accrual_carry_ticks=remaining_carry, closure=closure,
+                           arrears_carry_ticks=memo_carry)
+    forgone_service = max(0, min(due_balance, instalment) - min(due_balance, required))
     return Payment(next_state, payment, interest, exact_interest, arrears,
-                   max(0, instalment - required), loss, terminal_rounding, grew)
+                   forgone_service, loss, terminal_rounding, grew, memo_rounding)

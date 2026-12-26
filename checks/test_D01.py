@@ -113,3 +113,39 @@ class LoanScheduleTest(unittest.TestCase):
             advance(final.state, 3, 100, 1)
         with self.assertRaisesRegex(ValueError, "quarter must follow"):
             advance(first.state, 3, 100, 1)
+
+    def test_arrears_carry_compounds_without_counting_as_principal(self):
+        for rate, expected in [(F(1, 100), 44), (F(-1, 100), 37)]:
+            with self.subTest(rate=rate):
+                state = originate(LoanTerms(100_000, 40, 60, "cap", rate, 10_000))
+                for quarter in range(1, 11):
+                    state = advance(state, quarter, 160 if quarter == 1 else 0, 0).state
+                self.assertEqual(state.arrears_ticks, expected)
+                self.assertEqual(state.arrears_ticks + state.arrears_carry_ticks, 40 * (1 + rate)**9)
+                self.assertEqual(state.balance_ticks + state.accrual_carry_ticks, 100_000 * (1 + rate)**10)
+
+    def test_forgone_service_cannot_include_amounts_above_debt(self):
+        state = originate(LoanTerms(100, 2, 2, "share", F(0), 100))
+        first = advance(state, 1, 180, 180)
+        final = advance(first.state, 2, 20, 20)
+        self.assertEqual((first.payment_ticks, final.payment_ticks), (90, 10))
+        self.assertEqual(final.forgone_service_ticks, 0)
+
+    def test_arrears_residual_is_disclosed_and_cleared_on_cure_and_expiry(self):
+        for rate in (F(1, 100), F(-1, 100)):
+            with self.subTest(rate=rate):
+                terms = LoanTerms(100_000, 2, 2, "cap", rate, 10_000)
+                first = advance(originate(terms), 1, 160, 0)
+                frozen = advance(first.state, 2, 0, 0)
+                self.assertEqual(frozen.state.closure, "expiry")
+                self.assertEqual(frozen.state.arrears_carry_ticks, 0)
+                self.assertEqual(frozen.arrears_memo_ticks + frozen.arrears_rounding_ticks,
+                                 40 * (1 + rate))
+                terms = LoanTerms(100_000, 40, 60, "share", rate, 10_000)
+                first = advance(originate(terms), 1, 160, 0)
+                self.assertGreater(first.state.arrears_ticks, 0)
+                paid = advance(first.state, 2, 0, 1000)
+                self.assertIsNone(paid.state.closure)
+                self.assertEqual((paid.state.arrears_ticks, paid.state.arrears_carry_ticks), (0, 0))
+                self.assertEqual(paid.payment_ticks + paid.arrears_rounding_ticks,
+                                 first.state.arrears_ticks * (1 + rate))
