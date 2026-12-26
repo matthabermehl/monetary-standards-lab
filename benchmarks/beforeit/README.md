@@ -37,3 +37,7 @@ Upstream inputs, logs, CSV outputs, local preferences and caches stay outside th
 On macOS ARM64 with Julia 1.10.11 and Python 3.12, both 50-quarter Italy trajectories were byte-identical. The quarterly CSV SHA-256 was `ef011da195288c475ee10efebf4967ef645a59f5d84f8c9a66c54ca54f617ee2` for manifest SHA-256 `399ec0b3808011d3503b2f1676e48401bfc7abab2fbe98722eb63ce631b752f0`. All five accounting identities reconciled each quarter. The Austria test passed 54 comparisons. The warm Julia processes each took about six seconds including startup.
 
 In a separate process, the upstream accounting test passed five assertions and the bundled deterministic checks through t1/t5 passed 275 assertions. This subset excluded the prediction pipeline and network-dependent calibration. The project acceptance tests also check rejection of a changed GDP value, a missing fixture and a missing Austria result. Raw run products remain local.
+
+## Replication review
+
+On 26 December 2026 a separate review agent checked the eight input digests against the pinned upstream source and ran `python3.12 -B tools/plan.py verify A03` in the same local Julia environment. Both tests passed, including the negative examples. The integrated replay reproduced the Italy digest above and all 54 Austria comparisons. The review covers this bundled computational benchmark only. It supplies no external endorsement, Canadian calibration or forecast validation.

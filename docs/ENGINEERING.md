@@ -1,6 +1,6 @@
 # Implementation contracts for the reference engine
 
-These are interfaces for future delivery. The runnable code in this planning revision consists of task validation and independent arithmetic tests. The acceptance tests in the work register are deliverables to be created.
+These are interfaces for future delivery. The [first research checks](../README.md#first-research-checks) exercise the study definitions, evidence catalog and separate macroeconomic benchmark. Later acceptance tests remain defined by the work register.
 
 ## One owner per interface
 
