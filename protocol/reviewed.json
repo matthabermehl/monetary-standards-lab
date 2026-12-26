@@ -90,6 +90,13 @@
     "revision": "1dbc76469b32c07979af1d9f43de589d370622a3",
     "evidence": "docs/REVIEWS.md"
   },
+  "D03": {
+    "decision": "pass",
+    "builder": "fund-builder-agent",
+    "reviewer": "pool-accounting-ai",
+    "revision": "454ae33613148d0afe9360b2634820c148d09fcb",
+    "evidence": "docs/REVIEWS.md"
+  },
   "F01": {
     "decision": "pass",
     "builder": "production-builder-agent",

@@ -115,3 +115,11 @@ Reviewed by `macro-replication-ai` on `0d1c03879f`.
 Eight checks passed against the locked Julia comparator. Python reproduced the five-quarter trace for two firms. The independent reviewer confirmed that BeforeIT compares entire vectors when planning labour and investment while materials and production use individual limits. The original headcount and materials disagreements are documented in the [production example](../lab/production/README.md) and the [ordering check](UPSTREAM.md#when-the-order-of-firms-matters).
 
 The no-demand example retains one worker. Zero employment combined with zero demand produces undefined upstream wages and output. Python rejects this case. Agreement is limited to the stated inputs and aggregate matching rounds.
+
+## D03 · Term funds and custody
+
+Reviewed by `pool-accounting-ai` on `454ae33613`.
+
+The first implementation could recycle a loan into subscription capital, change payout priority at liquidation and count a self-paid fee as an investor gain. The correction limits subscription to opening resources before commitment, preserves the priority of declared payouts and separates operating counterparties from investors for matched valuation.
+
+All ten tests passed. An independent GPT-6.3 Astra reviewer checked 441 prefunding cases, 96 terminal cash cases and 486 matched real-value paths. Four 60-quarter runs agreed across equivalent monetary labels. In the full noncollection case, an 80-tick loss did not trigger a missed binding commitment. These are synthetic calculations with supplied valuations, service events and counterparties.
