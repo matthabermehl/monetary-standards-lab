@@ -28,7 +28,7 @@ python3 -B -m unittest discover -s tests -v
 
 | Work | What can be verified | What remains open |
 |---|---|---|
-| [A01 · Study definitions](protocol/definitions/README.md) | A two-household example keeps rejected applicants in the denominator and allocates a short payment by creditor rank. | Legal priority in a calibrated setting and common coverage exclusions before evaluation. |
+| [A01 · Study definitions](protocol/definitions/README.md) | A two-need cohort keeps rejected applicants in the denominator and allocates a short payment by creditor rank. | Legal priority in a calibrated setting and common coverage exclusions before evaluation. |
 | [A02 · Canadian sources](evidence/catalog/README.md) | The inventory checks 60 monthly reference dates from the national all-items CPI series. It retains no observation values. | Member-level coverage, publication vintages and series-specific reuse rights. |
 | [A03 · BeforeIT benchmark](benchmarks/beforeit/README.md) | The bundled Italy and Austria comparisons passed an independent computational replay. | Historical forecast validation and evidence for the proposed policy comparisons. |
 
@@ -54,6 +54,9 @@ The [review register](protocol/reviewed.json) records accepted tasks only. The q
 | [C01 · Dated inputs](evidence/ingest/README.md) | Retrieve five series definitions and reconstruct two synthetic quarters using only releases available at the requested time. |
 | [C02 · Household finance](evidence/finance/README.md) | Compare rates on new advances and outstanding balances. Preserve loans with unknown payment dates in the denominator. |
 | [C03 · Population](evidence/population/README.md) | Build two populations with the same margins. In one, 5/12 have both secured debt and no cash buffer. In the other, none do. |
+| [C04 · Forecasts](evidence/baselines/README.md) | Forecast synthetic series one and four quarters ahead. Compare 18 development-month CPI entries against six archived releases. |
+| [D01 · Servicing](lab/contracts/README.md) | Reproduce the repayment reversal above and trace interest, arrears, payments and fractional remainders separately. |
+| [H01 · Uncertainty](lab/statistics/README.md) | Compare four arms per world. Measure the uncertainty that remains when no difference in breaches is observed. |
 
 The [mortgage example](evidence/finance/README.md) shows why a delinquency rate needs a denominator. On 30 June 2019, one fictional mortgage is 90 days late and the other is 89 days late. The first loan represents **50% of loans and 25% of balances**. Removing the due date for one loan leaves a range of possible rates. The earlier and later reports show both cases.
 
@@ -77,16 +80,10 @@ Run the Python implementation checks in a virtual environment. The draw tests us
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r lab/draws/requirements.txt
-python -B -m tools.replay_transfers
-(
-set -e
-for suite in checks/test_*.py; do
-  task=$(basename "$suite" .py)
-  task=${task#test_}
-  if [ "$task" != A03 ]; then python -B tools/plan.py verify "$task"; fi
-done
-)
+sh tools/check_python.sh
 ```
+
+For a short accounting demonstration, run `python -B -m tools.replay_transfers`. It generates the same 1,000 payment requests in two orders, settles them in a fixed order, and rebuilds the balances from journal entries. The synthetic example settles 634 requests. The other 366 lack sufficient funds and leave the books unchanged.
 
 ## Reading guide
 

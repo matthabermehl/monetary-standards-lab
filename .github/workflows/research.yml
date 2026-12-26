@@ -20,18 +20,7 @@ jobs:
           "$RUNNER_TEMP/lab/bin/python" -m pip install -r lab/draws/requirements.txt
           echo "$RUNNER_TEMP/lab/bin" >> "$GITHUB_PATH"
       - name: Check the protocol and every delivered Python task
-        run: |
-          python3 -B tools/plan.py check
-          python3 -B tools/oracle.py
-          python3 -B -m unittest discover -s tests -v
-          python3 -B -m tools.replay_transfers
-          for suite in checks/test_*.py; do
-            task=$(basename "$suite" .py)
-            task=${task#test_}
-            if [ "$task" != A03 ]; then
-              python3 -B tools/plan.py verify "$task"
-            fi
-          done
+        run: sh tools/check_python.sh
 
   benchmark:
     runs-on: ubuntu-latest
