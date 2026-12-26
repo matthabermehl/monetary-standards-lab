@@ -220,7 +220,7 @@
     "decision": "pass",
     "builder": "settlement-builder-agent",
     "reviewer": "regional-fx-ai",
-    "revision": "6612fbc2f01c4ca829e7f0a65399187dd3500b0c",
+    "revision": "04d8c5adce2c625cff073f408568dbbb5b24b12b",
     "evidence": "docs/REVIEWS.md"
   },
   "K01": {

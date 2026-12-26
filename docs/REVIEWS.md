@@ -333,3 +333,9 @@ Reviewed by `regional-fx-ai` on `6612fbc2f0`.
 Eight acceptance tests passed. The independent reviewer checked 2,048 funded exchange windows, including 624 stale quotes, 556 marginal allocations and 409 trades in 100 consecutive windows. Both currencies, wallet balances and corresponding issuer liabilities reconciled. A further 800 shuffled auctions matched a separate calculation of feasible volumes. The corrected debt path starts revaluation at the draw quote and includes unpaid assessed coupons in both positions. Missing policy periods cannot be skipped while servicing the loan.
 
 The six comparisons covered deliveries and interrupted routes under national fiat, common fiat and a fixed base. Nine invalid vintage and geography cases failed as expected. The three regions, prices and common production table are synthetic. Delivery is simultaneous and separate from the earlier transit example. No world estimate is supported.
+
+## J02 · Currency and regional evidence follow-up
+
+Reviewed by `regional-fx-ai` on `04d8c5adce`.
+
+The reviewer checked the date of the valuation in the regional table. Eight contract ticks at the end of quarter one were worth 16, 8 and 8 quote ticks under N, F and B. After service in quarter two, 8, 3 and 2 contract ticks remained. The revised heading identifies the first valuation. All eight tests passed with the same implementation.
