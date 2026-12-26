@@ -27,3 +27,11 @@ Reviewed by `ledger-schema-ai` on `fe605855be`.
 The first state reader accepted a partial order and an active cash hold before the buyer entered the economy. The corrected reader rejects pre-entry orders, pre-entry locks and holds surviving exit. It permits future registry entries and keeps historical fulfilled orders. The independent reviewer reran the failed case and all 11 tests. Checks also cover mixed units, repeated IDs, unconfirmed cash, elapsed holds and future releases.
 
 A separate Python 3.12 round trip retained the maximum unsigned 64-bit world ID, balances above 10²⁴ ticks and all records for 100, 1,000 and 10,000 synthetic households. The largest JSON file was 7.22 MB and the sample took about 0.62 seconds to construct, write and reload locally. This measures snapshot handling only.
+
+## C01 · As-of ingestion
+
+Reviewed by `data-steward-ai` on `485c4c791b`.
+
+The independent GPT-6.3 Astra steward reproduced the five metadata records and all three response digests through the [live metadata command](../evidence/ingest/README.md). Six acceptance tests and 34 independent synthetic checks passed. Two quarterly reconstructions gave 10% annual inflation in each quarter and nominal flows of CAD 100 million and 120 million. A later revision left the earlier view intact. Unemployment was zero in one quarter and unavailable in the other because of suppression.
+
+This decision covers metadata and synthetic replay. The series still need historical release records, observation coverage, complete business-day weighting and empirical checks.
