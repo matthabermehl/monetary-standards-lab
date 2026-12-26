@@ -289,3 +289,11 @@ Reviewed by `numerical-replay-ai` on `f5716de56e`.
 All five tests passed. The reviewer matched four paired runs to independent country calls, including 522 journal entries, 1,512 postings, 252 money events and 172 fiscal entries. Worker and submission order preserved the traces. Three genuine process exits left previously completed pairs intact. A stale pair from a different reserve configuration formerly passed its own checksum. The revised reader binds each pair to its configuration. Two concurrent recoveries and a later resume also left the original files byte-identical.
 
 An independent cold run and five warmed repetitions per mode reproduced the [profile](../benchmarks/speed/README.md). The largest shared rental queue had 18,792 of 34,128 person-quarters without housing. A 2,139-household counterexample missed both rounding tolerances. These observations cover pair-level process restart and rental rationing. They leave full-country population convergence and confirmation feasibility open.
+
+## J01 · Bilateral settlement
+
+Reviewed by `international-accounts-ai` on `d9dc724eea`.
+
+All seven tests passed. The reviewer checked 144 shipments, 36 funding and default paths, 12 three-party orderings, 2,286 region-quarters and ten split comparisons. Splitting one importer into two, three, four, six or twelve regions preserved cash, escrow, goods and external positions on delivery and interruption. Separate checks reconciled 3,200 events in 40 four-region cases. Corrections distinguish user credit identifiers from generated payment identifiers and reject changed delivery quantities, ownership, missing loan postings and goods moved without a shipment.
+
+The F04 partition holds matching fixed. The single-currency trade exercise uses its own synthetic endowments, exogenous orders and zero-interest credit. It does not estimate international effects.
