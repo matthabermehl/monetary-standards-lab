@@ -97,6 +97,13 @@
     "revision": "454ae33613148d0afe9360b2634820c148d09fcb",
     "evidence": "docs/REVIEWS.md"
   },
+  "D04": {
+    "decision": "pass",
+    "builder": "household-builder-agent",
+    "reviewer": "household-economics-ai",
+    "revision": "3f9d32697bb3cb84149153cb6a4c90960c3fd0e3",
+    "evidence": "docs/REVIEWS.md"
+  },
   "F01": {
     "decision": "pass",
     "builder": "production-builder-agent",

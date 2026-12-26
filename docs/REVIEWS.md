@@ -123,3 +123,11 @@ Reviewed by `pool-accounting-ai` on `454ae33613`.
 The first implementation could recycle a loan into subscription capital, change payout priority at liquidation and count a self-paid fee as an investor gain. The correction limits subscription to opening resources before commitment, preserves the priority of declared payouts and separates operating counterparties from investors for matched valuation.
 
 All ten tests passed. An independent GPT-6.3 Astra reviewer checked 441 prefunding cases, 96 terminal cash cases and 486 matched real-value paths. Four 60-quarter runs agreed across equivalent monetary labels. In the full noncollection case, an 80-tick loss did not trigger a missed binding commitment. These are synthetic calculations with supplied valuations, service events and counterparties.
+
+## D04 · Needs, buffers and rental option
+
+Reviewed by `household-economics-ai` on `3f9d32697b`.
+
+All nine tests passed. An independent GPT-6.3 Astra reviewer reconciled 2,841 budgets and rejected 972 excessive claims. With earnings of 70, a basket costing 56 and half protected, a collection of 28 left a shortfall of 3/10. Collecting 14 or adding 14 ticks of liquidity removed it. Full coverage eliminated the service effect in 200 cases.
+
+Tests distinguished a listing from a completed sale, a queue from a move, and lost work from zero required hours. The reviewer retained all eight person-quarters in a mixed example and detected all eight deliberate faults. The rule floors protection to a whole tick. Finer ticks can change fractional entitlements. The cohort study must supply every original person-quarter, including exits.
