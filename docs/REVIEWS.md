@@ -209,3 +209,9 @@ The independent Astra reviewer checked the additional equal-risk credit lottery 
 Reviewed by `replication-editor-ai` on `91b27c955f`.
 
 The first replication found a fixed range for jointly carrying secured debt and having no cash buffer. Changing only the population weights left the endpoints unchanged at 0 and 5/12. The exhibit now computes both endpoints from household weights. The original example remains unchanged. The new test requires 1/6 and 2/6 for the altered weights. An independent GPT-6.3 Astra reviewer reproduced the failure against the prior implementation. All six C04 tests and all four K01 tests passed on the corrected input calculation.
+
+## K01 · Reproducible research note follow-up
+
+Reviewed by `replication-editor-ai` on `a1334ebd64`.
+
+The same independent replication editor regenerated draft 0.1.1 from a second clean export after the C04 correction. All 30 focused tests passed in integration. The four source revisions match the register, the figure is byte-identical, and all eight claims and six exclusions remain unchanged. Changes to the generated JSON are limited to version and revision metadata and the representation of zero.
