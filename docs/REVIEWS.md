@@ -267,3 +267,11 @@ A stopped price search returned no settlement instructions but still reported pr
 Reviewed by `monetary-ledger-ai` on `b7b537bc5c`.
 
 A future bill to a reserve account could block valid benefits when it came due. Ordinary payments could also change Treasury and issuer balances without corresponding entries in their policy books. Both failures were reproduced. The corrected ledger rejected 42 unauthorized wallet operations, 102 mixed declarations with protected destinations and 12 deferred reserve bills. Valid replacements settled with the original identifiers. The reviewer traced a five-tick authorized remittance through both books and checked resolution previews, taxes and official advances. All 15 F03, 15 E03, 13 E04 and 10 F02 tests passed. This check covers serial settlement in the synthetic branches.
+
+## F04 · Coupled single-country engine
+
+Reviewed by `macro-closure-ai` on `87c7455b2c`.
+
+Two independent reviews covered the fixed-stock B/K country and its accounts. All ten tests passed, including a binding credit freeze, independent feedback changes, a labour-limited productivity shock and exact nominal scaling. The macro reviewer reconciled 240 seven-quarter paths at scales 1 and 17. Moving opening reserves from 339 to 340 ticks allowed the firm to borrow 340 and produce nine units. Removing the offer cut first-quarter production to zero. An unposted tick and a missing public bill both broke reconciliation.
+
+A second reviewer, `national-accounts-ai`, inspected 100 twelve-quarter stress paths and replayed the 216 control pairs in `tools/check_country.py` at `a152fd6`. Restoring either of two assembly errors failed the replay. Inventory and construction perturbations also broke the GDP identity. The example carries 424 ticks of public arrears by quarter six. Its fixed-base treatment, single quote, input prices and missing transaction CPI in quarters four to six limit interpretation.

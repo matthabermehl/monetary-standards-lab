@@ -160,6 +160,13 @@
     "revision": "b7b537bc5c7dce7e14ce7e9540fbefeaa54267c3",
     "evidence": "docs/REVIEWS.md"
   },
+  "F04": {
+    "decision": "pass",
+    "builder": "country-builder-agent",
+    "reviewer": "macro-closure-ai",
+    "revision": "87c7455b2cecdadb175a4056c81f0c3b86577d41",
+    "evidence": "docs/REVIEWS.md"
+  },
   "H01": {
     "decision": "pass",
     "builder": "statistics-builder-agent",
