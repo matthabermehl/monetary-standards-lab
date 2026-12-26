@@ -107,3 +107,11 @@ Reviewed by `economic-methods-ai` on `1dbc76469b`.
 The original recourse calculation could take protected cash if verified earnings exceeded cleared wages. The correction applies protection to the lesser of verified and cleared earnings and rejects a borrower as its own creditor. All nine tests passed. The Astra reviewer checked 1,170 recovery and allowance scenarios, 120 auction orderings, nine default and unsold paths, ten recourse cases and a partial cure.
 
 A sale at 80 ticks less costs of five pays 75 on a 100-tick claim. A 10-tick allowance leaves 15 of additional loss on discharge. The calculation concerns one synthetic estate. Ledger settlement and replacement housing require further integration.
+
+## F01 · Real production bridge
+
+Reviewed by `macro-replication-ai` on `0d1c03879f`.
+
+Eight checks passed against the locked Julia comparator. Python reproduced the five-quarter trace for two firms. The independent reviewer confirmed that BeforeIT compares entire vectors when planning labour and investment while materials and production use individual limits. The original headcount and materials disagreements are documented in the [production example](../lab/production/README.md) and the [ordering check](UPSTREAM.md#when-the-order-of-firms-matters).
+
+The no-demand example retains one worker. Zero employment combined with zero demand produces undefined upstream wages and output. Python rejects this case. Agreement is limited to the stated inputs and aggregate matching rounds.

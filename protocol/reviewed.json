@@ -90,6 +90,13 @@
     "revision": "1dbc76469b32c07979af1d9f43de589d370622a3",
     "evidence": "docs/REVIEWS.md"
   },
+  "F01": {
+    "decision": "pass",
+    "builder": "production-builder-agent",
+    "reviewer": "macro-replication-ai",
+    "revision": "0d1c03879f1236785804a215790131a43e3c8339",
+    "evidence": "docs/REVIEWS.md"
+  },
   "H01": {
     "decision": "pass",
     "builder": "statistics-builder-agent",
