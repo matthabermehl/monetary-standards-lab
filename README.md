@@ -60,6 +60,8 @@ The [review register](protocol/reviewed.json) records accepted tasks only. The q
 | [D01 · Servicing](lab/contracts/README.md) | Reproduce the repayment reversal above and trace interest, arrears, payments and fractional remainders separately. |
 | [D02 · Workout](lab/workout/README.md) | Follow an unpaid loan through cure, delayed sale, displacement and recovery. Explain how the initial allowance changes the loss still to book. |
 | [D03 · Funding](lab/pool/README.md) | Distinguish a lower variable distribution from failure to meet a binding invoice. Compare the pool with custody of the same contributions. |
+| [D04 · Households](lab/households/README.md) | Separate legal protection from actual deliveries. Trace a displaced household through a rental queue without losing its members from hardship totals. |
+| [E03 · Deposit banks](lab/bank/README.md) | Compare an internal repayment with a transfer to another bank. See why one additional tick of external lending can fail a reserve requirement. |
 | [F01 · Production](lab/production/README.md) | Compare two firms over five quarters with BeforeIT, including labour, materials, capital and demand limits. |
 | [H01 · Uncertainty](lab/statistics/README.md) | Compare four arms per world. Measure the uncertainty that remains when no difference in breaches is observed. |
 
@@ -89,6 +91,10 @@ sh tools/check_python.sh
 ```
 
 For a short accounting demonstration, run `python -B -m tools.replay_transfers`. It generates the same 1,000 payment requests in two orders, settles them in a fixed order, and rebuilds the balances from journal entries. The synthetic example settles 634 requests. The other 366 lack sufficient funds and leave the books unchanged.
+
+Run `python -B -m tools.replay_housing` to follow 3,000 two-person families over 60 quarters. They all apply at once. Fifty new rental units open each quarter and tenants keep their homes. Each waiting family retains 30 ticks of unspent rent per quarter. The model checks every family's balance and tenancy against its place in line, even when submissions arrive in reverse order.
+
+The replay counts 177,000 of 360,000 person-quarters without housing. Everyone receives food, heat and transportation in this example. Housing has a quarter of the basket weight, so mean shortfall is 59/480. These totals follow from the invented supply schedule.
 
 ## What is still missing
 
