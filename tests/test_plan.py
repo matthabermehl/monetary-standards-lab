@@ -21,6 +21,16 @@ class ProtocolTest(unittest.TestCase):
         self.assertEqual(ready(self.tasks, set(self.tasks)), [])
         self.assertTrue(done.isdisjoint(ready(self.tasks, done)))
 
+    def test_reviewed_deliveries_exist(self):
+        for key, record in read(ROOT / "protocol/reviewed.json").items():
+            with self.subTest(task=key):
+                self.assertRegex(record["revision"], r"^[0-9a-f]{40}$")
+                self.assertTrue((ROOT / self.tasks[key]["area"]).is_dir())
+                self.assertTrue((ROOT / self.tasks[key]["test"]).is_file())
+                if not record["evidence"].startswith("https://"):
+                    evidence = (ROOT / record["evidence"]).resolve()
+                    self.assertTrue(evidence.is_relative_to(ROOT) and evidence.is_file(), evidence)
+
     def test_broken_graphs(self):
         for field, bad in (("id", "A02"), ("requires", ["BAD"]), ("requires", ["K02"]),
                            ("area", "../outside"), ("area", "evidence/catalog/sub"),
@@ -59,7 +69,8 @@ class ProtocolTest(unittest.TestCase):
                 break
 
     def test_markdown_links(self):
-        for p in [*ROOT.glob("*.md"), *(ROOT / "docs").glob("*.md")]:
+        guides = [ROOT / t["area"] / "README.md" for t in self.tasks.values()]
+        for p in [*ROOT.glob("*.md"), *(ROOT / "docs").rglob("*.md"), *(g for g in guides if g.is_file())]:
             for target in re.findall(r'\]\(([^)\s]+)\)', p.read_text(encoding="utf-8")):
                 if not target.startswith(("http:", "https:", "#")):
                     resolved = (p.parent / target.split("#")[0]).resolve()
