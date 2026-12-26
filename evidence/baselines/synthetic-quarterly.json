@@ -1,0 +1,150 @@
+{
+  "data_class": "synthetic",
+  "observations": [
+    {
+      "series": "trend",
+      "quarter": "2014-Q1",
+      "released_at": "2014-04-15T12:30:00Z",
+      "value": 10
+    },
+    {
+      "series": "constant",
+      "quarter": "2014-Q1",
+      "released_at": "2014-04-15T12:30:00Z",
+      "value": 7
+    },
+    {
+      "series": "trend",
+      "quarter": "2014-Q2",
+      "released_at": "2014-07-15T12:30:00Z",
+      "value": 11
+    },
+    {
+      "series": "constant",
+      "quarter": "2014-Q2",
+      "released_at": "2014-07-15T12:30:00Z",
+      "value": 7
+    },
+    {
+      "series": "trend",
+      "quarter": "2014-Q3",
+      "released_at": "2014-10-15T12:30:00Z",
+      "value": 12
+    },
+    {
+      "series": "constant",
+      "quarter": "2014-Q3",
+      "released_at": "2014-10-15T12:30:00Z",
+      "value": 7
+    },
+    {
+      "series": "trend",
+      "quarter": "2014-Q4",
+      "released_at": "2015-01-15T12:30:00Z",
+      "value": 13
+    },
+    {
+      "series": "constant",
+      "quarter": "2014-Q4",
+      "released_at": "2015-01-15T12:30:00Z",
+      "value": 7
+    },
+    {
+      "series": "trend",
+      "quarter": "2015-Q1",
+      "released_at": "2015-04-15T12:30:00Z",
+      "value": 14
+    },
+    {
+      "series": "constant",
+      "quarter": "2015-Q1",
+      "released_at": "2015-04-15T12:30:00Z",
+      "value": 7
+    },
+    {
+      "series": "trend",
+      "quarter": "2015-Q2",
+      "released_at": "2015-07-15T12:30:00Z",
+      "value": 15
+    },
+    {
+      "series": "constant",
+      "quarter": "2015-Q2",
+      "released_at": "2015-07-15T12:30:00Z",
+      "value": 7
+    },
+    {
+      "series": "trend",
+      "quarter": "2015-Q3",
+      "released_at": "2015-10-15T12:30:00Z",
+      "value": null
+    },
+    {
+      "series": "constant",
+      "quarter": "2015-Q3",
+      "released_at": "2015-10-15T12:30:00Z",
+      "value": 7
+    },
+    {
+      "series": "trend",
+      "quarter": "2015-Q4",
+      "released_at": "2016-01-15T12:30:00Z",
+      "value": 17
+    },
+    {
+      "series": "constant",
+      "quarter": "2015-Q4",
+      "released_at": "2016-01-15T12:30:00Z",
+      "value": 7
+    },
+    {
+      "series": "trend",
+      "quarter": "2016-Q1",
+      "released_at": "2016-04-15T12:30:00Z",
+      "value": 18
+    },
+    {
+      "series": "constant",
+      "quarter": "2016-Q1",
+      "released_at": "2016-04-15T12:30:00Z",
+      "value": 7
+    },
+    {
+      "series": "trend",
+      "quarter": "2016-Q2",
+      "released_at": "2016-07-15T12:30:00Z",
+      "value": 19
+    },
+    {
+      "series": "constant",
+      "quarter": "2016-Q2",
+      "released_at": "2016-07-15T12:30:00Z",
+      "value": 7
+    },
+    {
+      "series": "trend",
+      "quarter": "2016-Q3",
+      "released_at": "2016-10-15T12:30:00Z",
+      "value": 20
+    },
+    {
+      "series": "constant",
+      "quarter": "2016-Q3",
+      "released_at": "2016-10-15T12:30:00Z",
+      "value": 7
+    },
+    {
+      "series": "trend",
+      "quarter": "2016-Q4",
+      "released_at": "2017-01-15T12:30:00Z",
+      "value": 21
+    },
+    {
+      "series": "constant",
+      "quarter": "2016-Q4",
+      "released_at": "2017-01-15T12:30:00Z",
+      "value": 7
+    }
+  ],
+  "factors": []
+}

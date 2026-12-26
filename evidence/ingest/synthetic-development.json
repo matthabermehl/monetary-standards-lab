@@ -1,0 +1,260 @@
+{
+  "data_class": "synthetic",
+  "split": "development",
+  "quarters": [
+    {
+      "start": "2016-01-01",
+      "policy_sample_days": [
+        "2016-01-04",
+        "2016-03-31"
+      ]
+    },
+    {
+      "start": "2016-04-01",
+      "policy_sample_days": [
+        "2016-04-04",
+        "2016-06-30"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "measure": "cpi",
+      "period": "2015-01-01",
+      "available_at": "2015-02-15T12:30:00Z",
+      "unit": "index (2002=100)",
+      "value": 99,
+      "scalar_factor_code": 0,
+      "status_code": 0,
+      "security_code": 0
+    },
+    {
+      "measure": "cpi",
+      "period": "2015-02-01",
+      "available_at": "2015-03-15T12:30:00Z",
+      "unit": "index (2002=100)",
+      "value": 100,
+      "scalar_factor_code": 0,
+      "status_code": 0,
+      "security_code": 0
+    },
+    {
+      "measure": "cpi",
+      "period": "2015-03-01",
+      "available_at": "2015-04-15T12:30:00Z",
+      "unit": "index (2002=100)",
+      "value": 101,
+      "scalar_factor_code": 0,
+      "status_code": 0,
+      "security_code": 0
+    },
+    {
+      "measure": "cpi",
+      "period": "2015-04-01",
+      "available_at": "2015-05-15T12:30:00Z",
+      "unit": "index (2002=100)",
+      "value": 117,
+      "scalar_factor_code": 0,
+      "status_code": 0,
+      "security_code": 0
+    },
+    {
+      "measure": "cpi",
+      "period": "2015-05-01",
+      "available_at": "2015-06-15T12:30:00Z",
+      "unit": "index (2002=100)",
+      "value": 120,
+      "scalar_factor_code": 0,
+      "status_code": 0,
+      "security_code": 0
+    },
+    {
+      "measure": "cpi",
+      "period": "2015-06-01",
+      "available_at": "2015-07-15T12:30:00Z",
+      "unit": "index (2002=100)",
+      "value": 123,
+      "scalar_factor_code": 0,
+      "status_code": 0,
+      "security_code": 0
+    },
+    {
+      "measure": "cpi",
+      "period": "2016-01-01",
+      "available_at": "2016-02-15T12:30:00Z",
+      "unit": "index (2002=100)",
+      "value": 108,
+      "scalar_factor_code": 0,
+      "status_code": 0,
+      "security_code": 0
+    },
+    {
+      "measure": "cpi",
+      "period": "2016-02-01",
+      "available_at": "2016-03-15T12:30:00Z",
+      "unit": "index (2002=100)",
+      "value": 110,
+      "scalar_factor_code": 0,
+      "status_code": 0,
+      "security_code": 0
+    },
+    {
+      "measure": "cpi",
+      "period": "2016-03-01",
+      "available_at": "2016-04-15T12:30:00Z",
+      "unit": "index (2002=100)",
+      "value": 112,
+      "scalar_factor_code": 0,
+      "status_code": 0,
+      "security_code": 0
+    },
+    {
+      "measure": "cpi",
+      "period": "2016-04-01",
+      "available_at": "2016-05-15T12:30:00Z",
+      "unit": "index (2002=100)",
+      "value": 130,
+      "scalar_factor_code": 0,
+      "status_code": 0,
+      "security_code": 0
+    },
+    {
+      "measure": "cpi",
+      "period": "2016-05-01",
+      "available_at": "2016-06-15T12:30:00Z",
+      "unit": "index (2002=100)",
+      "value": 132,
+      "scalar_factor_code": 0,
+      "status_code": 0,
+      "security_code": 0
+    },
+    {
+      "measure": "cpi",
+      "period": "2016-06-01",
+      "available_at": "2016-08-15T12:30:00Z",
+      "unit": "index (2002=100)",
+      "value": 134,
+      "scalar_factor_code": 0,
+      "status_code": 0,
+      "security_code": 0
+    },
+    {
+      "measure": "gdp",
+      "period": "2016-01-01",
+      "available_at": "2016-05-09T12:30:00Z",
+      "unit": "CAD at current prices",
+      "value": 400,
+      "scalar_factor_code": 6,
+      "status_code": 0,
+      "security_code": 0
+    },
+    {
+      "measure": "gdp",
+      "period": "2016-04-01",
+      "available_at": "2016-08-15T12:30:00Z",
+      "unit": "CAD at current prices",
+      "value": 480,
+      "scalar_factor_code": 6,
+      "status_code": 0,
+      "security_code": 0
+    },
+    {
+      "measure": "gdp",
+      "period": "2016-01-01",
+      "available_at": "2016-12-15T12:30:00Z",
+      "unit": "CAD at current prices",
+      "value": 440,
+      "scalar_factor_code": 6,
+      "status_code": 0,
+      "security_code": 0
+    },
+    {
+      "measure": "unemployment",
+      "period": "2016-01-01",
+      "available_at": "2016-02-09T12:30:00Z",
+      "unit": "percent",
+      "value": 0,
+      "scalar_factor_code": 0,
+      "status_code": 0,
+      "security_code": 0
+    },
+    {
+      "measure": "unemployment",
+      "period": "2016-02-01",
+      "available_at": "2016-03-09T12:30:00Z",
+      "unit": "percent",
+      "value": 0,
+      "scalar_factor_code": 0,
+      "status_code": 0,
+      "security_code": 0
+    },
+    {
+      "measure": "unemployment",
+      "period": "2016-03-01",
+      "available_at": "2016-04-09T12:30:00Z",
+      "unit": "percent",
+      "value": 0,
+      "scalar_factor_code": 0,
+      "status_code": 0,
+      "security_code": 0
+    },
+    {
+      "measure": "unemployment",
+      "period": "2016-04-01",
+      "available_at": "2016-05-09T12:30:00Z",
+      "unit": "percent",
+      "value": 4,
+      "scalar_factor_code": 0,
+      "status_code": 0,
+      "security_code": 0
+    },
+    {
+      "measure": "unemployment",
+      "period": "2016-05-01",
+      "available_at": "2016-06-09T12:30:00Z",
+      "unit": "percent",
+      "value": 0,
+      "scalar_factor_code": 0,
+      "status_code": 0,
+      "security_code": 1
+    },
+    {
+      "measure": "unemployment",
+      "period": "2016-06-01",
+      "available_at": "2016-07-09T12:30:00Z",
+      "unit": "percent",
+      "value": 5,
+      "scalar_factor_code": 0,
+      "status_code": 0,
+      "security_code": 0
+    },
+    {
+      "measure": "policy",
+      "period": "2016-01-04",
+      "available_at": "2016-01-04T12:30:00Z",
+      "unit": "percent",
+      "value": 0
+    },
+    {
+      "measure": "policy",
+      "period": "2016-03-31",
+      "available_at": "2016-03-31T12:30:00Z",
+      "unit": "percent",
+      "value": 2
+    },
+    {
+      "measure": "policy",
+      "period": "2016-04-04",
+      "available_at": "2016-04-04T12:30:00Z",
+      "unit": "percent",
+      "value": 1
+    },
+    {
+      "measure": "policy",
+      "period": "2016-06-30",
+      "available_at": "2016-06-30T12:30:00Z",
+      "unit": "percent",
+      "value": 3
+    }
+  ]
+}

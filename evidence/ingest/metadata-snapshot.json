@@ -1,0 +1,105 @@
+{
+  "data_class": "publisher_metadata",
+  "series": [
+    {
+      "measure": "cpi",
+      "publisher": "Statistics Canada",
+      "product_id": 18100004,
+      "coordinate": "2.2.0.0.0.0.0.0.0.0",
+      "vector": 41690973,
+      "member_labels": [
+        "Canada",
+        "All-items"
+      ],
+      "frequency_code": 6,
+      "scalar_factor_code": 0,
+      "publisher_unit_code": 17,
+      "unit": "index (2002=100)",
+      "cube_release_local_time": "2026-12-14T08:30"
+    },
+    {
+      "measure": "gdp",
+      "publisher": "Statistics Canada",
+      "product_id": 36100104,
+      "coordinate": "1.2.1.30.0.0.0.0.0.0",
+      "vector": 62305783,
+      "member_labels": [
+        "Canada",
+        "Current prices",
+        "Seasonally adjusted at annual rates",
+        "Gross domestic product at market prices"
+      ],
+      "frequency_code": 9,
+      "scalar_factor_code": 6,
+      "publisher_unit_code": 81,
+      "unit": "CAD at current prices",
+      "cube_release_local_time": "2026-11-30T08:30"
+    },
+    {
+      "measure": "gdp_real",
+      "publisher": "Statistics Canada",
+      "product_id": 36100104,
+      "coordinate": "1.1.1.30.0.0.0.0.0.0",
+      "vector": 62305752,
+      "member_labels": [
+        "Canada",
+        "Chained (2017) dollars",
+        "Seasonally adjusted at annual rates",
+        "Gross domestic product at market prices"
+      ],
+      "frequency_code": 9,
+      "scalar_factor_code": 6,
+      "publisher_unit_code": 81,
+      "unit": "chained 2017 CAD",
+      "cube_release_local_time": "2026-11-30T08:30"
+    },
+    {
+      "measure": "unemployment",
+      "publisher": "Statistics Canada",
+      "product_id": 14100287,
+      "coordinate": "1.7.1.1.1.1.0.0.0.0",
+      "vector": 2062815,
+      "member_labels": [
+        "Canada",
+        "Unemployment rate",
+        "Total - Gender",
+        "15 years and over",
+        "Estimate",
+        "Seasonally adjusted"
+      ],
+      "frequency_code": 6,
+      "scalar_factor_code": 0,
+      "publisher_unit_code": 239,
+      "unit": "percent",
+      "cube_release_local_time": "2026-12-04T08:30"
+    },
+    {
+      "measure": "policy",
+      "publisher": "Bank of Canada",
+      "series_id": "V39079",
+      "label": "Target for the overnight rate (business daily)",
+      "frequency": "Business daily",
+      "unit": "Percent"
+    }
+  ],
+  "requests": [
+    {
+      "url": "https://www150.statcan.gc.ca/t1/wds/rest/getCubeMetadata",
+      "method": "POST",
+      "body_sha256": "916b2383266b0a8b924731cf483f9b2b67617004bcb7681b6c7314ca8ec4d8a3",
+      "retrieved_at": "2026-12-26T20:29:50+00:00"
+    },
+    {
+      "url": "https://www150.statcan.gc.ca/t1/wds/rest/getSeriesInfoFromCubePidCoord",
+      "method": "POST",
+      "body_sha256": "35cdace9166db6624463f44d8cb67b5cf512bd7a3c690a128bb45f1baa576cd8",
+      "retrieved_at": "2026-12-26T20:29:50+00:00"
+    },
+    {
+      "url": "https://www.bankofcanada.ca/valet/series/V39079/json",
+      "method": "GET",
+      "body_sha256": "0d9a705527b87c2d6a9c93e045fabb81c4422b3cd2174ff4129287e5e6848271",
+      "retrieved_at": "2026-12-26T20:29:50+00:00"
+    }
+  ]
+}

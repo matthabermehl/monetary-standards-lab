@@ -1,0 +1,96 @@
+# Invented inputs. Quarter vectors use ascending firm_id and sector indices 1, 2.
+workers = 5
+seed = 1729
+payroll_tax = 0.10
+
+[[firms]]
+firm_id = 1
+sector = 1
+employment = 1
+base_productivity = 2.0
+capital_productivity = 2.0
+material_productivity = 2.0
+base_wage = 1.2
+depreciation = 0.2
+price = 2.0
+capital = 8.0
+materials = 6.5
+inventory = 0.0
+
+[[firms]]
+firm_id = 2
+sector = 2
+employment = 2
+base_productivity = 2.5
+capital_productivity = 1.0
+material_productivity = 4.0
+base_wage = 1.5
+depreciation = 0.1
+price = 3.0
+capital = 6.0
+materials = 3.0
+inventory = 0.0
+
+[technology]
+# Rows are inputs and columns are the purchasing sectors.
+input_shares = [[0.75, 0.40], [0.25, 0.60]]
+
+[[quarters]]
+quarter = 1
+prior_demand = [16.0, 4.0]
+expected_growth = 0.25
+expected_inflation = 0.02
+household_price_index = 2.2
+capital_price_index = 2.8
+sector_prices = [2.0, 3.2]
+sales = [7.0, 4.0]
+materials_delivered = [0.0, 1.25]
+capital_delivered = [0.4, 0.5]
+
+[[quarters]]
+quarter = 2
+prior_demand = [8.0, 8.0]
+expected_growth = 0.0
+expected_inflation = -0.01
+household_price_index = 2.3
+capital_price_index = 2.7
+sector_prices = [2.2, 2.6]
+sales = [5.0, 6.0]
+materials_delivered = [3.0, 1.5]
+capital_delivered = [0.4, 0.6]
+
+[[quarters]]
+quarter = 3
+prior_demand = [0.0, 15.0]
+expected_growth = 0.0
+expected_inflation = 0.015
+household_price_index = 2.25
+capital_price_index = 2.5
+sector_prices = [2.1, 2.4]
+sales = [0.0, 6.0]
+materials_delivered = [0.0, 1.5]
+capital_delivered = [0.0, 0.6]
+
+[[quarters]]
+quarter = 4
+prior_demand = [5.0, 2.0]
+expected_growth = 0.0
+expected_inflation = 0.0
+household_price_index = 2.0
+capital_price_index = 2.4
+sector_prices = [2.25, 2.3]
+sales = [5.0, 2.0]
+materials_delivered = [4.5, 0.5]
+capital_delivered = [0.5, 0.2]
+
+[[quarters]]
+quarter = 5
+prior_demand = [12.0, 6.0]
+expected_growth = 0.0
+expected_inflation = 0.03
+household_price_index = 2.1
+capital_price_index = 2.45
+sector_prices = [2.2, 2.4]
+sales = [9.0, 6.0]
+materials_delivered = [4.5, 1.5]
+capital_delivered = [0.9, 0.6]

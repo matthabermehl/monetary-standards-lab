@@ -4,7 +4,7 @@
 
 Assume reliable everyday payments on a capable second layer. Start the investigation where an abstract monetary rule becomes concrete. A family loses income just as a loan payment comes due. Who takes the loss, who still gets credit tomorrow, and does the answer change if the settlement asset cannot expand?
 
-This is a **research design and planning toolkit**. It includes worked financial examples, a source inventory and an executable benchmark. The economic simulator, calibrated estimates and preregistered tests are future work. Nothing in this repository establishes that either monetary standard improves welfare.
+This is a **research prototype**. It includes worked financial examples, a source inventory and an executable benchmark. A complete economic simulator, calibrated estimates and preregistered tests are future work. Nothing in this repository establishes that either monetary standard improves welfare.
 
 [Read the full plan](PLAN.md) · [Inspect the scientific protocol](docs/RESEARCH.md) · [Start an implementation task](AGENTS.md)
 
@@ -28,19 +28,73 @@ python3 -B -m unittest discover -s tests -v
 
 | Work | What can be verified | What remains open |
 |---|---|---|
-| [A01 · Study definitions](protocol/definitions/README.md) | A two-household example keeps rejected applicants in the denominator and allocates a short payment by creditor rank. | Economic review of the cohort, priority and forecast split. |
-| [A02 · Canadian sources](evidence/catalog/README.md) | The inventory checks 60 monthly reference dates from the national all-items CPI series. It retains no observation values. | Independent data stewardship review, vintage and member-level coverage. |
+| [A01 · Study definitions](protocol/definitions/README.md) | A two-need cohort keeps rejected applicants in the denominator and allocates a short payment by creditor rank. | Legal priority in a calibrated setting and common coverage exclusions before evaluation. |
+| [A02 · Canadian sources](evidence/catalog/README.md) | The inventory checks 60 monthly reference dates from the national all-items CPI series. It retains no observation values. | Member-level coverage, publication vintages and series-specific reuse rights. |
 | [A03 · BeforeIT benchmark](benchmarks/beforeit/README.md) | The bundled Italy and Austria comparisons passed an independent computational replay. | Historical forecast validation and evidence for the proposed policy comparisons. |
 
-Run the first two checks with Python alone. For the third, first follow the [Julia environment instructions](benchmarks/beforeit/README.md).
+Run A01 and A02 with Python alone. For A03 and F01, follow the [Julia environment instructions](benchmarks/beforeit/README.md).
 
 ```sh
 python3 -B tools/plan.py verify A01
 python3 -B tools/plan.py verify A02
 python3 -B tools/plan.py verify A03
+python3 -B tools/plan.py verify F01
 ```
 
+Independent GPT-6.3 Astra agents [reviewed the economic definitions and data inventory](docs/REVIEWS.md) for implementation. Both found defects that have since been corrected and retested. These internal decisions leave the 2022–2025 evaluation window sealed.
+
 The [review register](protocol/reviewed.json) records accepted tasks only. The queue lists work with satisfied prerequisites until its review passes. A passing fixture alone cannot authorize the next stage.
+
+## Reference implementation
+
+| Module | Reproducible check |
+|---|---|
+| [B01 · State](lab/state/README.md) | Round-trip a two-currency snapshot with a partial order and an exit. Reject an expired lock and information from the future. |
+| [B02 · Draws](lab/draws/README.md) | Preserve a household’s random draw across a change in policy, a shuffled queue and a process restart. |
+| [B03 · Ledger](lab/ledger/README.md) | Settle a loan and an interbank transfer while conserving the 100-tick monetary base. Check failed deliveries and collateral reuse. |
+| [B04 · Clock](lab/clock/README.md) | Interrupt settlement and resume from the last committed quarter. Keep unpaid wages visible to both parties. |
+| [C01 · Dated inputs](evidence/ingest/README.md) | Retrieve five series definitions and reconstruct two synthetic quarters using only releases available at the requested time. |
+| [C02 · Household finance](evidence/finance/README.md) | Compare rates on new advances and outstanding balances. Preserve loans with unknown payment dates in the denominator. |
+| [C03 · Population](evidence/population/README.md) | Build two populations with the same margins. In one, 5/12 have both secured debt and no cash buffer. In the other, none do. |
+| [C04 · Forecasts](evidence/baselines/README.md) | Forecast synthetic series one and four quarters ahead. Compare 18 development-month CPI entries against six archived releases. |
+| [D01 · Servicing](lab/contracts/README.md) | Reproduce the repayment reversal above and trace interest, arrears, payments and fractional remainders separately. |
+| [D02 · Workout](lab/workout/README.md) | Follow an unpaid loan through cure, delayed sale, displacement and recovery. Explain how the initial allowance changes the loss still to book. |
+| [D03 · Funding](lab/pool/README.md) | Distinguish a lower variable distribution from failure to meet a binding invoice. Compare the pool with custody of the same contributions. |
+| [F01 · Production](lab/production/README.md) | Compare two firms over five quarters with BeforeIT, including labour, materials, capital and demand limits. |
+| [H01 · Uncertainty](lab/statistics/README.md) | Compare four arms per world. Measure the uncertainty that remains when no difference in breaches is observed. |
+
+The [mortgage example](evidence/finance/README.md) shows why a delinquency rate needs a denominator. On 30 June 2019, one fictional mortgage is 90 days late and the other is 89 days late. The first loan represents **50% of loans and 25% of balances**. Removing the due date for one loan leaves a range of possible rates. The earlier and later reports show both cases.
+
+```sh
+python3 -B evidence/finance/moments.py --as-of 2019-07-08T00:00:00Z
+python3 -B evidence/finance/moments.py --as-of 2019-07-20T00:00:00Z
+```
+
+To see how a revision changes the inputs available to a forecaster, run the same report with two information dates.
+
+```sh
+python3 -B evidence/ingest/quarterly.py --as-of 2016-10-01T00:00:00Z
+python3 -B evidence/ingest/quarterly.py --as-of 2017-01-01T00:00:00Z
+```
+
+The first view reports synthetic Q1 GDP of CAD 100 million. The second incorporates a later correction to CAD 110 million. A suppressed unemployment month leaves the Q2 average unavailable in both views. The values in this example are invented.
+
+Run the Python implementation checks in a virtual environment. The draw tests use NumPy's Philox generator and check its output against the published vectors.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r lab/draws/requirements.txt
+sh tools/check_python.sh
+```
+
+For a short accounting demonstration, run `python -B -m tools.replay_transfers`. It generates the same 1,000 payment requests in two orders, settles them in a fixed order, and rebuilds the balances from journal entries. The synthetic example settles 634 requests. The other 366 lack sufficient funds and leave the books unchanged.
+
+## What is still missing
+
+The [review log](docs/REVIEWS.md) covers 16 of the 42 work items. The next two are household budgets after displacement and deposit-bank settlement. The single-estate example calculates creditor recoveries but cannot establish whether a displaced household can obtain a rental. The ledger records a payment, but bank lending decisions still require explicit capital and funding constraints.
+
+The resulting household and bank paths will need to be joined to pricing, market clearing, macroeconomic feedback and historical validation. The [delivery plan](docs/exec-plans/completed/foundations.md) explains which conclusions remain out of reach.
 
 ## Reading guide
 

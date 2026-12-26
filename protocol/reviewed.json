@@ -1,9 +1,114 @@
 {
+  "A01": {
+    "decision": "pass",
+    "builder": "definitions-builder-agent",
+    "reviewer": "economic-methods-ai",
+    "revision": "213765daf9107847e53e9e0c576af6e667bdccdc",
+    "evidence": "docs/REVIEWS.md"
+  },
+  "A02": {
+    "decision": "pass",
+    "builder": "catalog-builder-agent",
+    "reviewer": "data-steward-ai",
+    "revision": "8dcecd846eb6cae0a68ddcfb00c1a0500ee1a72a",
+    "evidence": "docs/REVIEWS.md"
+  },
   "A03": {
     "decision": "pass",
     "builder": "beforeit-builder-agent",
     "reviewer": "independent-replication-agent",
     "revision": "307038204ec3e7b6284c8ea74a3159961af6110b",
     "evidence": "benchmarks/beforeit/README.md"
+  },
+  "B01": {
+    "decision": "pass",
+    "builder": "state-builder-agent",
+    "reviewer": "ledger-schema-ai",
+    "revision": "fe605855be5c027620e2dc61372814998ddebbcb",
+    "evidence": "docs/REVIEWS.md"
+  },
+  "B02": {
+    "decision": "pass",
+    "builder": "draws-builder-agent",
+    "reviewer": "draw-replication-ai",
+    "revision": "2c7f2df39c24eae5462d4f7347431e04252d6335",
+    "evidence": "docs/REVIEWS.md"
+  },
+  "B03": {
+    "decision": "pass",
+    "builder": "ledger-builder-agent",
+    "reviewer": "economic-methods-ai",
+    "revision": "01a95a18867862abd88ca54b83826dbe34262076",
+    "evidence": "docs/REVIEWS.md"
+  },
+  "B04": {
+    "decision": "pass",
+    "builder": "clock-builder-agent",
+    "reviewer": "clock-replication-ai",
+    "revision": "b82f0c5afd1190fe13379337e9a34be55c5e65c9",
+    "evidence": "docs/REVIEWS.md"
+  },
+  "C01": {
+    "decision": "pass",
+    "builder": "ingestion-builder-agent",
+    "reviewer": "data-steward-ai",
+    "revision": "485c4c791b98d47fc86bcfee7d9a6f113b60cf98",
+    "evidence": "docs/REVIEWS.md"
+  },
+  "C02": {
+    "decision": "pass",
+    "builder": "finance-builder-agent",
+    "reviewer": "data-steward-ai",
+    "revision": "b4ce2d21b21a5912716205389d6fdf9768f54ca3",
+    "evidence": "docs/REVIEWS.md"
+  },
+  "C03": {
+    "decision": "pass",
+    "builder": "population-builder-agent",
+    "reviewer": "household-methods-ai",
+    "revision": "81f329aca95fb5a23fa99fd3574a9f485f724607",
+    "evidence": "docs/REVIEWS.md"
+  },
+  "C04": {
+    "decision": "pass",
+    "builder": "forecast-builder-agent",
+    "reviewer": "forecast-replication-ai",
+    "revision": "ba8e3d975fe1f3dc2909aab70c55dd84b49489d0",
+    "evidence": "docs/REVIEWS.md"
+  },
+  "D01": {
+    "decision": "pass",
+    "builder": "contracts-builder-agent",
+    "reviewer": "economic-methods-ai",
+    "revision": "6f571202db1aa81b6c1243c6512ae54feab2cc2e",
+    "evidence": "docs/REVIEWS.md"
+  },
+  "D02": {
+    "decision": "pass",
+    "builder": "workout-builder-agent",
+    "reviewer": "economic-methods-ai",
+    "revision": "1dbc76469b32c07979af1d9f43de589d370622a3",
+    "evidence": "docs/REVIEWS.md"
+  },
+  "D03": {
+    "decision": "pass",
+    "builder": "fund-builder-agent",
+    "reviewer": "pool-accounting-ai",
+    "revision": "454ae33613148d0afe9360b2634820c148d09fcb",
+    "evidence": "docs/REVIEWS.md"
+  },
+  "F01": {
+    "decision": "pass",
+    "builder": "production-builder-agent",
+    "reviewer": "macro-replication-ai",
+    "revision": "0d1c03879f1236785804a215790131a43e3c8339",
+    "evidence": "docs/REVIEWS.md"
+  },
+  "H01": {
+    "decision": "pass",
+    "builder": "statistics-builder-agent",
+    "reviewer": "statistical-replication-ai",
+    "revision": "79ee4ea88ce3c90c21cf8af7ac3306753ccd5c1f",
+    "evidence": "docs/REVIEWS.md"
   }
 }

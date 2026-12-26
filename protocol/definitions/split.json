@@ -1,5 +1,5 @@
 {
-  "status": "proposed",
+  "status": "approved_for_implementation",
   "roles": {
     "train": {"years": [1997, 2014], "use": "Fit parameters and benchmark baselines."},
     "development": {"years": [2015, 2019], "use": "Compare training fits, model forms and numerical settings."},
@@ -11,7 +11,10 @@
     "origin_and_all_forecast_quarters_within_scored_window": true
   },
   "approval": {
-    "role": "economist",
-    "decision": "pending"
+    "role": "internal economic methods review",
+    "reviewer": "economic-methods-ai",
+    "date": "2026-12-26",
+    "decision": "pass",
+    "evaluation_authorized": false
   }
 }

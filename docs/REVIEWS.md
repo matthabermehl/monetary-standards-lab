@@ -1,0 +1,125 @@
+# Implementation reviews
+
+The decisions below are internal AI reviews of specific revisions. They support implementation only. External economic and legal review, empirical validation, preregistration and access to evaluation outcomes remain separate decisions. The [register](../protocol/reviewed.json) links reviewed code to each decision. Reproduce an acceptance suite with `python3 -B tools/plan.py verify ID` from the repository root, substituting the task ID.
+
+Review date • 26 December 2026
+
+## A01 · Study definitions
+
+Reviewed by `economic-methods-ai` on `213765daf9`.
+
+The independent GPT-6.3 Astra reviewer reproduced an erroneous inclusion of an applicant with a mortgage on the focal purchase. The revised fixture excludes that applicant and retains buyers with an unrelated mortgage. All 10 acceptance tests passed. Independent checks covered 16 eligibility combinations, 96 cohort and screen cases and 966 creditor allocation cases.
+
+The reviewer approved the person and need weights, synthetic priority, cap-plus-extension interpretation and temporal split for implementation. The evaluation window contains 15 one-quarter and 12 four-quarter origins before common coverage exclusions. No outcomes were opened. The synthetic priority rule does not establish a legal order for any jurisdiction.
+
+## A02 · Source and rights inventory
+
+Reviewed by `data-steward-ai` on `8dcecd846e`.
+
+The independent GPT-6.3 Astra reviewer showed that incomplete provenance, contradictory units, unapproved batch entries and nested observations could pass the original exporter. After correction, all 12 acceptance tests and 64 independent CLI checks passed. Both clean reports covered 23 sources. Confidential SFS returned access instructions only. The exporter denied observation requests.
+
+The reviewer reproduced 13 Statistics Canada table metadata records, the CPI and policy series identities, four response digests and 60 unique development-month CPI keys from 2015–2019. See the [catalog](../evidence/catalog/README.md) for attribution, methods and limits. Member-level history, as-of vintages, calibration, confidential access and redistribution remain outside this decision.
+
+## B01 · Typed state and event schema
+
+Reviewed by `ledger-schema-ai` on `fe605855be`.
+
+The first state reader accepted a partial order and an active cash hold before the buyer entered the economy. The corrected reader rejects pre-entry orders, pre-entry locks and holds surviving exit. It permits future registry entries and keeps historical fulfilled orders. The independent reviewer reran the failed case and all 11 tests. Checks also cover mixed units, repeated IDs, unconfirmed cash, elapsed holds and future releases.
+
+A separate Python 3.12 round trip retained the maximum unsigned 64-bit world ID, balances above 10²⁴ ticks and all records for 100, 1,000 and 10,000 synthetic households. The largest JSON file was 7.22 MB and the sample took about 0.62 seconds to construct, write and reload locally. This measures snapshot handling only.
+
+## C01 · As-of ingestion
+
+Reviewed by `data-steward-ai` on `485c4c791b`.
+
+The independent GPT-6.3 Astra steward reproduced the five metadata records and all three response digests through the [live metadata command](../evidence/ingest/README.md). Six acceptance tests and 34 independent synthetic checks passed. Two quarterly reconstructions gave 10% annual inflation in each quarter and nominal flows of CAD 100 million and 120 million. A later revision left the earlier view intact. Unemployment was zero in one quarter and unavailable in the other because of suppression.
+
+This decision covers metadata and synthetic replay. The series still need historical release records, observation coverage, complete business-day weighting and empirical checks.
+
+## B02 · Independent draw streams
+
+Reviewed by `draw-replication-ai` on `2c7f2df39c`.
+
+All seven tests passed with NumPy 2.3.5. An independent replication reproduced actor 42’s raw value 7952242816061143944. Reversing a 27-address sequence, removing actors and batching at sizes 1, 2, 4 and 17 preserved each remaining draw. The full plan rejected a duplicate address, and 27 boundary combinations produced distinct entrant IDs in the reserved high half.
+
+Validate the entire draw plan for each arm before splitting it into batches. Stateless replays reuse the same addresses intentionally across arms.
+
+## C02 · Household finance moments
+
+Reviewed by `data-steward-ai` on `b4ce2d21b2`.
+
+The independent steward checked six acceptance tests, 21 CLI cases and 192 loan pairs. In a fictional Ontario quarter, one of two mortgages was 90 days late and carried one quarter of the balance. The other was 89 days late. An earlier vintage with missing dates preserved the denominators and reported bounds in place of point estimates.
+
+The separate crosswalk required an exclusive owner-only file. Reports excluded loan IDs. The CMHC series remains unavailable. These checks cover synthetic measurement functions only.
+
+## C03 · Assemble weighted households
+
+Reviewed by `household-methods-ai` on `81f329aca9`.
+
+An independent methods review reproduced all eight tests. Both weighted populations have identical margins. The share with secured debt and no liquid buffer is 5/12 in one and zero in the other. Their departures from independence are +5/24 and −5/24. Whole profiles are drawn once with survey weights and sampled actors have unit weight.
+
+Tests used synthetic inputs only. The optional adapter checks authorization declarations, survey years, vintages and disclosed imputation. It cannot confer rights, establish empirical fit or recover original respondent counts from grouped cells.
+
+## B03 · Atomic financial ledger
+
+Reviewed by `economic-methods-ai` on `01a95a1886`.
+
+The first ledger double-counted equity on funded principal transfers and allowed an unfunded reserve-to-deposit loop. Generated liability postings and future recipients could also bypass availability checks. The corrected implementation passed nine tests. The independent Astra economic reviewer reconstructed balances and checked 128 transfer combinations across outside and issuer-backed money, including concurrent spending, custody, failed delivery, principal, collateral and scheduled issuance.
+
+A separate 1,000-request synthetic exercise settled 634 and refused 366. Reversing draw generation reproduced the exact journal. All final balances were rebuilt from postings. This in-memory ledger tracks financial equity. The clock must cancel expired holds. Capital rules, impairment and interest belong to later work.
+
+## C04 · Reference forecasts and exhibits
+
+Reviewed by `forecast-replication-ai` on `ba8e3d975f`.
+
+Five checks and a separate forecast review covered a late training revision, future seasonal factors, stale inputs, first-vintage targets and horizons crossing the development boundary. The trend and constant fixtures exercise persistence and AR(1). Historical performance, interval calibration and behavioral validation remain open.
+
+The integration owner independently read three national all-items CPI entries in each of [six archived releases](../evidence/baselines/README.md). The live comparison matched all 18 selected months from 2015–2019 against the resulting digest. The public report omits observation values. This limited check establishes agreement at those dates only.
+
+## H01 · Estimands and uncertainty
+
+Reviewed by `statistical-replication-ai` on `79ee4ea88c`.
+
+All 15 checks passed. Independent enumeration over small paired samples found a worst noncoverage of 0.003087 on the tested grid, below 0.00625. Separate binomial sums reproduced the 16.495% upper bound for zero discordance in 32 worlds and projected precision distances of 0.259 and 0.183 percentage points at 65,536 and 131,072 worlds. These are analytical examples. No large run was made.
+
+The reviewer checked signs, equal world weighting with unequal cohort sizes, complete-world uncertainty and missing-pair rejection. The numerical checks assume an externally justified support for V and a frozen world plan. Feasibility, calibration and permission for confirmation remain separate.
+
+## D01 · Fixed and capped schedules
+
+Reviewed by `economic-methods-ai` on `6f571202db`.
+
+Quarterly rounding originally erased fractional arrears and a final share payment overstated forgone service. Carrying the memo separately and limiting forgone service to the outstanding debt corrected both examples. The independent Astra reviewer checked 450 schedules, 5,004 live quarters and 12 partial-cure paths. After nine additional unpaid quarters a memo of 40 ticks reached 44 at +1% and 37 at −1%. A full cure cleared its carry.
+
+All nine tests passed, including comparison to the separate 60-quarter oracle. At the three-instalment threshold the synthetic loan collected 320 and lost 680. At four, it recovered 1,000. Zero-recovery charge-off is an explicit pilot assumption. Ordinary expiry leaves unpaid balances for resolution.
+
+## B04 · Quarter clock and audit log
+
+Reviewed by `clock-replication-ai` on `b82f0c5afd`.
+
+The initial clock allowed an order to exceed a machine’s capacity. Competing bids could also try to deliver the same title twice. The revised clock verifies the quantity up front, settles one sale and records the other bid as unfilled. Five tests passed on independent replay, including torn writes, stale writers, mismatched inputs and duplicate commits. The integration check interrupted each of two quarters at five points and resumed twice. Every final trace was byte-identical.
+
+The employer pays five of eight wage ticks. Both sides retain the claim for three, and total base stock closes at 20 in each quarter. This is a serial POSIX fixture. Recovery replays from opening and has no large-run performance guarantee.
+
+## D02 · Workout and housing disposition
+
+Reviewed by `economic-methods-ai` on `1dbc76469b`.
+
+The original recourse calculation could take protected cash if verified earnings exceeded cleared wages. The correction applies protection to the lesser of verified and cleared earnings and rejects a borrower as its own creditor. All nine tests passed. The Astra reviewer checked 1,170 recovery and allowance scenarios, 120 auction orderings, nine default and unsold paths, ten recourse cases and a partial cure.
+
+A sale at 80 ticks less costs of five pays 75 on a 100-tick claim. A 10-tick allowance leaves 15 of additional loss on discharge. The calculation concerns one synthetic estate. Ledger settlement and replacement housing require further integration.
+
+## F01 · Real production bridge
+
+Reviewed by `macro-replication-ai` on `0d1c03879f`.
+
+Eight checks passed against the locked Julia comparator. Python reproduced the five-quarter trace for two firms. The independent reviewer confirmed that BeforeIT compares entire vectors when planning labour and investment while materials and production use individual limits. The original headcount and materials disagreements are documented in the [production example](../lab/production/README.md) and the [ordering check](UPSTREAM.md#when-the-order-of-firms-matters).
+
+The no-demand example retains one worker. Zero employment combined with zero demand produces undefined upstream wages and output. Python rejects this case. Agreement is limited to the stated inputs and aggregate matching rounds.
+
+## D03 · Term funds and custody
+
+Reviewed by `pool-accounting-ai` on `454ae33613`.
+
+The first implementation could recycle a loan into subscription capital, change payout priority at liquidation and count a self-paid fee as an investor gain. The correction limits subscription to opening resources before commitment, preserves the priority of declared payouts and separates operating counterparties from investors for matched valuation.
+
+All ten tests passed. An independent GPT-6.3 Astra reviewer checked 441 prefunding cases, 96 terminal cash cases and 486 matched real-value paths. Four 60-quarter runs agreed across equivalent monetary labels. In the full noncollection case, an 80-tick loss did not trigger a missed binding commitment. These are synthetic calculations with supplied valuations, service events and counterparties.

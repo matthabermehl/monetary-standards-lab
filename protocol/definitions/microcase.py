@@ -12,6 +12,7 @@ def freeze(households):
         (row["id"], row["people"])
         for row in households
         if row["aspiring_owner_occupier"] and row["has_financing_need"]
+        and not row["previous_mortgage_for_focal_transaction"]
     ))
 
 

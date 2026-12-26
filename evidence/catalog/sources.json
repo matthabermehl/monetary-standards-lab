@@ -314,7 +314,7 @@
       "terms": null,
       "rights": "unresolved",
       "parameter_role": "Historical arrears check",
-      "gap": "Confirm reporting breaks, lender coverage, denominator and third-party Equifax terms before using or redistributing.",
+      "gap": "CMHC published this Equifax Canada workbook on 2026-11-27 and describes its regional figures as organized by fiscal quarter from 2012 to 2026. CMHC revised the 2019–2022 tables after identifying reporting differences. Data before 2019 Q1 were unrevised. Exact quarter endpoints, individual series coverage, lender coverage, denominators and Equifax reuse rights remain unverified.",
       "public_artifacts": [
         "metadata",
         "instructions"
