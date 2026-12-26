@@ -223,6 +223,15 @@ class DurableAcceptance(unittest.TestCase):
         self.assertEqual((result.events[0].component, result.outcomes[0].action_result,
                           result.outcomes[0].delivered_cycles), ("bearing", "no_parts", 0))
 
+    def test_unlisted_purchase_differs_from_an_invalid_listing(self):
+        request = Plan(1, "local", 3, "buy", 999)
+        missing = clear_quarter(1, (), {1: 200}, (request,))
+        self.assertEqual(missing.outcomes[0].action_result, "no_sale_offer")
+        self.assertEqual(missing.outcomes[0].delivered_cycles, 0)
+        self.assertEqual(missing.payments, ())
+        with self.assertRaisesRegex(ValueError, "sale requires a working"):
+            clear_quarter(1, (), {1: 200}, (request,), Market(sales=(SaleOffer(999, 90),)))
+
     def test_competing_buyers_cannot_double_sell_stock_or_use_same_quarter_receipts(self):
         stock = (
             Machine(1, 4, None, "local", "basic", 0, 3, (Component("bearing"),)),

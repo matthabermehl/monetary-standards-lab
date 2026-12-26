@@ -186,8 +186,11 @@ def clear_quarter(period: int, machines: tuple[Machine, ...], balances: dict[int
         if plan.action == "buy" and machine is not None and machine.failed_part is None:
             return "working_incumbent"
         offer = sales.get(plan.serial)
-        offered = stock.get(plan.serial)
-        if offer is None or offered.region != plan.region or offered.owner == plan.actor:
+        if offer is None:
+            return "no_sale_offer"
+        # Opening validation ties every sale to a serial retained in stock.
+        offered = stock[offer.serial]
+        if offered.region != plan.region or offered.owner == plan.actor:
             return "no_sale_offer"
         if offer.ready_at > period:
             return "delivery_pending"
