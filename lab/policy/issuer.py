@@ -6,7 +6,7 @@ from fractions import Fraction
 from lab.bank import BankLedger, CreditLine, require
 from lab.contracts import quarterly_coupon
 from lab.ledger import BASE, BalanceSheet
-from lab.policy._settlement import CashFlow, CashOrder, amount_ticks, available, clear, reserves
+from lab.policy._settlement import CashFlow, CashOrder, amount_ticks, clear, reserves
 from lab.policy.fiscal import FiscalBook, FiscalEntry, FiscalPosition
 from lab.policy.rates import RateDecision, RateRule, Release, rate
 from lab.state import Amount, Event, Period
@@ -204,7 +204,7 @@ class IssuerBook:
         elapsed = through.quarter - advance.last_accrual.quarter
         exact = advance.remainder + advance.principal_ticks * quarterly_coupon(advance.annual_coupon) * elapsed
         reserve = reserves(self.ledger)[advance.borrower]
-        funds = available(reserve, event.when)
+        funds = self.ledger.spendable_ticks(reserve.account_id, event.when)
         # Settle the final fractional coupon only if the advance matures or can be retired now.
         final = through == advance.maturity or (
             requested == advance.principal_ticks

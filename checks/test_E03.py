@@ -17,7 +17,7 @@ def event(step, actor):
 
 
 def fixture(*, fiat=False, seller=0, cash=0, reserve_restricted=0, bank_lender=False,
-            borrower_debt_available=None):
+            borrower_debt_available=None, issue_restricted=0, issue_available=None):
     actors = tuple(Actor(i, kind, Period(0), 'lab') for i, kind in enumerate(
         ('bank', 'bank', 'household', 'household', 'household', 'issuer'), start=1))
     accounts = []
@@ -29,7 +29,9 @@ def fixture(*, fiat=False, seller=0, cash=0, reserve_restricted=0, bank_lender=F
         accounts.append(Account(key, holder, Amount(ticks, UNIT), restricted, 6 if fiat else None, kind))
         if fiat:
             accounts.append(Account(f'{key}-issue', 6, Amount(ticks, UNIT),
-                                    issuer_or_outside=6, instrument='liability'))
+                                    issuer_or_outside=6, instrument='liability',
+                                    restricted_ticks=issue_restricted if key == 'r1' else 0,
+                                    availability=issue_available if key == 'r1' else None))
             claims.append(Claim(key, key, f'{key}-issue'))
     for key, holder, issuer, kind, ticks in (
         ('old', 1, 5, 'loan', 80), ('new', 1, 3, 'loan', 0),
@@ -58,6 +60,31 @@ def totals(ledger, bank):
 
 
 class BankExample(unittest.TestCase):
+    def test_paired_limits_bind_reserve_floor_and_spendable_balance(self):
+        ledger = fixture(fiat=True, issue_restricted=1)
+        before = ledger.journal, ledger.accounts
+        with self.assertRaisesRegex(Refusal, 'reserve_floor'):
+            ledger.originate(event(1, 1), 'new', 'borrower', Amount(10, UNIT), destination='seller')
+        self.assertEqual((ledger.journal, ledger.accounts), before)
+
+    def test_partial_wave_obeys_the_larger_restriction(self):
+        # Both restrictions describe the same 30 ticks. Only the larger binds.
+        for asset, debt, expected in ((0, 1, 29), (3, 1, 27), (1, 3, 27), (30, 30, 0)):
+            with self.subTest(asset=asset, debt=debt):
+                ledger = fixture(fiat=True, reserve_restricted=asset, issue_restricted=debt)
+                order = Payment('withdraw', 5, 'saver', 'cash', Amount(30, UNIT))
+                row, = ledger.clear_wave(event(1, 0), (order,)).settlements
+                self.assertEqual((row.paid_ticks, row.unpaid_ticks), (expected, 30 - expected))
+                self.assertEqual(ledger.account('r1-issue').balance.ticks, 30 - expected)
+                self.assertEqual(ledger.stock, 30)
+
+    def test_unreleased_issuer_reserves_cannot_support_new_internal_lending(self):
+        ledger = fixture(fiat=True, issue_available=event(2, 1).when)
+        with self.assertRaisesRegex(Refusal, 'reserve_floor'):
+            ledger.originate(event(1, 1), 'new', 'borrower', Amount(10, UNIT))
+        ledger.originate(event(2, 1), 'new', 'borrower', Amount(10, UNIT))
+        self.assertEqual(totals(ledger, 1), (30, 90, 110, 10))
+
     def test_origination_transfer_and_floor(self):
         ledger = fixture()
         self.assertEqual(totals(ledger, 1), (30, 80, 100, 10))

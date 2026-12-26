@@ -34,12 +34,6 @@ def amount_ticks(ledger, amount, *, positive=False):
     return amount.ticks
 
 
-def available(account, when):
-    if account.availability is not None and account.availability > when:
-        return 0
-    return account.balance.ticks - account.restricted_ticks
-
-
 def reserves(ledger):
     return {account.holder: account for account in ledger.accounts if account.instrument == 'reserve'}
 
@@ -56,7 +50,8 @@ def funded_orders(ledger, event, orders, target):
         keys = [source]
         if source.instrument == 'deposit':
             keys.append(reserve_accounts[source.issuer_or_outside])
-        budget = min(available(account, event.when) - used[account.account_id] for account in keys)
+        budget = min(ledger.spendable_ticks(account.account_id, event.when) - used[account.account_id]
+                     for account in keys)
         paid = min(order.ticks, remaining, budget)
         if paid:
             funded.append(CashOrder(order.reference, order.source, order.destination, paid))

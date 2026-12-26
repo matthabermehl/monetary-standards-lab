@@ -23,8 +23,11 @@ reduces equity to −5 while preserving the other customer's 100 deposit.
   along with B03 claim pairs and debit/credit postings. Provide a named reserve
   account per bank and paired issuer-specific deposit and loan accounts. All
   accounts use one unit. The opening journal records provided assets and
-  obligations with balancing financial equity. Opening restrictions reduce
-  available balance. One shared base issuer is required for issued money. The
+  obligations with balancing financial equity. The larger restriction on a claim and its matching issuer liability
+  limits the spendable balance. A tick held on both sides counts once.
+  Use `spendable_ticks(account_id, when)` for dated payment capacity.
+  An unavailable side contributes zero capacity. Actual payment instructions
+  still require both sides to be available. One shared base issuer is required for issued money. The
   fixed-stock case uses outside base assets.
 - `originate` can credit the borrower's deposit or pay a named destination in
   the same event. Check the post-event floors at the originating bank, using

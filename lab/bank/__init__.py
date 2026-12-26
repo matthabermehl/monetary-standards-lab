@@ -273,9 +273,7 @@ class BankLedger:
         sheet = self._bank_balance(bank, changes)
         policy = self._policies[bank]
         reserve = self.account(self._reserves[bank])
-        available = sheet.reserves - reserve.restricted_ticks
-        if reserve.availability is not None and reserve.availability > when:
-            available = 0
+        available = self._capacity(reserve, when, changes)
         require(available >= policy.reserve_floor * sheet.deposits, 'reserve_floor')
         require(sheet.equity >= policy.capital_floor * (sheet.loans - sheet.allowance), 'capital_floor')
 
@@ -286,7 +284,28 @@ class BankLedger:
             changes[claim.liability_account] += ticks
 
     def _account_funds(self, account, changes):
-        return self._position(account, changes) - account.restricted_ticks
+        funds = self._position(account, changes) - account.restricted_ticks
+        pair = self._pairs.get(account.account_id)
+        if pair is not None:
+            # The two sides describe the same claim. A hold on either binds once.
+            debt = self.account(pair.liability_account)
+            funds = min(funds, self._position(debt, changes) - debt.restricted_ticks)
+        return funds
+
+    def _capacity(self, account, when, changes):
+        # An unreleased account contributes nothing to a funding plan.
+        # Actual payment instructions still undergo strict validation.
+        try:
+            self._available(account, when)
+        except Refusal:
+            return 0
+        return self._account_funds(account, changes)
+
+    def spendable_ticks(self, account_id, when: Stamp):
+        """Dated cash capacity for budgeting, before any proposed movements."""
+        account = self.account(account_id)
+        require(account.instrument in PAYABLE, 'instrument cannot settle payment')
+        return self._capacity(account, when, {})
 
     def _active(self, actor_id, when):
         require(actor_id in self._actors, 'unknown actor')

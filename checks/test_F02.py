@@ -46,7 +46,8 @@ def event(quarter, sequence, actor=0):
     return Event(f'policy-{quarter}-{sequence}', stamp(quarter, sequence), 'policy', actor, 'synthetic')
 
 
-def fixture(*, fiat=True, reserve=100, funding=20, treasury=5, reserve_funding=True):
+def fixture(*, fiat=True, reserve=100, funding=20, treasury=5, reserve_funding=True,
+            restricted_debt=None):
     actors = tuple(
         Actor(actor, kind, Period(0), 'lab')
         for actor, kind in enumerate(('bank', 'bank', 'treasury', 'issuer', 'household', 'household'),
@@ -67,7 +68,8 @@ def fixture(*, fiat=True, reserve=100, funding=20, treasury=5, reserve_funding=T
         if issuer is not None:
             claim_id = {'advance-loan': 'a1', 'second-loan': 'a2'}.get(key, key)
             accounts.append(Account(f'{key}-debt', issuer, amount(ticks), instrument='liability',
-                                    issuer_or_outside=issuer))
+                                    issuer_or_outside=issuer,
+                                    restricted_ticks=int(f'{key}-debt' == restricted_debt)))
             claims.append(Claim(claim_id, key, f'{key}-debt'))
     if not fiat:
         accounts.append(Account('issuer-cash', 4, amount(funding)))
@@ -94,6 +96,16 @@ def line(*, limit=100, claim_id='a1', funding=None):
 
 
 class FiscalExample(unittest.TestCase):
+    def test_auction_skips_restricted_issuer_cash_for_next_bid(self):
+        ledger, fiscal, _ = fixture(treasury=0, restricted_debt="saver-debt")
+        bids = (BondBid("a", 5, "saver", amount(10), Fraction(0)),
+                BondBid("b", 6, "other", amount(10), Fraction(0)))
+        result = fiscal.auction(event(1, 1), amount(10), Period(2), bids, max_coupon=Fraction(0))
+        self.assertEqual([(flow.reference, flow.paid_ticks) for flow in result.allocations],
+                         [("a", 9), ("b", 1)])
+        self.assertEqual((result.unfunded_ticks, fiscal.reconcile().bond_principal_ticks), (0, 10))
+        self.assertEqual(ledger.account("saver").balance.ticks, 1)
+
     def test_funded_auction_shared_wallet_failed_auction_and_maturity(self):
         ledger, fiscal, _ = fixture(treasury=0)
         bids = (
@@ -175,6 +187,19 @@ class FiscalExample(unittest.TestCase):
 
 
 class IssuerExample(unittest.TestCase):
+    def test_maturing_advance_keeps_the_issuer_hold_and_unpaid_principal(self):
+        ledger, _, issuer = fixture(reserve=1, reserve_funding=False, restricted_debt="r1-debt")
+        issuer.open_quarter(event(1, 1), RateRule(), signals())
+        issuer.open_advance(event(1, 2, 4), line(), Period(2), spread=Fraction(0))
+        issuer.draw_advance(event(1, 3, 1), "a1", amount(100))
+        issuer.pay_reserve_interest(event(1, 4))
+        issuer.open_quarter(event(2, 1), RateRule(), signals())
+        paid = issuer.service_advance(event(2, 2, 1), "a1")
+        self.assertEqual((paid.coupon_ticks, paid.principal_ticks), (1, 99))
+        self.assertEqual(ledger.reconcile()["a1"], 1)
+        self.assertEqual(ledger.account("r1").balance.ticks, 1)
+        self.assertEqual(ledger.lien("equipment"), "a1")
+
     def test_real_e03_draw_repayment_reserve_interest_and_remittance(self):
         ledger, fiscal, issuer = fixture()
         starting_stock = ledger.stock
