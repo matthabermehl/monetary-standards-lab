@@ -6,6 +6,13 @@
     "revision": "213765daf9107847e53e9e0c576af6e667bdccdc",
     "evidence": "docs/REVIEWS.md"
   },
+  "A02": {
+    "decision": "pass",
+    "builder": "catalog-builder-agent",
+    "reviewer": "data-steward-ai",
+    "revision": "8dcecd846eb6cae0a68ddcfb00c1a0500ee1a72a",
+    "evidence": "docs/REVIEWS.md"
+  },
   "A03": {
     "decision": "pass",
     "builder": "beforeit-builder-agent",
