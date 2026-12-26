@@ -68,5 +68,12 @@
     "reviewer": "forecast-replication-ai",
     "revision": "ba8e3d975fe1f3dc2909aab70c55dd84b49489d0",
     "evidence": "docs/REVIEWS.md"
+  },
+  "H01": {
+    "decision": "pass",
+    "builder": "statistics-builder-agent",
+    "reviewer": "statistical-replication-ai",
+    "revision": "79ee4ea88ce3c90c21cf8af7ac3306753ccd5c1f",
+    "evidence": "docs/REVIEWS.md"
   }
 }

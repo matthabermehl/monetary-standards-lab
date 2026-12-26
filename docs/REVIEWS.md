@@ -75,3 +75,11 @@ Reviewed by `forecast-replication-ai` on `ba8e3d975f`.
 Five checks and a separate forecast review covered a late training revision, future seasonal factors, stale inputs, first-vintage targets and horizons crossing the development boundary. The trend and constant fixtures exercise persistence and AR(1). Historical performance, interval calibration and behavioral validation remain open.
 
 The integration owner independently read three national all-items CPI entries in each of [six archived releases](../evidence/baselines/README.md). The live comparison matched all 18 selected months from 2015–2019 against the resulting digest. The public report omits observation values. This limited check establishes agreement at those dates only.
+
+## H01 · Estimands and uncertainty
+
+Reviewed by `statistical-replication-ai` on `79ee4ea88c`.
+
+All 15 checks passed. Independent enumeration over small paired samples found a worst noncoverage of 0.003087 on the tested grid, below 0.00625. Separate binomial sums reproduced the 16.495% upper bound for zero discordance in 32 worlds and projected precision distances of 0.259 and 0.183 percentage points at 65,536 and 131,072 worlds. These are analytical examples. No large run was made.
+
+The reviewer checked signs, equal world weighting with unequal cohort sizes, complete-world uncertainty and missing-pair rejection. The numerical checks assume an externally justified support for V and a frozen world plan. Feasibility, calibration and permission for confirmation remain separate.
