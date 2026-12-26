@@ -99,3 +99,11 @@ Reviewed by `clock-replication-ai` on `b82f0c5afd`.
 The initial clock allowed an order to exceed a machine’s capacity. Competing bids could also try to deliver the same title twice. The revised clock verifies the quantity up front, settles one sale and records the other bid as unfilled. Five tests passed on independent replay, including torn writes, stale writers, mismatched inputs and duplicate commits. The integration check interrupted each of two quarters at five points and resumed twice. Every final trace was byte-identical.
 
 The employer pays five of eight wage ticks. Both sides retain the claim for three, and total base stock closes at 20 in each quarter. This is a serial POSIX fixture. Recovery replays from opening and has no large-run performance guarantee.
+
+## D02 · Workout and housing disposition
+
+Reviewed by `economic-methods-ai` on `1dbc76469b`.
+
+The original recourse calculation could take protected cash if verified earnings exceeded cleared wages. The correction applies protection to the lesser of verified and cleared earnings and rejects a borrower as its own creditor. All nine tests passed. The Astra reviewer checked 1,170 recovery and allowance scenarios, 120 auction orderings, nine default and unsold paths, ten recourse cases and a partial cure.
+
+A sale at 80 ticks less costs of five pays 75 on a 100-tick claim. A 10-tick allowance leaves 15 of additional loss on discharge. The calculation concerns one synthetic estate. Ledger settlement and replacement housing require further integration.

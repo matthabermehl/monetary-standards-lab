@@ -83,6 +83,13 @@
     "revision": "6f571202db1aa81b6c1243c6512ae54feab2cc2e",
     "evidence": "docs/REVIEWS.md"
   },
+  "D02": {
+    "decision": "pass",
+    "builder": "workout-builder-agent",
+    "reviewer": "economic-methods-ai",
+    "revision": "1dbc76469b32c07979af1d9f43de589d370622a3",
+    "evidence": "docs/REVIEWS.md"
+  },
   "H01": {
     "decision": "pass",
     "builder": "statistics-builder-agent",
