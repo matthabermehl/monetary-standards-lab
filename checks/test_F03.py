@@ -350,11 +350,98 @@ class SettlementExample(unittest.TestCase):
         with self.assertRaisesRegex(Refusal, 'declared support route'):
             ledger.preview_resolution(wave, event(2), 3, owners=(Share(8, 1),),
                                       contributions=(Contribution(8, 'support', amount(2)),))
+        with self.assertRaisesRegex(Refusal, 'fiscal policy book'):
+            ledger.preview_resolution(wave, event(2), 3, owners=(Share(5, 1),),
+                                      contributions=(Contribution(5, 'treasury', amount(2)),))
         projected = ledger.preview_resolution(wave, event(2), 3, owners=(Share(10, 1),))
         self.assertEqual((projected.pre_run.stock, projected.closing.stock, projected.status), (100, 100, 'frozen'))
         self.assertEqual((projected.requests[0].frozen_ticks, projected.closing.claim('alice-deposit').face_ticks),
                          (9, 9))
         self.assertEqual((ledger.account('r3').balance.ticks, ledger.account('alice').balance.ticks), (0, 38))
+
+        estate = fixture()
+        wave = estate.clear_withdrawals(event(1), 3, ())
+        with self.assertRaisesRegex(Refusal, 'fiscal policy book'):
+            estate.preview_resolution(wave, event(2), 3, owners=(Share(5, 1),), liquidate=True,
+                                      payouts={1: 'alice', 5: 'treasury'})
+        self.assertEqual(estate.fiscal.reconcile().closing_cash_ticks, 10)
+
+    def test_deferred_public_reserve_bill_is_refused_before_booking(self):
+        for regime in ('B', 'K', 'F', 'P'):
+            ledger = fixture(regime)
+            benefit = PublicBill('benefit', 'benefit', 'bob', Period(2), amount(3))
+            for category in ('rescue', 'purchases', 'benefit'):
+                with self.subTest(regime=regime, category=category):
+                    bill = PublicBill('unsupported', category, 'r3', Period(2), amount(4))
+                    prior = ledger.journal, ledger.fiscal.journal, ledger.fiscal.bills
+                    with self.assertRaisesRegex(Refusal, 'public bills cannot directly fund bank reserves'):
+                        ledger.fiscal.service(event(1), (benefit, bill))
+                    self.assertEqual((ledger.journal, ledger.fiscal.journal, ledger.fiscal.bills), prior)
+            destinations = ('treasury', 'alice-channel', 'a-custody', 'alice-lost')
+            if regime in {'F', 'P'}:
+                destinations += ('funding',)
+            for destination in destinations:
+                with self.subTest(regime=regime, destination=destination):
+                    bill = PublicBill('unsupported', 'benefit', destination, Period(2), amount(4))
+                    prior = ledger.journal, ledger.fiscal.journal, ledger.fiscal.bills
+                    with self.assertRaisesRegex(Refusal, 'invalid fiscal counterparty'):
+                        ledger.fiscal.service(event(1), (benefit, bill))
+                    self.assertEqual((ledger.journal, ledger.fiscal.journal, ledger.fiscal.bills), prior)
+            ledger.fiscal.service(event(1), (benefit,))
+            paid = ledger.fiscal.service(event(1, quarter=2))
+            self.assertEqual(paid.flows[0].paid_ticks, 3)
+            self.assertEqual(ledger.fiscal.reconcile().closing_cash_ticks, 7)
+
+    def test_policy_wallets_reject_unjournaled_e03_changes(self):
+        wallets = (('B', 'treasury', 5), ('K', 'treasury', 5), ('F', 'treasury', 5),
+                   ('P', 'treasury', 5), ('F', 'funding', 9), ('P', 'funding', 9))
+        for regime, wallet, owner in wallets:
+            with self.subTest(regime=regime, wallet=wallet):
+                ledger = fixture(regime)
+                hold = reserve(ledger, 1, 'alice', 2)
+                before = ledger.accounts, ledger.journal, ledger.reservations, ledger.money_events
+                out = payment('out', wallet, 'alice', 1, owner)
+                incoming = payment('in', 'alice', wallet, 1)
+                calls = (
+                    lambda: ledger.transfer(event(2, owner), out),
+                    lambda: ledger.transfer(event(2, 1), incoming),
+                    lambda: ledger.clear_wave(event(2), (incoming, out)),
+                    lambda: reserve(ledger, 2, wallet, 1, owner),
+                    lambda: ledger.settle_reserved(event(2, 1), hold.reservation_id, wallet),
+                    lambda: ledger.originate(event(2, 3), 'loan3', 'alice-deposit', amount(1),
+                                             destination=wallet),
+                )
+                for operation in calls:
+                    with self.assertRaisesRegex(Refusal, 'policy book'):
+                        operation()
+                    self.assertEqual((ledger.accounts, ledger.journal, ledger.reservations,
+                                      ledger.money_events), before)
+                ledger.settle_reserved(event(2, 1), hold.reservation_id, 'bob')
+                self.assertEqual(ledger.fiscal.reconcile().closing_cash_ticks, 10)
+                if ledger.issuer is not None:
+                    self.assertEqual(ledger.issuer.reconcile().retained_income_ticks, 0)
+
+    def test_ordinary_fiat_remittance_updates_both_books(self):
+        ledger = fixture('F')
+        releases = (
+            Release('inflation', Period(0), stamp(1, 1), Fraction(1, 50)),
+            Release('output_gap', Period(0), stamp(1, 1), Fraction(0)),
+        )
+        ledger.open_policy_quarter(event(1), releases)
+        line = CreditLine('facility', 'plant', amount(100), Fraction(1, 2), amount(50))
+        spread = Fraction(11, 10)**4 - Fraction(103, 100)
+        ledger.issuer.open_advance(event(2, 9), line, Period(2), spread=spread)
+        ledger.issuer.draw_advance(event(3, 3), 'facility', amount(50))
+        ledger.issuer.pay_reserve_interest(event(4))
+        ledger.open_policy_quarter(event(1, quarter=2), releases)
+        ledger.issuer.pay_reserve_interest(event(2, quarter=2))
+        paid = ledger.issuer.service_advance(event(3, 3, quarter=2), 'facility')
+        self.assertEqual((paid.principal_ticks, paid.coupon_ticks, ledger.stock), (50, 5, 95))
+        flow = ledger.issuer.remit(event(4, quarter=2), ledger.fiscal, amount(5))
+        self.assertEqual((flow.paid_ticks, ledger.stock, ledger.issuer.reconcile().retained_income_ticks,
+                          ledger.fiscal.reconcile().closing_cash_ticks), (5, 95, 0, 15))
+        ledger.fiscal.receive_transfer(event(5, quarter=2), 'alice', amount(2))
+        self.assertEqual(ledger.fiscal.reconcile().closing_cash_ticks, 17)
 
     def test_zero_size_t(self):
         ledger = SettlementLedger(regime='T', actors=(Actor(1, 'issuer', Period(0), 'lab'),),

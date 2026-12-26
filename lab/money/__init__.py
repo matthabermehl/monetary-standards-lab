@@ -57,6 +57,25 @@ class MoneyEvent:
     resources: tuple[Amount, ...] = ()
 
 
+class _FiscalBook(FiscalBook):
+    """Authorize treasury payments only while recording the matching fiscal flow."""
+
+    def collect_taxes(self, event, wages, rule, releases=()):
+        return self.ledger._run_policy(super().collect_taxes, event, wages, rule, releases)
+
+    def receive_transfer(self, event, source, amount):
+        return self.ledger._run_policy(super().receive_transfer, event, source, amount)
+
+    def auction(self, event, target, maturity, bids, *, max_coupon):
+        return self.ledger._run_policy(super().auction, event, target, maturity, bids, max_coupon=max_coupon)
+
+    def service(self, event, bills=()):
+        bills = tuple(bills)
+        require(all(self.ledger.account(bill.destination).instrument != 'reserve' for bill in bills),
+                'public bills cannot directly fund bank reserves')
+        return self.ledger._run_policy(super().service, event, bills)
+
+
 class _FiatBook(IssuerBook):
     """Give the existing issuer book exclusive authority for fiat operations."""
 
@@ -65,31 +84,28 @@ class _FiatBook(IssuerBook):
         super().__init__(ledger, issuer=policy.issuer, remittance_source=policy.remittance_source,
                          reserve_funding=dict(policy.reserve_funding), initial_rate=policy.initial_rate)
 
-    def _run(self, command, *args, **kwargs):
-        self.ledger._issuer_command = command.__name__
-        try:
-            return command(*args, **kwargs)
-        finally:
-            self.ledger._issuer_command = None
-
     def open_quarter(self, event, rule, releases):
         require(rule == self._rule, 'fiat rule differs from the branch policy')
         return super().open_quarter(event, rule, releases)
 
     def pay_reserve_interest(self, event):
-        return self._run(super().pay_reserve_interest, event)
+        return self.ledger._run_policy(super().pay_reserve_interest, event)
 
     def open_advance(self, event, line, maturity, *, spread):
-        return self._run(super().open_advance, event, line, maturity, spread=spread)
+        return self.ledger._run_policy(super().open_advance, event, line, maturity, spread=spread)
 
     def draw_advance(self, event, claim_id, amount):
-        return self._run(super().draw_advance, event, claim_id, amount)
+        return self.ledger._run_policy(super().draw_advance, event, claim_id, amount)
 
     def service_advance(self, event, claim_id, principal=None):
-        return self._run(super().service_advance, event, claim_id, principal)
+        return self.ledger._run_policy(super().service_advance, event, claim_id, principal)
 
     def close_advance(self, event, claim_id):
-        return self._run(super().close_advance, event, claim_id)
+        return self.ledger._run_policy(super().close_advance, event, claim_id)
+
+    def remit(self, event, fiscal, amount):
+        require(fiscal is not None and fiscal is self.ledger.fiscal, 'remittance requires the branch fiscal policy book')
+        return self.ledger._run_policy(super().remit, event, fiscal, amount)
 
 
 class SettlementLedger(BankLedger):
@@ -117,7 +133,7 @@ class SettlementLedger(BankLedger):
         self._money_events = []
         self._emergency = emergency
         self._support_used = 0
-        self._issuer_command = None
+        self._policy_command = None
         self._fee_resources = self._resource_inputs(fee_resources)
         self._block_resources = self._resource_inputs(block_resources)
         super().__init__(actors=actors, accounts=accounts, claims=claims, unit=unit, as_of=as_of,
@@ -156,11 +172,11 @@ class SettlementLedger(BankLedger):
                     'uniform transfer requires one cash wallet per eligible household')
         if emergency is not None:
             self._validate_emergency(emergency, treasury_cash)
-        self.fiscal = None
+        self._fiscal = None
         if treasury_cash is not None:
             owner = self.account(treasury_cash).holder
             require(self._actors[owner].kind == 'treasury', 'fiscal cash must belong to the treasury')
-            self.fiscal = FiscalBook(self, treasury=owner, cash=treasury_cash)
+            self._fiscal = _FiscalBook(self, treasury=owner, cash=treasury_cash)
         if fiat is not None:
             require(len(dict(fiat.reserve_funding)) == len(fiat.reserve_funding),
                     'duplicate reserve funding route')
@@ -193,6 +209,10 @@ class SettlementLedger(BankLedger):
     @property
     def issuer(self):
         return self._issuer
+
+    @property
+    def fiscal(self):
+        return self._fiscal
 
     @property
     def rate_rule(self):
@@ -243,8 +263,27 @@ class SettlementLedger(BankLedger):
         require(view.stock == self.stock, 'unreconciled location inventory')
         return view
 
+    def _run_policy(self, command, *args, **kwargs):
+        prior = self._policy_command
+        self._policy_command = command.__name__
+        try:
+            return command(*args, **kwargs)
+        finally:
+            self._policy_command = prior
+
+    def _check_policy_account(self, account):
+        command = self._policy_command
+        if self.fiscal is not None and account.account_id == self.fiscal.cash:
+            require(command in {'collect_taxes', 'receive_transfer', 'auction', 'service', 'remit'},
+                    'treasury cash requires the fiscal policy book')
+        if account.holder == self._central and account.instrument in PAYABLE:
+            require(command in {'pay_reserve_interest', 'remit'},
+                    'issuer funding requires the fiat policy book')
+
     def _validate_payment_accounts(self, payer, payee, when):
         super()._validate_payment_accounts(payer, payee, when)
+        self._check_policy_account(payer)
+        self._check_policy_account(payee)
         if 'channel' not in {payer.instrument, payee.instrument}:
             return
         if payer.instrument == payee.instrument == 'channel':
@@ -257,7 +296,7 @@ class SettlementLedger(BankLedger):
         require(payment.payment_id not in self._held_orders, 'payment must use its reservation')
         self._ordinary_source(payment.source)
         destination = self.account(payment.destination)
-        require(destination.instrument != 'reserve' or self._issuer_command == 'pay_reserve_interest',
+        require(destination.instrument != 'reserve' or self._policy_command == 'pay_reserve_interest',
                 'direct reserve funding requires a declared facility or emergency fund')
         return super()._payment(payment, when)
 
@@ -272,6 +311,7 @@ class SettlementLedger(BankLedger):
     def reserve(self, event: Event, reservation: Reservation):
         account = self.account(reservation.account_id)
         self._ordinary_source(account.account_id)
+        self._check_policy_account(account)
         ticks = self._amount(reservation.amount)
         require(account.holder == event.actor_id and account.instrument in {'cash', 'channel', 'deposit'},
                 'reservation requires the payment account owner')
@@ -436,6 +476,8 @@ class SettlementLedger(BankLedger):
         result = resolve_wave(self, wave, event, bank, **terms)
         for move in result.moves:
             self._ordinary_source(move.source)
+            self._check_policy_account(self.account(move.source))
+            self._check_policy_account(self.account(move.destination))
         return result
 
     def originate(self, event, claim_id, deposit, amount, *, destination=None, collateral=None):
@@ -445,15 +487,16 @@ class SettlementLedger(BankLedger):
 
     def open_line(self, event, line):
         if self._central is not None and event.actor_id == self._central:
-            require(self._issuer_command == 'open_advance', 'issuer facility requires the fiat policy book')
+            require(self._policy_command == 'open_advance', 'issuer facility requires the fiat policy book')
         if line.funding is not None:
             self._ordinary_source(line.funding)
+            self._check_policy_account(self.account(line.funding))
         return super().open_line(event, line)
 
     def close_line(self, event, claim_id):
         loan, _ = self._loan(claim_id)
         if self._central is not None and loan.holder == self._central:
-            require(self._issuer_command == 'close_advance', 'issuer facility requires the fiat policy book')
+            require(self._policy_command == 'close_advance', 'issuer facility requires the fiat policy book')
         return super().close_line(event, claim_id)
 
     def _commit(self, event, changes, *, settlements=(), stock_change=0, lien=None, release=None,
@@ -467,8 +510,18 @@ class SettlementLedger(BankLedger):
                 require(category == 'emergency_support', 'emergency fund requires its declared support route')
             if stock_change:
                 require(category in {'subsidy', 'uniform_issue'}
-                        or self._issuer_command in {'draw_advance', 'service_advance'},
+                        or self._policy_command in {'draw_advance', 'service_advance'},
                         'unauthorized settlement stock change outside the policy book')
+            issuer_equity_change = 0
+            for key, ticks in changes.items():
+                if ticks:
+                    account = self.account(key)
+                    self._check_policy_account(account)
+                    if account.holder == self._central:
+                        issuer_equity_change += self._sign(account) * ticks
+            require(not issuer_equity_change or self._policy_command in {
+                'pay_reserve_interest', 'service_advance', 'remit'},
+                'issuer equity changes require the fiat policy book')
             next_quarter = self._first_quarter + self._quarters_issued
             scheduled = self._growth is not None or (self._subsidy is not None
                          and self._quarters_issued < len(self._subsidy.blocks_per_quarter))
