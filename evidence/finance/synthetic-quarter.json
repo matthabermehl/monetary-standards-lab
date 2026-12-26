@@ -1,0 +1,104 @@
+{
+  "data_class": "synthetic",
+  "currency": "CAD",
+  "geography": "Ontario, Canada",
+  "coverage": "fictional chartered-bank residential mortgages",
+  "period_start": "2019-04-01",
+  "period_end": "2019-06-30",
+  "vintages": [
+    {
+      "series": "advances",
+      "available_at": "2019-07-06T12:30:00Z",
+      "rows": [
+        {
+          "transaction_id": "synthetic-t1",
+          "advanced_on": "2019-05-01",
+          "event": "new_credit",
+          "amount_cents": 10000000,
+          "annual_rate_bps": 400
+        },
+        {
+          "transaction_id": "synthetic-t2",
+          "advanced_on": "2019-05-02",
+          "event": "renewal",
+          "amount_cents": 30000000,
+          "annual_rate_bps": 600
+        }
+      ]
+    },
+    {
+      "series": "loan_stock",
+      "available_at": "2019-07-05T12:30:00Z",
+      "rows": [
+        {
+          "loan_id": "synthetic-a",
+          "balance_cents": 10000000,
+          "annual_rate_bps": 500,
+          "arrears_state": "missing_due_date",
+          "oldest_unpaid_due_on": null
+        },
+        {
+          "loan_id": "synthetic-b",
+          "balance_cents": 30000000,
+          "annual_rate_bps": 600,
+          "arrears_state": "unpaid",
+          "oldest_unpaid_due_on": "2019-04-02"
+        }
+      ]
+    },
+    {
+      "series": "scheduled_service",
+      "available_at": "2019-07-06T12:30:00Z",
+      "rows": [
+        {
+          "invoice_id": "synthetic-i1",
+          "household_id": "synthetic-h1",
+          "scheduled_on": "2019-04-01",
+          "scheduled_principal_cents": 100000,
+          "scheduled_interest_cents": 20000
+        },
+        {
+          "invoice_id": "synthetic-i2",
+          "household_id": "synthetic-h2",
+          "scheduled_on": "2019-04-02",
+          "scheduled_principal_cents": 200000,
+          "scheduled_interest_cents": 40000
+        }
+      ]
+    },
+    {
+      "series": "disposable_income",
+      "available_at": "2019-07-07T12:30:00Z",
+      "rows": [
+        {
+          "household_id": "synthetic-h1",
+          "disposable_income_cents": 1000000
+        },
+        {
+          "household_id": "synthetic-h2",
+          "disposable_income_cents": 3000000
+        }
+      ]
+    },
+    {
+      "series": "loan_stock",
+      "available_at": "2019-07-12T12:30:00Z",
+      "rows": [
+        {
+          "loan_id": "synthetic-a",
+          "balance_cents": 10000000,
+          "annual_rate_bps": 500,
+          "arrears_state": "unpaid",
+          "oldest_unpaid_due_on": "2019-04-01"
+        },
+        {
+          "loan_id": "synthetic-b",
+          "balance_cents": 30000000,
+          "annual_rate_bps": 600,
+          "arrears_state": "unpaid",
+          "oldest_unpaid_due_on": "2019-04-02"
+        }
+      ]
+    }
+  ]
+}
