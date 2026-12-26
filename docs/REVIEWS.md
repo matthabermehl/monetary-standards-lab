@@ -281,3 +281,11 @@ A second reviewer, `national-accounts-ai`, inspected 100 twelve-quarter stress p
 Reviewed by `recovery-methods-ai` on `6dfd2f9acc` for the [exercise](../studies/fit/README.md) only.
 
 The reviewer independently reconstructed the draws and compared material use, wages plus tax and payments for goods and housing. All 27 candidates and the conditional replay decisions agreed. Twelve of 24 initial CPI observations and ten of 24 replay observations were missing. Changing the availability of an observation failed the joint comparison in all 24 positions. Six candidates matched output in the initial search and four still matched on fresh inputs. Only one matched output, payroll and available prices in both batches. Three tests passed. The Canadian fit, fiat policy comparison and historical gate remain open. No G01 receipt was issued.
+
+## H02 · Performance and restart
+
+Reviewed by `numerical-replay-ai` on `f5716de56e`.
+
+All five tests passed. The reviewer matched four paired runs to independent country calls, including 522 journal entries, 1,512 postings, 252 money events and 172 fiscal entries. Worker and submission order preserved the traces. Three genuine process exits left previously completed pairs intact. A stale pair from a different reserve configuration formerly passed its own checksum. The revised reader binds each pair to its configuration. Two concurrent recoveries and a later resume also left the original files byte-identical.
+
+An independent cold run and five warmed repetitions per mode reproduced the [profile](../benchmarks/speed/README.md). The largest shared rental queue had 18,792 of 34,128 person-quarters without housing. A 2,139-household counterexample missed both rounding tolerances. These observations cover pair-level process restart and rental rationing. They leave full-country population convergence and confirmation feasibility open.
