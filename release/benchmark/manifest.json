@@ -1,0 +1,89 @@
+{
+  "note_version": "0.1.0",
+  "result_schema_version": "1",
+  "status": "draft",
+  "prerequisite_revision": "5a5f21f504301796ead3e5612a9153c9d98a5b82",
+  "study_protocol_version": "0.2",
+  "software": "Python 3.11 or later, standard library only",
+  "evidence_scope": "Synthetic computation. The catalog supplies source metadata and permissions context.",
+  "sources": [
+    {
+      "id": "D05",
+      "data_class": "synthetic",
+      "paths": ["studies/cohort/__init__.py", "studies/cohort/README.md"],
+      "recorded_revision": "da2d7cc4de8d065f901ea17711247f46ade47866",
+      "transform": "Replay four contract schedules, two controls and four single-loan cases from the code-defined opportunity and funding fixtures.",
+      "report_fields": ["cohort"],
+      "artifacts": ["results.json", "figure.svg"]
+    },
+    {
+      "id": "C04",
+      "data_class": "synthetic",
+      "paths": ["evidence/baselines/synthetic-quarterly.json", "evidence/baselines/score.py", "evidence/baselines/exhibits.py", "evidence/ingest/synthetic-development.json", "evidence/finance/synthetic-quarter.json", "evidence/population/__init__.py", "protocol/study.json"],
+      "recorded_revision": "ba8e3d975fe1f3dc2909aab70c55dd84b49489d0",
+      "transform": "Run dated rolling-origin forecasts and construct fictional real-payment, liquid-buffer and validation-gap tables.",
+      "report_fields": ["forecasts", "benchmark_exhibits"],
+      "artifacts": ["results.json"]
+    },
+    {
+      "id": "H01",
+      "data_class": "synthetic",
+      "paths": ["release/benchmark/pilot.json", "lab/statistics/worlds.py", "lab/statistics/bounds.py", "protocol/study.json"],
+      "recorded_revision": "79ee4ea88ce3c90c21cf8af7ac3306753ccd5c1f",
+      "transform": "Expand 32 invented paired worlds, reduce aligned arms, compute bounds and run hypothetical precision projections.",
+      "report_fields": ["inference"],
+      "artifacts": ["results.json"]
+    },
+    {
+      "id": "catalog",
+      "data_class": "metadata",
+      "paths": ["evidence/catalog/README.md", "evidence/catalog/sources.json", "docs/EVIDENCE.md"],
+      "recorded_revision": "8dcecd846eb6cae0a68ddcfb00c1a0500ee1a72a",
+      "transform": "References for coverage, provider terms and prospective acquisition. No observations retrieved.",
+      "report_fields": ["manifest.exclusions"],
+      "artifacts": ["results.json"]
+    }
+  ],
+  "exclusions": [
+    {
+      "source": "sfs-confidential",
+      "status": "excluded_restricted",
+      "claim_limit": "No claim about the confidential joint balance-sheet distribution. Authorized access, independent replication and provider disclosure review are required."
+    },
+    {
+      "source": "sfs-pumf",
+      "status": "excluded_not_acquired",
+      "claim_limit": "Household buffer shares use invented joint distributions. No historical dependence estimate is supplied."
+    },
+    {
+      "source": "matched-borrower-records",
+      "status": "excluded_unavailable",
+      "claim_limit": "Individual borrower records are outside the bundle. No payment-relief effect is validated."
+    },
+    {
+      "source": "publisher-observations",
+      "status": "excluded_offline_scope",
+      "claim_limit": "Publisher CPI checks, macro vintages, official arrears and actual debt-service series are outside this replay."
+    },
+    {
+      "source": "stress-2020-2021",
+      "status": "excluded_reserved",
+      "claim_limit": "Pandemic stress replay is outside this note."
+    },
+    {
+      "source": "evaluation-2022-2025",
+      "status": "excluded_held_out",
+      "claim_limit": "Historical forecast accuracy and the empirical credit gate are untested."
+    }
+  ],
+  "claims": [
+    {"id": "K01-01", "version": "1", "status": "exploratory_synthetic", "source": "D05", "result": "The cap plus extension lowers fixture hardship relative to the level schedule at the same funded approval rate."},
+    {"id": "K01-02", "version": "1", "status": "failed_fixture_criterion", "source": "D05", "result": "The cap plus extension returns fewer reference baskets than custody at unit real weights. The discounted sensitivity is positive."},
+    {"id": "K01-03", "version": "1", "status": "exploratory_synthetic", "source": "C04", "result": "AR(1) reproduces the linear fixture trend at paired origins. Missing targets remain unavailable."},
+    {"id": "K01-04", "version": "1", "status": "failed_fixture_criterion", "source": "H01", "result": "The 32-row-per-arm fixture fails the liquidity margin and precision targets despite zero observed discordance."},
+    {"id": "K01-05", "version": "1", "status": "hypothetical_projection", "source": "H01", "result": "The invented zero-discordance input first meets projected precision at 131072 worlds. Confirmation feasibility and sample size remain undetermined."},
+    {"id": "K01-06", "version": "1", "status": "unsupported", "source": "catalog", "result": "The replay supplies no matched borrower evidence for a causal effect of payment relief."},
+    {"id": "K01-07", "version": "1", "status": "untested", "source": "C04", "result": "The held-out historical forecast and credit validation gates were not run."},
+    {"id": "K01-08", "version": "1", "status": "untested", "source": "H01", "result": "No confirmation worlds establish financing feasibility, an H1 result or a difference between monetary standards."}
+  ]
+}
