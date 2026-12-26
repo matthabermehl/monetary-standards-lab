@@ -65,10 +65,12 @@ The [review register](protocol/reviewed.json) records accepted tasks only. The q
 | [D04 · Households](lab/households/README.md) | Separate legal protection from actual deliveries. Trace a displaced household through a rental queue without losing its members from hardship totals. |
 | [D05 · Cohort](studies/cohort/README.md) | Compare four contracts on the same three needs. Retain borrowers after default, denied applicants and outstanding claims at expiry. |
 | [E01 · Pricing](lab/quotes/README.md) | Explore all 129 candidate rates. Recheck the winning quote against a separate set of borrower paths. |
+| [E02 · Market](lab/market/README.md) | Change the pool of applicants, the available cash and the opening quotes. Distinguish a refusal from a cycle that leaves the allocation unresolved. |
 | [E03 · Deposit banks](lab/bank/README.md) | Compare an internal repayment with a transfer to another bank. See why one additional tick of external lending can fail a reserve requirement. |
 | [E04 · Bank runs](lab/resolution/README.md) | Follow a 30-tick withdrawal against 20 of reserves. A discounted asset sale can pay depositors while reducing equity. |
 | [F01 · Production](lab/production/README.md) | Compare two firms over five quarters with BeforeIT, including labour, materials, capital and demand limits. |
 | [F02 · Fiscal and rate operations](lab/policy/README.md) | Trace the lagged rate decision, funded bond bids, arrears, reserve interest and remittances. |
+| [F03 · Settlement rules](lab/money/README.md) | Match Bitcoin against an otherwise identical conventional ledger. Account separately for locked balances, fees, subsidies and emergency funding. |
 | [H01 · Uncertainty](lab/statistics/README.md) | Compare four arms per world. Measure the uncertainty that remains when no difference in breaches is observed. |
 | [I01 · Durable service](lab/durables/README.md) | Follow a washer through a failure, a wait for parts and a change of owner. Check cash and delivered kilograms separately. |
 
@@ -117,9 +119,11 @@ Run `python -B -m lab.quotes`. In a separate synthetic example, a one-year loan 
 
 Rechecking the same 12.25% quote on a different repayment mix turns a gain of 0.025 baskets into a loss of 11.20. Repricing on that second sample would hide how the original choice performed.
 
+Two lenders can keep changing their offers without finding a stable outcome. In one [market example](lab/market/README.md), their prices repeat every four sweeps. In another, starting with low prices and starting with high prices lead to different stable outcomes. An unresolved run has no settlement instructions. Even a stable allocation requires the lender to post the advance before the household counts as funded.
+
 ## What is still missing
 
-The [review log](docs/REVIEWS.md) covers 24 of the 42 work items. The first cohort assumes that investors subscribe. Market clearing and the six settlement regimes still need to be joined with production, taxes and household services. The [delivery plan](docs/exec-plans/active/households-and-banks.md) separates implementation checks from evidence about monetary standards.
+The [review log](docs/REVIEWS.md) covers 26 of the 42 work items. The first cohort assumes that investors subscribe. The credit and settlement mechanisms still need to be joined to production and household services, then tested against evidence. The [delivery plan](docs/exec-plans/active/households-and-banks.md) explains what the synthetic examples can establish.
 
 ## Reading guide
 
