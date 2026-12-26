@@ -216,6 +216,13 @@
     "revision": "d9dc724eea3546ef6d2c9cb8699d679239709100",
     "evidence": "docs/REVIEWS.md"
   },
+  "J02": {
+    "decision": "pass",
+    "builder": "settlement-builder-agent",
+    "reviewer": "regional-fx-ai",
+    "revision": "6612fbc2f01c4ca829e7f0a65399187dd3500b0c",
+    "evidence": "docs/REVIEWS.md"
+  },
   "K01": {
     "decision": "pass",
     "builder": "integration-agent",

@@ -325,3 +325,11 @@ Reviewed by `lifecycle-accounts-ai` on `29a5dfff7f`.
 The reviewer checked 324 service and material cases, ten acceptance tests and an independent input-output calculation. Moving 800 grams of recovered material to another region initially counted the recovery twice. It now counts once. Removing electricity, dropping households or counting exported waste as processed failed the checks. Losing service for one buyer blocked a saving claim even at unchanged total service. A separate 400 input-output calculations matched known production, energy, emissions and imported inputs.
 
 Changing additional infrastructure emissions from 39,999 to 40,000 to 40,001 grams changed the first case's net saving from +1 to 0 to −1 gram. With imposed consumption and electricity inputs, the two rebound examples move from 60% and 120% before the payment increment to 100% and 160% including it. The two-quarter window leaves washers installed and cannot establish a sustainability ranking.
+
+## J02 · Currency and regional evidence
+
+Reviewed by `regional-fx-ai` on `6612fbc2f0`.
+
+Eight acceptance tests passed. The independent reviewer checked 2,048 funded exchange windows, including 624 stale quotes, 556 marginal allocations and 409 trades in 100 consecutive windows. Both currencies, wallet balances and corresponding issuer liabilities reconciled. A further 800 shuffled auctions matched a separate calculation of feasible volumes. The corrected debt path starts revaluation at the draw quote and includes unpaid assessed coupons in both positions. Missing policy periods cannot be skipped while servicing the loan.
+
+The six comparisons covered deliveries and interrupted routes under national fiat, common fiat and a fixed base. Nine invalid vintage and geography cases failed as expected. The three regions, prices and common production table are synthetic. Delivery is simultaneous and separate from the earlier transit example. No world estimate is supported.
