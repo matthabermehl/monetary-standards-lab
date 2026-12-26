@@ -131,3 +131,9 @@ Reviewed by `household-economics-ai` on `3f9d32697b`.
 All nine tests passed. An independent GPT-6.3 Astra reviewer reconciled 2,841 budgets and rejected 972 excessive claims. With earnings of 70, a basket costing 56 and half protected, a collection of 28 left a shortfall of 3/10. Collecting 14 or adding 14 ticks of liquidity removed it. Full coverage eliminated the service effect in 200 cases.
 
 Tests distinguished a listing from a completed sale, a queue from a move, and lost work from zero required hours. The reviewer retained all eight person-quarters in a mixed example and detected all eight deliberate faults. The rule floors protection to a whole tick. Finer ticks can change fractional entitlements. The cohort study must supply every original person-quarter, including exits.
+
+## B02 · Durable failure channel
+
+Reviewed by `draw-registry-ai` on `5ef9ac5e20`.
+
+The integration owner reserved channel 3 for the occurrence and cause of a machine failure. An independent GPT-6.3 Astra reviewer reproduced all six original vectors, checked 54 addresses across three channels and confirmed that a change of owner or policy name preserved the two draws for a machine. The draw algorithm and existing allocations are unchanged. All seven B02 and five B04 tests passed. The checkpoint manifest includes the revision and channel map, so resume an older run with its original code.

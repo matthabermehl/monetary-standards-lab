@@ -29,9 +29,9 @@
   },
   "B02": {
     "decision": "pass",
-    "builder": "draws-builder-agent",
-    "reviewer": "draw-replication-ai",
-    "revision": "2c7f2df39c24eae5462d4f7347431e04252d6335",
+    "builder": "integration-agent",
+    "reviewer": "draw-registry-ai",
+    "revision": "5ef9ac5e20b4b890494fd424fd6ccc19d1f67976",
     "evidence": "docs/REVIEWS.md"
   },
   "B03": {
