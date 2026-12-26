@@ -58,6 +58,8 @@ The [review register](protocol/reviewed.json) records accepted tasks only. The q
 | [C03 · Population](evidence/population/README.md) | Build two populations with the same margins. In one, 5/12 have both secured debt and no cash buffer. In the other, none do. |
 | [C04 · Forecasts](evidence/baselines/README.md) | Forecast synthetic series one and four quarters ahead. Compare 18 development-month CPI entries against six archived releases. |
 | [D01 · Servicing](lab/contracts/README.md) | Reproduce the repayment reversal above and trace interest, arrears, payments and fractional remainders separately. |
+| [D02 · Workout](lab/workout/README.md) | Follow an unpaid loan through cure, delayed sale, displacement and recovery. Explain how the initial allowance changes the loss still to book. |
+| [D03 · Funding](lab/pool/README.md) | Distinguish a lower variable distribution from failure to meet a binding invoice. Compare the pool with custody of the same contributions. |
 | [F01 · Production](lab/production/README.md) | Compare two firms over five quarters with BeforeIT, including labour, materials, capital and demand limits. |
 | [H01 · Uncertainty](lab/statistics/README.md) | Compare four arms per world. Measure the uncertainty that remains when no difference in breaches is observed. |
 
@@ -87,6 +89,12 @@ sh tools/check_python.sh
 ```
 
 For a short accounting demonstration, run `python -B -m tools.replay_transfers`. It generates the same 1,000 payment requests in two orders, settles them in a fixed order, and rebuilds the balances from journal entries. The synthetic example settles 634 requests. The other 366 lack sufficient funds and leave the books unchanged.
+
+## What is still missing
+
+The [review log](docs/REVIEWS.md) covers 16 of the 42 work items. The next two are household budgets after displacement and deposit-bank settlement. The single-estate example calculates creditor recoveries but cannot establish whether a displaced household can obtain a rental. The ledger records a payment, but bank lending decisions still require explicit capital and funding constraints.
+
+The resulting household and bank paths will need to be joined to pricing, market clearing, macroeconomic feedback and historical validation. The [delivery plan](docs/exec-plans/completed/foundations.md) explains which conclusions remain out of reach.
 
 ## Reading guide
 
