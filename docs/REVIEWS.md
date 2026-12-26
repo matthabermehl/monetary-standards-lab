@@ -339,3 +339,11 @@ The six comparisons covered deliveries and interrupted routes under national fia
 Reviewed by `regional-fx-ai` on `04d8c5adce`.
 
 The reviewer checked the date of the valuation in the regional table. Eight contract ticks at the end of quarter one were worth 16, 8 and 8 quote ticks under N, F and B. After service in quarter two, 8, 3 and 2 contract ticks remained. The revised heading identifies the first valuation. All eight tests passed with the same implementation.
+
+## J03 · Adoption and exit
+
+Reviewed by `transition-economics-ai` on `4e8d4c2e4c`.
+
+All ten tests passed. The transition reviewer classified 1,050 redemption cases. Of these, 346 faced a reserve constraint, 434 lacked a funded executable tender and 270 settled fully. The reviewer also traced 1,920 conversion and loan paths, 624 IOU and exit cases, 168 competing inheritances and 400 mixed paths. The exit exercise kept the later-born household and the merchant's write-off. Rescaling, renaming currencies and shuffling inputs preserved the real outcomes.
+
+An independent accounting reviewer, `national-accounts-ai`, reconciled 1,875 quarters across 250 paths plus scaled replicas. A duplicate credit failed the stock test. The corrected empty path retains opening wallets and claims. A further 500 paired cases preserved both currency stocks, balances at the new scale, household outcomes and exit decisions. Official conversion terms can differ from private exchange marks. Inheritance here transfers existing balances. Succession of liabilities, insolvency law and real voting preferences remain outside the example.
