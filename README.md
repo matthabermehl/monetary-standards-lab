@@ -140,6 +140,8 @@ In the [synthetic recovery exercise](studies/fit/README.md), six of 27 sets of r
 
 Run `python -B -m studies.fit.recovery` to see the surviving combinations. This exercise assumes known shocks, exact observations and a small set of candidate rules.
 
+The separate [one-asset economic benchmark](benchmarks/independent/README.md) reproduces how spending and output respond to a small productivity change. Its flexible-price calculation omits a nominal rule that produced an unstable inflation path. Matching this exercise to the country model requires a sustained fiat economy and comparable accounting rules.
+
 ## What is still missing
 
 The [review log](docs/REVIEWS.md) covers 31 of the 42 work items. The first cohort assumes that investors subscribe. The country replay finances a producer. Bringing competing mortgage offers into that economy, modelling the fiat policy response and testing both against historical observations remain open. The [delivery plan](docs/exec-plans/active/households-and-banks.md) explains what the synthetic examples can establish.

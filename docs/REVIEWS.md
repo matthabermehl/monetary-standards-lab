@@ -309,3 +309,11 @@ Nine tests passed. The reviewer reconciled 372 sales and 186 faults in 320 synth
 Reviewed by `venture-finance-ai` on `1729df9598`.
 
 Eleven venture tests and 40 prerequisite checks passed. Independent calculations covered 5,796 exit waterfalls, 361 dilution paths and 216 funding decisions. Investing 20 at a pre-money valuation of 80 paid 10 on common or 20 on preferred at a 50-tick exit. The reviewer traced four funding methods, 240 time and stock cases, 32 staged investments, 24 shared-account orderings, 200 liquidations and 72 spillover cases. The draft lost rounding records on 47 of 75 early exits and maturities. The corrected code retained all 75 and rejected mutable resource requirements that could enable unfunded success. The exercise imposes forecasts, technical shocks and resource availability. It supports one preferred lot and a single currency.
+
+## Isolated one-asset benchmark · partial G02
+
+Reviewed by `outside-replication-ai` on `ceb11e55a6` for the [standalone calculation](../benchmarks/independent/README.md) only.
+
+The reviewer checked the cited upstream revision and solved the equilibrium conditions independently using the upstream household derivatives. The first four output and consumption responses agreed within 8.4 × 10⁻¹⁷ in reported units. A symmetric nonlinear check agreed within 1.32 × 10⁻⁶ percentage points. A fixed-intercept nominal rule gave an unstable inflation path when applied to the flexible-price real allocation. That allocation excludes the unstable rule.
+
+The initial wrong-source test failed in an export without Git metadata. Both tests now pass in the checkout and a clean export. Missing numerical dependencies remain distinguishable from incompatible upstream source. Reproduction needs a separate Python environment and the cited upstream checkout. These tests run separately from the regular CI jobs. A matched coupled fiat experiment and a separate stock-flow benchmark remain outstanding.
