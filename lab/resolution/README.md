@@ -38,6 +38,11 @@ of 14. The bank remains on prudential hold.
   depositor's executable claim, once in E03 priority order. An oversized
   order retains its full requested and unpaid quantities in the audit.
   Only the backed part can be frozen or trigger a sale.
+- Resolution cash movements reuse E03's internal account availability
+  check for both sides. This includes holder lifetime and the actual
+  issuer liability, even when a zero-opening settlement account has no
+  claim posting in the earlier journal. Cash balances and restrictions
+  stay on the separate resolution books.
 - If the bank has an available E03 funding line, draw it through E03 before
   clearing the run wave. Resolution bids rank by descending price, then
   stable bid ID. An indivisible claim sells only against the buyer's
