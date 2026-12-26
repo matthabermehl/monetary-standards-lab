@@ -32,12 +32,13 @@ python3 -B -m unittest discover -s tests -v
 | [A02 · Canadian sources](evidence/catalog/README.md) | The inventory checks 60 monthly reference dates from the national all-items CPI series. It retains no observation values. | Member-level coverage, publication vintages and series-specific reuse rights. |
 | [A03 · BeforeIT benchmark](benchmarks/beforeit/README.md) | The bundled Italy and Austria comparisons passed an independent computational replay. | Historical forecast validation and evidence for the proposed policy comparisons. |
 
-Run the first two checks with Python alone. For the third, first follow the [Julia environment instructions](benchmarks/beforeit/README.md).
+Run A01 and A02 with Python alone. For A03 and F01, follow the [Julia environment instructions](benchmarks/beforeit/README.md).
 
 ```sh
 python3 -B tools/plan.py verify A01
 python3 -B tools/plan.py verify A02
 python3 -B tools/plan.py verify A03
+python3 -B tools/plan.py verify F01
 ```
 
 Independent GPT-6.3 Astra agents [reviewed the economic definitions and data inventory](docs/REVIEWS.md) for implementation. Both found defects that have since been corrected and retested. These internal decisions leave the 2022–2025 evaluation window sealed.
@@ -57,6 +58,7 @@ The [review register](protocol/reviewed.json) records accepted tasks only. The q
 | [C03 · Population](evidence/population/README.md) | Build two populations with the same margins. In one, 5/12 have both secured debt and no cash buffer. In the other, none do. |
 | [C04 · Forecasts](evidence/baselines/README.md) | Forecast synthetic series one and four quarters ahead. Compare 18 development-month CPI entries against six archived releases. |
 | [D01 · Servicing](lab/contracts/README.md) | Reproduce the repayment reversal above and trace interest, arrears, payments and fractional remainders separately. |
+| [F01 · Production](lab/production/README.md) | Compare two firms over five quarters with BeforeIT, including labour, materials, capital and demand limits. |
 | [H01 · Uncertainty](lab/statistics/README.md) | Compare four arms per world. Measure the uncertainty that remains when no difference in breaches is observed. |
 
 The [mortgage example](evidence/finance/README.md) shows why a delinquency rate needs a denominator. On 30 June 2019, one fictional mortgage is 90 days late and the other is 89 days late. The first loan represents **50% of loans and 25% of balances**. Removing the due date for one loan leaves a range of possible rates. The earlier and later reports show both cases.

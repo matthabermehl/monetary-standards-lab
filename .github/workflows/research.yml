@@ -46,3 +46,5 @@ jobs:
           git diff --exit-code -- benchmarks/beforeit/Manifest.toml
       - name: Replay Italy and check Austria against the bundled MATLAB outputs
         run: python3 -B tools/plan.py verify A03
+      - name: Compare the five-quarter production example with BeforeIT
+        run: python3 -B tools/plan.py verify F01
