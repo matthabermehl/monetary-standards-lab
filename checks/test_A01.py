@@ -79,8 +79,9 @@ class StudyDefinitions(unittest.TestCase):
     def test_split_agrees_with_study_settings(self):
         split = json.loads((DEFINITIONS / "split.json").read_text())
         study = json.loads((ROOT / "protocol" / "study.json").read_text())
-        self.assertEqual(split["status"], "proposed")
-        self.assertEqual(split["approval"]["decision"], "pending")
+        self.assertEqual(split["status"], "approved_for_implementation")
+        self.assertEqual(split["approval"]["decision"], "pass")
+        self.assertIs(split["approval"]["evaluation_authorized"], False)
         self.assertEqual(split["forecast_scoring"]["horizons_quarters"], [1, 4])
         self.assertTrue(split["forecast_scoring"]["origin_and_all_forecast_quarters_within_scored_window"])
         self.assertEqual(

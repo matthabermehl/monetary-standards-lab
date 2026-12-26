@@ -1,4 +1,11 @@
 {
+  "A01": {
+    "decision": "pass",
+    "builder": "definitions-builder-agent",
+    "reviewer": "economic-methods-ai",
+    "revision": "213765daf9107847e53e9e0c576af6e667bdccdc",
+    "evidence": "docs/REVIEWS.md"
+  },
   "A03": {
     "decision": "pass",
     "builder": "beforeit-builder-agent",
