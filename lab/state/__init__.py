@@ -242,6 +242,7 @@ class Snapshot(Record):
                     "unknown account actor")
         for order in self.orders:
             require(order.buyer_id in actors, "unknown order buyer")
+            require(actors[order.buyer_id].birth <= self.as_of.period, "order before buyer birth")
         for asset in self.assets:
             require(asset.owner_id in actors, "unknown asset owner")
         for event in self.events:
@@ -260,6 +261,10 @@ class Snapshot(Record):
             require(hold.account_id in accounts and hold.order_id in orders, "unknown reservation target")
             account, order = accounts[hold.account_id], orders[hold.order_id]
             require(account.holder == order.buyer_id, "reservation account does not belong to buyer")
+            buyer = actors[order.buyer_id]
+            require(buyer.birth <= hold.opened_at.period, "reservation before buyer birth")
+            require(buyer.exit is None or self.as_of.period <= buyer.exit,
+                    "reservation after buyer exit")
             require(account.balance.unit == hold.amount.unit, "mixed units in reservation")
             require(account.availability is None or account.availability <= hold.opened_at,
                     "reservation opened before account availability")

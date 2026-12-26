@@ -141,3 +141,28 @@ class StateTest(unittest.TestCase):
             path.write_text('{"schema_version":1,"schema_version":1,"snapshot":{}}')
             with self.assertRaisesRegex(ValueError, "duplicate JSON field"):
                 load_snapshot(path)
+
+    def test_order_cannot_precede_buyer_birth(self):
+        state = example()
+        future_buyer = replace(state.actors[0], birth=Period(6))
+        with self.assertRaisesRegex(ValueError, "order before buyer birth"):
+            replace(state, actors=(future_buyer, *state.actors[1:]), reservations=())
+        replace(state, actors=(future_buyer, *state.actors[1:]), orders=(), reservations=())
+
+    def test_hold_requires_buyer_active_at_opening_and_at_snapshot(self):
+        state = example()
+        hold = state.reservations[0]
+        late_buyer = replace(state.actors[0], birth=TODAY.period)
+        premature = replace(hold, opened_at=Stamp(Period(4), 3, 1))
+        with self.assertRaisesRegex(ValueError, "reservation before buyer birth"):
+            replace(state, actors=(late_buyer, *state.actors[1:]), reservations=(premature,))
+        departed_buyer = replace(state.actors[0], exit=Period(4))
+        with self.assertRaisesRegex(ValueError, "reservation after buyer exit"):
+            replace(state, actors=(departed_buyer, *state.actors[1:]))
+        started_earlier = replace(hold, opened_at=Stamp(Period(4), 3, 1))
+        with self.assertRaisesRegex(ValueError, "reservation after buyer exit"):
+            replace(state, actors=(departed_buyer, *state.actors[1:]), reservations=(started_earlier,))
+        exiting_today = replace(departed_buyer, exit=TODAY.period)
+        replace(state, actors=(exiting_today, *state.actors[1:]))
+        fulfilled = replace(state.orders[0], filled=state.orders[0].requested, residual_reason=None)
+        replace(state, actors=(departed_buyer, *state.actors[1:]), orders=(fulfilled,), reservations=())
