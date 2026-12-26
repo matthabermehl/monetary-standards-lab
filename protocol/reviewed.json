@@ -118,6 +118,13 @@
     "revision": "5af183e2c1abb62b75664d4f4ba06f7d1d4f3569",
     "evidence": "docs/REVIEWS.md"
   },
+  "E04": {
+    "decision": "pass",
+    "builder": "resolution-builder-agent",
+    "reviewer": "prudential-review-ai",
+    "revision": "c0920e0f61d874ecf667259ceb3482f19d4a558a",
+    "evidence": "docs/REVIEWS.md"
+  },
   "F01": {
     "decision": "pass",
     "builder": "production-builder-agent",

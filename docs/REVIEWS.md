@@ -165,3 +165,11 @@ The cases use supplied plans, one possible fault per installed unit per quarter 
 ### I01 follow-up on `fcf8004688`
 
 Automated review raised a question about sales of absent inventory. An unlisted machine gives the buyer a no-offer outcome. A seller listing a missing serial fails opening validation. Both cases already behaved as intended. The new test and explicit lookup preserve that distinction. The independent `durable-economics-ai` reviewer passed all 13 tests and found identical outcomes and exceptions across 576 combinations before and after the change.
+
+## E04 · Runs and resolution
+
+Reviewed by `prudential-review-ai` on `c0920e0f61`.
+
+All 12 checks passed. The independent GPT-6.3 Astra reviewer found that excessive requests could trigger an unnecessary sale or freeze and an empty reserve could bypass a restriction on its issuer liability. The corrected code passed 224 sale and replay cases, 252 liquidation and insurance cases and a 1,000-depositor queue in both orders.
+
+A withdrawal request of 30 against 20 leaves 10 unpaid. Selling a claim carried at 12 for 10 covers the residual and costs owners 2. Another example assigns losses of 10 to equity, 6 to junior creditors and 9 to depositors. The resolution is a single-wave branch. The caller must adopt a single outcome, post subsequent operations and enforce any lending hold.
