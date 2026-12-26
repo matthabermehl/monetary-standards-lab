@@ -5,6 +5,9 @@ from fractions import Fraction
 
 def freeze(households):
     """Select the research cohort from opening facts known before underwriting."""
+    households = tuple(households)
+    if len({row["id"] for row in households}) != len(households):
+        raise ValueError("duplicate household ID")
     return tuple(sorted(
         (row["id"], row["people"])
         for row in households
@@ -14,13 +17,21 @@ def freeze(households):
 
 def access(cohort, outcomes):
     """Count funded needs among all opening needs."""
-    if set(outcomes) != {household for household, _ in cohort}:
+    households = {household for household, _ in cohort}
+    if len(households) != len(cohort):
+        raise ValueError("duplicate household ID in frozen cohort")
+    if set(outcomes) != households:
         raise ValueError("Outcome records must cover the frozen cohort")
+    if any(status not in ("settled", "declined") for status in outcomes.values()):
+        raise ValueError("unrecognized outcome in the worked example")
     return sum(status == "settled" for status in outcomes.values()), len(cohort)
 
 
 def allocate(cash, protected, claims):
     """Apply the fixture's declared ranks using exact pro rata arithmetic."""
+    claims = tuple(claims)
+    if len({claim["id"] for claim in claims}) != len(claims):
+        raise ValueError("duplicate claim ID")
     available = max(0, cash - protected)
     paid = {}
     for rank in sorted({claim["rank"] for claim in claims}):
