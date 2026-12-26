@@ -59,7 +59,11 @@ def coverage(source, years):
 def public_artifact(source, requested):
     rights = source.get("rights")
     allowed = source.get("public_artifacts")
-    if rights not in RIGHTS or not isinstance(allowed, list) or not set(allowed) <= ARTIFACTS:
+    if not isinstance(rights, str) or rights not in RIGHTS:
+        raise ValueError("invalid source rights")
+    if (not isinstance(allowed, list)
+            or any(not isinstance(item, str) or item not in ARTIFACTS for item in allowed)
+            or len(set(allowed)) != len(allowed)):
         raise ValueError("invalid source rights or public artifact policy")
     # The restricted-source response remains an access-instructions fallback.
     effective = "instructions" if rights == "restricted" else requested
@@ -85,7 +89,14 @@ def has_digest(source, field):
 def validate_source(source):
     source_id = source["source_id"]
     if not all(has_text(source.get(key)) for key in ("source_id", "parameter_role", "gap")):
-        raise ValueError("missing source identity, parameter role or gap description")
+        raise ValueError("missing or invalid source identity, parameter role or gap description")
+    for key in (*PUBLIC_SOURCE_FIELDS, "instructions"):
+        if key not in source or key in {"public_artifacts", "frequency_code"}:
+            continue
+        if source[key] is None and source["rights"] == "unresolved" and key in {"publisher", "url", "terms"}:
+            continue
+        if not has_text(source[key]):
+            raise ValueError(f"invalid text field {key}")
     if source["rights"] != "unresolved":
         if (not all(has_text(source.get(key)) for key in ("publisher", "publisher_id"))
                 or not all(is_https_url(source.get(key)) for key in ("url", "terms"))):
@@ -105,7 +116,8 @@ def validate_source(source):
                 or not has_digest(source, "wds_response_sha256")
                 or resolution not in {"table_only", "verified_vector"}
                 or not all(has_text(source.get(key)) for key in ("cube_start", "cube_end", "cube_release"))
-                or source.get("frequency_code") not in {6, 9, 12}):
+                or type(source.get("frequency_code")) is not int
+                or source["frequency_code"] not in {6, 9, 12}):
             raise ValueError(f"missing or inconsistent WDS table provenance or identity for {source_id}")
         cube_range(source)
         datetime.fromisoformat(source["cube_release"])
@@ -122,7 +134,8 @@ def validate_source(source):
 def cpi_metadata(path, keys_path, source, development_years):
     meta = read(path)
     provenance = ("cube_url", "series_url", "unit_reference", "cube_release", "retrieved_utc")
-    if (not all(meta.get(key) for key in provenance)
+    if (not all(has_text(meta.get(key)) for key in provenance)
+            or not all(is_https_url(meta.get(key)) for key in ("cube_url", "series_url", "unit_reference"))
             or not all(re.fullmatch(r"[a-f0-9]{64}", meta.get(key, ""))
                        for key in ("cube_sha256", "series_sha256"))
             or meta["cube_sha256"] != source["wds_response_sha256"]):
@@ -242,8 +255,12 @@ def main():
         elif args.artifact == "instructions":
             result = {"sources": entries}
         else:
+            checked_date = catalog.get("metadata_checked_date")
+            if not has_text(checked_date):
+                raise ValueError("invalid catalog metadata checked date")
+            date.fromisoformat(checked_date)
             result = {
-                "metadata_checked_date": catalog["metadata_checked_date"],
+                "metadata_checked_date": checked_date,
                 "coverage_basis": "publisher cube range; individual observation or release-vintage coverage unverified",
                 "sources": entries,
             }

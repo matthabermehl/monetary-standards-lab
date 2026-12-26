@@ -154,6 +154,51 @@ class CatalogAcceptance(unittest.TestCase):
         self.assertIn("No linked stock-by-age", report["instructions"])
         self.assertNotIn("None", report["instructions"])
 
+    def test_known_public_fields_require_scalar_text_or_documented_arrays(self):
+        hidden = {"observations": ["SYNTHETIC"]}
+        mutations = (
+            ("sfs-confidential", "instructions", hidden),
+            ("policy-rate", "parameter_role", hidden),
+            ("policy-rate", "parameter_role", None),
+            ("policy-rate", "parameter_role", "  "),
+            ("policy-rate", "rights", "unknown"),
+            ("policy-rate", "rights", ["terms_apply"]),
+            ("policy-rate", "public_artifacts", ["metadata", hidden]),
+            ("policy-rate", "public_artifacts", ["metadata", "metadata"]),
+            ("mortgage-delinquency", "publisher", hidden),
+        )
+        for source_id, field, value in mutations:
+            catalog = json.loads((CATALOG / "sources.json").read_text())
+            source = next(row for row in catalog["sources"] if row["source_id"] == source_id)
+            source[field] = value
+            with self.subTest(source_id=source_id, field=field, value=value):
+                with tempfile.TemporaryDirectory() as tmp:
+                    path = Path(tmp) / "sources.json"
+                    path.write_text(json.dumps(catalog))
+                    for selection in ((source_id,), (), ("--artifact", "instructions")):
+                        result = self.run_catalog("--sources", str(path), *selection)
+                        self.assertNotEqual(result.returncode, 0)
+                        self.assertEqual(result.stdout, "")
+                        self.assertNotIn("SYNTHETIC", result.stderr)
+
+    def test_cpi_provenance_and_summary_date_require_scalar_text(self):
+        hidden = {"observations": ["SYNTHETIC"]}
+        with tempfile.TemporaryDirectory() as tmp:
+            metadata = Path(tmp) / "meta.json"
+            catalog = Path(tmp) / "sources.json"
+            meta = json.loads((CATALOG / "cpi-metadata.json").read_text())
+            meta["cube_url"] = hidden
+            metadata.write_text(json.dumps(meta))
+            sources = json.loads((CATALOG / "sources.json").read_text())
+            sources["metadata_checked_date"] = hidden
+            catalog.write_text(json.dumps(sources))
+            for selection in (("--cpi-metadata", str(metadata)), ("--sources", str(catalog))):
+                with self.subTest(selection=selection):
+                    result = self.run_catalog(*selection)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertEqual(result.stdout, "")
+                    self.assertNotIn("SYNTHETIC", result.stderr)
+
     def test_partial_and_late_coverage_is_visible(self):
         result = self.run_catalog()
         self.assertEqual(result.returncode, 0, result.stderr)
