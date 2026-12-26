@@ -28,10 +28,12 @@ def event(step, actor=0, kind='synthetic'):
 
 def bank(*, reserves=20, sale_face=12, other_face=78, buyer_cash=10,
          deposit_a=100, deposit_b=0, sub_debt=0, premium_cash=0,
-         insurer_cash=0, issued=False, reserve_issued_at=None):
+         insurer_cash=0, issued=False, reserve_issued_at=None, issuer_exit=None):
     actors = tuple(Actor(i, kind, Period(0), 'lab') for i, kind in enumerate(
         ('bank', 'household', 'firm', 'household', 'household', 'household',
          'insurer', 'household', 'firm', 'issuer'), start=1))
+    if issuer_exit is not None:
+        actors = (*actors[:-1], replace(actors[-1], exit=issuer_exit))
     accounts = [
         Account('reserve', 1, amount(reserves), instrument='reserve'),
         Account('alice-cash', 2, amount(premium_cash)),
@@ -120,6 +122,18 @@ class ResolutionExamples(unittest.TestCase):
                 self.assertEqual(report.closing.claim('alice').face_ticks, 80)
                 self.assertEqual(report.closing.cash('buyer-cash'), cash)
                 self.assertEqual(report.rejected_bids, (('bid', 'buyer_unfunded'),) if cash else ())
+
+    def test_reserve_issuer_exit_removes_capacity_even_in_an_empty_wave(self):
+        for exit_period, expected in ((Period(0), "prudential_hold"), (Period(1), "open")):
+            with self.subTest(exit_period=exit_period):
+                ledger = bank(issued=True, issuer_exit=exit_period)
+                now = replace(event(1), when=Stamp(Period(1), 1, 1))
+                later = replace(event(2), when=Stamp(Period(1), 1, 2))
+                wave = clear_run(ledger, now, 1, ())
+                result = resolve_wave(ledger, wave, later, 1, owners=(Share(6, 1),))
+                self.assertEqual(result.status, expected)
+                self.assertEqual(result.reserve_floor_met, expected == "open")
+                self.assertEqual(result.closing.bank.reserves, 20)
 
     def test_base_issuer_restriction_limits_cash_bid(self):
         ledger = bank(issued=True)

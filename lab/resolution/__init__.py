@@ -3,7 +3,7 @@ from collections import Counter
 from dataclasses import dataclass, replace
 from fractions import Fraction
 
-from lab.bank import BankBalance, BankLedger, BankPolicy, Entry, Payment
+from lab.bank import BankBalance, BankLedger, BankPolicy, Entry, Payment, Refusal
 from lab.ledger import BASE
 from lab.pool import prorate
 from lab.state import Account, Amount, Event, Stamp, Unit
@@ -275,7 +275,11 @@ class _Books:
 
     def available(self, key):
         account = self.settlement[key]
-        if account.availability is not None and account.availability > self.when:
+        # A live holder and issuer are required even when the wave is empty.
+        # Use the branch balance so a completed sale can fund the next payout.
+        try:
+            self.ledger._available(self.ledger.account(key), self.when)
+        except Refusal:
             return 0
         return account.balance.ticks - account.restricted_ticks
 
