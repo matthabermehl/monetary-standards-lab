@@ -4,7 +4,7 @@
 
 Assume reliable everyday payments on a capable second layer. Start the investigation where an abstract monetary rule becomes concrete. A family loses income just as a loan payment comes due. Who takes the loss, who still gets credit tomorrow, and does the answer change if the settlement asset cannot expand?
 
-This is a **research design and planning toolkit**. It includes worked financial examples, a source inventory and an executable benchmark. The economic simulator, calibrated estimates and preregistered tests are future work. Nothing in this repository establishes that either monetary standard improves welfare.
+This is a **research prototype**. It includes worked financial examples, a source inventory and an executable benchmark. A complete economic simulator, calibrated estimates and preregistered tests are future work. Nothing in this repository establishes that either monetary standard improves welfare.
 
 [Read the full plan](PLAN.md) · [Inspect the scientific protocol](docs/RESEARCH.md) · [Start an implementation task](AGENTS.md)
 
@@ -28,8 +28,8 @@ python3 -B -m unittest discover -s tests -v
 
 | Work | What can be verified | What remains open |
 |---|---|---|
-| [A01 · Study definitions](protocol/definitions/README.md) | A two-household example keeps rejected applicants in the denominator and allocates a short payment by creditor rank. | Economic review of the cohort, priority and forecast split. |
-| [A02 · Canadian sources](evidence/catalog/README.md) | The inventory checks 60 monthly reference dates from the national all-items CPI series. It retains no observation values. | Independent data stewardship review, vintage and member-level coverage. |
+| [A01 · Study definitions](protocol/definitions/README.md) | A two-household example keeps rejected applicants in the denominator and allocates a short payment by creditor rank. | Legal priority in a calibrated setting and common coverage exclusions before evaluation. |
+| [A02 · Canadian sources](evidence/catalog/README.md) | The inventory checks 60 monthly reference dates from the national all-items CPI series. It retains no observation values. | Member-level coverage, publication vintages and series-specific reuse rights. |
 | [A03 · BeforeIT benchmark](benchmarks/beforeit/README.md) | The bundled Italy and Austria comparisons passed an independent computational replay. | Historical forecast validation and evidence for the proposed policy comparisons. |
 
 Run the first two checks with Python alone. For the third, first follow the [Julia environment instructions](benchmarks/beforeit/README.md).
@@ -39,6 +39,8 @@ python3 -B tools/plan.py verify A01
 python3 -B tools/plan.py verify A02
 python3 -B tools/plan.py verify A03
 ```
+
+Independent GPT-6.3 Astra agents [reviewed the economic definitions and data inventory](docs/REVIEWS.md) for implementation. Both found defects that have since been corrected and retested. These internal decisions leave the 2022–2025 evaluation window sealed.
 
 The [review register](protocol/reviewed.json) records accepted tasks only. The queue lists work with satisfied prerequisites until its review passes. A passing fixture alone cannot authorize the next stage.
 

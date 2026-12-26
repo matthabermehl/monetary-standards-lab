@@ -2,7 +2,7 @@
 
 The decisions below are internal AI reviews of specific revisions. They support implementation only. External economic and legal review, empirical validation, preregistration and access to evaluation outcomes remain separate decisions. The [register](../protocol/reviewed.json) links reviewed code to each decision. Reproduce an acceptance suite with `python3 -B tools/plan.py verify ID` from the repository root, substituting the task ID.
 
-## 26 December 2026
+Review date • 26 December 2026
 
 ## A01 · Study definitions
 
