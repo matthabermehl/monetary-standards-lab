@@ -161,3 +161,7 @@ Reviewed by `durable-economics-ai` on `114485419d`.
 The independent GPT-6.3 Astra reviewer found that a replaced machine could be stranded outside retirement, a working unit could evade exposure and a provider could shift its own warranty obligation to the household. All 12 tests passed after correction. A separate check followed 1,000 machines for five quarters. Reversing submission order and multiplying all settlement quantities by 23 preserved physical results. Cash and installed cycles reconciled. The reviewer also matched 1,000 component-failure draws and the exact replacement cost of 1,903.9207968.
 
 The cases use supplied plans, one possible fault per installed unit per quarter and exogenous repair capacity. They distinguish possession, disposal and delivered laundry. They do not estimate service lifetimes or environmental effects.
+
+### I01 follow-up on `fcf8004688`
+
+Automated review raised a question about sales of absent inventory. An unlisted machine gives the buyer a no-offer outcome. A seller listing a missing serial fails opening validation. Both cases already behaved as intended. The new test and explicit lookup preserve that distinction. The independent `durable-economics-ai` reviewer passed all 13 tests and found identical outcomes and exceptions across 576 combinations before and after the change.

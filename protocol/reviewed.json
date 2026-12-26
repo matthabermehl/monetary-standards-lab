@@ -136,7 +136,7 @@
     "decision": "pass",
     "builder": "durables-builder-agent",
     "reviewer": "durable-economics-ai",
-    "revision": "114485419d506815bb2de00d0887f61117720987",
+    "revision": "fcf8004688568f2c83c478603ad57546ca37fdfd",
     "evidence": "docs/REVIEWS.md"
   }
 }
