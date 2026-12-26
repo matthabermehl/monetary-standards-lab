@@ -153,3 +153,11 @@ Reviewed by `cohort-replication-ai` on `da2d7cc4de`.
 The first version labelled some borrowers as denied after their loans closed. It also omitted the opening custody offset from a valuation check. The corrected replay passed all five tests and preserves the three original needs over 60 quarters. An independent GPT-6.3 Astra reviewer checked ten variations, including 2,400 person-quarters, 600 denied household-quarters and 528 funded household-quarters after exit. The audit covered 610 fund dates and 5,434 pool and custody cash movements.
 
 Under the longer cap, unit-weight investor value relative to custody is −6.325 baskets. Discounting at 1% per quarter makes it +4.5497 because distributions arrive earlier. The 22,240 ticks still outstanding at expiry are face value. Neither valuation establishes that anyone would subscribe voluntarily. All opportunities and prices here are synthetic. The independent reconstruction also caught a changed moving delay outside the original assertions. The cash verifier alone cannot detect arbitrary edits to status fields or offsetting reclassifications.
+
+## I01 · Durables and service
+
+Reviewed by `durable-economics-ai` on `114485419d`.
+
+The independent GPT-6.3 Astra reviewer found that a replaced machine could be stranded outside retirement, a working unit could evade exposure and a provider could shift its own warranty obligation to the household. All 12 tests passed after correction. A separate check followed 1,000 machines for five quarters. Reversing submission order and multiplying all settlement quantities by 23 preserved physical results. Cash and installed cycles reconciled. The reviewer also matched 1,000 component-failure draws and the exact replacement cost of 1,903.9207968.
+
+The cases use supplied plans, one possible fault per installed unit per quarter and exogenous repair capacity. They distinguish possession, disposal and delivered laundry. They do not estimate service lifetimes or environmental effects.

@@ -131,5 +131,12 @@
     "reviewer": "statistical-replication-ai",
     "revision": "79ee4ea88ce3c90c21cf8af7ac3306753ccd5c1f",
     "evidence": "docs/REVIEWS.md"
+  },
+  "I01": {
+    "decision": "pass",
+    "builder": "durables-builder-agent",
+    "reviewer": "durable-economics-ai",
+    "revision": "114485419d506815bb2de00d0887f61117720987",
+    "evidence": "docs/REVIEWS.md"
   }
 }
