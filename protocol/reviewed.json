@@ -195,6 +195,13 @@
     "revision": "77f333236f1ba34aba709bf475a589fe4de36ff5",
     "evidence": "docs/REVIEWS.md"
   },
+  "I04": {
+    "decision": "pass",
+    "builder": "market-builder-agent",
+    "reviewer": "venture-finance-ai",
+    "revision": "1729df9598856e98db0ca2fa100f03eea815aa65",
+    "evidence": "docs/REVIEWS.md"
+  },
   "J01": {
     "decision": "pass",
     "builder": "settlement-builder-agent",

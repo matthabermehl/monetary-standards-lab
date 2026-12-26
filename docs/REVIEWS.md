@@ -303,3 +303,9 @@ The F04 partition holds matching fixed. The single-currency trade exercise uses 
 Reviewed by `industrial-economics-ai` on `77f333236f`.
 
 Nine tests passed. The reviewer reconciled 372 sales and 186 faults in 320 synthetic fixtures, including repair labour, parts, escrow, failed promises and household service. An alternate menu reproduced a saving of zero at a 6% covered failure rate, eight ticks at 10% and a 12-tick cost with hidden quality and household-paid repairs. With equal aggregate funds, independent parents charged 700 and the consolidated producer charged 760. A parts shortage left a 40-tick obligation and 10 kg of unmet laundry. A further 192 combinations reconciled each account. The result covers a finite menu, prescribed faults, a single service period and one-way resource limits from the country.
+
+## I04 · Projects and risk capital
+
+Reviewed by `venture-finance-ai` on `1729df9598`.
+
+Eleven venture tests and 40 prerequisite checks passed. Independent calculations covered 5,796 exit waterfalls, 361 dilution paths and 216 funding decisions. Investing 20 at a pre-money valuation of 80 paid 10 on common or 20 on preferred at a 50-tick exit. The reviewer traced four funding methods, 240 time and stock cases, 32 staged investments, 24 shared-account orderings, 200 liquidations and 72 spillover cases. The draft lost rounding records on 47 of 75 early exits and maturities. The corrected code retained all 75 and rejected mutable resource requirements that could enable unfunded success. The exercise imposes forecasts, technical shocks and resource availability. It supports one preferred lot and a single currency.
