@@ -13,11 +13,11 @@ python3 -B evidence/catalog/inventory.py sfs-confidential
 
 The first inventory command prints a JSON gap report for the train, development, stress and evaluation windows. It reads the windows from the study protocol. A split within a cube range may still have missing member series, missing observations or unavailable vintages. Unknown coverage stays unknown. For example, the income distribution cube begins in 2020, and the wealth distribution cube begins in 2010. The former has no training coverage, and the latter covers only part of the training window.
 
-The CPI command projects 60 unique monthly keys for January 2015 through December 2019 from the publisher's date range and national all-items metadata. Each key identifies vector `41690973` and the unit `index (2002=100)`. The projection counts expected keys. C01 must verify uniqueness and completeness against an authorized development extract, including seasonal basis, unit and vintage. This task did not acquire any observation values.
+The CPI command verifies one published key per month for January 2015 through December 2019. A reference-period request returned exactly 60 rows for Statistics Canada's national all-items vector `41690973`. The capture script discarded the values without writing them to disk or printing them. It checked vector, coordinate, monthly frequency, scale and precision. The separate series metadata and catalogue identify the unit as `index (2002=100)` and the seasonal basis as unadjusted. The verification says nothing about other products, archived vintages or calibration.
 
 ## Recheck the publisher metadata
 
-Run from an untracked directory. These commands contact only metadata endpoints. Live responses may change as publishers revise tables or issue new releases. The response digests in the tracked snapshot identify the bytes used for this audit. The repository carries the selected metadata fields and digests.
+Run the metadata commands from an untracked directory. They contact only metadata endpoints. Live responses may change as publishers revise tables or issue new releases. The response digests in the tracked snapshot identify the bytes used for this audit. The repository carries the selected metadata fields and digests.
 
 ```sh
 curl --fail --silent --show-error \
@@ -43,6 +43,15 @@ curl --fail --silent --show-error \
   --output policy-rate.json
 
 shasum -a 256 cpi-cube.json cpi-series.json candidate-cubes.json policy-rate.json
+```
+
+From the repository root, recheck the development keys with the date-limited endpoint. Use the pipeline as shown so only key metadata reaches the terminal or any redirected file. The snapshot at `cpi-development-keys.json` stores those keys, the request URL, the capture time and the SHA-256 digest of the full response. The source can change on a later retrieval.
+
+```sh
+set -o pipefail
+curl --fail --silent --show-error --max-time 20 \
+  'https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=41690973&startRefPeriod=2015-01-01&endReferencePeriod=2019-12-31' \
+  | python3 -B evidence/catalog/capture_cpi_keys.py
 ```
 
 Source for the CPI metadata and cube inventory. [Statistics Canada, WDS User Guide](https://www.statcan.gc.ca/en/developers/wds/user-guide) · [Statistics Canada, monthly CPI catalogue and index base](https://www150.statcan.gc.ca/n1/en/catalogue/1810000401)

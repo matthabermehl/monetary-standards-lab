@@ -17,7 +17,7 @@ class CatalogAcceptance(unittest.TestCase):
             cwd=ROOT, capture_output=True, text=True,
         )
 
-    def test_cpi_projects_one_metadata_key_per_development_month(self):
+    def test_cpi_has_one_publisher_key_per_development_month(self):
         result = self.run_catalog("cpi-ca-all")
         self.assertEqual(result.returncode, 0, result.stderr)
         report = json.loads(result.stdout)
@@ -31,7 +31,7 @@ class CatalogAcceptance(unittest.TestCase):
                 "month": row["month"], "geo_id": 2, "product_group_id": 2,
                 "vector": 41690973, "unit": "index (2002=100)",
             })
-        self.assertEqual(report["observation_status"], "not_acquired")
+        self.assertEqual(report["observation_status"], "development_keys_verified_values_discarded")
 
     def test_restricted_source_only_returns_access_instructions(self):
         result = self.run_catalog("sfs-confidential")
@@ -63,6 +63,34 @@ class CatalogAcceptance(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 0)
                 self.assertEqual(result.stdout, "")
                 self.assertIn(expected, result.stderr)
+
+    def test_duplicate_or_missing_development_month_fails_closed(self):
+        original = json.loads((CATALOG / "cpi-development-keys.json").read_text())
+        for rows, expected in (
+            (original["reference_dates"][1:], "missing"),
+            (original["reference_dates"] + original["reference_dates"][:1], "duplicate"),
+            (original["reference_dates"] + ["2020-01-01"], "out-of-window"),
+        ):
+            with self.subTest(expected=expected), tempfile.TemporaryDirectory() as tmp:
+                keys = Path(tmp) / "keys.json"
+                keys.write_text(json.dumps(original | {"reference_dates": rows}))
+                result = self.run_catalog("cpi-ca-all", "--cpi-keys", str(keys))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(result.stdout, "")
+                self.assertIn(expected, result.stderr)
+
+    def test_source_report_drops_unknown_fields(self):
+        catalog = json.loads((CATALOG / "sources.json").read_text())
+        for source in catalog["sources"]:
+            source["observations"] = [{"value": "unpublished test data"}]
+        with tempfile.TemporaryDirectory() as tmp:
+            sources = Path(tmp) / "sources.json"
+            sources.write_text(json.dumps(catalog))
+            for source_id in ("policy-rate", "sfs-confidential", "cpi-ca-all"):
+                with self.subTest(source_id=source_id):
+                    result = self.run_catalog(source_id, "--sources", str(sources))
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertNotIn("unpublished test data", result.stdout)
 
     def test_partial_and_late_coverage_is_visible(self):
         result = self.run_catalog()
