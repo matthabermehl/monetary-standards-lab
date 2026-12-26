@@ -39,3 +39,19 @@ The [CPU profile](../../../benchmarks/speed/README.md) measures four synthetic p
 The [recovery exercise](../../../studies/fit/README.md) accounts for the distinction between repeated observations and repeated shocks. Several rules on a finite grid produced identical factory output even after changing the inputs. The synthetic exercise has its own tests. G01 still needs comparable fiat behaviour, admissible Canadian training vintages, measured uncertainties, competing structures and a full identification analysis.
 
 The warranty, project finance and bilateral settlement modules each reconcile a small market. They use separate budgets and explicit resource limits. Their outputs cannot be added to the country's GDP without replacing the corresponding production, ownership and payment flows.
+
+## Outcome
+
+The register grew from 16 to 34 internal passes. The remaining eight tasks are G01–03, H03–04, I05, J04 and K02. The [isolated HANK replay](../../../benchmarks/independent/README.md) reproduced the short-run responses in a separate environment. Applying the original nominal rule to the flexible-price real allocation produced an unstable path. Keep this failure visible until the models share comparable policy rules and steady states.
+
+The [resource ledger](../../../lab/footprint/README.md) reconciles the two-quarter product window. A machine still installed at the end carries future obligations and waste. The [regional exercise](../../../lab/regions/README.md) uses a synthetic input-output vintage. The [adoption study](../../../lab/adoption/README.md) retains the effects of reserve exhaustion and private promises after policy exit. These exercises support software checks. Longer replacement cycles, household validation and a credible empirical baseline remain necessary.
+
+## Delivery forecast
+
+Each implementation review here covers software and synthetic economics. The [register](../../../protocol/reviewed.json) records the specific passing revisions. The [review log](../../REVIEWS.md) distinguishes reviewed modules from narrower preparations for historical fit and model comparison.
+
+A useful next milestone is one fiat country that can keep producing, respond to a small common productivity shock and generate household credit outcomes on the same definitions as the candidate observations. The current country spends a finite inventory of materials, takes whole-number productivity inputs and finances factory payroll. A manufacturer repaying its bank cannot stand in for measured household mortgage delinquency.
+
+Plan for three to six implementation and review cycles for the next coupled comparison. This interval allows one or two passes apiece for replenishing production and small shocks, linking the fiat policy and fiscal books, and matching the household and independent-model responses. Several first passes in this delivery needed another review once settlement and information boundaries interacted. The estimate assumes the same small CPU fixtures and independent reviewers. Empirical acquisition and model rejection can extend it.
+
+Historical validation has no reliable completion date yet. It needs release-dated training observations, matched definitions, measurement tolerances and alternative specifications. Leave the historical challenge sealed until the forecast rules and acceptance criteria are frozen. A confirmation sample also requires the 60-quarter mortgage comparison with voluntary funding, bounded valuations, disjoint development worlds and a measured cost and precision check. The small CPU profile cannot supply that budget.
