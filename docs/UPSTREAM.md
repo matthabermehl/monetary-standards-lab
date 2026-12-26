@@ -80,6 +80,19 @@ The [consumer contract tutorial](https://github.com/bancaditalia/BeforeIT.jl/blo
 
 Start with an adapter that exports configuration, initial state and clocked aggregates. Add a trace for a small sample of firms and households. For each reused equation, compare a deterministic microcase and a distribution of outcomes on common inputs. For intentionally changed rules, document the predicted first divergence and test it. If the experimental clock is monthly, convert rates by compounding, map quarterly failure probabilities to monthly conditional hazards under a stated survival assumption, sum flows and compare end-quarter stocks. Check whether extra decision opportunities change the results.
 
+### When the order of firms matters
+
+In BeforeIT v0.6.0, [desired investment and employment](https://github.com/bancaditalia/BeforeIT.jl/blob/f1fea1d4e6ab02f9240074895557207392f2a470/src/agent_actions/firms.jl#L15-L25) use Julia’s `min` on two full vectors. It selects one vector by comparing elements in order. The material order and the [production constraint](https://github.com/bancaditalia/BeforeIT.jl/blob/f1fea1d4e6ab02f9240074895557207392f2a470/src/agent_actions/firms.jl#L183-L185) apply the minimum separately to each firm.
+
+For two synthetic firms, take demand of 8 and 8, capital capacity of 15 and 6, and labour productivity of 2 and 2.5. The table always reports headcounts in firm-ID order. Each row changes only the order supplied to the equations.
+
+| Input order | Upstream hiring targets | Targets using individual capacity limits |
+|---|---|---|
+| Firm 1 then firm 2 | 4, 3 | 4, 2 |
+| Firm 2 then firm 1 | 8, 2 | 4, 2 |
+
+This difference concerns desired staffing. The five-quarter example has no free worker at the second quarter’s hiring step, so employment remains 3 and 2 under either target rule there. Retain the declared order for exact replication. Changing the planning equation is a separate model comparison. Neither policy arm should gain an advantage from an incidental change in row order.
+
 ## Calibration and fallback
 
 The [bundled initial states](https://github.com/bancaditalia/BeforeIT.jl/blob/f1fea1d4e6ab02f9240074895557207392f2a470/src/utils/standard_params_initial_conditions.jl) cover Austria, Italy and a steady-state case. Reproducing the Italy 2010 Q1 benchmark needs no external country calibration after installing the package. For a second test follow the [prediction example](https://github.com/bancaditalia/BeforeIT.jl/blob/f1fea1d4e6ab02f9240074895557207392f2a470/examples/prediction_pipeline.jl#L23) using the bundled calibration, 31 March 2014 and scale 0.0001. This deliberately changes the population scale.
