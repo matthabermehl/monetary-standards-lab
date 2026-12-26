@@ -118,6 +118,13 @@
     "revision": "1c797c6ba668b8b3c568bd2556503034e98c415e",
     "evidence": "docs/REVIEWS.md"
   },
+  "E02": {
+    "decision": "pass",
+    "builder": "market-builder-agent",
+    "reviewer": "market-strategy-ai",
+    "revision": "a0f41e780c9fe8d0828cbebe00626739243014f1",
+    "evidence": "docs/REVIEWS.md"
+  },
   "E03": {
     "decision": "pass",
     "builder": "integration-agent",

@@ -239,3 +239,11 @@ The synthetic pilot belongs to the note and first appeared in c14b506. The manif
 Reviewed by `paired-balance-review-ai` on `2936e553ef`.
 
 With an empty withdrawal queue, an expired issuer left 20 book reserves incorrectly available for the prudential test. The corrected bank remains on hold with zero spendable reserves. The reviewer confirmed that the issuer is active through its exit quarter. A completed sale adds spendable proceeds before the next payout. All 13 tests, 576 empty-wave cases and 400 projected sales passed. The original ledger remains unchanged across alternative resolution branches.
+
+## E02 · Market clearing and strategic response
+
+Reviewed by `market-strategy-ai` on `a0f41e780c`.
+
+All ten tests passed. The independent GPT-6.3 Astra reviewer found mismatched lender lottery addresses, priority and capacity errors after displacement and repricing order driven by segment names. The corrected implementation matched 516 price rows and 7,232 trajectories across 3,616 synthetic games. Six games gave different fixed points from low and high starts. Sixteen trajectories cycled.
+
+The reviewer enumerated all 81 assignments in each of 400 further examples. Of these, 394 supported lending, three supported no lending and three cycled without a stable assignment. An unresolved result has no executable intents. An allocation still needs funded ledger settlement before it counts as an origination. The model takes the forecasts and private willingness to borrow as inputs.
