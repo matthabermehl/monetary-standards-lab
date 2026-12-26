@@ -85,6 +85,9 @@ def study_check(obj):
     require(n == f["tests"] == 8 and abs(n * f["tail"] - f["family_alpha"]) < 1e-12,
             "error allocation")
     require(set(obj["endpoints"]) == {"S", "A", "V", "I"}, "endpoint drift")
+    require(obj["endpoints"]["V"]["statistic"] ==
+            "net_of_custody_X / (eligible_households * L_star)", "subtract custody exactly once")
+    require(f["require_voluntary_subscription"] is True, "missing voluntary subscription gate")
     require(obj["contracts"]["X"]["expiry"] == obj["horizon"][1] == 60, "horizon drift")
     periods = [obj["calendar"][k] for k in ("train", "development", "stress", "evaluation")]
     require(all(a <= b for a, b in periods) and

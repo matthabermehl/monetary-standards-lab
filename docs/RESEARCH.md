@@ -1,4 +1,4 @@
-# Research protocol • draft 0.1
+# Research protocol • draft 0.2
 
 ## 1. Which conclusion would survive a change of assumptions?
 
@@ -34,12 +34,14 @@ The earlier simulations are exploratory. They inform these questions and cannot 
 
 | Proposition | Competing explanation | Observation that defeats or narrows the claim |
 |---|---|---|
-| H1. Flexible payments reduce material shortfall at sustainable loan supply | Apparent insurance is a longer term, hidden subsidy or delayed write-off | Improvement disappears at equal duration or risk-adjusted pricing, or fewer initially eligible families get funded |
+| H1. The income cap with an extension reduces material shortfall at sustainable loan supply | Apparent insurance is a longer term, hidden subsidy or delayed write-off | Failure of the prespecified shortfall, access, investor value or liquidity bounds blocks a win. Loss of the effect at equal duration narrows attribution to the package |
 | H2. An inelastic settlement base amplifies credit stress | Leverage, procyclical collateral rules or nondiversified liquidity account for the effect | Interaction vanishes with matched funding and comparable reserve insurance |
 | H3. Purchasing-power gains reduce premature replacement | New units get cheap faster than labour or finance for a durable product becomes scarce | Fewer services or higher lifetime material use, or a repair rule explains the entire effect under both standards |
 | H4. Better cash returns screen low-value investment | They suppress long-duration experiments, new entrants and competition | Falling entry, failed funding of positive social-return projects or higher quality-adjusted markups swamp resource savings |
 | H5. Institutions can make the system improve after stress | Survivors look stronger because failed agents have disappeared | Repeat-shock gains vanish when including exits, foregone consumption, losses and foreclosed households |
 | H6. A transition preserves the mature ranking | Initial coin distribution and nominal claims dominate | A sign reversal for a cohort, geography or plausible conversion rule limits the claim to a mature regime |
+
+**Draft amendment, 26 December 2026.** The [decision rule](INFERENCE.md) now states which funding terms are feasible, removes ambiguity about subtracting custody twice and limits the primary claim to the combined contract. The control arms, eight statistical tests, margins and error allocation are unchanged. This proposal awaits economic review.
 
 For H1, calculate the primary intention-to-treat outcome for all eligible households at the decision date including discouraged and rejected applicants. Fix their IDs before observing offers. Evaluate later entrants separately. Compare average discounted essential shortfall, funding probability and intermediary net present value per eligible applicant. Also report risk-adjusted value per loan, share of paths breaching liquidity constraints, residual balance, and credit still offered after a shock. One result per funded survivor confounds underwriting and treatment. A cash windfall from bankruptcy is a transfer, with lender and resource consequences. Value withdrawal, default and bankruptcy separately.
 

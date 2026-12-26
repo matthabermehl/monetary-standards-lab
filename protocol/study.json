@@ -1,5 +1,5 @@
 {
-  "version": "0.1",
+  "version": "0.2",
   "status": "draft",
   "registered": false,
   "period": "quarter",
@@ -52,7 +52,7 @@
       "units": "settled per eligible"
     },
     "V": {
-      "statistic": "V(X)-custody, normalized by L_star",
+      "statistic": "net_of_custody_X / (eligible_households * L_star)",
       "bound": "lower",
       "operator": ">=",
       "margin": 0,
@@ -75,7 +75,9 @@
     "tail": 0.00625,
     "pilot_worlds": 32,
     "confirmation_worlds": null,
-    "decision": "all four tests and precision limits per standard separately",
+    "primary_comparison": "cap_with_extension_vs_level",
+    "require_voluntary_subscription": true,
+    "decision": "after feasibility, all four tests and precision limits per standard separately",
     "method": "one-sided empirical Bernstein for S A V, paired discordance binomial limits for I, Bonferroni",
     "optional_stopping": false
   },
