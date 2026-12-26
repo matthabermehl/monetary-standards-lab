@@ -62,7 +62,10 @@ print(json.dumps(draw_batch(addresses[checkpoint["next"]:])))
         self.assertEqual(golden["address_version"], ADDRESS_VERSION)
         self.assertEqual(tuple(golden["field_order"]), tuple(FIELD_WIDTHS))
         self.assertEqual(PARTITIONS, {"training": 1, "development": 2, "held_out": 3})
-        self.assertEqual(CHANNELS, {"global_shock": 1, "earnings": 2})
+        self.assertEqual(CHANNELS["global_shock"], 1)
+        self.assertEqual(CHANNELS["earnings"], 2)
+        self.assertEqual(CHANNELS["durable_failure"], 3)
+        self.assertEqual(len(set(CHANNELS.values())), len(CHANNELS))
         for vector in golden["vectors"]:
             with self.subTest(address=vector["address"]):
                 raw, uniform = draw(DrawAddress(*vector["address"]))
