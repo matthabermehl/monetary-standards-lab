@@ -40,5 +40,12 @@
     "reviewer": "data-steward-ai",
     "revision": "485c4c791b98d47fc86bcfee7d9a6f113b60cf98",
     "evidence": "docs/REVIEWS.md"
+  },
+  "C02": {
+    "decision": "pass",
+    "builder": "finance-builder-agent",
+    "reviewer": "data-steward-ai",
+    "revision": "b4ce2d21b21a5912716205389d6fdf9768f54ca3",
+    "evidence": "docs/REVIEWS.md"
   }
 }

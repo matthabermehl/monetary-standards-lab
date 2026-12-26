@@ -43,3 +43,11 @@ Reviewed by `draw-replication-ai` on `2c7f2df39c`.
 All seven tests passed with NumPy 2.3.5. An independent replication reproduced actor 42’s raw value 7952242816061143944. Reversing a 27-address sequence, removing actors and batching at sizes 1, 2, 4 and 17 preserved each remaining draw. The full plan rejected a duplicate address, and 27 boundary combinations produced distinct entrant IDs in the reserved high half.
 
 Validate the entire draw plan for each arm before splitting it into batches. Stateless replays reuse the same addresses intentionally across arms.
+
+## C02 · Household finance moments
+
+Reviewed by `data-steward-ai` on `b4ce2d21b2`.
+
+The independent steward checked six acceptance tests, 21 CLI cases and 192 loan pairs. In a fictional Ontario quarter, one of two mortgages was 90 days late and carried one quarter of the balance. The other was 89 days late. An earlier vintage with missing dates preserved the denominators and reported bounds in place of point estimates.
+
+The separate crosswalk required an exclusive owner-only file. Reports excluded loan IDs. The CMHC series remains unavailable. These checks cover synthetic measurement functions only.
