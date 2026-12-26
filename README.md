@@ -51,6 +51,15 @@ The [review register](protocol/reviewed.json) records accepted tasks only. The q
 | [B01 · State](lab/state/README.md) | Round-trip a two-currency snapshot with a partial order and an exit. Reject an expired lock and information from the future. |
 | [B02 · Draws](lab/draws/README.md) | Preserve a household’s random draw across a change in policy, a shuffled queue and a process restart. |
 | [C01 · Dated inputs](evidence/ingest/README.md) | Retrieve five series definitions and reconstruct two synthetic quarters using only releases available at the requested time. |
+| [C02 · Household finance](evidence/finance/README.md) | Compare rates on new advances and outstanding balances. Preserve loans with unknown payment dates in the denominator. |
+| [C03 · Population](evidence/population/README.md) | Build two populations with the same margins. In one, 5/12 have both secured debt and no cash buffer. In the other, none do. |
+
+The [mortgage example](evidence/finance/README.md) shows why a delinquency rate needs a denominator. On 30 June 2019, one fictional mortgage is 90 days late and the other is 89 days late. The first loan represents **50% of loans and 25% of balances**. Removing the due date for one loan leaves a range of possible rates. The earlier and later reports show both cases.
+
+```sh
+python3 -B evidence/finance/moments.py --as-of 2019-07-08T00:00:00Z
+python3 -B evidence/finance/moments.py --as-of 2019-07-20T00:00:00Z
+```
 
 To see how a revision changes the inputs available to a forecaster, run the same report with two information dates.
 
@@ -67,11 +76,14 @@ Run the Python implementation checks in a virtual environment. The draw tests us
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r lab/draws/requirements.txt
+(
+set -e
 for suite in checks/test_*.py; do
   task=$(basename "$suite" .py)
   task=${task#test_}
-  if [ "$task" != A03 ]; then python -B tools/plan.py verify "$task" || break; fi
+  if [ "$task" != A03 ]; then python -B tools/plan.py verify "$task"; fi
 done
+)
 ```
 
 ## Reading guide
