@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 import unittest
 
 
@@ -47,7 +48,11 @@ class ReplayTests(unittest.TestCase):
         self.assertGreater(nominal['160'], nominal['80'])
 
     def test_wrong_source_rejected_before_importing_numerical_dependencies(self):
-        outcome = replay(str(SCRIPT.resolve().parents[2]))
-        self.assertEqual(outcome.returncode, 1)
-        self.assertIn('expected a clean checkout at the cited Sequence-Jacobian revision', outcome.stderr)
-        self.assertEqual(outcome.stdout, '')
+        with TemporaryDirectory() as non_git:
+            for source in (str(SCRIPT.resolve().parents[2]), non_git):
+                with self.subTest(source=source):
+                    outcome = replay(source)
+                    self.assertEqual(outcome.returncode, 1)
+                    self.assertEqual(outcome.stderr, 'G02 replay: expected a clean checkout at the cited '
+                                                    'Sequence-Jacobian revision\n')
+                    self.assertEqual(outcome.stdout, '')

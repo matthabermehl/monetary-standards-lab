@@ -21,11 +21,15 @@ FLOWS = ('A', 'C', 'Div', 'NE', 'Tax', 'Y', 'r', 'w')
 def check_source(source):
     def git(*args):
         command = ('git', '--no-optional-locks', '-c', 'core.fsmonitor=false', '-C', str(source), *args)
-        return subprocess.check_output(command, text=True).strip()
+        return subprocess.check_output(command, stderr=subprocess.PIPE, text=True).strip()
 
-    if (Path(git('rev-parse', '--show-toplevel')).resolve() != source
-            or git('rev-parse', 'HEAD') != REVISION
-            or git('status', '--porcelain')):
+    try:
+        compatible = (Path(git('rev-parse', '--show-toplevel')).resolve() == source
+                      and git('rev-parse', 'HEAD') == REVISION
+                      and not git('status', '--porcelain'))
+    except subprocess.CalledProcessError:
+        compatible = False
+    if not compatible:
         raise ValueError('expected a clean checkout at the cited Sequence-Jacobian revision')
 
 
