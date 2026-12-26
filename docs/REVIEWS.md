@@ -91,3 +91,11 @@ Reviewed by `economic-methods-ai` on `6f571202db`.
 Quarterly rounding originally erased fractional arrears and a final share payment overstated forgone service. Carrying the memo separately and limiting forgone service to the outstanding debt corrected both examples. The independent Astra reviewer checked 450 schedules, 5,004 live quarters and 12 partial-cure paths. After nine additional unpaid quarters a memo of 40 ticks reached 44 at +1% and 37 at −1%. A full cure cleared its carry.
 
 All nine tests passed, including comparison to the separate 60-quarter oracle. At the three-instalment threshold the synthetic loan collected 320 and lost 680. At four, it recovered 1,000. Zero-recovery charge-off is an explicit pilot assumption. Ordinary expiry leaves unpaid balances for resolution.
+
+## B04 · Quarter clock and audit log
+
+Reviewed by `clock-replication-ai` on `b82f0c5afd`.
+
+The initial clock allowed an order to exceed a machine’s capacity. Competing bids could also try to deliver the same title twice. The revised clock verifies the quantity up front, settles one sale and records the other bid as unfilled. Five tests passed on independent replay, including torn writes, stale writers, mismatched inputs and duplicate commits. The integration check interrupted each of two quarters at five points and resumed twice. Every final trace was byte-identical.
+
+The employer pays five of eight wage ticks. Both sides retain the claim for three, and total base stock closes at 20 in each quarter. This is a serial POSIX fixture. Recovery replays from opening and has no large-run performance guarantee.
