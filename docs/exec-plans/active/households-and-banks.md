@@ -15,3 +15,11 @@ At c44b228 the register contains 16 accepted tasks. The D04 and E03 acceptance c
 Use small synthetic CPU cases. Each builder and independent reviewer uses the named task acceptance command. The integration owner checks changes, runs affected tasks and regressions in clean exports and maintains the register. Any material change to a prerequisite reopens its dependent reviews. Restart from the register and the next-task command in the README.
 
 No empirical validation, confirmation sample or release is authorized by a passing software check. Preserve missing sources, economic failures and denied needs. Before delivery check the full Python suite, both Julia bridges, the publication diff and hosted checks.
+
+## First measurements
+
+D04 and E03 passed independent economic and accounting checks. The housing demonstration at e340c55 keeps all 360,000 person-quarters. Run `python -B -m tools.replay_housing` after installing the README dependencies. An independent reviewer reproduced the default totals and tested 45 alternative combinations. The default run took about 3.3 seconds locally with Python 3.12.16 and one process.
+
+A separate integration check started two banks with 30,000 reserve ticks each and 3,000 alternating depositors holding 10 ticks each. Every quarter each household paid the next in a ring, alternating between one and two ticks, with opposite amounts for even and odd households. For all 60 quarters the two banks' equity stayed at 15,000 each. Their reserves moved apart by 1,500 apiece and returned to opening levels every other quarter. The 180,000 instructions took 8.2 seconds in one order and 9.5 seconds in reverse order. Both runs produced the same journal.
+
+These are single-process observations for isolated operations on synthetic inputs. The complete model also needs production, pricing simulations, distributions, checkpoint I/O and independent worlds. Measure them together before projecting costs.
