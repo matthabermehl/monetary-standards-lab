@@ -76,6 +76,7 @@ The [review register](protocol/reviewed.json) records accepted tasks only. The q
 | [H02 · CPU and restart](benchmarks/speed/README.md) | Compare one process with two workers and resume after interruption. Detect a trace from a different opening balance. |
 | [I01 · Durable service](lab/durables/README.md) | Follow a washer through a failure, a wait for parts and a change of owner. Check cash and delivered kilograms separately. |
 | [I02 · Production and warranties](lab/products/README.md) | Compare independent and consolidated brands. Account for the unpaid warranty and missed laundry when a part is unavailable. |
+| [I03 · Materials and emissions](lab/footprint/README.md) | Trace service, electricity, imported materials and waste. Calculate the extra infrastructure emissions that would offset the saving. |
 | [I04 · Risk capital](lab/venture/README.md) | Compare a loan, founder savings, common and preferred shares. Trace the labour and materials a project needs before it can deliver a service. |
 | [J01 · Trade](lab/trade/README.md) | With three ticks of cash and seven from exports, an importer can pay for ten of twelve units. Follow the two-tick loan that closes the gap through default and partial recovery. |
 
@@ -142,9 +143,17 @@ Run `python -B -m studies.fit.recovery` to see the surviving combinations. This 
 
 The separate [one-asset economic benchmark](benchmarks/independent/README.md) reproduces how spending and output respond to a small productivity change. Its flexible-price calculation omits a nominal rule that produced an unstable inflation path. Matching this exercise to the country model requires a sustained fiat economy and comparable accounting rules.
 
+## What would erase a resource saving?
+
+In the [synthetic resource comparison](lab/footprint/README.md), changing the washer design saves 100 kg of CO₂e at the same service level. Other spending adds back 60 kg in one example and 120 kg in another. An assumed 40 kg of additional payment infrastructure then brings the first case to break-even and the second to a 60 kg increase.
+
+These numbers come from invented electricity use, spending and emissions factors. They illustrate how to account for the difference. They cannot rank actual monetary systems. A missing part that cuts a household's laundry service also blocks a saving claim, even if the total kilograms delivered to all households stay the same.
+
+Run `python -B -m lab.footprint` to check the separate contributions.
+
 ## What is still missing
 
-The [review log](docs/REVIEWS.md) covers 31 of the 42 work items. The first cohort assumes that investors subscribe. The country replay finances a producer. Bringing competing mortgage offers into that economy, modelling the fiat policy response and testing both against historical observations remain open. The [delivery plan](docs/exec-plans/active/households-and-banks.md) explains what the synthetic examples can establish.
+The [review log](docs/REVIEWS.md) covers 32 of the 42 work items. The first cohort assumes that investors subscribe. The country replay finances a producer. Bringing competing mortgage offers into that economy, modelling the fiat policy response and testing both against historical observations remain open. The [delivery plan](docs/exec-plans/active/households-and-banks.md) explains what the synthetic examples can establish.
 
 ## Reading guide
 
