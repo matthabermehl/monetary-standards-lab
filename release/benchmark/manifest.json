@@ -1,8 +1,8 @@
 {
-  "note_version": "0.1.0",
+  "note_version": "0.1.1",
   "result_schema_version": "1",
   "status": "draft",
-  "prerequisite_revision": "5a5f21f504301796ead3e5612a9153c9d98a5b82",
+  "prerequisite_revision": "2542e0b71b3d5391588550183502c1cd4a74d2c1",
   "study_protocol_version": "0.2",
   "software": "Python 3.11 or later, standard library only",
   "evidence_scope": "Synthetic computation. The catalog supplies source metadata and permissions context.",
@@ -20,7 +20,7 @@
       "id": "C04",
       "data_class": "synthetic",
       "paths": ["evidence/baselines/synthetic-quarterly.json", "evidence/baselines/score.py", "evidence/baselines/exhibits.py", "evidence/ingest/synthetic-development.json", "evidence/finance/synthetic-quarter.json", "evidence/population/__init__.py", "protocol/study.json"],
-      "recorded_revision": "ba8e3d975fe1f3dc2909aab70c55dd84b49489d0",
+      "recorded_revision": "91b27c955f9d7cd37dfcb53422ffa561b14654c0",
       "transform": "Run dated rolling-origin forecasts and construct fictional real-payment, liquid-buffer and validation-gap tables.",
       "report_fields": ["forecasts", "benchmark_exhibits"],
       "artifacts": ["results.json"]

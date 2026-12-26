@@ -1,6 +1,6 @@
 # Household credit under stress
 
-**Monetary Standards Lab · Data and methods note · Draft 0.1.0**
+**Monetary Standards Lab · Data and methods note · Draft 0.1.1**
 
 In a fictional household cohort, capping loan payments during a downturn and extending maturity reduced unmet food and housing needs from **32.3% to 22.5%**. Two of three needs received a settled loan under either schedule. The cap with extension returned **6.325 reference baskets less than cash custody** when each quarter received equal weight. Discounting later cash flows at a fictional 1% per quarter reversed the sign. The comparison isolates contract mechanics at fixed prices and credit opportunities. It supplies no historical estimate or result about a Bitcoin or fiat monetary standard.
 
@@ -87,4 +87,7 @@ python3 -B -S -m release.benchmark.replay --output-dir /tmp/credit-benchmark
 - `figure.svg` is drawn from the cohort output. `cmp release/benchmark/figure.svg /tmp/credit-benchmark/figure.svg` checks equality with the [figure in this note](figure.svg).
 - `python3 -B tools/plan.py verify K01` exercises the replay twice with different Python hash seeds. It compares both artifacts byte for byte and checks the figure, housing chronology, synthetic forecast scores, restricted-data exclusions and liquidity calculations. The focused prerequisite checks are `python3 -B tools/plan.py verify D05`, `python3 -B tools/plan.py verify C04` and `python3 -B tools/plan.py verify H01`.
 
-The prerequisite source tree is `5a5f21f504301796ead3e5612a9153c9d98a5b82`. The manifest records the corresponding implementation revisions. Use the Git revision containing this note to identify the complete replay. The data and examples were developed in the Monetary Standards Lab, with Codex assistance on this replay and note. This initial draft has no recorded independent editorial acceptance, external expert endorsement or conflict-of-interest declaration. Record any correction against its claim ID and version alongside the source change, impact and verification evidence. Reuse requires checking project and provider terms. [Project reuse status](../../README.md#reading-guide)
+The prerequisite source tree is `2542e0b71b3d5391588550183502c1cd4a74d2c1`. The manifest records the corresponding implementation revisions. Use the Git revision containing this note to identify the complete replay. The data and examples were developed in the Monetary Standards Lab, with Codex assistance on this replay and note. An independent AI reviewer reproduced the six schedules, forecast scores, figure and planning calculations from a clean export. External editorial review, an author conflict-of-interest declaration and expert endorsement remain outstanding. Record any correction against its claim ID and version alongside the source change, impact and verification evidence. Reuse requires checking project and provider terms. [Project reuse status](../../README.md#reading-guide)
+
+
+**Revision 0.1.1** · The first replication found that the joint debt and liquidity exhibit used fixed endpoints. The replay now calculates both from the weighted household cells. The fixture still gives 0 and 5/12. Changing the weights in a regression test produces 1/6 and 2/6. The correction changes no reported comparison. See the [replication record](../../docs/REVIEWS.md).
