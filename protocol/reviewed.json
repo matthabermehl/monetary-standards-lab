@@ -111,6 +111,13 @@
     "revision": "da2d7cc4de8d065f901ea17711247f46ade47866",
     "evidence": "docs/REVIEWS.md"
   },
+  "E01": {
+    "decision": "pass",
+    "builder": "pricing-builder-agent",
+    "reviewer": "pricing-economics-ai",
+    "revision": "1c797c6ba668b8b3c568bd2556503034e98c415e",
+    "evidence": "docs/REVIEWS.md"
+  },
   "E03": {
     "decision": "pass",
     "builder": "bank-builder-agent",
@@ -132,6 +139,13 @@
     "revision": "0d1c03879f1236785804a215790131a43e3c8339",
     "evidence": "docs/REVIEWS.md"
   },
+  "F02": {
+    "decision": "pass",
+    "builder": "policy-builder-agent",
+    "reviewer": "policy-economics-ai",
+    "revision": "7261ca8eefc853b740c280bfaeb9e40b681cb881",
+    "evidence": "docs/REVIEWS.md"
+  },
   "H01": {
     "decision": "pass",
     "builder": "statistics-builder-agent",
@@ -144,6 +158,13 @@
     "builder": "durables-builder-agent",
     "reviewer": "durable-economics-ai",
     "revision": "fcf8004688568f2c83c478603ad57546ca37fdfd",
+    "evidence": "docs/REVIEWS.md"
+  },
+  "K01": {
+    "decision": "pass",
+    "builder": "note-builder-agent",
+    "reviewer": "replication-editor-ai",
+    "revision": "c14b506f83a7baa66d75be424c1185d5ccc27a56",
     "evidence": "docs/REVIEWS.md"
   }
 }

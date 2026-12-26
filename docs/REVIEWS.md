@@ -173,3 +173,27 @@ Reviewed by `prudential-review-ai` on `c0920e0f61`.
 All 12 checks passed. The independent GPT-6.3 Astra reviewer found that excessive requests could trigger an unnecessary sale or freeze and an empty reserve could bypass a restriction on its issuer liability. The corrected code passed 224 sale and replay cases, 252 liquidation and insurance cases and a 1,000-depositor queue in both orders.
 
 A withdrawal request of 30 against 20 leaves 10 unpaid. Selling a claim carried at 12 for 10 covers the residual and costs owners 2. Another example assigns losses of 10 to equity, 6 to junior creditors and 9 to depositors. The resolution is a single-wave branch. The caller must adopt a single outcome, post subsequent operations and enforce any lending hold.
+
+## E01 · Participation and pricing
+
+Reviewed by `pricing-economics-ai` on `1c797c6ba6`.
+
+The independent GPT-6.3 Astra reviewer checked all 129 grid points and 72 viable prices. A 12% ceiling gives no offer. The first viable price of 12.25% yields 0.025 baskets on the pricing sample and loses 11.20 on the separate recheck. Changing the composition of borrowers makes 12.50% lose 101 in another example. This rules out a monotonic search for these cases.
+
+The draft admitted negative hurdles, ambiguous capacity labels, mutable continuation inputs and a draw dated before the corresponding quote. All seven tests passed after correction. The valuation also matched each D05 schedule under both sets of weights. This benchmark has a single investor. Disjoint identifiers alone cannot establish independence of the underlying scenarios.
+
+## F02 · Fiscal and rate operations
+
+Reviewed by `policy-economics-ai` on `7261ca8eef`.
+
+All eight tests passed. The independent GPT-6.3 Astra reviewer found stranded collateral on 38 of 398 repayment paths. None remained after the correction. The reviewer also checked 720 release orders, 720 bid permutations, 120 shortfall priorities, 200 bond maturities and eight allowance paths. Corrected bids no longer permit an unsupported bank asset or a partial posting on malformed input.
+
+The lagged rule moves from 3% to 3.375% on the example shock. The issuer pays 2 reserve-interest ticks from designated funds and remits 8. Impairment reduces issuer carrying value and distributable income separately from legal principal. Buyers of government bonds are nonbanks. Service all due obligations before reporting the quarter close.
+
+## K01 · Reproducible research note
+
+Reviewed by `replication-editor-ai` on `c14b506f83`.
+
+An uninvolved GPT-6.3 Astra reviewer used a clean export containing only the proposed public materials. The integration owner verified the tree against the builder's commit. The documented replay regenerated the figure byte for byte with Python 3.12.16 and the standard library. All 29 K01, C04, D05 and H01 checks passed. The reviewer reconstructed all six loan comparisons and 12 plotted values, the four score rows and 13 planning steps. The note catches a change to the moving delay that the original cohort tests missed.
+
+Of 80 forecast rows, 21 could be scored in pairs, 49 lacked targets and 10 were outside the window. The 32-world synthetic fixture failed all eight joint margin and precision requirements. The independent reviewer confirmed eight versioned claims and six exclusions. The [methods note](../release/benchmark/README.md) remains a draft with no empirical or monetary-standard verdict.
