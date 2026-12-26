@@ -28,7 +28,12 @@
     {
       "id": "H01",
       "data_class": "synthetic",
-      "paths": ["release/benchmark/pilot.json", "lab/statistics/worlds.py", "lab/statistics/bounds.py", "protocol/study.json"],
+      "note_fixture": {
+        "path": "release/benchmark/pilot.json",
+        "introduced_by": "K01",
+        "recorded_revision": "c14b506f83a7baa66d75be424c1185d5ccc27a56"
+      },
+      "paths": ["lab/statistics/worlds.py", "lab/statistics/bounds.py", "protocol/study.json"],
       "recorded_revision": "79ee4ea88ce3c90c21cf8af7ac3306753ccd5c1f",
       "transform": "Expand 32 invented paired worlds, reduce aligned arms, compute bounds and run hypothetical precision projections.",
       "report_fields": ["inference"],
