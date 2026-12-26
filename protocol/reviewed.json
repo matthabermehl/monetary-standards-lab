@@ -61,5 +61,12 @@
     "reviewer": "household-methods-ai",
     "revision": "81f329aca95fb5a23fa99fd3574a9f485f724607",
     "evidence": "docs/REVIEWS.md"
+  },
+  "C04": {
+    "decision": "pass",
+    "builder": "forecast-builder-agent",
+    "reviewer": "forecast-replication-ai",
+    "revision": "ba8e3d975fe1f3dc2909aab70c55dd84b49489d0",
+    "evidence": "docs/REVIEWS.md"
   }
 }
