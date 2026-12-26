@@ -13,3 +13,4 @@ for suite in checks/test_*.py; do
   fi
 done
 python3 -B -m tools.check_country
+python3 -B -m unittest studies.fit.test_recovery -v

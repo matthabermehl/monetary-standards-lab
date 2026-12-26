@@ -275,3 +275,9 @@ Reviewed by `macro-closure-ai` on `87c7455b2c`.
 Two independent reviews covered the fixed-stock B/K country and its accounts. All ten tests passed, including a binding credit freeze, independent feedback changes, a labour-limited productivity shock and exact nominal scaling. The macro reviewer reconciled 240 seven-quarter paths at scales 1 and 17. Moving opening reserves from 339 to 340 ticks allowed the firm to borrow 340 and produce nine units. Removing the offer cut first-quarter production to zero. An unposted tick and a missing public bill both broke reconciliation.
 
 A second reviewer, `national-accounts-ai`, inspected 100 twelve-quarter stress paths and replayed the 216 control pairs in `tools/check_country.py` at `a152fd6`. Restoring either of two assembly errors failed the replay. Inventory and construction perturbations also broke the GDP identity. The example carries 424 ticks of public arrears by quarter six. Its fixed-base treatment, single quote, input prices and missing transaction CPI in quarters four to six limit interpretation.
+
+## Synthetic recovery exercise · partial G01
+
+Reviewed by `recovery-methods-ai` on `6dfd2f9acc` for the [exercise](../studies/fit/README.md) only.
+
+The reviewer independently reconstructed the draws and compared material use, wages plus tax and payments for goods and housing. All 27 candidates and the conditional replay decisions agreed. Twelve of 24 initial CPI observations and ten of 24 replay observations were missing. Changing the availability of an observation failed the joint comparison in all 24 positions. Six candidates matched output in the initial search and four still matched on fresh inputs. Only one matched output, payroll and available prices in both batches. Three tests passed. The Canadian fit, fiat policy comparison and historical gate remain open. No G01 receipt was issued.

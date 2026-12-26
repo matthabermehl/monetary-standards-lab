@@ -130,6 +130,12 @@ Close credit before the first draw. The factory produces zero new goods in that 
 
 Run `python -B -m lab.country` for the example and `python -B -m tools.check_country` for 216 pairs of scenarios. Each compares a Bitcoin label with a conventional label using identical fixed-stock rules. Equality here is a control for a change of name. The example has three households, one factory and a single standing quote. It cannot tell us how real banks would price this risk.
 
+## Can we recover the rules from output alone?
+
+In the [synthetic recovery exercise](studies/fit/README.md), six of 27 sets of rules match the same factory output. Four still match on fresh inputs. Adding payroll and transaction prices leaves just the rules that generated the example. The first four histories have different labour availability but identical observations. Counting histories alone can overstate how much we learn from them.
+
+Run `python -B -m studies.fit.recovery` to see the surviving combinations. This exercise assumes known shocks, exact observations and a small set of candidate rules.
+
 ## What is still missing
 
 The [review log](docs/REVIEWS.md) covers 27 of the 42 work items. The first cohort assumes that investors subscribe. The country replay finances a producer. Bringing competing mortgage offers into that economy, modelling the fiat policy response and testing both against historical observations remain open. The [delivery plan](docs/exec-plans/active/households-and-banks.md) explains what the synthetic examples can establish.
