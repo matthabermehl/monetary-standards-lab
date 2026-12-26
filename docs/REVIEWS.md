@@ -297,3 +297,9 @@ Reviewed by `international-accounts-ai` on `d9dc724eea`.
 All seven tests passed. The reviewer checked 144 shipments, 36 funding and default paths, 12 three-party orderings, 2,286 region-quarters and ten split comparisons. Splitting one importer into two, three, four, six or twelve regions preserved cash, escrow, goods and external positions on delivery and interruption. Separate checks reconciled 3,200 events in 40 four-region cases. Corrections distinguish user credit identifiers from generated payment identifiers and reject changed delivery quantities, ownership, missing loan postings and goods moved without a shipment.
 
 The F04 partition holds matching fixed. The single-currency trade exercise uses its own synthetic endowments, exogenous orders and zero-interest credit. It does not estimate international effects.
+
+## I02 · Producer power and warranty
+
+Reviewed by `industrial-economics-ai` on `77f333236f`.
+
+Nine tests passed. The reviewer reconciled 372 sales and 186 faults in 320 synthetic fixtures, including repair labour, parts, escrow, failed promises and household service. An alternate menu reproduced a saving of zero at a 6% covered failure rate, eight ticks at 10% and a 12-tick cost with hidden quality and household-paid repairs. With equal aggregate funds, independent parents charged 700 and the consolidated producer charged 760. A parts shortage left a 40-tick obligation and 10 kg of unmet laundry. A further 192 combinations reconciled each account. The result covers a finite menu, prescribed faults, a single service period and one-way resource limits from the country.

@@ -188,6 +188,13 @@
     "revision": "fcf8004688568f2c83c478603ad57546ca37fdfd",
     "evidence": "docs/REVIEWS.md"
   },
+  "I02": {
+    "decision": "pass",
+    "builder": "country-builder-agent",
+    "reviewer": "industrial-economics-ai",
+    "revision": "77f333236f1ba34aba709bf475a589fe4de36ff5",
+    "evidence": "docs/REVIEWS.md"
+  },
   "J01": {
     "decision": "pass",
     "builder": "settlement-builder-agent",
