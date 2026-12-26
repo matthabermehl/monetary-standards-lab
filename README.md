@@ -44,6 +44,36 @@ Independent GPT-6.3 Astra agents [reviewed the economic definitions and data inv
 
 The [review register](protocol/reviewed.json) records accepted tasks only. The queue lists work with satisfied prerequisites until its review passes. A passing fixture alone cannot authorize the next stage.
 
+## Reference implementation
+
+| Module | Reproducible check |
+|---|---|
+| [B01 · State](lab/state/README.md) | Round-trip a two-currency snapshot with a partial order and an exit. Reject an expired lock and information from the future. |
+| [B02 · Draws](lab/draws/README.md) | Preserve a household’s random draw across a change in policy, a shuffled queue and a process restart. |
+| [C01 · Dated inputs](evidence/ingest/README.md) | Retrieve five series definitions and reconstruct two synthetic quarters using only releases available at the requested time. |
+
+To see how a revision changes the inputs available to a forecaster, run the same report with two information dates.
+
+```sh
+python3 -B evidence/ingest/quarterly.py --as-of 2016-10-01T00:00:00Z
+python3 -B evidence/ingest/quarterly.py --as-of 2017-01-01T00:00:00Z
+```
+
+The first view reports synthetic Q1 GDP of CAD 100 million. The second incorporates a later correction to CAD 110 million. A suppressed unemployment month leaves the Q2 average unavailable in both views. The values in this example are invented.
+
+Run the Python implementation checks in a virtual environment. The draw tests use NumPy's Philox generator and check its output against the published vectors.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r lab/draws/requirements.txt
+for suite in checks/test_*.py; do
+  task=$(basename "$suite" .py)
+  task=${task#test_}
+  if [ "$task" != A03 ]; then python -B tools/plan.py verify "$task" || break; fi
+done
+```
+
 ## Reading guide
 
 | Question | Where to look |
