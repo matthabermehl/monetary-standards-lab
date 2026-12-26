@@ -65,6 +65,7 @@ print(json.dumps(draw_batch(addresses[checkpoint["next"]:])))
         self.assertEqual(CHANNELS["global_shock"], 1)
         self.assertEqual(CHANNELS["earnings"], 2)
         self.assertEqual(CHANNELS["durable_failure"], 3)
+        self.assertEqual(CHANNELS["credit_lottery"], 4)
         self.assertEqual(len(set(CHANNELS.values())), len(CHANNELS))
         for vector in golden["vectors"]:
             with self.subTest(address=vector["address"]):

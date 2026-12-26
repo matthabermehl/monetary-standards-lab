@@ -6,7 +6,12 @@ from numpy.random import Philox
 
 ADDRESS_VERSION = 1
 PARTITIONS = MappingProxyType({"training": 1, "development": 2, "held_out": 3})
-CHANNELS = MappingProxyType({"global_shock": 1, "earnings": 2, "durable_failure": 3})
+CHANNELS = MappingProxyType({
+    "global_shock": 1,
+    "earnings": 2,
+    "durable_failure": 3,
+    "credit_lottery": 4,
+})
 FIELD_WIDTHS = MappingProxyType({
     "study": 64,
     "world": 64,
