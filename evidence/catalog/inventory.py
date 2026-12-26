@@ -4,11 +4,15 @@ from datetime import date, datetime, timedelta
 import json
 from pathlib import Path
 import re
+from urllib.parse import urlsplit
 
 from capture_cpi_keys import DEVELOPMENT_URL, development_dates
 
 CATALOG = Path(__file__).resolve().parent
 STUDY = CATALOG.parents[1] / "protocol" / "study.json"
+ARTIFACTS = {"metadata", "instructions"}
+RIGHTS = {"open_with_conditions", "terms_apply", "restricted", "unresolved"}
+TABLE_ID = re.compile(r"[0-9]{2}-[0-9]{2}-[0-9]{4}-01")
 PUBLIC_SOURCE_FIELDS = (
     "source_id", "publisher_id", "publisher", "url", "terms", "rights",
     "parameter_role", "gap", "public_artifacts", "series_resolution", "cube_start",
@@ -52,6 +56,69 @@ def coverage(source, years):
     return "partial_cube_range"
 
 
+def public_artifact(source, requested):
+    rights = source.get("rights")
+    allowed = source.get("public_artifacts")
+    if rights not in RIGHTS or not isinstance(allowed, list) or not set(allowed) <= ARTIFACTS:
+        raise ValueError("invalid source rights or public artifact policy")
+    # The restricted-source response remains an access-instructions fallback.
+    effective = "instructions" if rights == "restricted" else requested
+    return effective if effective in allowed else None
+
+
+def has_text(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def is_https_url(value):
+    if not has_text(value):
+        return False
+    url = urlsplit(value)
+    return url.scheme == "https" and bool(url.hostname)
+
+
+def has_digest(source, field):
+    value = source.get(field)
+    return isinstance(value, str) and re.fullmatch(r"[a-f0-9]{64}", value) is not None
+
+
+def validate_source(source):
+    source_id = source["source_id"]
+    if not all(has_text(source.get(key)) for key in ("source_id", "parameter_role", "gap")):
+        raise ValueError("missing source identity, parameter role or gap description")
+    if source["rights"] != "unresolved":
+        if (not all(has_text(source.get(key)) for key in ("publisher", "publisher_id"))
+                or not all(is_https_url(source.get(key)) for key in ("url", "terms"))):
+            raise ValueError(f"missing or invalid source provenance for {source_id}")
+    if source["rights"] == "restricted" and not has_text(source.get("instructions")):
+        raise ValueError(f"missing access instructions for {source_id}")
+
+    resolution = source.get("series_resolution")
+    publisher_id = source.get("publisher_id")
+    is_table = isinstance(publisher_id, str) and TABLE_ID.fullmatch(publisher_id)
+    has_cube_fields = any(field in source for field in ("cube_start", "cube_end", "cube_release",
+                                                         "frequency_code", "wds_response_sha256"))
+    if resolution is not None or is_table or has_cube_fields:
+        table_root = "https://www150.statcan.gc.ca/n1/en/catalogue/"
+        if (not is_table or source.get("publisher") != "Statistics Canada"
+                or source.get("url") != table_root + publisher_id.replace("-", "")
+                or not has_digest(source, "wds_response_sha256")
+                or resolution not in {"table_only", "verified_vector"}
+                or not all(has_text(source.get(key)) for key in ("cube_start", "cube_end", "cube_release"))
+                or source.get("frequency_code") not in {6, 9, 12}):
+            raise ValueError(f"missing or inconsistent WDS table provenance or identity for {source_id}")
+        cube_range(source)
+        datetime.fromisoformat(source["cube_release"])
+
+    if source_id == "policy-rate" or publisher_id == "V39079":
+        if (publisher_id != "V39079" or source.get("publisher") != "Bank of Canada"
+                or source.get("url") != "https://www.bankofcanada.ca/valet/series/V39079/json"
+                or not has_digest(source, "metadata_response_sha256")):
+            raise ValueError("missing or inconsistent V39079 provenance or identity")
+        if (source.get("unit"), source.get("frequency")) != ("Percent", "Business daily"):
+            raise ValueError("unexpected V39079 unit or frequency")
+
+
 def cpi_metadata(path, keys_path, source, development_years):
     meta = read(path)
     provenance = ("cube_url", "series_url", "unit_reference", "cube_release", "retrieved_utc")
@@ -69,10 +136,17 @@ def cpi_metadata(path, keys_path, source, development_years):
                        "geo_id", "geo_name", "product_group_id", "product_group_name")
     if tuple(meta.get(key) for key in identity_fields) != identity:
         raise ValueError("unexpected CPI series identity")
+    publisher_id = f"{meta['product_id'][:2]}-{meta['product_id'][2:4]}-{meta['product_id'][4:]}-01"
+    if (source.get("publisher_id") != publisher_id or source.get("publisher") != meta["publisher"]
+            or source.get("series_resolution") != "verified_vector"
+            or source.get("url") != meta["unit_reference"]):
+        raise ValueError("CPI catalog and publisher metadata disagree on series identity")
     unit = (meta.get("unit"), meta.get("member_uom_code"), meta.get("scalar_factor_code"),
             meta.get("frequency_code"), meta.get("seasonal_basis"))
     if unit != ("index (2002=100)", 17, 0, 6, "unadjusted"):
         raise ValueError("unexpected CPI unit, scale, frequency or seasonal basis")
+    if "unit" in source and source["unit"] != meta["unit"]:
+        raise ValueError("CPI catalog and publisher metadata disagree on unit")
     for field in ("cube_start", "cube_end", "cube_release", "frequency_code"):
         if meta[field] != source[field]:
             raise ValueError(f"CPI metadata disagrees with catalog on {field}")
@@ -114,11 +188,10 @@ def cpi_metadata(path, keys_path, source, development_years):
 
 
 def instructions(source):
-    return {
-        "source_id": source["source_id"],
-        "access": source["rights"],
-        "instructions": source.get("instructions") or f"Start at {source['url']}. {source['gap']}",
-    }
+    prompt = source.get("instructions") or source["gap"]
+    if not source.get("instructions") and source.get("url"):
+        prompt = f"Start at {source['url']}. {prompt}"
+    return {"source_id": source["source_id"], "access": source["rights"], "instructions": prompt}
 
 
 def main():
@@ -135,34 +208,47 @@ def main():
         sources = {s["source_id"]: s for s in catalog["sources"]}
         if len(sources) != len(catalog["sources"]):
             raise ValueError("duplicate catalog source ID")
-        if args.artifact not in {"metadata", "instructions"}:
+        if args.artifact not in ARTIFACTS:
             raise ValueError("requested artifact is not eligible for public output")
-        if args.source_id:
-            if args.source_id not in sources:
-                raise ValueError("unknown source ID")
-            source = sources[args.source_id]
-            if args.artifact == "instructions" or source["rights"] == "restricted":
-                result = instructions(source)
-            elif args.artifact not in source["public_artifacts"]:
-                raise ValueError("requested artifact is not eligible for public output")
+        if args.source_id and args.source_id not in sources:
+            raise ValueError("unknown source ID")
+        selected = [sources[args.source_id]] if args.source_id else sources.values()
+        entries = []
+        cpi_development_verified = False
+        for source in selected:
+            artifact = public_artifact(source, args.artifact)
+            if artifact is None:
+                if args.source_id:
+                    raise ValueError("requested artifact is not eligible for public output")
+                continue
+            validate_source(source)
+            cpi = None
+            if source["source_id"] == "cpi-ca-all" and source["rights"] != "restricted":
+                cpi = cpi_metadata(args.cpi_metadata, args.cpi_keys, source, calendar["development"])
+                cpi_development_verified = artifact == "metadata"
+            if artifact == "instructions":
+                entry = instructions(source)
+            elif args.source_id:
+                entry = {key: source[key] for key in PUBLIC_SOURCE_FIELDS if key in source}
+                if cpi is not None:
+                    entry.update(cpi)
             else:
-                result = {key: source[key] for key in PUBLIC_SOURCE_FIELDS if key in source}
-                if args.source_id == "cpi-ca-all":
-                    result.update(cpi_metadata(args.cpi_metadata, args.cpi_keys, source, calendar["development"]))
+                entry = {"source_id": source["source_id"], "gap": source["gap"],
+                         **{split: coverage(source, years) for split, years in calendar.items()}}
+            entries.append(entry)
+
+        if args.source_id:
+            result = entries[0]
         elif args.artifact == "instructions":
-            result = {"sources": [instructions(source) for source in sources.values()]}
+            result = {"sources": entries}
         else:
-            cpi_metadata(args.cpi_metadata, args.cpi_keys, sources["cpi-ca-all"], calendar["development"])
             result = {
                 "metadata_checked_date": catalog["metadata_checked_date"],
                 "coverage_basis": "publisher cube range; individual observation or release-vintage coverage unverified",
-                "cpi_development_status": "keys_verified_values_discarded",
-                "sources": [
-                    {"source_id": source["source_id"], "gap": source["gap"],
-                     **{split: coverage(source, years) for split, years in calendar.items()}}
-                    for source in sources.values() if source["rights"] != "restricted"
-                ] + [instructions(source) for source in sources.values() if source["rights"] == "restricted"],
+                "sources": entries,
             }
+            if cpi_development_verified:
+                result["cpi_development_status"] = "keys_verified_values_discarded"
         print(json.dumps(result, indent=2, ensure_ascii=False))
     except (KeyError, OSError, TypeError, ValueError) as exc:
         parser.exit(1, f"Invalid evidence catalog: {exc}\n")

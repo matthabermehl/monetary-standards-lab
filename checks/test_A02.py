@@ -92,6 +92,68 @@ class CatalogAcceptance(unittest.TestCase):
                     self.assertEqual(result.returncode, 0, result.stderr)
                     self.assertNotIn("unpublished test data", result.stdout)
 
+    def test_catalog_rejects_invalid_resolved_records(self):
+        mutations = (
+            ("policy-rate", {}, ("publisher", "url", "metadata_response_sha256"), "provenance"),
+            ("policy-rate", {}, ("metadata_response_sha256",), "provenance"),
+            ("gdp-expenditures", {}, ("url", "wds_response_sha256"), "provenance"),
+            ("gdp-expenditures", {}, ("wds_response_sha256",), "provenance"),
+            ("policy-rate", {"unit": "basis points"}, (), "unit"),
+            ("policy-rate", {"frequency": "Monthly"}, (), "frequency"),
+            ("cpi-ca-all", {"publisher_id": "11-10-0065-01"}, (), "identity"),
+            ("cpi-ca-all", {"unit": "percent"}, (), "unit"),
+        )
+        for source_id, changes, removed, expected in mutations:
+            catalog = json.loads((CATALOG / "sources.json").read_text())
+            source = next(row for row in catalog["sources"] if row["source_id"] == source_id)
+            source.update(changes)
+            for field in removed:
+                del source[field]
+            with self.subTest(source_id=source_id, changes=changes, removed=removed):
+                with tempfile.TemporaryDirectory() as tmp:
+                    path = Path(tmp) / "sources.json"
+                    path.write_text(json.dumps(catalog))
+                    for selection in ((source_id,), (), ("--artifact", "instructions")):
+                        result = self.run_catalog("--sources", str(path), *selection)
+                        self.assertNotEqual(result.returncode, 0, result.stdout[:100])
+                        self.assertEqual(result.stdout, "")
+                        self.assertIn(expected, result.stderr)
+
+    def test_record_policy_applies_to_all_output_paths(self):
+        catalog = json.loads((CATALOG / "sources.json").read_text())
+        sources = {row["source_id"]: row for row in catalog["sources"]}
+        sources["policy-rate"]["public_artifacts"] = []
+        sources["lending-rates"]["public_artifacts"] = ["metadata"]
+        sources["sfs-confidential"]["public_artifacts"] = ["metadata", "instructions"]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sources.json"
+            path.write_text(json.dumps(catalog))
+            for source_id, artifact in (("policy-rate", "metadata"), ("policy-rate", "instructions"),
+                                        ("lending-rates", "instructions")):
+                result = self.run_catalog("--sources", str(path), source_id, "--artifact", artifact)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("not eligible", result.stderr)
+            for artifact in ("metadata", "instructions"):
+                result = self.run_catalog("--sources", str(path), "--artifact", artifact)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                by_id = {row["source_id"]: row for row in json.loads(result.stdout)["sources"]}
+                self.assertNotIn("policy-rate", by_id)
+                self.assertEqual("lending-rates" in by_id, artifact == "metadata")
+                self.assertEqual(set(by_id["sfs-confidential"]), {"source_id", "access", "instructions"})
+            sources["sfs-confidential"]["public_artifacts"] = ["metadata"]
+            path.write_text(json.dumps(catalog))
+            result = self.run_catalog("--sources", str(path), "sfs-confidential")
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("not eligible", result.stderr)
+
+    def test_unresolved_source_has_instructions_without_a_url(self):
+        result = self.run_catalog("durable-goods", "--artifact", "instructions")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["access"], "unresolved")
+        self.assertIn("No linked stock-by-age", report["instructions"])
+        self.assertNotIn("None", report["instructions"])
+
     def test_partial_and_late_coverage_is_visible(self):
         result = self.run_catalog()
         self.assertEqual(result.returncode, 0, result.stderr)
