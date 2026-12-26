@@ -79,6 +79,7 @@ The [review register](protocol/reviewed.json) records accepted tasks only. The q
 | [I03 · Materials and emissions](lab/footprint/README.md) | Trace service, electricity, imported materials and waste. Calculate the extra infrastructure emissions that would offset the saving. |
 | [I04 · Risk capital](lab/venture/README.md) | Compare a loan, founder savings, common and preferred shares. Trace the labour and materials a project needs before it can deliver a service. |
 | [J01 · Trade](lab/trade/README.md) | With three ticks of cash and seven from exports, an importer can pay for ten of twelve units. Follow the two-tick loan that closes the gap through default and partial recovery. |
+| [J02 · Currency markets](lab/regions/README.md) | Settle a two-currency auction and revalue a loan. When exchange funding is scarce, five of six goods arrive. Both common-unit controls deliver six. |
 
 The [mortgage example](evidence/finance/README.md) shows why a delinquency rate needs a denominator. On 30 June 2019, one fictional mortgage is 90 days late and the other is 89 days late. The first loan represents **50% of loans and 25% of balances**. Removing the due date for one loan leaves a range of possible rates. The earlier and later reports show both cases.
 
@@ -153,7 +154,7 @@ Run `python -B -m lab.footprint` to check the separate contributions.
 
 ## What is still missing
 
-The [review log](docs/REVIEWS.md) covers 32 of the 42 work items. The first cohort assumes that investors subscribe. The country replay finances a producer. Bringing competing mortgage offers into that economy, modelling the fiat policy response and testing both against historical observations remain open. The [delivery plan](docs/exec-plans/active/households-and-banks.md) explains what the synthetic examples can establish.
+The [review log](docs/REVIEWS.md) covers 33 of the 42 work items. The first cohort assumes that investors subscribe. The country replay finances a producer. Bringing competing mortgage offers into that economy, modelling the fiat policy response and testing both against historical observations remain open. The [delivery plan](docs/exec-plans/active/households-and-banks.md) explains what the synthetic examples can establish.
 
 ## Reading guide
 
