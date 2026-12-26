@@ -1,6 +1,6 @@
 # Implementation contracts for the reference engine
 
-These are interfaces for future delivery. The [first research checks](../README.md#first-research-checks) exercise the study definitions, evidence catalog and separate macroeconomic benchmark. Later acceptance tests remain defined by the work register.
+The [reference implementation](../README.md#reference-implementation) exercises part of this design on synthetic inputs. The [review log](REVIEWS.md) identifies tested behavior and remaining limits. The work register defines later acceptance tests.
 
 ## One owner per interface
 

@@ -15,3 +15,9 @@ Internal AI review can authorize development. The study remains a draft. Exclude
 ## Verification and recovery
 
 Run the graph checker, reference examples, regression tests and each delivered task through the commands in the root README. Record failed examples and the reason for any scope limit. To resume, inspect the review register and run the queue command. Revisit dependent receipts if their assumptions change.
+
+## Forecast after the clock review
+
+Thirteen tasks have passed internal review. The initial state, ledger and clock each needed a correction before acceptance. Allow one or two build-and-review cycles for each dependent step, assuming the research rules stay stable and independent reviews remain available. The shortest route to a reproducible early note needs four sequential steps through D02, D04, D05 and K01, with D03 running in parallel. That suggests four to eight cycles. The longer route to K02 has at least eleven dependent steps, or eleven to twenty-two cycles under the same assumptions. These estimates exclude empirical access, unresolved identification and confirmation time. Revisit them after the banking and validation stages.
+
+The 10,000-household snapshot check took about 0.62 seconds on one CPU process. The initial synthetic 1,000-payment journal check took about 0.06 seconds per order of draw generation. These small cases measure distinct operations. Neither provides a time estimate for a complete simulated world.
