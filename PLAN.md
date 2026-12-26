@@ -1,0 +1,144 @@
+# Research and delivery plan
+
+**Draft 0.1 • 26 December 2026**
+
+**Project** · Monetary Standards Lab
+
+**Primary question** · Under what conditions would a Bitcoin standard leave people better or worse off than feasible fiat systems?
+
+## What would make this worth doing?
+
+A useful result could be a boundary. For instance, when wage stickiness, loan maturity and bank liquidity cross particular values, a productivity-driven decline in prices might turn from a gain in purchasing power into a housing crisis. Locating such a boundary, documenting uncertainty about whether real economies sit near it, and testing institutions that move it would be informative even without a universal ranking.
+
+Start with a narrower question whose answer has an observable counterpart. **Can contracts that shift payments away from bad income years protect households while still attracting voluntary funding?** Trace a dollar of relief to the household, the lender, the next borrower and any insurer. Only then ask whether the answer depends on the monetary standard. In parallel measure consumption in units of service. A washer lasting longer, a household doing less laundry because it is broke and a family buying access to a shared machine can all reduce new sales.
+
+The project has three possible early papers and one synthesis.
+
+| Output | Minimum evidence | Honest fallback |
+|---|---|---|
+| A. Dated borrower and lender benchmark | Public Canadian data pipeline, definitions, missingness and reproducible loan examples | Report coverage gaps and mechanical breakpoints |
+| B. Pricing household insurance | Endogenous funding, competing contracts, independent validation and paired risk estimates | Conditional break-even curves, including no supply |
+| C. Product longevity and innovation | Installed stock, service and material balances, market structure, funding and meaningful comparison policies | Identify the combinations of usage, energy and repair costs that reverse the ranking |
+| D. Monetary standards | Replicated macro benchmark, within-engine contrasts, multiple credible structures, transition and geographical evidence | State which groups and assumptions produce different rankings and which outcomes remain unknown |
+
+**No promise of identification.** Historical data constrain a subset of mechanisms. A large number of worlds reduces simulation noise around the chosen model. It does not make untested behaviour during a permanent change of regime any more likely to be correct. The project should be able to end with a narrower paper without abandoning scientific standards.
+
+## Prerequisites and order
+
+See [the protocol](docs/RESEARCH.md) for the contrasts, [the machine-readable study](protocol/study.json) for proposed H1 decisions, and [the work register](protocol/work.json) for the exact prerequisites. Lettered stages group tasks by subject. Follow task dependencies for parallel work. Completion of one isolated test never licenses a broader empirical claim.
+
+```mermaid
+flowchart TD
+    A["Definitions and source audit"] --> C["Canadian evidence"]
+    A --> B["Ledgers and clock"]
+    U["Upstream replay"] --> F["Monetary economy"]
+    B --> D["Household and fund"]
+    C --> D
+    D --> E["Offers and banks"]
+    E --> F
+    C --> G["Validation"]
+    F --> G
+    G --> H["Registered credit study"]
+    F --> I["Goods and investment"]
+    F --> J["Trade and transition"]
+    I --> T["Stress and adaptation"]
+    J --> T
+    D --> K["Early methods note"]
+    C --> K
+    H --> R["Scoped synthesis"]
+    T --> R
+    K --> R
+```
+
+## The first two weeks
+
+These are scheduling targets for a concentrated effort with concurrent workers. A review bottleneck, data-access problem or economic contradiction changes the forecast. Use elapsed measurements from the first three tasks and the first journal before committing to a throughput target. There is no reliable conversion from a model name or subscription to finished, verified research.
+
+| Window | Concurrent work | Demonstrable outcome and decision |
+|---|---|---|
+| Days 1–2 | A01 definitions, A02 rights and metadata, A03 separate Julia replay. Then open B01 and C01 as eligible | Lock the evidence split, identify missing sources, replay baseline or document exact blocker. No need for accelerator time |
+| Days 3–4 | B02–04 clock and books, C01–03 public inputs, D01 plus independent schedule review | Trace a single loan and an intentionally failed settlement to the tick. Inspect as-of release behaviour |
+| Days 5–7 | D02–05 recovery and committed pool, C04 forecasts, H01 inference on synthetic arrays | Reproduce the threshold reversal, first distribution chart and coverage report. Stop for missing cash, look-ahead or denominator drift |
+| Days 8–10 | E01 pricing, E03 bank balance sheet and K01 early replication, followed by E02/E04 where possible | Find a viable price and a no-offer case. Trace an unpaid withdrawal to a named creditor. Re-estimate effort using observed review burden |
+| Days 11–14 | Finish the narrow note, reproduce it in a new checkout, adversarial review, demonstrate F01 or I01 if ready | Release candidate for A with limitations. Stretch goal is a priced, small economy and an external replication trace. Do not spend these days on an unvalidated world-scale sweep |
+
+**Timebox discipline.** If behind, keep a correct closed cohort, a data-availability audit, one counterexample and reproducible scripts. Defer speed work, aggregate visualizations and additional policy menus. If ahead, pursue independent verification and harder identification tests first. Rate-limit future scope from accepted tasks per day, blocked time and review errors, keeping at least one reviewer free. Record the forecast as an interval with its assumptions. Reforecast the remaining critical path after B, E and G. Reserve confirmation compute only after H03's cost check. A real gap in identification may require new evidence and has no defensible fixed completion date.
+
+## Stage contracts
+
+### A · Definitions, prior work and baseline
+
+Read [upstream selection](docs/UPSTREAM.md) and [evidence](docs/EVIDENCE.md). A reference forecast, a successful code replication and a credible policy counterfactual are different achievements. Reproduce the pinned unmodified Italy example, deterministic Austrian checks and bookkeeping in a separate environment. Keep the small Python engine auditable. Add an adapter at the boundary, with explicit documented changes to each imported assumption.
+
+**Gate** · Reconcile every benchmark used. Record retrieval failures separately. If the upstream path fails, continue the independent loan and evidence work, repair the pin or choose another comparator in an amended design. No claim of reproducing published forecasts on the strength of a runnable example. Propose a personal-account fork only when a concrete change cannot be implemented through an adapter. Record exact base, upstream terms, minimal patch, diff tests and a maintenance plan first.
+
+### B · Auditable simulation kernel
+
+Implement [engineering contracts](docs/ENGINEERING.md). Start with exact integer accounting, a single price, two agents, one transaction and a deterministic schedule. Add actors only with a unit test for the new flow. Settle, fail, retry and exit without duplicating or destroying wealth. Prove noninterference of random draws and test crash recovery.
+
+**Gate** · Inject a duplicate claim, a future signal and an out-of-order payment. All must be caught. The model must distinguish insolvency from insufficient liquidity and a cancelled order from a delivered service. Require zero unexplained financial ticks. An empty market is a legitimate state.
+
+### C · Real observations before calibration
+
+Publish the retrieval manifests, supported core data table, synthetic replacements for unavailable microdata and reference forecast functions. Fit nothing on the historical evaluation window. Build a table of observed constraints and unknowns. Include joint dependence among earnings risk, liquidity, housing collateral and debt.
+
+**Gate** · Recreate publisher values at sample dates, reconstruct ratios from components and remove a late-release observation without changing the past. If household joint data are absent, show bounds under alternate dependence. Do not represent a simulated cross section as observations. Reserve the empirical validation language for measurements actually matched.
+
+### D · Loan and service mechanics without macro feedback
+
+Use [the credit laboratory](docs/CREDIT.md). Start with the 25% deterministic hand-check. The research contract uses 27%, reprices, and measures actual service hardship. Distinguish an allowed deferral from arrears, expiration from default, and losses from the timing of payments. Use a 40-quarter fixed-rate conventional reference and a 40-quarter schedule with up to 20 extra quarters on the flexible arm. Also give the conventional loan extra time and remove the cap extension independently. These are deliberate experimental lengths. Benchmark realistic longer amortization and reset terms separately before discussing mortgages generally.
+
+**Gate** · Reproduce the entire cash trace independently. Test the case in which protection mechanically eliminates any shortfall effect. Include no earnings rebound, prolonged illness-like earnings loss, falling collateral and a rejected buyer with no available rental. An interest-bearing contract that can never amortize under a plausible income path must be rejected, explicitly subsidized, loss-priced or replaced.
+
+### E · Pricing, funding and bank failure
+
+Make investor participation and origination endogenous. Let investors value liquidity, compare competing opportunities and reject the borrower. Run fixed-price, equal-value and market-price alternatives. Test indexed balances, capped payments, income shares, pooled regional insurance, risk-bearing equity and revenues linked to equipment performance. Characterize the gains from misreporting income, avoiding repayment or selecting the riskiest offer.
+
+**Gate** · Demonstrate selection reversing a price increase, or document its absence on a declared search grid. Report nonconvergence. Confirm a bank can create deposits and still run out of settlement funds. A liquidity insurer must pay from a named balance sheet. The credit study can stop here with a conditional partial-equilibrium paper. It cannot yet compare monetary standards.
+
+### F · Macro feedback and monetary regimes
+
+Implement [the shared clock, issuer rules and transition cases](docs/INSTITUTIONS.md). Close payroll, hiring, production, prices, taxes, housing, credit and settlement. Test the fixed-stock conventional twin K before assigning any special role to Bitcoin. Keep the uniform expansion control T distinct from inflation targeting. Allow fiat central bankers to succeed and make mistakes. Give both regimes credible and deliberately weak institutions. Explicitly model the extra resource cost of settlement and the cost of emergency funds.
+
+**Gate** · Identical policies with different labels yield identical traces. A unit rescaling leaves real outcomes unchanged. Deviations from the upstream reference have a traceable first cause. Report intended and realized rates, money, velocity, prices, real service, fiscal solvency and the distribution of losses. Verify stationarity where asserted by doubling warm-up and changing initial stocks. Keep history-dependent transitions as such.
+
+### G · External challenge
+
+Follow [the validation rules](docs/INFERENCE.md). Estimate an admissible set, test synthetic parameter recovery, require independent behavioural and historical checks and compare to simpler alternatives. Use a second heterogeneous-household approach for local comparative statics and a separate credit-accounting reference. Refit competing structures at equal effort. Keep the information set available to decision makers realistic.
+
+**Gate** · Any failed required prediction weakens or removes the related claim. Archive negative results. Revisions after seeing historical scores require new evaluation data or an explicit retrospective label. Do not label an economic model externally validated because an independent program agrees with its arithmetic.
+
+### H · Confirmatory experiment, if feasible
+
+Development, independent evaluation and robustness exploration use disjoint worlds and immutable run definitions. Start with 32 development worlds. Forecast required runs from variance, rare-event precision and budget. The conservative finite-sample design can require tens of thousands of matched worlds, even when variability looks small. A narrow descriptive sensitivity result may be more informative than a prohibitively expensive test of an arbitrary margin. Change the question prospectively and label a new protocol if needed.
+
+**Gate** · Prove the required support, bound the runtime and storage, lock a dated analysis with an independently reviewed implementation, then run it once. Confirm only for the actual frozen population, calibration, funding and law tested. Report estimates, uncertainty and distribution even if the headline fails. A successful payment contract is evidence about that contract. Establishing a distinct benefit of Bitcoin requires the interaction and a separate claim design.
+
+### I · Choice, innovation and environmental consequences
+
+Read [the real economy chapter](docs/REAL-ECONOMY.md). Begin with washing machines, housing and replacement finance. Test whether firms will profitably offer durable products when price, market power, verifiable quality, warranty liabilities, repair access and component bundling can change. Extend to a product with different failure economics before generalizing. Model venture projects and missing high-risk investment. Track consumption of resources, service quality, inventory, trade, rebound and infrastructure energy.
+
+**Gate** · Balance every physical stock, normalize by actual delivered service and keep the absolute footprint. Report adverse cases, including longer use of inefficient equipment, restricted access due to upfront cost and warranties from failed firms. A broad sustainability claim fails if the environmental saving comes entirely from unmet needs or exported waste.
+
+### J · International exposure, transition and strategic stress
+
+Close two regions first, then build heterogeneous regions and national currencies. Validate trades, ownership and credit constraints. Distinguish adoption shocks and windfalls from outcomes in a mature standard. Cross an elastic and supply-constrained housing market with open and closed financial integration. Compare remittance recipients, creditors, debtors, exporters and households unable to access custody. Trace demographic turnover and inherited wealth. Eliminate any free external borrower of last resort.
+
+**Gate** · Reconcile net foreign assets and every trade. Equalize budgets for guardrail searches and test them on unseen stress combinations. Preserve exits and failed households. Distinguish recovery, adaptation and an ex ante benefit from volatility. With thin international evidence, publish a synthetic multi-region mechanism result only.
+
+### K · Release and communication
+
+Start K01 as soon as prerequisites hold. Build a claim ledger, open-data retrieval scripts, pinned software, a short paper, limitations, raw-to-figure builder and a replication log. Give one independent reviewer the published materials alone. A failed replication blocks the affected public statistic. Invite critical review from both monetary and environmental economists without implying anyone has endorsed it. Record corrections, authorship, interests and provenance of code and writing. Use the [storyboard](docs/EXPLAINER.md) only after choosing the claims supported by the record. A film about why the answer changes with an assumption is a valid endpoint.
+
+## When to walk away or simplify
+
+| Discovery | Decision |
+|---|---|
+| A change in accounting order flips an effect | Diagnose the first divergent posting. If both conventions are defensible, report institutional dependence |
+| Validation cannot distinguish two structures with opposite results | Report the reversal and the new observation that could distinguish them. Pause the broad ranking |
+| A regime requires unpriced enforcement or permanent rescue | Price the cost with a payer or declare the case infeasible |
+| Outcome depends on a freely chosen moral weight | Show the break-even weight and affected populations |
+| The required sample does not fit the available machine | Keep development results exploratory. Reduce the scientific scope through a dated design change before new outcomes |
+| Additional detail changes no policy ranking or forecast within tolerances | Retain the simpler implementation. Archive the comparison |
+
+A final answer should identify which institutions do most of the work, who can undermine them, what the trade-offs cost, which welfare rankings survive rival assumptions and what evidence would change the conclusion. “Undetermined under present evidence” is an acceptable outcome.

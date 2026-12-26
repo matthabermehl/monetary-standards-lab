@@ -1,0 +1,737 @@
+{
+  "version": "0.1",
+  "tasks": [
+    {
+      "id": "A01",
+      "title": "Study definitions",
+      "requires": [],
+      "read": [
+        "docs/RESEARCH.md",
+        "docs/INFERENCE.md"
+      ],
+      "area": "protocol/definitions",
+      "test": "checks/test_A01.py",
+      "deliver": "Write denominator, timing, unit and admissible claim tables plus a signed-off split proposal. Resolve population weights, eligibility and creditor priority with a worked microcase.",
+      "accept": "Two people in one household and a single person in another give person weights 2/3 and 1/3. One declined household stays in a two-need denominator.",
+      "reject": "Changing a lender screen must never change the ex ante cohort.",
+      "review": "economist"
+    },
+    {
+      "id": "A02",
+      "title": "Source and rights inventory",
+      "requires": [],
+      "read": [
+        "docs/EVIDENCE.md",
+        "docs/UPSTREAM.md"
+      ],
+      "area": "evidence/catalog",
+      "test": "checks/test_A02.py",
+      "deliver": "Resolve source IDs, rights, allowed artifacts, coverage and parameter roles. Return a machine-readable gap report and sample metadata, no outcome rows.",
+      "accept": "CPI cube has one all-items Canada row per month after filtering. A restricted source yields instructions only.",
+      "reject": "Refuse unlabelled unit changes, missing provenance or public redistribution by default.",
+      "review": "data steward"
+    },
+    {
+      "id": "A03",
+      "title": "Frozen upstream replay",
+      "requires": [],
+      "read": [
+        "docs/UPSTREAM.md"
+      ],
+      "area": "benchmarks/beforeit",
+      "test": "checks/test_A03.py",
+      "deliver": "Build an isolated Julia lock, executable replay and exported quarterly accounts. Separate network checks from bundled tests.",
+      "accept": "Reproduce 29,916 agents, two serial runs, 50 additional observations and independent Austria t1/t5 checks.",
+      "reject": "Any GDP mismatch or missing fixture blocks the corresponding replication claim.",
+      "review": "replicator"
+    },
+    {
+      "id": "B01",
+      "title": "Typed state and event schema",
+      "requires": [
+        "A01"
+      ],
+      "read": [
+        "docs/INSTITUTIONS.md",
+        "docs/COMPUTE.md"
+      ],
+      "area": "lab/state",
+      "test": "checks/test_B01.py",
+      "deliver": "Define immutable entity, period, unit, event and reservation records, versioned readers and writers with round-trip tests.",
+      "accept": "Represent two currencies, a locked balance, a household exit and a partly filled order. Round-trip without changing types.",
+      "reject": "Reject reused IDs, mixed units, stale reservations and a future release.",
+      "review": "ledger reviewer"
+    },
+    {
+      "id": "B02",
+      "title": "Independent draw streams",
+      "requires": [
+        "B01"
+      ],
+      "read": [
+        "docs/COMPUTE.md"
+      ],
+      "area": "lab/draws",
+      "test": "checks/test_B02.py",
+      "deliver": "Register fields, channel allocation, experiment partitions and stable potential-entrant IDs. Export golden vectors.",
+      "accept": "Match the published actor 42 vector under shuffle, exit, batching and checkpoint restart.",
+      "reject": "Different policies cannot change shared innovations. Overflow and duplicate addresses must fail.",
+      "review": "replicator"
+    },
+    {
+      "id": "B03",
+      "title": "Atomic financial ledger",
+      "requires": [
+        "B01"
+      ],
+      "read": [
+        "docs/INSTITUTIONS.md",
+        "docs/CREDIT.md"
+      ],
+      "area": "lab/ledger",
+      "test": "checks/test_B03.py",
+      "deliver": "Implement postings, reservations, funded transfers, custody, balance sheets, fees and exact counterparty reconciliation. Support nonfinancial title links.",
+      "accept": "Reconcile the 100-unit example after a transfer and same-bank loan. Reverse a failed delivery atomically.",
+      "reject": "A duplicate payment, reused collateral and money creation outside an issuer rule must fail.",
+      "review": "accountant"
+    },
+    {
+      "id": "B04",
+      "title": "Quarter clock and audit log",
+      "requires": [
+        "B02",
+        "B03"
+      ],
+      "read": [
+        "docs/INSTITUTIONS.md",
+        "docs/COMPUTE.md"
+      ],
+      "area": "lab/clock",
+      "test": "checks/test_B04.py",
+      "deliver": "Connect immutable phase inputs, ordered settlement and close assertions. Add run manifests, crash-injection and deterministic replay.",
+      "accept": "Stop between allocation and settlement. A resumed two-quarter trace equals the uninterrupted run.",
+      "reject": "Reject time travel and duplicated commits. An unpaid wage stays a claim.",
+      "review": "replicator"
+    },
+    {
+      "id": "C01",
+      "title": "As-of ingestion",
+      "requires": [
+        "A01",
+        "A02"
+      ],
+      "read": [
+        "docs/EVIDENCE.md",
+        "docs/INFERENCE.md"
+      ],
+      "area": "evidence/ingest",
+      "test": "checks/test_C01.py",
+      "deliver": "Implement CPI, GDP, policy and labour metadata retrieval, status parsing, release masks and cached synthetic replacements.",
+      "accept": "Rebuild two quarters manually, checking annualization, inflation and a late release.",
+      "reject": "A suppressed month must not become zero. A last-vintage revision must not change an earlier information set.",
+      "review": "data steward"
+    },
+    {
+      "id": "C02",
+      "title": "Household finance moments",
+      "requires": [
+        "C01"
+      ],
+      "read": [
+        "docs/EVIDENCE.md",
+        "docs/CREDIT.md"
+      ],
+      "area": "evidence/finance",
+      "test": "checks/test_C02.py",
+      "deliver": "Extend the panel to interest rates, advances, debt service and arrears. Produce measurement functions and a private crosswalk for missing days.",
+      "accept": "A count delinquency rate and a balance rate differ on two unequal loans. Show exact geography, coverage and date.",
+      "reject": "Do not equate missed quarterly bills to a 90-day statistic. Mark missing validation series explicitly.",
+      "review": "credit analyst"
+    },
+    {
+      "id": "C03",
+      "title": "Assemble weighted households",
+      "requires": [
+        "C01"
+      ],
+      "read": [
+        "docs/EVIDENCE.md",
+        "docs/REAL-ECONOMY.md"
+      ],
+      "area": "evidence/population",
+      "test": "checks/test_C03.py",
+      "deliver": "Build public synthetic sampler and authorized optional survey adapter. Preserve tenure, age, debts, earnings, liquid buffers and zero mass.",
+      "accept": "Check margins and joint residuals on known weighted cells. Compare two dependence structures with identical margins.",
+      "reject": "Fail on negative weights, undisclosed imputation or use of post-training survey waves in a historical fit.",
+      "review": "microeconomist"
+    },
+    {
+      "id": "C04",
+      "title": "Reference forecasts and exhibits",
+      "requires": [
+        "C02",
+        "C03"
+      ],
+      "read": [
+        "docs/INFERENCE.md",
+        "docs/EVIDENCE.md"
+      ],
+      "area": "evidence/baselines",
+      "test": "checks/test_C04.py",
+      "deliver": "Implement rolling persistence and AR(1) on training and development only. Deliver the first public exhibits, gaps and frozen score script.",
+      "accept": "Forecast a trend and a constant series at horizons one and four. Reproduce publisher spot checks.",
+      "reject": "Inject future seasonal factors. Earlier forecasts must be unchanged or refuse to run.",
+      "review": "independent forecaster"
+    },
+    {
+      "id": "D01",
+      "title": "Fixed and capped schedules",
+      "requires": [
+        "B03"
+      ],
+      "read": [
+        "docs/CREDIT.md"
+      ],
+      "area": "lab/contracts",
+      "test": "checks/test_D01.py",
+      "deliver": "Implement pure payment schedules, amortization, exact residuals, arrears, expiry and closure, separating regression rules from workout law.",
+      "accept": "Compare all 60 quarters against tools/oracle.py including the 3 vs 4 threshold reversal. Exercise small positive and negative coupons.",
+      "reject": "An arrears memo cannot accrue principal twice. Reject an extra payment after closure.",
+      "review": "credit analyst"
+    },
+    {
+      "id": "D02",
+      "title": "Workout and housing disposition",
+      "requires": [
+        "D01",
+        "B04"
+      ],
+      "read": [
+        "docs/CREDIT.md",
+        "docs/REAL-ECONOMY.md"
+      ],
+      "area": "lab/workout",
+      "test": "checks/test_D02.py",
+      "deliver": "Add dated arrears, cure, collateral auction, priority waterfall, displacement, recourse variants and open estates.",
+      "accept": "100 claim, 80 sale, 5 cost gives 75 recovered. Test delayed sale, expired offer and unsold collateral.",
+      "reject": "No instant free housing, vanished deficiency or double-counted allowance.",
+      "review": "accountant"
+    },
+    {
+      "id": "D03",
+      "title": "Term funds and custody",
+      "requires": [
+        "B04",
+        "D01"
+      ],
+      "read": [
+        "docs/CREDIT.md",
+        "docs/INSTITUTIONS.md"
+      ],
+      "area": "lab/pool",
+      "test": "checks/test_D03.py",
+      "deliver": "Build segregated custody, subscribed capital, committed draw, distribution, cost invoice, liquidation and cash counterfactual accounts.",
+      "accept": "Show prefunding invariant and a separate shortfall after a surprise invoice. Liquidate unrecovered claims only once.",
+      "reject": "Lower pass-through alone must not trigger a missed commitment. Insufficient cash cannot fund an accepted order.",
+      "review": "accountant"
+    },
+    {
+      "id": "D04",
+      "title": "Needs, buffers and rental option",
+      "requires": [
+        "C03",
+        "D02"
+      ],
+      "read": [
+        "docs/REAL-ECONOMY.md",
+        "docs/RESEARCH.md",
+        "docs/INSTITUTIONS.md"
+      ],
+      "area": "lab/households",
+      "test": "checks/test_D04.py",
+      "deliver": "Implement local budgets, moving, service quantities, actual protections, paid work hours and fallback choice including unavailable rentals.",
+      "accept": "Confirm protected-needs null. Lower the protected share and vary liquid balances, foreclosure and queues separately.",
+      "reject": "A lost job must remain in hardship totals and cannot produce zero hours required for necessities.",
+      "review": "microeconomist"
+    },
+    {
+      "id": "D05",
+      "title": "Reference cohort replay",
+      "requires": [
+        "D03",
+        "D04"
+      ],
+      "read": [
+        "docs/CREDIT.md",
+        "docs/INFERENCE.md"
+      ],
+      "area": "studies/cohort",
+      "test": "checks/test_D05.py",
+      "deliver": "Run identical exogenous opportunities with level, cap, extension-only and share contracts, holding prices fixed. Produce linked household and fund traces.",
+      "accept": "Verify NPV from dated distributions two ways. Remove rebound and extend maturity independently.",
+      "reject": "No causal currency label on this experiment. Count all denied or displaced needs.",
+      "review": "replicator"
+    },
+    {
+      "id": "E01",
+      "title": "Participation and pricing",
+      "requires": [
+        "D05"
+      ],
+      "read": [
+        "docs/CREDIT.md"
+      ],
+      "area": "lab/quotes",
+      "test": "checks/test_E01.py",
+      "deliver": "Implement segmentation, finite continuation policy, scenario valuation, exhaustive price menu and no-offer state. Log training vs recheck gap.",
+      "accept": "90% repayment and one unit cost gives first viable 12.25% grid price. A 12% ceiling has no viable supply.",
+      "reject": "Reject selection on future borrower risk, price monotonicity assumptions and unbounded nested forecasting.",
+      "review": "financial economist"
+    },
+    {
+      "id": "E02",
+      "title": "Market clearing and strategic response",
+      "requires": [
+        "E01"
+      ],
+      "read": [
+        "docs/CREDIT.md",
+        "docs/RESEARCH.md"
+      ],
+      "area": "lab/market",
+      "test": "checks/test_E02.py",
+      "deliver": "Clear investor supply, application choices, underwriting and lottery constraints. Iterate rival best responses with cycle detection.",
+      "accept": "Swap risk composition and queues, test hidden income and capacity, compare fixed coupon vs reprice vs equal lender value.",
+      "reject": "A cycle after 100 sweeps is unresolved. Never equate a refusal, rationing and numerical failure.",
+      "review": "game theorist"
+    },
+    {
+      "id": "E03",
+      "title": "Deposit bank and settlement",
+      "requires": [
+        "B04",
+        "D02"
+      ],
+      "read": [
+        "docs/CREDIT.md",
+        "docs/INSTITUTIONS.md"
+      ],
+      "area": "lab/bank",
+      "test": "checks/test_E03.py",
+      "deliver": "Implement inside money, settlement waves, reserves, capital and lien-constrained lines. Include issuer-specific and central-bank interfaces.",
+      "accept": "30 reserves, 80 loans, 100 deposits, 10 equity. Originate and transfer 10. Repay internally on a separate branch.",
+      "reject": "Refuse one additional external advance without funding at the example floor. Write-off cannot erase another customer's deposit.",
+      "review": "accountant"
+    },
+    {
+      "id": "E04",
+      "title": "Runs and resolution",
+      "requires": [
+        "E03",
+        "D03"
+      ],
+      "read": [
+        "docs/CREDIT.md",
+        "docs/INSTITUTIONS.md"
+      ],
+      "area": "lab/resolution",
+      "test": "checks/test_E04.py",
+      "deliver": "Add strategic queues, fire sales, premium-funded insurance, recovery, ownership losses, and creditor priority tests.",
+      "accept": "30 requested against 20 liquid leaves 10 unpaid. A 10 sale of assets carried at 12 clears it but loses 2 of equity.",
+      "reject": "Reject unsupported recapitalization, free insurance and par withdrawal from term funds.",
+      "review": "prudential reviewer"
+    },
+    {
+      "id": "F01",
+      "title": "Real production bridge",
+      "requires": [
+        "A03",
+        "B04"
+      ],
+      "read": [
+        "docs/UPSTREAM.md",
+        "docs/INSTITUTIONS.md"
+      ],
+      "area": "lab/production",
+      "test": "checks/test_F01.py",
+      "deliver": "Export upstream microcases to a shared compact representation. Match production constraints, labour allocation and baseline price equations before changing assumptions.",
+      "accept": "Reproduce binding labour, material and capital limits and a no-demand case. Compare a declared five-period trace.",
+      "reject": "Explain each first divergence. Do not fit the Bitcoin and fiat engines separately.",
+      "review": "macro modeller"
+    },
+    {
+      "id": "F02",
+      "title": "Fiscal and rate operations",
+      "requires": [
+        "E03"
+      ],
+      "read": [
+        "docs/INSTITUTIONS.md"
+      ],
+      "area": "lab/policy",
+      "test": "checks/test_F02.py",
+      "deliver": "Implement taxes, transfers, bonds, reserve interest, target rule, secured advances, collateral and shortfall priority.",
+      "accept": "3% steady rate and +0.375 percentage point first move. Retire a reserve advance and trace remittances.",
+      "reject": "A failed auction cannot become a costless deficit. A lagged inflation rule cannot see the next quarter.",
+      "review": "monetary economist"
+    },
+    {
+      "id": "F03",
+      "title": "Settlement regimes",
+      "requires": [
+        "F02",
+        "E04"
+      ],
+      "read": [
+        "docs/INSTITUTIONS.md",
+        "docs/COMPUTE.md"
+      ],
+      "area": "lab/money",
+      "test": "checks/test_F03.py",
+      "deliver": "Implement F B K S P T, custody and channel inventory. Separate emergency support from ordinary reserve operations.",
+      "accept": "B and identical K match every event except the label. A fee transfers existing units. A subsidy adds exactly the schedule amount.",
+      "reject": "Catch double use of locked coins, undisclosed loss replacement and an issuer creating new B reserves.",
+      "review": "ledger reviewer"
+    },
+    {
+      "id": "F04",
+      "title": "Coupled single-country engine",
+      "requires": [
+        "F01",
+        "F03",
+        "E02"
+      ],
+      "read": [
+        "docs/INSTITUTIONS.md",
+        "docs/UPSTREAM.md"
+      ],
+      "area": "lab/country",
+      "test": "checks/test_F04.py",
+      "deliver": "Connect fiscal, payroll, household, lending and production clocks, housing starts, inventory and prices. Report real stocks, distribution, nominal flows and opportunity costs.",
+      "accept": "Run a homogeneous neutral rescaling, a credit freeze and a productivity increase. Exercise price, wage and expectation rules independently.",
+      "reject": "Reject residual liquidity plugs, deficits without creditors, GDP gaps and a CPI path imposed by the currency label.",
+      "review": "macro modeller"
+    },
+    {
+      "id": "G01",
+      "title": "Historical fit and recovery",
+      "requires": [
+        "F04",
+        "C04"
+      ],
+      "read": [
+        "docs/INFERENCE.md",
+        "docs/EVIDENCE.md"
+      ],
+      "area": "studies/fit",
+      "test": "checks/test_G01.py",
+      "deliver": "Calibrate matched Canadian fiat moments under several starts, weights and structures. Publish residuals, competing parameter sets and profiles.",
+      "accept": "Recover synthetic truth with realistic missingness or document identified combinations. Recheck shortlisted fits on new training draws.",
+      "reject": "No admissible fit blocks supported counterfactuals. A flat profile cannot yield a point estimate.",
+      "review": "econometrician"
+    },
+    {
+      "id": "G02",
+      "title": "Independent model checks",
+      "requires": [
+        "F04"
+      ],
+      "read": [
+        "docs/UPSTREAM.md",
+        "docs/INFERENCE.md"
+      ],
+      "area": "benchmarks/independent",
+      "test": "checks/test_G02.py",
+      "deliver": "Reproduce one-asset HANK responses in isolation and a stock-flow benchmark. Map small shocks to the coupled engine and document the matched closure.",
+      "accept": "Compare signs, impact and four-quarter cumulative responses to common innovations near the fiat steady state. Include perfectly flexible prices.",
+      "reject": "Unexplained sign changes limit claims. Do not apply linear approximations to the default tail.",
+      "review": "outside replicator"
+    },
+    {
+      "id": "G03",
+      "title": "Frozen historical challenge",
+      "requires": [
+        "G01",
+        "G02"
+      ],
+      "read": [
+        "docs/INFERENCE.md",
+        "docs/EVIDENCE.md"
+      ],
+      "area": "studies/validation",
+      "test": "checks/test_G03.py",
+      "deliver": "Seal parameters, measurement functions, required checks and tolerances. Score untouched historical windows once and attempt matched micro validation.",
+      "accept": "Compare consumption and delinquency MAE against both baselines at both horizons. Report each origin, coverage, and separately pandemic stress.",
+      "reject": "Missing relief data, cherry-picked origins or failed gate forbids the corresponding empirical claim. Publish the discrepancy report.",
+      "review": "independent forecaster"
+    },
+    {
+      "id": "H01",
+      "title": "Estimands and uncertainty",
+      "requires": [
+        "A01",
+        "B02"
+      ],
+      "read": [
+        "docs/INFERENCE.md",
+        "docs/RESEARCH.md"
+      ],
+      "area": "lab/statistics",
+      "test": "checks/test_H01.py",
+      "deliver": "Implement independent four-arm reducers, finite bounds, error allocation, sample-size planner and uncertainty decomposition.",
+      "accept": "Check arm swap, missing pairs, enumerated binomial coverage and zero discordance at n=32. Recreate analytical planning examples.",
+      "reject": "Reject household pseudo-replication, observed range in place of support and implicit seed replacement.",
+      "review": "statistician"
+    },
+    {
+      "id": "H02",
+      "title": "Performance and restart",
+      "requires": [
+        "F04",
+        "H01"
+      ],
+      "read": [
+        "docs/COMPUTE.md"
+      ],
+      "area": "benchmarks/speed",
+      "test": "checks/test_H02.py",
+      "deliver": "Run CPU reference profiles, population convergence and crash recovery. Add an optional acceleration experiment only for measured bottlenecks.",
+      "accept": "Five warmed runs per mode plus cold starts. Reorder workers and interrupt a cohort. Compare every discrete event on small cases.",
+      "reject": "A faster backend with changed classifications is disqualified. Publish CPU fallback and memory envelope.",
+      "review": "numerical reviewer"
+    },
+    {
+      "id": "H03",
+      "title": "Design feasibility and registration",
+      "requires": [
+        "G03",
+        "H02"
+      ],
+      "read": [
+        "docs/INFERENCE.md",
+        "docs/RESEARCH.md",
+        "docs/COMPUTE.md"
+      ],
+      "area": "studies/registration",
+      "test": "checks/test_H03.py",
+      "deliver": "Run 32 disjoint development worlds. Prove V support, choose n, cost and precision or stop. Prepare immutable preregistration, software manifest and independent sign-off.",
+      "accept": "Rehearse the entire analysis with dummy confirmation data. Check no overlap in seeds or training and held-out roles.",
+      "reject": "No confirmation until scientific gates, budget, code freeze and public time stamp hold. Publish infeasibility where needed.",
+      "review": "independent statistician"
+    },
+    {
+      "id": "H04",
+      "title": "One-shot H1 evaluation",
+      "requires": [
+        "H03"
+      ],
+      "read": [
+        "docs/INFERENCE.md",
+        "docs/CREDIT.md"
+      ],
+      "area": "studies/h1",
+      "test": "checks/test_H04.py",
+      "deliver": "Execute registered arms and cash controls, complete every path, reconcile claims and analyze once. Package independent reproduction and null results.",
+      "accept": "Reproduce table cells from path-level records. Require four bounds and precisions per standard. Show maturity controls separately.",
+      "reject": "Never condition on survival, extend n after viewing results or infer interaction from two different decisions.",
+      "review": "outside replicator"
+    },
+    {
+      "id": "I01",
+      "title": "Durables and service",
+      "requires": [
+        "D04"
+      ],
+      "read": [
+        "docs/REAL-ECONOMY.md"
+      ],
+      "area": "lab/durables",
+      "test": "checks/test_I01.py",
+      "deliver": "Implement machine states, cycle hazards, repair, parts, waiting, rent, resale, upgrade and delivery decisions.",
+      "accept": "Verify the 1,903.92 replacement case and equivalent savings yield. Replacing a bearing leaves other wear unchanged.",
+      "reject": "Resale is not disposal. Less use alone cannot establish longer effective service.",
+      "review": "industrial economist"
+    },
+    {
+      "id": "I02",
+      "title": "Producer power and warranty",
+      "requires": [
+        "I01",
+        "F04"
+      ],
+      "read": [
+        "docs/REAL-ECONOMY.md"
+      ],
+      "area": "lab/products",
+      "test": "checks/test_I02.py",
+      "deliver": "Add endogenous quality, pricing, modularity, repair networks, enforceable promises, escrow, competitive entry and strategic evasion.",
+      "accept": "Verify 6% modularity threshold. Compare informed and uninformed buyers, consolidated brands, no parts and insolvent guarantor.",
+      "reject": "Block welfare claims if warranty costs, stockouts or failed promises vanish from accounts.",
+      "review": "industrial economist"
+    },
+    {
+      "id": "I03",
+      "title": "Resource accounts",
+      "requires": [
+        "I02"
+      ],
+      "read": [
+        "docs/REAL-ECONOMY.md",
+        "docs/EVIDENCE.md"
+      ],
+      "area": "lab/footprint",
+      "test": "checks/test_I03.py",
+      "deliver": "Balance physical product life cycles, input-output extensions, mining, fiat and payment operations, energy mix, rebound and imports.",
+      "accept": "Check equal-service and realized-service denominators. Recover 60% and 120% rebound cases. Show infrastructure break-even.",
+      "reject": "Refuse a net saving claim with double-counted electricity, exported waste or unreported service loss.",
+      "review": "life-cycle analyst"
+    },
+    {
+      "id": "I04",
+      "title": "Projects and risk capital",
+      "requires": [
+        "E02",
+        "F04"
+      ],
+      "read": [
+        "docs/CREDIT.md",
+        "docs/REAL-ECONOMY.md"
+      ],
+      "area": "lab/venture",
+      "test": "checks/test_I04.py",
+      "deliver": "Implement common project pipeline, founder control, loan vs equity, dilution, milestones, exit, market acquisition and spillovers.",
+      "accept": "Investment 20 at pre-money 80, exit 50 gives 10 common vs 20 preferred. Count every unfunded proposal.",
+      "reject": "Technical success requires resources and time. Never infer productivity from a valuation alone.",
+      "review": "finance reviewer"
+    },
+    {
+      "id": "I05",
+      "title": "Integrated real-outcome tests",
+      "requires": [
+        "I03",
+        "I04",
+        "G01"
+      ],
+      "read": [
+        "docs/RESEARCH.md",
+        "docs/REAL-ECONOMY.md"
+      ],
+      "area": "studies/goods",
+      "test": "checks/test_I05.py",
+      "deliver": "Run H3 and H4 development factors and sensitivity including ownership power, rights, labour prices, finance and energy. Supply measured coverage report.",
+      "accept": "Freeze a common demand basket, vary access and warranties separately and then release rebound. Compare market entry by initial wealth.",
+      "reject": "No universal durability claim without installed stock exposure. Do not silently reuse H1 confirmation evidence.",
+      "review": "industrial economist"
+    },
+    {
+      "id": "J01",
+      "title": "Bilateral settlement",
+      "requires": [
+        "F04"
+      ],
+      "read": [
+        "docs/INSTITUTIONS.md",
+        "docs/UPSTREAM.md"
+      ],
+      "area": "lab/trade",
+      "test": "checks/test_J01.py",
+      "deliver": "Implement balanced regional stocks, shipments, portfolio flows, remittances, escrow, rationing and default.",
+      "accept": "Identical split and reaggregation give original totals. Imports 12 and exports 7 with 3 cash and no borrowing leave 2 unfunded.",
+      "reject": "No free external balancing sector or imported goods without matching exports and claims.",
+      "review": "international economist"
+    },
+    {
+      "id": "J02",
+      "title": "Currency and regional evidence",
+      "requires": [
+        "J01",
+        "C04"
+      ],
+      "read": [
+        "docs/INSTITUTIONS.md",
+        "docs/EVIDENCE.md"
+      ],
+      "area": "lab/regions",
+      "test": "checks/test_J02.py",
+      "deliver": "Add national fiat FX market and regional policy, common input-output vintage, geography concordance and net positions with rest of world.",
+      "accept": "Compare N to F to B, zero orders, FX shortage, common debt repricing and trade disruption. Preserve global material and nominal clearing.",
+      "reject": "Label synthetic regions. Missing external evidence prohibits extrapolation to a world aggregate.",
+      "review": "international economist"
+    },
+    {
+      "id": "J03",
+      "title": "Adoption and exit",
+      "requires": [
+        "J02",
+        "I04"
+      ],
+      "read": [
+        "docs/INSTITUTIONS.md",
+        "docs/RESEARCH.md"
+      ],
+      "area": "lab/adoption",
+      "test": "checks/test_J03.py",
+      "deliver": "Add inherited holdings, new cohorts, conversion, indexed and legacy loans, funded exchange, strategic IOUs and policy exit.",
+      "accept": "Verify pure redenomination, surprise and anticipated paths, ownership concentration and exhausted reserves. Include households born after conversion.",
+      "reject": "No double allocation of existing balances. Retain welfare and losses after abandonment.",
+      "review": "political economist"
+    },
+    {
+      "id": "J04",
+      "title": "Institutional stress tournament",
+      "requires": [
+        "J03",
+        "I05",
+        "E04"
+      ],
+      "read": [
+        "docs/RESEARCH.md",
+        "docs/INSTITUTIONS.md"
+      ],
+      "area": "studies/stress",
+      "test": "checks/test_J04.py",
+      "deliver": "Run H2, H5, H6, equal-budget policy searches and out-of-sample shocks. Compare loss, recovery, repeat-probe and level-mean-preserving dispersion.",
+      "accept": "Enumerate four probe branches and learning on/off. Test payoff deviations, insolvency, guardrail capture and new policy failures.",
+      "reject": "A survivor-only improvement or a benefit purchased by hidden subsidies cannot support an antifragility claim.",
+      "review": "risk reviewer"
+    },
+    {
+      "id": "K01",
+      "title": "Reproducible research note",
+      "requires": [
+        "C04",
+        "D05",
+        "H01"
+      ],
+      "read": [
+        "docs/INFERENCE.md",
+        "docs/EVIDENCE.md"
+      ],
+      "area": "release/benchmark",
+      "test": "checks/test_K01.py",
+      "deliver": "Produce a standalone data and methods note, public synthetic fixtures, source mapping, versioned claims and a one-command independent replay.",
+      "accept": "An uninvolved reviewer regenerates the exhibits from a clean environment. Explicitly separate exploratory, untested and failed claims.",
+      "reject": "Withhold empirical labels for unsupported inputs. A missing protected input must show an explicit exclusion.",
+      "review": "replication editor"
+    },
+    {
+      "id": "K02",
+      "title": "Final synthesis and accessible story",
+      "requires": [
+        "H04",
+        "J04",
+        "K01"
+      ],
+      "read": [
+        "docs/RESEARCH.md",
+        "docs/EXPLAINER.md"
+      ],
+      "area": "release/synthesis",
+      "test": "checks/test_K02.py",
+      "deliver": "Publish paired tables, distribution and trade-off frontiers, cohort harms, counterexamples and a reviewable narration and chart manifest.",
+      "accept": "Trace every quantitative shot to a release, run, figure, units and uncertainty. Reproduce one reversal and one negative result.",
+      "reject": "An unresolved branch stays a limitation. If a gate failed, publish a scoped limitations note via K01 instead.",
+      "review": "replication editor"
+    }
+  ]
+}

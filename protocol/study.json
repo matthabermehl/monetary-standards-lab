@@ -1,0 +1,117 @@
+{
+  "version": "0.1",
+  "status": "draft",
+  "registered": false,
+  "period": "quarter",
+  "study": "H1",
+  "target_population": "Synthetic Canadian aspiring owner-occupiers with one financing need each, identified before quotes at q0. Empirical transport conditional on validation.",
+  "initial_state": "Common stock of real assets and obligations. Fixed applicant and fund resources. Matched opportunity sets. Common monetary union per arm.",
+  "horizon": [
+    1,
+    60
+  ],
+  "origination": 0,
+  "needs_weights": "frozen local reference basket, equal person-quarter weights",
+  "time_weight": 1,
+  "funding": "committed term pool, actual net pass-through, no demand redemption",
+  "terminal": "realize net liquidation once at q60, zero for unsold claims, deduct accrued and binding costs, disclose recovery sensitivity",
+  "standards": {
+    "B": "mature Bitcoin common unit",
+    "F": "inflation-targeting fiat common unit"
+  },
+  "lead": "B",
+  "contracts": {
+    "C": {
+      "amortization": 40,
+      "expiry": 40,
+      "type": "level"
+    },
+    "X": {
+      "amortization": 40,
+      "expiry": 60,
+      "type": "income cap",
+      "share": 0.27
+    }
+  },
+  "pricing": "separate coupon search on training draws, subscription vs best accessible alternative, report returns vs matched cash",
+  "endpoints": {
+    "S": {
+      "statistic": "S(C)-S(X)",
+      "bound": "lower",
+      "operator": ">",
+      "margin": 0.0025,
+      "precision": 0.00125,
+      "units": "normalized essential shortfall"
+    },
+    "A": {
+      "statistic": "A(X)-A(C)",
+      "bound": "lower",
+      "operator": ">=",
+      "margin": -0.01,
+      "precision": 0.005,
+      "units": "settled per eligible"
+    },
+    "V": {
+      "statistic": "V(X)-custody, normalized by L_star",
+      "bound": "lower",
+      "operator": ">=",
+      "margin": 0,
+      "precision": 0.0025,
+      "units": "incremental real NPV per eligible divided by fixed training mean request"
+    },
+    "I": {
+      "statistic": "I(X)-I(C)",
+      "bound": "upper",
+      "operator": "<=",
+      "margin": 0.005,
+      "precision": 0.0025,
+      "units": "probability of missed binding pool settlement"
+    }
+  },
+  "inference": {
+    "independent_unit": "one complete four-arm world",
+    "family_alpha": 0.05,
+    "tests": 8,
+    "tail": 0.00625,
+    "pilot_worlds": 32,
+    "confirmation_worlds": null,
+    "decision": "all four tests and precision limits per standard separately",
+    "method": "one-sided empirical Bernstein for S A V, paired discordance binomial limits for I, Bonferroni",
+    "optional_stopping": false
+  },
+  "calendar": {
+    "train": [
+      1997,
+      2014
+    ],
+    "development": [
+      2015,
+      2019
+    ],
+    "stress": [
+      2020,
+      2021
+    ],
+    "evaluation": [
+      2022,
+      2025
+    ]
+  },
+  "before_confirmation": [
+    "define minimum eligible cohort, basket and household priority",
+    "validate historical coverage and exclusions",
+    "specify calibration set, workout rules, expectations, continuation pricing, cash costs and exit",
+    "prove finite support of normalized V",
+    "freeze simulation laws, uncertainty, spending limits, n and disjoint seeds",
+    "publish timestamped protocol and code version"
+  ],
+  "exploratory": [
+    "H2-H6",
+    "standards interaction",
+    "equal-maturity controls",
+    "indexed or contingent credit and risk equity",
+    "heterogeneity and tail diagnostics",
+    "policy portfolios",
+    "adoption and stress tests"
+  ]
+}
