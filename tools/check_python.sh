@@ -12,3 +12,4 @@ for suite in checks/test_*.py; do
     python3 -B tools/plan.py verify "$task"
   fi
 done
+python3 -B -m tools.check_country

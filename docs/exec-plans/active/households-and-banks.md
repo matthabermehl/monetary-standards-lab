@@ -23,3 +23,11 @@ D04 and E03 passed independent economic and accounting checks. The housing demon
 A separate integration check started two banks with 30,000 reserve ticks each and 3,000 alternating depositors holding 10 ticks each. Every quarter each household paid the next in a ring, alternating between one and two ticks, with opposite amounts for even and odd households. For all 60 quarters the two banks' equity stayed at 15,000 each. Their reserves moved apart by 1,500 apiece and returned to opening levels every other quarter. The 180,000 instructions took 8.2 seconds in one order and 9.5 seconds in reverse order. Both runs produced the same journal.
 
 These are single-process observations for isolated operations on synthetic inputs. The complete model also needs production, pricing simulations, distributions, checkpoint I/O and independent worlds. Measure them together before projecting costs.
+
+## Integration decisions
+
+The [draft methods note](../../../release/benchmark/README.md) reports the four schedules, retained denials and investor valuations. A fresh replay by an independent reviewer reproduced the exhibits. Discounting changes the sign of the investor comparison. The assumed subscription and the separate price experiment must stay distinct. The first viable quote in that experiment lost 11.20 baskets when checked on a second repayment mix.
+
+After the first integration, an unresolved credit auction could still show a tentative allocation and a deferred public bill could block unrelated transfers. The repaired paths retain auction diagnostics without new positions and check the payment destination before booking the liability. A further review reproduced the failures on the old revision and verified both corrections across the affected policy branches.
+
+The country replay joins a bank advance to actual payroll. A factory without materials or finished goods could borrow for an impossible build. A factory with a kit but no raw materials could miss a feasible assembly loan. The corrected decision checks physical inputs and actual labour demand before seeking funds. The [paired checks](../../../tools/check_country.py) detect both errors when reintroduced. They cover 216 combinations of labour availability, stocks, credit, opening cash and bond bids. The cases share a three-household fixture and carry no statistical weight.

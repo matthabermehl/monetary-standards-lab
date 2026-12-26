@@ -71,6 +71,7 @@ The [review register](protocol/reviewed.json) records accepted tasks only. The q
 | [F01 · Production](lab/production/README.md) | Compare two firms over five quarters with BeforeIT, including labour, materials, capital and demand limits. |
 | [F02 · Fiscal and rate operations](lab/policy/README.md) | Trace the lagged rate decision, funded bond bids, arrears, reserve interest and remittances. |
 | [F03 · Settlement rules](lab/money/README.md) | Match Bitcoin against an otherwise identical conventional ledger. Account separately for locked balances, fees, subsidies and emergency funding. |
+| [F04 · Single country](lab/country/README.md) | Reconcile the bank advance, payroll, housing starts and production. Compare the goods that households buy with the change in inventories. |
 | [H01 · Uncertainty](lab/statistics/README.md) | Compare four arms per world. Measure the uncertainty that remains when no difference in breaches is observed. |
 | [I01 · Durable service](lab/durables/README.md) | Follow a washer through a failure, a wait for parts and a change of owner. Check cash and delivered kilograms separately. |
 
@@ -121,9 +122,17 @@ Rechecking the same 12.25% quote on a different repayment mix turns a gain of 0.
 
 Two lenders can keep changing their offers without finding a stable outcome. In one [market example](lab/market/README.md), their prices repeat every four sweeps. In another, starting with low prices and starting with high prices lead to different stable outcomes. An unresolved run has no settlement instructions. Even a stable allocation requires the lender to post the advance before the household counts as funded.
 
+## What does the payroll loan change?
+
+In the [six-quarter country example](lab/country/README.md), the factory starts with 240 ticks. Payroll for the planned production and construction costs 568. The bank lends in multiples of 20, so the firm draws 340, pays its workers and has 12 left before sales. In quarter five it pays 340 in principal and 17 in interest. The Treasury still ends quarter six with 424 ticks of unpaid bills. A repaid loan can coexist with serious hardship elsewhere.
+
+Close credit before the first draw. The factory produces zero new goods in that quarter, down from nine. One worker can still build a home from two goods already in inventory. The distinction matters when tracing what credit finances.
+
+Run `python -B -m lab.country` for the example and `python -B -m tools.check_country` for 216 pairs of scenarios. Each compares a Bitcoin label with a conventional label using identical fixed-stock rules. Equality here is a control for a change of name. The example has three households, one factory and a single standing quote. It cannot tell us how real banks would price this risk.
+
 ## What is still missing
 
-The [review log](docs/REVIEWS.md) covers 26 of the 42 work items. The first cohort assumes that investors subscribe. The credit and settlement mechanisms still need to be joined to production and household services, then tested against evidence. The [delivery plan](docs/exec-plans/active/households-and-banks.md) explains what the synthetic examples can establish.
+The [review log](docs/REVIEWS.md) covers 27 of the 42 work items. The first cohort assumes that investors subscribe. The country replay finances a producer. Bringing competing mortgage offers into that economy, modelling the fiat policy response and testing both against historical observations remain open. The [delivery plan](docs/exec-plans/active/households-and-banks.md) explains what the synthetic examples can establish.
 
 ## Reading guide
 
