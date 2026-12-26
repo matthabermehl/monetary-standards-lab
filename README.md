@@ -8,6 +8,8 @@ This is a **research prototype**. It includes worked financial examples, a sourc
 
 [Read the full plan](PLAN.md) · [Inspect the scientific protocol](docs/RESEARCH.md) · [Start an implementation task](AGENTS.md)
 
+**[Read the household credit methods note](release/benchmark/README.md)** · Follow the same three families under four loan schedules. Reproduce the figure, investor valuations, forecast scores and sample-size calculation using only the Python standard library.
+
 ## An example that changes the conclusion
 
 A zero-interest loan of 1,000 calls for 25 each quarter. In a specified synthetic downturn, a lender who writes off the balance after three instalments' worth of arrears collects 320. A cap and longer term recover the full 1,000. Change the conventional lender's default threshold from three to four instalments. It too recovers 1,000. This [worked example](docs/CREDIT.md) shows why repayment timing, business viability and real hardship need separate tests.
@@ -62,8 +64,11 @@ The [review register](protocol/reviewed.json) records accepted tasks only. The q
 | [D03 · Funding](lab/pool/README.md) | Distinguish a lower variable distribution from failure to meet a binding invoice. Compare the pool with custody of the same contributions. |
 | [D04 · Households](lab/households/README.md) | Separate legal protection from actual deliveries. Trace a displaced household through a rental queue without losing its members from hardship totals. |
 | [D05 · Cohort](studies/cohort/README.md) | Compare four contracts on the same three needs. Retain borrowers after default, denied applicants and outstanding claims at expiry. |
+| [E01 · Pricing](lab/quotes/README.md) | Explore all 129 candidate rates. Recheck the winning quote against a separate set of borrower paths. |
 | [E03 · Deposit banks](lab/bank/README.md) | Compare an internal repayment with a transfer to another bank. See why one additional tick of external lending can fail a reserve requirement. |
+| [E04 · Bank runs](lab/resolution/README.md) | Follow a 30-tick withdrawal against 20 of reserves. A discounted asset sale can pay depositors while reducing equity. |
 | [F01 · Production](lab/production/README.md) | Compare two firms over five quarters with BeforeIT, including labour, materials, capital and demand limits. |
+| [F02 · Fiscal and rate operations](lab/policy/README.md) | Trace the lagged rate decision, funded bond bids, arrears, reserve interest and remittances. |
 | [H01 · Uncertainty](lab/statistics/README.md) | Compare four arms per world. Measure the uncertainty that remains when no difference in breaches is observed. |
 | [I01 · Durable service](lab/durables/README.md) | Follow a washer through a failure, a wait for parts and a change of owner. Check cash and delivered kilograms separately. |
 
@@ -106,9 +111,15 @@ With payments capped at 27% of earnings, extending the deadline from quarter 40 
 
 The longer cap returns 6.325 fewer baskets to investors than leaving the subscription in custody. Investors receive distributions earlier under the loan. Giving earlier flows more weight with a 1% quarterly discount changes the difference to +4.5497 baskets. The [replay](studies/cohort/README.md) gives both calculations and shows which claims remain unpaid.
 
+## Would the lender make the next loan?
+
+Run `python -B -m lab.quotes`. In a separate synthetic example, a one-year loan of 100 costs 1 to service even on default. With a 90% probability of full repayment and otherwise no recovery, 12.25% is the first viable rate on a quarter-point grid. A 12% ceiling leaves the lender without an offer.
+
+Rechecking the same 12.25% quote on a different repayment mix turns a gain of 0.025 baskets into a loss of 11.20. Repricing on that second sample would hide how the original choice performed.
+
 ## What is still missing
 
-The [review log](docs/REVIEWS.md) covers 20 of the 42 work items. The cohort assumes that investors subscribe. Pricing and participation, bank runs and fiscal policy are the next implementation steps, alongside a standalone methods note. The [delivery plan](docs/exec-plans/active/households-and-banks.md) separates implementation checks from evidence about monetary standards.
+The [review log](docs/REVIEWS.md) covers 24 of the 42 work items. The first cohort assumes that investors subscribe. Market clearing and the six settlement regimes still need to be joined with production, taxes and household services. The [delivery plan](docs/exec-plans/active/households-and-banks.md) separates implementation checks from evidence about monetary standards.
 
 ## Reading guide
 
