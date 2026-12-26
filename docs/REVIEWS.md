@@ -197,3 +197,9 @@ Reviewed by `replication-editor-ai` on `c14b506f83`.
 An uninvolved GPT-6.3 Astra reviewer used a clean export containing only the proposed public materials. The integration owner verified the tree against the builder's commit. The documented replay regenerated the figure byte for byte with Python 3.12.16 and the standard library. All 29 K01, C04, D05 and H01 checks passed. The reviewer reconstructed all six loan comparisons and 12 plotted values, the four score rows and 13 planning steps. The note catches a change to the moving delay that the original cohort tests missed.
 
 Of 80 forecast rows, 21 could be scored in pairs, 49 lacked targets and 10 were outside the window. The 32-world synthetic fixture failed all eight joint margin and precision requirements. The independent reviewer confirmed eight versioned claims and six exclusions. The [methods note](../release/benchmark/README.md) remains a draft with no empirical or monetary-standard verdict.
+
+## B02 · Independent draw streams follow-up
+
+Reviewed by `draw-registry-ai` on `c5b516d0a9`.
+
+The independent Astra reviewer checked the additional equal-risk credit lottery channel. All 864 sampled prior draws remained unchanged. Direct reconstruction of eight scores and all 256 subsets preserved the relative order of surviving applicants, even with reversed submissions. B02, B04 and I01 all passed. This verifies rank stability only.
