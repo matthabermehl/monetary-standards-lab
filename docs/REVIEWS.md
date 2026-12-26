@@ -255,3 +255,9 @@ Reviewed by `monetary-ledger-ai` on `cd46370438`.
 The independent GPT-6.3 Astra reviewer found paths that bypassed the emergency limit, drew reserves outside the policy book and sent emergency funds to the treasury without a fiscal entry. The corrections passed all 12 tests. B and K matched at six full checkpoints and nine refused events in each of four orderings. Independent probes covered 35 subsidy boundaries, 120 quarters of uniform transfers, 12 asymmetric funding cases and ten resolution cases.
 
 In the loss example, 5 ticks became inaccessible. A separate funded response provided 3 and a repeat above the limit failed. The reference uses a fixed channel network and supplied block counts. Withdrawal waves are live. The caller must select and adopt a resolution outcome and authenticate event purposes before continuation.
+
+## E02 · Market clearing and strategic response follow-up
+
+Reviewed by `market-strategy-ai` on `e8d7710cf0`.
+
+A stopped price search returned no settlement instructions but still reported provisional allocations and new exposure. Those positions now stay in the diagnostic sweeps. The public clearing retains the original needs, opening commitments and prior exposures. The reviewer reproduced the issue and checked 35 unresolved cases across price and allocation cycles and iteration limits. All 11 market tests passed.

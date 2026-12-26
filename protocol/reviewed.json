@@ -122,7 +122,7 @@
     "decision": "pass",
     "builder": "market-builder-agent",
     "reviewer": "market-strategy-ai",
-    "revision": "a0f41e780c9fe8d0828cbebe00626739243014f1",
+    "revision": "e8d7710cf022fa6ffafc9e8d8024427745fbaa65",
     "evidence": "docs/REVIEWS.md"
   },
   "E03": {
