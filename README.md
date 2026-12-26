@@ -61,9 +61,11 @@ The [review register](protocol/reviewed.json) records accepted tasks only. The q
 | [D02 · Workout](lab/workout/README.md) | Follow an unpaid loan through cure, delayed sale, displacement and recovery. Explain how the initial allowance changes the loss still to book. |
 | [D03 · Funding](lab/pool/README.md) | Distinguish a lower variable distribution from failure to meet a binding invoice. Compare the pool with custody of the same contributions. |
 | [D04 · Households](lab/households/README.md) | Separate legal protection from actual deliveries. Trace a displaced household through a rental queue without losing its members from hardship totals. |
+| [D05 · Cohort](studies/cohort/README.md) | Compare four contracts on the same three needs. Retain borrowers after default, denied applicants and outstanding claims at expiry. |
 | [E03 · Deposit banks](lab/bank/README.md) | Compare an internal repayment with a transfer to another bank. See why one additional tick of external lending can fail a reserve requirement. |
 | [F01 · Production](lab/production/README.md) | Compare two firms over five quarters with BeforeIT, including labour, materials, capital and demand limits. |
 | [H01 · Uncertainty](lab/statistics/README.md) | Compare four arms per world. Measure the uncertainty that remains when no difference in breaches is observed. |
+| [I01 · Durable service](lab/durables/README.md) | Follow a washer through a failure, a wait for parts and a change of owner. Check cash and delivered kilograms separately. |
 
 The [mortgage example](evidence/finance/README.md) shows why a delinquency rate needs a denominator. On 30 June 2019, one fictional mortgage is 90 days late and the other is 89 days late. The first loan represents **50% of loans and 25% of balances**. Removing the due date for one loan leaves a range of possible rates. The earlier and later reports show both cases.
 
@@ -96,11 +98,17 @@ Run `python -B -m tools.replay_housing` to follow 3,000 two-person families over
 
 The replay counts 177,000 of 360,000 person-quarters without housing. Everyone receives food, heat and transportation in this example. Housing has a quarter of the basket weight, so mean shortfall is 59/480. These totals follow from the invented supply schedule.
 
+## What changes when a loan lasts longer?
+
+Run `python -B -m studies.cohort` for a synthetic, fixed-price comparison. Two of three families receive financing. Following all four people for 60 quarters gives 240 person-quarters in every case.
+
+With payments capped at 27% of earnings, extending the deadline from quarter 40 to 60 reduces outstanding face value from 73,560 to 22,240 ticks. The mean shortfall in essential services stays at 9/40. In this example, extending the loan changes the lender’s receipts without improving the household service measure.
+
+The longer cap returns 6.325 fewer baskets to investors than leaving the subscription in custody. Investors receive distributions earlier under the loan. Giving earlier flows more weight with a 1% quarterly discount changes the difference to +4.5497 baskets. The [replay](studies/cohort/README.md) gives both calculations and shows which claims remain unpaid.
+
 ## What is still missing
 
-The [review log](docs/REVIEWS.md) covers 16 of the 42 work items. The next two are household budgets after displacement and deposit-bank settlement. The single-estate example calculates creditor recoveries but cannot establish whether a displaced household can obtain a rental. The ledger records a payment, but bank lending decisions still require explicit capital and funding constraints.
-
-The resulting household and bank paths will need to be joined to pricing, market clearing, macroeconomic feedback and historical validation. The [delivery plan](docs/exec-plans/completed/foundations.md) explains which conclusions remain out of reach.
+The [review log](docs/REVIEWS.md) covers 20 of the 42 work items. The cohort assumes that investors subscribe. Pricing and participation, bank runs and fiscal policy are the next implementation steps, alongside a standalone methods note. The [delivery plan](docs/exec-plans/active/households-and-banks.md) separates implementation checks from evidence about monetary standards.
 
 ## Reading guide
 
