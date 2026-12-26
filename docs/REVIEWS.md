@@ -215,3 +215,27 @@ The first replication found a fixed range for jointly carrying secured debt and 
 Reviewed by `replication-editor-ai` on `a1334ebd64`.
 
 The same independent replication editor regenerated draft 0.1.1 from a second clean export after the C04 correction. All 30 focused tests passed in integration. The four source revisions match the register, the figure is byte-identical, and all eight claims and six exclusions remain unchanged. Changes to the generated JSON are limited to version and revision metadata and the representation of zero.
+
+## E03 · Deposit bank and settlement follow-up
+
+Reviewed by `paired-balance-review-ai` on `42a81ce064`.
+
+An issuer-side hold could allow an advance with 19 spendable reserves against a floor of 20. It could also abort a wave instead of reporting the unpaid balance. The revised calculation uses both sides of the claim and their release dates. A shared hold counts once. The independent Astra reviewer verified 961 restriction pairs and atomic refusal of underfunded transfers. All 15 bank tests passed.
+
+## F02 · Fiscal and rate operations follow-up
+
+Reviewed by `paired-balance-review-ai` on `42a81ce064`.
+
+A first bid could take up the entire auction target with unavailable cash. A maturing advance could abort instead of leaving the unpaid principal outstanding. Fiscal and issuer calculations now use the bank’s dated spending capacity. Ten tests and independent checks of 144 auctions, 121 maturities and six delayed sources passed. The corrected examples allocate 9 and 1 across bidders and pay 1 coupon plus 99 principal while retaining a lien on the last tick.
+
+## K01 · Reproducible research note follow-up
+
+Reviewed by `replication-editor-ai` on `f8519535a1`.
+
+The synthetic pilot belongs to the note and first appeared in c14b506. The manifest now distinguishes that fixture from the H01 implementation. An independent clean replay confirmed the same figure and numerical results. The reviewer verified all 15 upstream paths against their recorded Git blobs and checked the note fixture separately.
+
+## E04 · Runs and resolution follow-up
+
+Reviewed by `paired-balance-review-ai` on `2936e553ef`.
+
+With an empty withdrawal queue, an expired issuer left 20 book reserves incorrectly available for the prudential test. The corrected bank remains on hold with zero spendable reserves. The reviewer confirmed that the issuer is active through its exit quarter. A completed sale adds spendable proceeds before the next payout. All 13 tests, 576 empty-wave cases and 400 projected sales passed. The original ledger remains unchanged across alternative resolution branches.

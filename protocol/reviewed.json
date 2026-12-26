@@ -120,16 +120,16 @@
   },
   "E03": {
     "decision": "pass",
-    "builder": "bank-builder-agent",
-    "reviewer": "bank-accounting-ai",
-    "revision": "5af183e2c1abb62b75664d4f4ba06f7d1d4f3569",
+    "builder": "integration-agent",
+    "reviewer": "paired-balance-review-ai",
+    "revision": "42a81ce064d8f3b503c1d6a86dfdde7058a5a430",
     "evidence": "docs/REVIEWS.md"
   },
   "E04": {
     "decision": "pass",
-    "builder": "resolution-builder-agent",
-    "reviewer": "prudential-review-ai",
-    "revision": "c0920e0f61d874ecf667259ceb3482f19d4a558a",
+    "builder": "integration-agent",
+    "reviewer": "paired-balance-review-ai",
+    "revision": "2936e553ef1649e6917d39f8cb0712d3971954f2",
     "evidence": "docs/REVIEWS.md"
   },
   "F01": {
@@ -141,9 +141,9 @@
   },
   "F02": {
     "decision": "pass",
-    "builder": "policy-builder-agent",
-    "reviewer": "policy-economics-ai",
-    "revision": "7261ca8eefc853b740c280bfaeb9e40b681cb881",
+    "builder": "integration-agent",
+    "reviewer": "paired-balance-review-ai",
+    "revision": "42a81ce064d8f3b503c1d6a86dfdde7058a5a430",
     "evidence": "docs/REVIEWS.md"
   },
   "H01": {
@@ -164,7 +164,7 @@
     "decision": "pass",
     "builder": "integration-agent",
     "reviewer": "replication-editor-ai",
-    "revision": "a1334ebd64be29d32e87ff55f82a7062a5996376",
+    "revision": "f8519535a1dba2d89b8196a86f010a306cf6c83f",
     "evidence": "docs/REVIEWS.md"
   }
 }
