@@ -203,3 +203,9 @@ Of 80 forecast rows, 21 could be scored in pairs, 49 lacked targets and 10 were 
 Reviewed by `draw-registry-ai` on `c5b516d0a9`.
 
 The independent Astra reviewer checked the additional equal-risk credit lottery channel. All 864 sampled prior draws remained unchanged. Direct reconstruction of eight scores and all 256 subsets preserved the relative order of surviving applicants, even with reversed submissions. B02, B04 and I01 all passed. This verifies rank stability only.
+
+## C04 · Reference forecasts and exhibits follow-up
+
+Reviewed by `replication-editor-ai` on `91b27c955f`.
+
+The first replication found a fixed range for jointly carrying secured debt and having no cash buffer. Changing only the population weights left the endpoints unchanged at 0 and 5/12. The exhibit now computes both endpoints from household weights. The original example remains unchanged. The new test requires 1/6 and 2/6 for the altered weights. An independent GPT-6.3 Astra reviewer reproduced the failure against the prior implementation. All six C04 tests and all four K01 tests passed on the corrected input calculation.

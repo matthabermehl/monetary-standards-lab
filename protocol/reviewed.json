@@ -71,9 +71,9 @@
   },
   "C04": {
     "decision": "pass",
-    "builder": "forecast-builder-agent",
-    "reviewer": "forecast-replication-ai",
-    "revision": "ba8e3d975fe1f3dc2909aab70c55dd84b49489d0",
+    "builder": "integration-agent",
+    "reviewer": "replication-editor-ai",
+    "revision": "91b27c955f9d7cd37dfcb53422ffa561b14654c0",
     "evidence": "docs/REVIEWS.md"
   },
   "D01": {
