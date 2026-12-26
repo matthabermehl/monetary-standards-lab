@@ -59,3 +59,11 @@ Reviewed by `household-methods-ai` on `81f329aca9`.
 An independent methods review reproduced all eight tests. Both weighted populations have identical margins. The share with secured debt and no liquid buffer is 5/12 in one and zero in the other. Their departures from independence are +5/24 and −5/24. Whole profiles are drawn once with survey weights and sampled actors have unit weight.
 
 Tests used synthetic inputs only. The optional adapter checks authorization declarations, survey years, vintages and disclosed imputation. It cannot confer rights, establish empirical fit or recover original respondent counts from grouped cells.
+
+## B03 · Atomic financial ledger
+
+Reviewed by `economic-methods-ai` on `01a95a1886`.
+
+The first ledger double-counted equity on funded principal transfers and allowed an unfunded reserve-to-deposit loop. Generated liability postings and future recipients could also bypass availability checks. The corrected implementation passed nine tests. The independent Astra economic reviewer reconstructed balances and checked 128 transfer combinations across outside and issuer-backed money, including concurrent spending, custody, failed delivery, principal, collateral and scheduled issuance.
+
+A separate 1,000-request synthetic exercise settled 634 and refused 366. Reversing draw generation reproduced the exact journal. All final balances were rebuilt from postings. This in-memory ledger tracks financial equity. The clock must cancel expired holds. Capital rules, impairment and interest belong to later work.

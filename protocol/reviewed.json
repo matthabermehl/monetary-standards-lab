@@ -34,6 +34,13 @@
     "revision": "2c7f2df39c24eae5462d4f7347431e04252d6335",
     "evidence": "docs/REVIEWS.md"
   },
+  "B03": {
+    "decision": "pass",
+    "builder": "ledger-builder-agent",
+    "reviewer": "economic-methods-ai",
+    "revision": "01a95a18867862abd88ca54b83826dbe34262076",
+    "evidence": "docs/REVIEWS.md"
+  },
   "C01": {
     "decision": "pass",
     "builder": "ingestion-builder-agent",
