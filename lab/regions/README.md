@@ -13,7 +13,7 @@ The fixture uses one invented input-output vintage and three synthetic regions. 
 | North opening annual policy rate | 2.25% | 3.25% | No policy rate |
 | South and rest opening annual policy rate | 3.75% | 3.25% | No policy rate |
 | Goods delivered out of six requested | 5 | 6 | 6 |
-| South loan principal at close, valued in quote ticks | 16 | 8 | 8 |
+| South principal at quarter 1 close, before service (quote ticks) | 16 | 8 | 8 |
 | South coupon paid at maturity, in contract ticks | 0 | 1 | 0 |
 | South principal left in arrears, in contract ticks | 8 | 3 | 2 |
 

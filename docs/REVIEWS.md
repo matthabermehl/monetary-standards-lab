@@ -260,7 +260,7 @@ In the loss example, 5 ticks became inaccessible. A separate funded response pro
 
 Reviewed by `market-strategy-ai` on `e8d7710cf0`.
 
-A stopped price search returned no settlement instructions but still reported provisional allocations and new exposure. Those positions now stay in the diagnostic sweeps. The public clearing retains the original needs, opening commitments and prior exposures. The reviewer reproduced the issue and checked 35 unresolved cases across price and allocation cycles and iteration limits. All 11 market tests passed.
+A stopped price search returned no settlement instructions but still reported provisional allocations and new exposure. Those positions now stay in the diagnostic sweeps. The public clearing retains the original needs and opening commitments. Prior exposure remains on the lender input. The reviewer reproduced the issue and checked 35 unresolved cases across price and allocation cycles and iteration limits. All 11 market tests passed.
 
 ## F03 · Settlement regimes follow-up
 
