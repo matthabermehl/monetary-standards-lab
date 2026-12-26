@@ -195,6 +195,13 @@
     "revision": "77f333236f1ba34aba709bf475a589fe4de36ff5",
     "evidence": "docs/REVIEWS.md"
   },
+  "I03": {
+    "decision": "pass",
+    "builder": "country-builder-agent",
+    "reviewer": "lifecycle-accounts-ai",
+    "revision": "29a5dfff7f19214185aa11fa872ea70fbad19934",
+    "evidence": "docs/REVIEWS.md"
+  },
   "I04": {
     "decision": "pass",
     "builder": "market-builder-agent",

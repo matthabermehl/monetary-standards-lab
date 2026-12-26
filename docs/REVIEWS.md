@@ -317,3 +317,11 @@ Reviewed by `outside-replication-ai` on `ceb11e55a6` for the [standalone calcula
 The reviewer checked the cited upstream revision and solved the equilibrium conditions independently using the upstream household derivatives. The first four output and consumption responses agreed within 8.4 × 10⁻¹⁷ in reported units. A symmetric nonlinear check agreed within 1.32 × 10⁻⁶ percentage points. A fixed-intercept nominal rule gave an unstable inflation path when applied to the flexible-price real allocation. That allocation excludes the unstable rule.
 
 The initial wrong-source test failed in an export without Git metadata. Both tests now pass in the checkout and a clean export. Missing numerical dependencies remain distinguishable from incompatible upstream source. Reproduction needs a separate Python environment and the cited upstream checkout. These tests run separately from the regular CI jobs. A matched coupled fiat experiment and a separate stock-flow benchmark remain outstanding.
+
+## I03 · Resource accounts
+
+Reviewed by `lifecycle-accounts-ai` on `29a5dfff7f`.
+
+The reviewer checked 324 service and material cases, ten acceptance tests and an independent input-output calculation. Moving 800 grams of recovered material to another region initially counted the recovery twice. It now counts once. Removing electricity, dropping households or counting exported waste as processed failed the checks. Losing service for one buyer blocked a saving claim even at unchanged total service. A separate 400 input-output calculations matched known production, energy, emissions and imported inputs.
+
+Changing additional infrastructure emissions from 39,999 to 40,000 to 40,001 grams changed the first case's net saving from +1 to 0 to −1 gram. With imposed consumption and electricity inputs, the two rebound examples move from 60% and 120% before the payment increment to 100% and 160% including it. The two-quarter window leaves washers installed and cannot establish a sustainability ranking.
