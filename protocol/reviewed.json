@@ -19,5 +19,12 @@
     "reviewer": "independent-replication-agent",
     "revision": "307038204ec3e7b6284c8ea74a3159961af6110b",
     "evidence": "benchmarks/beforeit/README.md"
+  },
+  "B01": {
+    "decision": "pass",
+    "builder": "state-builder-agent",
+    "reviewer": "ledger-schema-ai",
+    "revision": "fe605855be5c027620e2dc61372814998ddebbcb",
+    "evidence": "docs/REVIEWS.md"
   }
 }

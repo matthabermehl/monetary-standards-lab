@@ -19,3 +19,11 @@ Reviewed by `data-steward-ai` on `8dcecd846e`.
 The independent GPT-6.3 Astra reviewer showed that incomplete provenance, contradictory units, unapproved batch entries and nested observations could pass the original exporter. After correction, all 12 acceptance tests and 64 independent CLI checks passed. Both clean reports covered 23 sources. Confidential SFS returned access instructions only. The exporter denied observation requests.
 
 The reviewer reproduced 13 Statistics Canada table metadata records, the CPI and policy series identities, four response digests and 60 unique development-month CPI keys from 2015–2019. See the [catalog](../evidence/catalog/README.md) for attribution, methods and limits. Member-level history, as-of vintages, calibration, confidential access and redistribution remain outside this decision.
+
+## B01 · Typed state and event schema
+
+Reviewed by `ledger-schema-ai` on `fe605855be`.
+
+The first state reader accepted a partial order and an active cash hold before the buyer entered the economy. The corrected reader rejects pre-entry orders, pre-entry locks and holds surviving exit. It permits future registry entries and keeps historical fulfilled orders. The independent reviewer reran the failed case and all 11 tests. Checks also cover mixed units, repeated IDs, unconfirmed cash, elapsed holds and future releases.
+
+A separate Python 3.12 round trip retained the maximum unsigned 64-bit world ID, balances above 10²⁴ ticks and all records for 100, 1,000 and 10,000 synthetic households. The largest JSON file was 7.22 MB and the sample took about 0.62 seconds to construct, write and reload locally. This measures snapshot handling only.
