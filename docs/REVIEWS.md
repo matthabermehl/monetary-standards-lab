@@ -51,3 +51,11 @@ Reviewed by `data-steward-ai` on `b4ce2d21b2`.
 The independent steward checked six acceptance tests, 21 CLI cases and 192 loan pairs. In a fictional Ontario quarter, one of two mortgages was 90 days late and carried one quarter of the balance. The other was 89 days late. An earlier vintage with missing dates preserved the denominators and reported bounds in place of point estimates.
 
 The separate crosswalk required an exclusive owner-only file. Reports excluded loan IDs. The CMHC series remains unavailable. These checks cover synthetic measurement functions only.
+
+## C03 · Assemble weighted households
+
+Reviewed by `household-methods-ai` on `81f329aca9`.
+
+An independent methods review reproduced all eight tests. Both weighted populations have identical margins. The share with secured debt and no liquid buffer is 5/12 in one and zero in the other. Their departures from independence are +5/24 and −5/24. Whole profiles are drawn once with survey weights and sampled actors have unit weight.
+
+Tests used synthetic inputs only. The optional adapter checks authorization declarations, survey years, vintages and disclosed imputation. It cannot confer rights, establish empirical fit or recover original respondent counts from grouped cells.

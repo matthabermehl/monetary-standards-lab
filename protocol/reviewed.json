@@ -47,5 +47,12 @@
     "reviewer": "data-steward-ai",
     "revision": "b4ce2d21b21a5912716205389d6fdf9768f54ca3",
     "evidence": "docs/REVIEWS.md"
+  },
+  "C03": {
+    "decision": "pass",
+    "builder": "population-builder-agent",
+    "reviewer": "household-methods-ai",
+    "revision": "81f329aca95fb5a23fa99fd3574a9f485f724607",
+    "evidence": "docs/REVIEWS.md"
   }
 }
