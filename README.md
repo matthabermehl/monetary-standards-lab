@@ -73,7 +73,11 @@ The [review register](protocol/reviewed.json) records accepted tasks only. The q
 | [F03 · Settlement rules](lab/money/README.md) | Match Bitcoin against an otherwise identical conventional ledger. Account separately for locked balances, fees, subsidies and emergency funding. |
 | [F04 · Single country](lab/country/README.md) | Reconcile the bank advance, payroll, housing starts and production. Compare the goods that households buy with the change in inventories. |
 | [H01 · Uncertainty](lab/statistics/README.md) | Compare four arms per world. Measure the uncertainty that remains when no difference in breaches is observed. |
+| [H02 · CPU and restart](benchmarks/speed/README.md) | Compare one process with two workers and resume after interruption. Detect a trace from a different opening balance. |
 | [I01 · Durable service](lab/durables/README.md) | Follow a washer through a failure, a wait for parts and a change of owner. Check cash and delivered kilograms separately. |
+| [I02 · Production and warranties](lab/products/README.md) | Compare independent and consolidated brands. Account for the unpaid warranty and missed laundry when a part is unavailable. |
+| [I04 · Risk capital](lab/venture/README.md) | Compare a loan, founder savings, common and preferred shares. Trace the labour and materials a project needs before it can deliver a service. |
+| [J01 · Trade](lab/trade/README.md) | With three ticks of cash and seven from exports, an importer can pay for ten of twelve units. Follow the two-tick loan that closes the gap through default and partial recovery. |
 
 The [mortgage example](evidence/finance/README.md) shows why a delinquency rate needs a denominator. On 30 June 2019, one fictional mortgage is 90 days late and the other is 89 days late. The first loan represents **50% of loans and 25% of balances**. Removing the due date for one loan leaves a range of possible rates. The earlier and later reports show both cases.
 
@@ -138,7 +142,7 @@ Run `python -B -m studies.fit.recovery` to see the surviving combinations. This 
 
 ## What is still missing
 
-The [review log](docs/REVIEWS.md) covers 27 of the 42 work items. The first cohort assumes that investors subscribe. The country replay finances a producer. Bringing competing mortgage offers into that economy, modelling the fiat policy response and testing both against historical observations remain open. The [delivery plan](docs/exec-plans/active/households-and-banks.md) explains what the synthetic examples can establish.
+The [review log](docs/REVIEWS.md) covers 31 of the 42 work items. The first cohort assumes that investors subscribe. The country replay finances a producer. Bringing competing mortgage offers into that economy, modelling the fiat policy response and testing both against historical observations remain open. The [delivery plan](docs/exec-plans/active/households-and-banks.md) explains what the synthetic examples can establish.
 
 ## Reading guide
 

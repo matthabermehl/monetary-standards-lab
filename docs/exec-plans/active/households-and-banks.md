@@ -31,3 +31,11 @@ The [draft methods note](../../../release/benchmark/README.md) reports the four 
 After the first integration, an unresolved credit auction could still show a tentative allocation and a deferred public bill could block unrelated transfers. The repaired paths retain auction diagnostics without new positions and check the payment destination before booking the liability. A further review reproduced the failures on the old revision and verified both corrections across the affected policy branches.
 
 The country replay joins a bank advance to actual payroll. A factory without materials or finished goods could borrow for an impossible build. A factory with a kit but no raw materials could miss a feasible assembly loan. The corrected decision checks physical inputs and actual labour demand before seeking funds. The [paired checks](../../../tools/check_country.py) detect both errors when reintroduced. They cover 216 combinations of labour availability, stocks, credit, opening cash and bond bids. The cases share a three-household fixture and carry no statistical weight.
+
+## After the country replay
+
+The [CPU profile](../../../benchmarks/speed/README.md) measures four synthetic pairs. Five warmed runs per mode gave medians of 0.135 seconds for one process and 0.080 for two workers. The two-worker run used about 143 MiB of observed peak resident memory across processes versus 53 MiB serially. Serial was faster from a cold start. The largest rental-queue check used 2,133 households. A change to 2,139 households missed both tolerances because of the rule for rounding rental slots. These results cannot size a 60-quarter policy comparison.
+
+The [recovery exercise](../../../studies/fit/README.md) accounts for the distinction between repeated observations and repeated shocks. Several rules on a finite grid produced identical factory output even after changing the inputs. The synthetic exercise has its own tests. G01 still needs comparable fiat behaviour, admissible Canadian training vintages, measured uncertainties, competing structures and a full identification analysis.
+
+The warranty, project finance and bilateral settlement modules each reconcile a small market. They use separate budgets and explicit resource limits. Their outputs cannot be added to the country's GDP without replacing the corresponding production, ownership and payment flows.
