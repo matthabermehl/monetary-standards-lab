@@ -35,3 +35,11 @@ Reviewed by `data-steward-ai` on `485c4c791b`.
 The independent GPT-6.3 Astra steward reproduced the five metadata records and all three response digests through the [live metadata command](../evidence/ingest/README.md). Six acceptance tests and 34 independent synthetic checks passed. Two quarterly reconstructions gave 10% annual inflation in each quarter and nominal flows of CAD 100 million and 120 million. A later revision left the earlier view intact. Unemployment was zero in one quarter and unavailable in the other because of suppression.
 
 This decision covers metadata and synthetic replay. The series still need historical release records, observation coverage, complete business-day weighting and empirical checks.
+
+## B02 · Independent draw streams
+
+Reviewed by `draw-replication-ai` on `2c7f2df39c`.
+
+All seven tests passed with NumPy 2.3.5. An independent replication reproduced actor 42’s raw value 7952242816061143944. Reversing a 27-address sequence, removing actors and batching at sizes 1, 2, 4 and 17 preserved each remaining draw. The full plan rejected a duplicate address, and 27 boundary combinations produced distinct entrant IDs in the reserved high half.
+
+Validate the entire draw plan for each arm before splitting it into batches. Stateless replays reuse the same addresses intentionally across arms.

@@ -27,6 +27,13 @@
     "revision": "fe605855be5c027620e2dc61372814998ddebbcb",
     "evidence": "docs/REVIEWS.md"
   },
+  "B02": {
+    "decision": "pass",
+    "builder": "draws-builder-agent",
+    "reviewer": "draw-replication-ai",
+    "revision": "2c7f2df39c24eae5462d4f7347431e04252d6335",
+    "evidence": "docs/REVIEWS.md"
+  },
   "C01": {
     "decision": "pass",
     "builder": "ingestion-builder-agent",
