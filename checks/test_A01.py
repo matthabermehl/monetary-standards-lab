@@ -23,6 +23,13 @@ class StudyDefinitions(unittest.TestCase):
             {"h1": Fraction(2, 3), "h2": Fraction(1, 3)},
         )
 
+    def test_only_prior_financing_of_the_focal_transaction_excludes_a_buyer(self):
+        applicant = self.case["households"][1]
+        prior = dict(applicant, previous_mortgage_for_focal_transaction=True)
+        other = dict(applicant, mortgage_on_other_property=True)
+        self.assertEqual(freeze([prior]), ())
+        self.assertEqual(freeze([other]), (("h2", 1),))
+
     def test_lender_screen_leaves_need_denominator_fixed(self):
         for arm, settled_count in {"ordinary": 2, "tight": 1}.items():
             with self.subTest(arm=arm):

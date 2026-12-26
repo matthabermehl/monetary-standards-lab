@@ -1,8 +1,9 @@
 {
   "households": [
-    {"id": "h1", "people": 2, "aspiring_owner_occupier": true, "has_financing_need": true},
-    {"id": "h2", "people": 1, "aspiring_owner_occupier": true, "has_financing_need": true},
-    {"id": "h3", "people": 1, "aspiring_owner_occupier": true, "has_financing_need": false}
+    {"id": "h1", "people": 2, "aspiring_owner_occupier": true, "has_financing_need": true, "previous_mortgage_for_focal_transaction": false},
+    {"id": "h2", "people": 1, "aspiring_owner_occupier": true, "has_financing_need": true, "previous_mortgage_for_focal_transaction": false},
+    {"id": "h3", "people": 1, "aspiring_owner_occupier": true, "has_financing_need": false, "previous_mortgage_for_focal_transaction": false},
+    {"id": "h4", "people": 1, "aspiring_owner_occupier": true, "has_financing_need": true, "previous_mortgage_for_focal_transaction": true}
   ],
   "outcomes": {
     "ordinary": {"h1": "settled", "h2": "settled"},
