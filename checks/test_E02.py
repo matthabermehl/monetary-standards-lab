@@ -4,7 +4,7 @@ from fractions import Fraction
 import unittest
 
 from lab.draws import CHANNELS, DrawAddress, draw
-from lab.market import Lender, Market, Need, Post, ReportingRule
+from lab.market import Lender, Market, Need, Post, ReportingRule, Solution, Sweep
 from lab.quotes import BorrowerPath, Product, one_year_example
 from lab.state import Period, Stamp
 
@@ -25,6 +25,41 @@ class MarketAcceptanceTest(unittest.TestCase):
         self.assertEqual(solved.clearing.intents[0].offer.coupon_bps, 1225)
         self.assertEqual(solved.clearing.intents[0].funding_account, "available-fund")
         self.assertEqual(solved.clearing.portfolios[0].marginal_baskets, Fraction(1, 40))
+
+    def test_sweep_limit_preserves_opening_commitment_and_clears_tentative_positions(self):
+        application, segmenter, product, funding, training, _ = one_year_example()
+        funding = replace(funding, subscription_ticks=10_101, fixed_cost_ticks=1)
+        lender = Lender(1, "existing-fund", funding, (training,), (1200, 1225),
+                        existing_exposure=(("town", 50),), commitment_ticks=10_050)
+        need = Need(11, 0, application, training.scenarios[0].borrower)
+        market = Market(application.quoted_at, segmenter, product, (need,), (lender,))
+
+        solution = market.solve(max_sweeps=1)
+        self.assertEqual(solution.status, "sweep_limit")
+        tentative = solution.sweeps[-1].clearing
+        self.assertEqual(tentative.decisions[0].reason, "allocated")
+        self.assertEqual(tentative.portfolios[0].cash_reserved_ticks, 10_101)
+        self.assertEqual(tentative.portfolios[0].new_exposure, (("town", 10_000),))
+        self.assert_unresolved(solution, "unresolved_price")
+        public_book = solution.clearing.portfolios[0]
+        self.assertEqual((public_book.lender_id, public_book.funding_account, public_book.committed_ticks),
+                         (1, "existing-fund", 10_101))
+        self.assertEqual(market.lenders[0].existing_exposure, (("town", 50),))
+        high = replace(lender, existing_exposure=(("town", 51),))
+        self.assertEqual(replace(market, lenders=(high,)).clear(
+            (Post(1, training.segment, 1225),)).decisions[0].reason, "exposure_limit")
+
+    def assert_unresolved(self, solution, reason):
+        clearing = solution.clearing
+        self.assertEqual(clearing.status, solution.status)
+        self.assertEqual(clearing.intents, ())
+        self.assertEqual(clearing.posts, ())
+        self.assertEqual({decision.reason for decision in clearing.decisions}, {reason})
+        self.assertTrue(all(not decision.attempts for decision in clearing.decisions))
+        for row in clearing.portfolios:
+            self.assertEqual((row.cash_reserved_ticks, row.fixed_cost_reserve_ticks, row.new_exposure), (0, 0, ()))
+            self.assertEqual(row.marginal_baskets, 0)
+            self.assertIsNone(row.participant_baskets)
 
     def test_lottery_and_regional_exposure(self):
         application, segmenter, product, funding, training, _ = one_year_example()
@@ -185,7 +220,7 @@ class MarketAcceptanceTest(unittest.TestCase):
             solution = market.solve(start=start)
             self.assertEqual(solution.status, "cycle")
             self.assertEqual(solution.cycle_period, 4)
-            self.assertEqual(solution.intents, ())
+            self.assert_unresolved(solution, "unresolved_price")
             self.assertEqual(solution.sweeps[0].order, (1, 2))
             self.assertEqual(solution.sweeps[1].order, (2, 1))
             self.assertEqual(solution.sweeps[0].clearing.intents, solution.sweeps[-1].clearing.intents)
@@ -230,6 +265,10 @@ class MarketAcceptanceTest(unittest.TestCase):
         self.assertEqual(clearing.status, "allocation_cycle")
         self.assertEqual(clearing.intents, ())
         self.assertEqual([decision.reason for decision in clearing.decisions], ["unresolved_allocation"] * 4)
+        solution = Solution("allocation_cycle", (Sweep(1, (1, 2), clearing),))
+        self.assert_unresolved(solution, "unresolved_allocation")
+        self.assertEqual(solution.sweeps[0].clearing.posts, clearing.posts)
+        self.assertTrue(any(decision.attempts for decision in solution.sweeps[0].clearing.decisions))
 
     def test_reasons_empty_and_deliberate_input_violations(self):
         application, segmenter, product, funding, training, _ = one_year_example()

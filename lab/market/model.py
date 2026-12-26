@@ -194,9 +194,15 @@ class Solution:
         result = self.sweeps[-1].clearing
         if self.status == "converged":
             return result
-        return replace(result, intents=(), status=self.status)
+        reason = ("unresolved_allocation" if self.status in ("allocation_cycle", "allocation_limit")
+                  else "unresolved_price")
+        decisions = tuple(replace(row, reason=reason, attempts=()) for row in result.decisions)
+        portfolios = tuple(replace(row, cash_reserved_ticks=0, fixed_cost_reserve_ticks=0, new_exposure=(),
+                                   marginal_baskets=Fraction(0), participant_baskets=None)
+                           for row in result.portfolios)
+        return Clearing((), (), decisions, portfolios, self.status)
 
     @property
     def intents(self):
         """Unresolved allocations are diagnostics and have no settlement authority."""
-        return self.clearing.intents
+        return self.sweeps[-1].clearing.intents if self.status == "converged" else ()
