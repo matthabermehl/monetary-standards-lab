@@ -104,6 +104,13 @@
     "revision": "3f9d32697bb3cb84149153cb6a4c90960c3fd0e3",
     "evidence": "docs/REVIEWS.md"
   },
+  "E03": {
+    "decision": "pass",
+    "builder": "bank-builder-agent",
+    "reviewer": "bank-accounting-ai",
+    "revision": "5af183e2c1abb62b75664d4f4ba06f7d1d4f3569",
+    "evidence": "docs/REVIEWS.md"
+  },
   "F01": {
     "decision": "pass",
     "builder": "production-builder-agent",

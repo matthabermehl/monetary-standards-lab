@@ -137,3 +137,11 @@ Tests distinguished a listing from a completed sale, a queue from a move, and lo
 Reviewed by `draw-registry-ai` on `5ef9ac5e20`.
 
 The integration owner reserved channel 3 for the occurrence and cause of a machine failure. An independent GPT-6.3 Astra reviewer reproduced all six original vectors, checked 54 addresses across three channels and confirmed that a change of owner or policy name preserved the two draws for a machine. The draw algorithm and existing allocations are unchanged. All seven B02 and five B04 tests passed. The checkpoint manifest includes the revision and channel map, so resume an older run with its original code.
+
+## E03 · Deposit bank and settlement
+
+Reviewed by `bank-accounting-ai` on `5af183e2c1`.
+
+All 12 checks passed. The independent GPT-6.3 Astra reviewer uncovered an interbank lending floor bypass, an unavailable liability accepted during netting, missing household account categories and insufficient checks on workouts and interest. The corrected version passed 6,144 origination cases, 1,458 settlement waves, 120 priority permutations, 2,688 facility cases and 25 mapped workouts. Journal replay of 1,000 transfers under each base representation reconciled 878 settlements and 122 refusals in both cases.
+
+The external advance leaves 20 reserves against 100 deposits. An additional tick is refused. A separate loss of 15 leaves equity at −5 and another customer's 100 intact. These are serial accounting checks. The caller must authenticate payments and authorize estate proceeds. A line competes for funding at draw time.
