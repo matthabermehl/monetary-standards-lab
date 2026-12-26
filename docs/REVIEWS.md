@@ -145,3 +145,11 @@ Reviewed by `bank-accounting-ai` on `5af183e2c1`.
 All 12 checks passed. The independent GPT-6.3 Astra reviewer uncovered an interbank lending floor bypass, an unavailable liability accepted during netting, missing household account categories and insufficient checks on workouts and interest. The corrected version passed 6,144 origination cases, 1,458 settlement waves, 120 priority permutations, 2,688 facility cases and 25 mapped workouts. Journal replay of 1,000 transfers under each base representation reconciled 878 settlements and 122 refusals in both cases.
 
 The external advance leaves 20 reserves against 100 deposits. An additional tick is refused. A separate loss of 15 leaves equity at −5 and another customer's 100 intact. These are serial accounting checks. The caller must authenticate payments and authorize estate proceeds. A line competes for funding at draw time.
+
+## D05 · Reference cohort replay
+
+Reviewed by `cohort-replication-ai` on `da2d7cc4de`.
+
+The first version labelled some borrowers as denied after their loans closed. It also omitted the opening custody offset from a valuation check. The corrected replay passed all five tests and preserves the three original needs over 60 quarters. An independent GPT-6.3 Astra reviewer checked ten variations, including 2,400 person-quarters, 600 denied household-quarters and 528 funded household-quarters after exit. The audit covered 610 fund dates and 5,434 pool and custody cash movements.
+
+Under the longer cap, unit-weight investor value relative to custody is −6.325 baskets. Discounting at 1% per quarter makes it +4.5497 because distributions arrive earlier. The 22,240 ticks still outstanding at expiry are face value. Neither valuation establishes that anyone would subscribe voluntarily. All opportunities and prices here are synthetic. The independent reconstruction also caught a changed moving delay outside the original assertions. The cash verifier alone cannot detect arbitrary edits to status fields or offsetting reclassifications.

@@ -104,6 +104,13 @@
     "revision": "3f9d32697bb3cb84149153cb6a4c90960c3fd0e3",
     "evidence": "docs/REVIEWS.md"
   },
+  "D05": {
+    "decision": "pass",
+    "builder": "cohort-builder-agent",
+    "reviewer": "cohort-replication-ai",
+    "revision": "da2d7cc4de8d065f901ea17711247f46ade47866",
+    "evidence": "docs/REVIEWS.md"
+  },
   "E03": {
     "decision": "pass",
     "builder": "bank-builder-agent",
