@@ -261,3 +261,9 @@ In the loss example, 5 ticks became inaccessible. A separate funded response pro
 Reviewed by `market-strategy-ai` on `e8d7710cf0`.
 
 A stopped price search returned no settlement instructions but still reported provisional allocations and new exposure. Those positions now stay in the diagnostic sweeps. The public clearing retains the original needs, opening commitments and prior exposures. The reviewer reproduced the issue and checked 35 unresolved cases across price and allocation cycles and iteration limits. All 11 market tests passed.
+
+## F03 · Settlement regimes follow-up
+
+Reviewed by `monetary-ledger-ai` on `b7b537bc5c`.
+
+A future bill to a reserve account could block valid benefits when it came due. Ordinary payments could also change Treasury and issuer balances without corresponding entries in their policy books. Both failures were reproduced. The corrected ledger rejected 42 unauthorized wallet operations, 102 mixed declarations with protected destinations and 12 deferred reserve bills. Valid replacements settled with the original identifiers. The reviewer traced a five-tick authorized remittance through both books and checked resolution previews, taxes and official advances. All 15 F03, 15 E03, 13 E04 and 10 F02 tests passed. This check covers serial settlement in the synthetic branches.

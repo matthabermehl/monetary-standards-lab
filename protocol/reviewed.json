@@ -157,7 +157,7 @@
     "decision": "pass",
     "builder": "settlement-builder-agent",
     "reviewer": "monetary-ledger-ai",
-    "revision": "cd46370438f2a2fe7111ee9226736b53aa21e2a0",
+    "revision": "b7b537bc5c7dce7e14ce7e9540fbefeaa54267c3",
     "evidence": "docs/REVIEWS.md"
   },
   "H01": {
