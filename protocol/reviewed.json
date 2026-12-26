@@ -69,6 +69,13 @@
     "revision": "ba8e3d975fe1f3dc2909aab70c55dd84b49489d0",
     "evidence": "docs/REVIEWS.md"
   },
+  "D01": {
+    "decision": "pass",
+    "builder": "contracts-builder-agent",
+    "reviewer": "economic-methods-ai",
+    "revision": "6f571202db1aa81b6c1243c6512ae54feab2cc2e",
+    "evidence": "docs/REVIEWS.md"
+  },
   "H01": {
     "decision": "pass",
     "builder": "statistics-builder-agent",

@@ -83,3 +83,11 @@ Reviewed by `statistical-replication-ai` on `79ee4ea88c`.
 All 15 checks passed. Independent enumeration over small paired samples found a worst noncoverage of 0.003087 on the tested grid, below 0.00625. Separate binomial sums reproduced the 16.495% upper bound for zero discordance in 32 worlds and projected precision distances of 0.259 and 0.183 percentage points at 65,536 and 131,072 worlds. These are analytical examples. No large run was made.
 
 The reviewer checked signs, equal world weighting with unequal cohort sizes, complete-world uncertainty and missing-pair rejection. The numerical checks assume an externally justified support for V and a frozen world plan. Feasibility, calibration and permission for confirmation remain separate.
+
+## D01 · Fixed and capped schedules
+
+Reviewed by `economic-methods-ai` on `6f571202db`.
+
+Quarterly rounding originally erased fractional arrears and a final share payment overstated forgone service. Carrying the memo separately and limiting forgone service to the outstanding debt corrected both examples. The independent Astra reviewer checked 450 schedules, 5,004 live quarters and 12 partial-cure paths. After nine additional unpaid quarters a memo of 40 ticks reached 44 at +1% and 37 at −1%. A full cure cleared its carry.
+
+All nine tests passed, including comparison to the separate 60-quarter oracle. At the three-instalment threshold the synthetic loan collected 320 and lost 680. At four, it recovered 1,000. Zero-recovery charge-off is an explicit pilot assumption. Ordinary expiry leaves unpaid balances for resolution.
