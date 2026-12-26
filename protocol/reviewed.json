@@ -153,6 +153,13 @@
     "revision": "42a81ce064d8f3b503c1d6a86dfdde7058a5a430",
     "evidence": "docs/REVIEWS.md"
   },
+  "F03": {
+    "decision": "pass",
+    "builder": "settlement-builder-agent",
+    "reviewer": "monetary-ledger-ai",
+    "revision": "cd46370438f2a2fe7111ee9226736b53aa21e2a0",
+    "evidence": "docs/REVIEWS.md"
+  },
   "H01": {
     "decision": "pass",
     "builder": "statistics-builder-agent",

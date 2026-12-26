@@ -247,3 +247,11 @@ Reviewed by `market-strategy-ai` on `a0f41e780c`.
 All ten tests passed. The independent GPT-6.3 Astra reviewer found mismatched lender lottery addresses, priority and capacity errors after displacement and repricing order driven by segment names. The corrected implementation matched 516 price rows and 7,232 trajectories across 3,616 synthetic games. Six games gave different fixed points from low and high starts. Sixteen trajectories cycled.
 
 The reviewer enumerated all 81 assignments in each of 400 further examples. Of these, 394 supported lending, three supported no lending and three cycled without a stable assignment. An unresolved result has no executable intents. An allocation still needs funded ledger settlement before it counts as an origination. The model takes the forecasts and private willingness to borrow as inputs.
+
+## F03 · Settlement regimes
+
+Reviewed by `monetary-ledger-ai` on `cd46370438`.
+
+The independent GPT-6.3 Astra reviewer found paths that bypassed the emergency limit, drew reserves outside the policy book and sent emergency funds to the treasury without a fiscal entry. The corrections passed all 12 tests. B and K matched at six full checkpoints and nine refused events in each of four orderings. Independent probes covered 35 subsidy boundaries, 120 quarters of uniform transfers, 12 asymmetric funding cases and ten resolution cases.
+
+In the loss example, 5 ticks became inaccessible. A separate funded response provided 3 and a repeat above the limit failed. The reference uses a fixed channel network and supplied block counts. Withdrawal waves are live. The caller must select and adopt a resolution outcome and authenticate event purposes before continuation.
