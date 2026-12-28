@@ -24,7 +24,7 @@ git -C "$scratch/hank-source" checkout --detach FETCH_HEAD
 python3.12 -m venv "$scratch/hank-env"
 "$scratch/hank-env/bin/python" -m pip install --no-cache-dir --only-binary=:all: numpy scipy numba
 "$scratch/hank-env/bin/python" -I -B benchmarks/independent/replay.py --source "$scratch/hank-source"
-HANK_SOURCE="$scratch/hank-source" "$scratch/hank-env/bin/python" -B -m unittest discover -s benchmarks/independent -v
+HANK_SOURCE="$scratch/hank-source" "$scratch/hank-env/bin/python" -B -m unittest benchmarks.independent.test_replay -v
 ```
 
 The runner checks the exact clean source revision before importing the upstream modules and limits numerical library threads to one. The tests exercise the command with an explicit checkout path, compare the responses with independently calculated expectations, and reject an incompatible checkout before importing numerical dependencies. The original source is fetched separately. This directory ships the adapter, tests and small numerical result.

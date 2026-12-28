@@ -8,9 +8,15 @@ python3 -B -m tools.replay_transfers
 for suite in checks/test_*.py; do
   task=$(basename "$suite" .py)
   task=${task#test_}
-  if [ "$task" != A03 ] && [ "$task" != F01 ]; then
-    python3 -B tools/plan.py verify "$task"
-  fi
+  case "$task" in
+    A03|F01|G02) continue ;; # isolated Julia and HANK environments
+    G01) continue ;; # full historical replay needs the external Canadian archives
+  esac
+  python3 -B tools/plan.py verify "$task"
 done
 python3 -B -m tools.check_country
 python3 -B -m unittest studies.fit.test_recovery -v
+python3 -B -m unittest studies.fit.search.test_search studies.fit.canada.test_panel \
+  studies.fit.canada.test_experiment studies.fit.origins.test_score studies.fit.vintages.test_daily -v
+python3 -B -m unittest benchmarks.independent.fiat.test_fiat \
+  benchmarks.independent.stockflow.test_stockflow -v

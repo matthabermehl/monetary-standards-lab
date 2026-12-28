@@ -65,6 +65,6 @@ jobs:
           git -C "$HANK_SOURCE" checkout --detach FETCH_HEAD
           python3 -m venv "$RUNNER_TEMP/hank-env"
           "$HANK_PYTHON" -m pip install --only-binary=:all: numpy scipy numba
-          "$HANK_PYTHON" -I -B -m unittest discover -s benchmarks/independent -p test_replay.py -v
+          "$HANK_PYTHON" -B -m unittest benchmarks.independent.test_replay -v
           "$HANK_PYTHON" -I -B -m unittest discover -s benchmarks/independent/nonlinear -v
           python3 -B tools/plan.py verify G02
