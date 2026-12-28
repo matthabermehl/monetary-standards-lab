@@ -4,7 +4,7 @@ from fractions import Fraction as F
 import unittest
 
 from benchmarks.independent.compare import compare, solve
-from benchmarks.independent.fiat import FiatConfig, simulate
+from benchmarks.independent.fiat import FiatConfig, productivity_path, simulate
 from benchmarks.independent.stockflow.adapter import production_replay
 from benchmarks.independent.stockflow.model import compare as reconcile, replay, scenario
 
@@ -58,6 +58,10 @@ class IndependentResponses(unittest.TestCase):
             self.assertAlmostEqual(float(row.consumption), float(demand), delta=2e-11)
             self.assertAlmostEqual(float(row.tax), float((F(201, 200)-row.price) * F(28, 5)), delta=1e-12)
             self.assertEqual(row.tax, row.interest)
+
+    def test_full_path_rate_ablation(self):
+        result = simulate(productivity_path(4), FiatConfig(price_mode="flexible", rate_response=0))
+        self.assertAlmostEqual(float(100 * (result.quarters[-1].output - 1)), -.00277995, delta=1e-7)
 
     def test_multibank_event_reconciliation(self):
         for default, external in ((True, True), (False, True), (True, False)):
