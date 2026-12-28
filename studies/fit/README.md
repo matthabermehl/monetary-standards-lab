@@ -1,4 +1,8 @@
-# Can the stationary fiat economy reproduce Canadian growth?
+# Canadian training and development
+
+**[Shared growing economy](growing/README.md)** · The new model reproduces the selected growth, growth-gap and inflation summaries within retrospective training tolerances. It overstates later growth and inflation. Both monetary systems share production, household, investment, inventory, credit accounting and pricing rules. Funding rates and monetary operations differ. The next sections preserve the earlier control experiment and its rejection.
+
+## Can the stationary fiat economy reproduce Canadian growth?
 
 **It fails this historical check.** None of 136 searched combinations met all four training tolerances on fresh worlds. All simulation paths completed. The dominant discrepancy is economic. In a stationary economy, temporary productivity changes produce almost no average growth. The Canadian series have sustained growth.
 
@@ -37,17 +41,20 @@ The trend can make the four summary figures look plausible. Yet every unit produ
 
 ## Reproduce
 
-Set up the [reference Python environment](../../README.md#reference-implementation) and install Poppler's `pdftotext`. Keep the two captures in a dedicated directory outside the repository. Run the first block once with network access. Both acquisitions stop before 2020.
+Set up the [reference Python environment](../../README.md#reference-implementation) and install Poppler's `pdftotext`. Keep the four captures in a dedicated directory outside the repository. Run the first block once with network access. All releases used for estimation and development precede 2020.
 
 ```sh
 umask 077
 scratch=$(mktemp -d)
 export CANADA_WDS="$scratch/wds" CANADA_DAILY="$scratch/daily"
+export CANADA_CPI="$scratch/cpi" CANADA_SHARES="$scratch/shares"
 python -B -m studies.fit.canada.panel "$CANADA_WDS" --live
 python -B -m studies.fit.vintages.daily --cache "$CANADA_DAILY" --fetch
+python -B -m studies.fit.cpi.archive --cache "$CANADA_CPI" --fetch
+python -B -m studies.fit.shares.nominal "$CANADA_SHARES" --live
 ```
 
-Run the following offline. The full G01 command repeats the panel construction, archive cross-check, development scores, recovery suite and parameter search. The [experiment](canada/experiment.py) writes all candidates, profile diagnostics, draws, budgets and input fingerprints to `all-fits.json` in the WDS directory. Use fresh directories to preserve earlier runs.
+Run the following offline. The full G01 command repeats the panel construction, archive cross-check, development scores, recovery suite, stationary rejection and [shared-model search](growing/README.md#selection-and-reproduction). The [experiment](canada/experiment.py) writes all candidates, profile diagnostics, draws, budgets and input fingerprints to `all-fits.json` in the WDS directory. Use fresh directories to preserve earlier runs.
 
 ```sh
 python -B -m studies.fit.origins.score "$CANADA_WDS/growth.csv" --summary
@@ -57,7 +64,7 @@ python -B -m studies.fit.canada.replication
 python -B tools/plan.py verify G01
 ```
 
-A successful replay reproduces a rejection. The G01 research gate remains open. The model lacks the historical distribution of household income, liquid buffers, mortgage vintages, credit exclusions and subsequent hardship required to support borrower claims. No pandemic or evaluation observations enter the analysis. A discovery search for the missing 2019 Q4 publication surfaced a 2020 release in snippets. No 2020 source page was opened or used. The inventory stops in November 2019.
+A successful replay reproduces both the stationary rejection and the narrower growth fit. The G01 research gate remains open. The model lacks the historical distribution of household income, liquid buffers, mortgage vintages, credit exclusions and subsequent hardship required to support borrower claims. No pandemic or evaluation observations enter the analysis. A discovery search for the missing 2019 Q4 publication surfaced a 2020 release in snippets. No 2020 source page was opened or used. The inventory stops in November 2019.
 
 ## Can six synthetic quarters distinguish the rules?
 
