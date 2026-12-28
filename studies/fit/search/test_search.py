@@ -124,6 +124,44 @@ class SearchTest(unittest.TestCase):
         frozen_loss = score_at_fixed_rate(0.75, 2.0)
         self.assertLess(fixed.search_loss, frozen_loss)
 
+    def test_profile_uses_frozen_archive_for_minimum_and_replay_permissibility(self):
+        structures = (Structure("coupled", (Parameter("x", 0, 1), Parameter("y", 0, 1))),)
+        moments = (Moment("sum", "one", "units", 0.75, 0.01, 0),
+                   Moment("second", "one", "units", 0.75, 1, 0))
+
+        def coupled_fit(structure, parameters, world):
+            return {"sum": parameters["x"] + parameters["y"], "second": parameters["y"]}
+
+        report = calibrate(structures, moments, coupled_fit, Draws((1, 2), (3, 4)),
+                           alternate_domain_weights={"one": 1})
+        retained = next(row for row in report.retained if row.parameters == {"x": 0.75, "y": 0})
+        for diagnostics in report.diagnostics:
+            profile = next(row for row in diagnostics.profiles if row.parameter == "y")
+            point = next(row for row in profile.points if row.value == 0)
+            self.assertEqual(point.parameters, retained.parameters)
+            self.assertAlmostEqual(point.search_loss, 0.28125)
+            self.assertAlmostEqual(point.replay_loss, 0.28125)
+            self.assertTrue(point.permissible)
+
+        def replay_rejects_minimum(structure, parameters, world):
+            result = coupled_fit(structure, parameters, world)
+            if world in (3, 4) and parameters == retained.parameters:
+                result["second"] = 2
+            return result
+
+        looser_moments = (replace(moments[0], tolerance=0.05), moments[1])
+        updated = calibrate(structures, looser_moments, replay_rejects_minimum, Draws((1, 2), (3, 4)),
+                            alternate_domain_weights={"one": 1})
+        self.assertTrue(any(row.parameters["y"] == 0 for row in updated.retained))
+        self.assertNotIn(retained.parameters, [row.parameters for row in updated.retained])
+        for diagnostics in updated.diagnostics:
+            profile = next(row for row in diagnostics.profiles if row.parameter == "y")
+            point = next(row for row in profile.points if row.value == 0)
+            self.assertEqual(point.parameters, retained.parameters)
+            self.assertAlmostEqual(point.search_loss, 0.28125)
+            self.assertAlmostEqual(point.replay_loss, 0.78125)
+            self.assertTrue(point.permissible)
+
     def test_weak_identification_retains_distinct_nuisance_values(self):
         # Remove wage and credit information, retaining missing rows to expose the gaps.
         moments = tuple(replace(row, observed=None, mandatory=False) if row.domain != "activity" else row
@@ -136,6 +174,29 @@ class SearchTest(unittest.TestCase):
         self.assertTrue(all(row.rank == 1 for group in report.diagnostics for row in group.jacobian))
         self.assertTrue(any(point.permissible for group in report.diagnostics
                             for profile in group.profiles for point in profile.points))
+
+    def test_flat_profiles_block_identification_with_narrow_replay_and_full_rank(self):
+        structures = (Structure("bounded", (Parameter("x", 0, 1),)),)
+        moments = (Moment("left", "one", "units", 0, 1, 0),
+                   Moment("right", "one", "units", 0, 1, 0))
+
+        def flat_fit(structure, parameters, world):
+            x = parameters["x"]
+            return {"left": sqrt(2 * x), "right": sqrt(2 * (1 - x))}
+
+        report = calibrate(structures, moments, flat_fit, Draws((1, 2), (3, 4)),
+                           alternate_domain_weights={"one": 1})
+        self.assertEqual([row.parameters["x"] for row in report.retained], [0.5])
+        for diagnostics in report.diagnostics:
+            for jacobian in diagnostics.jacobian:
+                self.assertEqual(jacobian.rank, 1)
+            profile, = diagnostics.profiles
+            self.assertTrue({0, 0.25, 0.5, 0.75, 1}.issubset(point.value for point in profile.points))
+            for point in profile.points:
+                self.assertAlmostEqual(point.search_loss, 1)
+                self.assertAlmostEqual(point.replay_loss, 1)
+        self.assertEqual(report.status, "underidentified")
+        self.assertTrue(any("flat x profile" in reason for reason in report.identification_limits))
 
     def test_fresh_missing_world_or_excess_mc_error_cannot_pass(self):
         def disturbed(structure, parameters, world):

@@ -2,7 +2,7 @@
 
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, replace
-from math import isfinite, sqrt
+from math import isclose, isfinite, sqrt
 
 import numpy as np
 
@@ -155,6 +155,7 @@ class Report:
 
 Runner = Callable[[str, Mapping[str, float], int], Mapping[str, float | None]]
 WEIGHTINGS = ("domain_equal", "alternate")
+PROFILE_FLAT_TOLERANCE = 1e-12
 Point = tuple[float, ...]
 
 
@@ -236,7 +237,7 @@ def _poll(start, steps, active, axis_slots, score):
     """Coordinate search with a fixed proposal budget and strict descent."""
     point, value = start, score(start, True)
     if not active:
-        return point
+        return
     for step in steps:
         for slot in range(axis_slots):
             axis = active[slot % len(active)]
@@ -248,7 +249,6 @@ def _poll(start, steps, active, axis_slots, score):
             best_value, best_point = min(options)
             if best_value < value:
                 point, value = best_point, best_value
-    return point
 
 
 class _Panels:
@@ -361,7 +361,7 @@ class _Search:
             self.origins[point][replace(origin, is_start=is_start)] = None
             return _loss_value(self.search[point], origin.weighting)
 
-        return _poll(start, steps, axes, slots, score)
+        _poll(start, steps, axes, slots, score)
 
     def explore(self):
         for weight in WEIGHTINGS:
@@ -378,18 +378,16 @@ class _Search:
         for axis, parameter in enumerate(self.structure.parameters):
             grid = sorted(set(self.cfg.profile_grid) | {anchor[axis]})
             active = tuple(index for index in range(self.dimension) if index != axis)
-            points = []
+            fixed_values = []
             for value in grid:
                 centre = anchor[:axis] + (value,) + anchor[axis + 1:]
                 fixed = _physical(self.structure, centre)[parameter.name]
                 origin = SearchOrigin("profile", weight, 0, True, parameter.name, fixed)
-                best = self.follow(origin, centre, self.cfg.profile_steps, active, self.axis_slots - 1)
+                self.follow(origin, centre, self.cfg.profile_steps, active, self.axis_slots - 1)
                 other = self.starts[1][:axis] + (value,) + self.starts[1][axis + 1:]
-                retry = self.follow(replace(origin, start=1), other, self.cfg.profile_steps,
-                                    active, self.axis_slots - 1)
-                best = min((best, retry), key=lambda point: _loss_value(self.search[point], weight))
-                points.append((fixed, best))
-            profiles.append((parameter.name, points))
+                self.follow(replace(origin, start=1), other, self.cfg.profile_steps, active, self.axis_slots - 1)
+                fixed_values.append(fixed)
+            profiles.append((parameter.name, tuple(dict.fromkeys(fixed_values))))
         return profiles
 
     def recheck(self):
@@ -399,23 +397,23 @@ class _Search:
 
     def diagnostics(self, designs):
         admissible = {point for point, score in self.replay.items() if score.admissible}
-        usable_profile = set()
+        by_coordinate = {parameter.name: {} for parameter in self.structure.parameters}
+        for point in self.search:
+            for name, value in _physical(self.structure, point).items():
+                by_coordinate[name].setdefault(value, []).append(point)
         jacobians = {}
-        for point in admissible:
-            for origin in self.origins[point]:
-                if origin.phase == "profile":
-                    usable_profile.add((origin.weighting, origin.fixed_parameter, origin.fixed_value))
-
         for weight, (anchor, design) in designs.items():
             profiles = []
-            for parameter, points in design:
+            for parameter, values in design:
                 results = []
-                for value, point in points:
+                for value in values:
+                    candidates = by_coordinate[parameter][value]
+                    point = min(candidates, key=lambda point: (_loss_value(self.search[point], weight), point))
                     replay = self.replay.get(point)
                     results.append(ProfilePoint(
                         value, _physical(self.structure, point), getattr(self.search[point], weight),
                         None if replay is None else getattr(replay, weight),
-                        (weight, parameter, value) in usable_profile,
+                        any(candidate in admissible for candidate in candidates),
                     ))
                 profiles.append(Profile(parameter, tuple(results)))
             # Choose by initial loss; the fresh batch only controls admissibility.
@@ -443,6 +441,17 @@ class _Search:
                             self.replay.get(point), tuple(self.origins[point]))
 
 
+def _flat_profile_batches(profile):
+    batches = []
+    for batch in ("search", "replay"):
+        losses = [loss for point in profile.points
+                  if (loss := getattr(point, batch + "_loss")) is not None and isfinite(loss)]
+        if len(losses) >= 2 and isclose(min(losses), max(losses),
+                                       rel_tol=PROFILE_FLAT_TOLERANCE, abs_tol=PROFILE_FLAT_TOLERANCE):
+            batches.append(batch)
+    return batches
+
+
 def _identification(searches, diagnostics, absent, cfg):
     feasible = tuple(search for search in searches if any(score.admissible for score in search.replay.values()))
     if not feasible:
@@ -459,10 +468,14 @@ def _identification(searches, diagnostics, absent, cfg):
             if span > cfg.maximum_profile_width:
                 limits.append(f"{search.structure.name}: admissible {parameter.name} span {span:.6g}")
         for check in diagnostics:
-            if check.structure == search.structure.name and any(
-                row.rank != search.dimension for row in check.jacobian
-            ):
+            if check.structure != search.structure.name:
+                continue
+            if any(row.rank != search.dimension for row in check.jacobian):
                 limits.append(f"{check.structure}: weak or unavailable Jacobian for {check.weighting}")
+            for profile in check.profiles:
+                if batches := _flat_profile_batches(profile):
+                    limits.append(f"{check.structure}: flat {profile.parameter} profile for {check.weighting}"
+                                  f" on {' and '.join(batches)}")
     return ("underidentified" if limits else "identified_in_search"), tuple(limits)
 
 
