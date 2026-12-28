@@ -167,6 +167,13 @@
     "revision": "87c7455b2cecdadb175a4056c81f0c3b86577d41",
     "evidence": "docs/REVIEWS.md"
   },
+  "G02": {
+    "decision": "pass",
+    "builder": "fiat-integration-agent",
+    "reviewer": "independent-replicator-ai",
+    "revision": "ffa99d1600eaeb828a0f7a6d29344a261fa5d8ca",
+    "evidence": "docs/REVIEWS.md"
+  },
   "H01": {
     "decision": "pass",
     "builder": "statistics-builder-agent",

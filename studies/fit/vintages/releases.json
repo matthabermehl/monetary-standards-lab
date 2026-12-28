@@ -1,0 +1,608 @@
+{
+  "releases": [
+    {
+      "quarter": "1997Q1",
+      "release_date": "1997-06-02",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/970602/dq970602-eng.pdf",
+      "sha256": "7983f2949adc73523ef8b7e4874bed088f3e2d579619f82c6b46024e73288b93"
+    },
+    {
+      "quarter": "1997Q2",
+      "release_date": "1997-08-29",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/970829/dq970829-eng.pdf",
+      "sha256": "e05f325ccc68730fe669722ca689c1bbe09fad7be0bfcb5242629fedc3968567"
+    },
+    {
+      "quarter": "1997Q3",
+      "release_date": "1997-12-12",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/971212/dq971212-eng.pdf",
+      "sha256": "e99498217b2a6520b98c61b383c830c1b76d17812f71c950f5ee82cdeb9981e0"
+    },
+    {
+      "quarter": "1997Q4",
+      "release_date": "1998-03-02",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/980302/dq980302-eng.pdf",
+      "sha256": "588db7fdfc1d4232f1b56c583a7548fbdcce09865aa08df5536379647a97a3e6"
+    },
+    {
+      "quarter": "1998Q1",
+      "release_date": "1998-06-01",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/980601/dq980601-eng.pdf",
+      "sha256": "9e5bf1e7a61378b9c71c32b6450bf1d79c6dec17473342a76b386da756efd708"
+    },
+    {
+      "quarter": "1998Q2",
+      "release_date": "1998-08-31",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/980831/dq980831-eng.pdf",
+      "sha256": "4378fe05b329d05c3947f0bdc383b915ea23163524fbba6190645f6ec332b8a9"
+    },
+    {
+      "quarter": "1998Q3",
+      "release_date": "1998-11-30",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/981130/dq981130-eng.pdf",
+      "sha256": "3a55ad7605fe839b2aceec213ff1215ca69301932748bc01d4a18dc996efdd8e"
+    },
+    {
+      "quarter": "1998Q4",
+      "release_date": "1999-03-01",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/990301/dq990301-eng.pdf",
+      "sha256": "e60192d00ec2a2ac9926e70850d2c499dfab03f0d87264c4a1c49e3d0d8f58da"
+    },
+    {
+      "quarter": "1999Q1",
+      "release_date": "1999-06-10",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/990610/dq990610-eng.pdf",
+      "sha256": "1126f2bf694f553a12a2fdd1de7617fe167e7dcf7154e1a6c0720e6c6613067c"
+    },
+    {
+      "quarter": "1999Q2",
+      "release_date": "1999-08-31",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/990831/dq990831-eng.pdf",
+      "sha256": "0c046e064b0356f9fed013eb0cf9260cb1ac62c39685b094abd399ef414c2d94"
+    },
+    {
+      "quarter": "1999Q3",
+      "release_date": "1999-11-30",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/991130/dq991130-eng.pdf",
+      "sha256": "34a22ca55d1d2d69a500be827159bcb9341ecceaaead1a0dd9957d2195c4dfcf"
+    },
+    {
+      "quarter": "1999Q4",
+      "release_date": "2000-02-28",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/000228/dq000228-eng.pdf",
+      "sha256": "87a1578072008a76c5229e16fd168bf49c9291c83d197c71e38af859c0a5e244"
+    },
+    {
+      "quarter": "2000Q1",
+      "release_date": "2000-05-31",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/000531/dq000531-eng.pdf",
+      "sha256": "1903feb83b551bfb134e5494aa679a0f9bb47ada411519aeac498bf9d5e4b338"
+    },
+    {
+      "quarter": "2000Q2",
+      "release_date": "2000-08-31",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/000831/dq000831-eng.pdf",
+      "sha256": "65a924b202bb95f8709839ff4192095a42a9984a316ba9a2ebea5cf0180597c3"
+    },
+    {
+      "quarter": "2000Q3",
+      "release_date": "2000-11-30",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/001130/dq001130-eng.pdf",
+      "sha256": "c14694e22589b1d4e98eb1df3a098a274dbb2f281654bcecacc62c8a567c4029"
+    },
+    {
+      "quarter": "2000Q4",
+      "release_date": "2001-02-28",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/010228/dq010228-eng.pdf",
+      "sha256": "a3c2b23dc8b93e252fb96db5b2a00b01b8aa53fcfafd707aebeb927eb6724215"
+    },
+    {
+      "quarter": "2001Q1",
+      "release_date": "2001-05-31",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/010531/dq010531-eng.pdf",
+      "sha256": "5a0aadd8c79f26e0c38e18038cff31d5375829005b4f680f2625675019c9c256"
+    },
+    {
+      "quarter": "2001Q2",
+      "release_date": "2001-08-31",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/010831/dq010831-eng.pdf",
+      "sha256": "7051db87769b9aeecca70373383d0d1f4fadda7ff2bf6288bdaf8749c2745c3e"
+    },
+    {
+      "quarter": "2001Q3",
+      "release_date": "2001-11-30",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/011130/dq011130-eng.pdf",
+      "sha256": "85070a1cd58322b1b01944662025a1b238fee5357a6bcf9acd94f3b71614a983"
+    },
+    {
+      "quarter": "2001Q4",
+      "release_date": "2002-02-28",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/020228/dq020228-eng.pdf",
+      "sha256": "223c53bff19c7e4905a3b7b45bab17cd2a098cfa37e1c4771944924e2a885468"
+    },
+    {
+      "quarter": "2002Q1",
+      "release_date": "2002-05-31",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/020531/dq020531-eng.pdf",
+      "sha256": "d2e48a69c73161b1f36264decc3a71e7c4277ac8bfa515061770e3a77b10fb32"
+    },
+    {
+      "quarter": "2002Q2",
+      "release_date": "2002-08-30",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/020830/dq020830-eng.pdf",
+      "sha256": "01d1b7c099d90e3a68c98fbc3175e1858a628d7ee0339c697ff1d23d50cee167"
+    },
+    {
+      "quarter": "2002Q3",
+      "release_date": "2002-11-29",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/021129/dq021129-eng.pdf",
+      "sha256": "254663fc9310946cc4a035ca295219415acf5fb2c45c081a2bce1d112f2aee8b"
+    },
+    {
+      "quarter": "2002Q4",
+      "release_date": "2003-02-28",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/030228/dq030228-eng.pdf",
+      "sha256": "bb0c72c272ea88bb55fb832a8f3b4473072ed9464a73de4bca4c1b6df33a844c"
+    },
+    {
+      "quarter": "2003Q1",
+      "release_date": "2003-05-30",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/030530/dq030530-eng.pdf",
+      "sha256": "b5174dd2b4c34fd74b0b01bc437d960b4de52d894dcf4ac25555d9a50130c66a"
+    },
+    {
+      "quarter": "2003Q2",
+      "release_date": "2003-08-29",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/030829/dq030829-eng.pdf",
+      "sha256": "0dd8d1cbd89e477dc03cd441de7b8c4a7fce31e47182ee3319ab0cce8a4f475b"
+    },
+    {
+      "quarter": "2003Q3",
+      "release_date": "2003-11-28",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/031128/dq031128-eng.pdf",
+      "sha256": "607f2e74d9f0f10f9892c87a9aba2ed4ada2c55d3f88549046a7bcd774e67d3d"
+    },
+    {
+      "quarter": "2003Q4",
+      "release_date": "2004-02-27",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/040227/dq040227-eng.pdf",
+      "sha256": "d934ed4abc27fd86eb46ed8b64c292b746e0aea4bb507df64b9c2c5de0294c85"
+    },
+    {
+      "quarter": "2004Q1",
+      "release_date": "2004-05-31",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/040531/dq040531-eng.pdf",
+      "sha256": "98175720e83dd369060524c6a99e6b2d268390282f5eaad10e8be8ee04525ef5"
+    },
+    {
+      "quarter": "2004Q2",
+      "release_date": "2004-08-31",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/040831/dq040831-eng.pdf",
+      "sha256": "5b59849a3ebd074b4582f032593692f06590479d5ef218fa7722ebc7e7efb07e"
+    },
+    {
+      "quarter": "2004Q3",
+      "release_date": "2004-11-30",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/041130/dq041130-eng.pdf",
+      "sha256": "0012b57cbdb2a08d8b1556b23e8a024c9e4397cc60976c473bb4a3a5ed1612a6"
+    },
+    {
+      "quarter": "2004Q4",
+      "release_date": "2005-02-28",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/050228/dq050228-eng.pdf",
+      "sha256": "d56b993d13207e64d269a3d0fef25e3d1caa4abc3363b42c2bff4d6f57ce0cb8"
+    },
+    {
+      "quarter": "2005Q1",
+      "release_date": "2005-05-31",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/050531/dq050531-eng.pdf",
+      "sha256": "c6004ee924ab937172247968459a71f428e24b90b2cbe3102793db50a410b1d8"
+    },
+    {
+      "quarter": "2005Q2",
+      "release_date": "2005-08-31",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/050831/dq050831-eng.pdf",
+      "sha256": "20f04e59c18ba9ebb7248cb1411c1e49c41380262f812737c55eb7738fc2b88c"
+    },
+    {
+      "quarter": "2005Q3",
+      "release_date": "2005-11-30",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/051130/dq051130-eng.pdf",
+      "sha256": "b622c396277595f162af9ab2c669fddb5a104fe3b16c5aedc78e086b6e26b90e"
+    },
+    {
+      "quarter": "2005Q4",
+      "release_date": "2006-02-28",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/060228/dq060228-eng.pdf",
+      "sha256": "7d5e49778664acae2cf45de66f59d0befd99f50bc522444258b29270c56d3155"
+    },
+    {
+      "quarter": "2006Q1",
+      "release_date": "2006-05-31",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/060531/dq060531-eng.pdf",
+      "sha256": "7f6d885d07f4b0bbc10abcfdd46685ed6d30bfb49d604cfa83b7f6910179dce9"
+    },
+    {
+      "quarter": "2006Q2",
+      "release_date": "2006-08-31",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/060831/dq060831-eng.pdf",
+      "sha256": "c59509ff8b4835247eb2b31355d39c0fb57c39b3ab8c5f8f7034fa812bb1434d"
+    },
+    {
+      "quarter": "2006Q3",
+      "release_date": "2006-11-30",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/061130/dq061130-eng.pdf",
+      "sha256": "aa33360624fdae2dafa812feb9c56d9398951598d04468aead38052b84350163"
+    },
+    {
+      "quarter": "2006Q4",
+      "release_date": "2007-03-02",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/070302/dq070302-eng.pdf",
+      "sha256": "280a3df7cc1b39f6cd795ac37a66aa0e431a7523f0c38483e4addfbb8dafa475"
+    },
+    {
+      "quarter": "2007Q1",
+      "release_date": "2007-05-31",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/070531/dq070531-eng.pdf",
+      "sha256": "68ba9967beb8793784fdd45a86307c2c659698d6b046d09b48c47f63da3d1823"
+    },
+    {
+      "quarter": "2007Q2",
+      "release_date": "2007-08-31",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/070831/dq070831-eng.pdf",
+      "sha256": "cabbb6916109a544ca3294976b82a976c184133566cc5d471a296f9b52301038"
+    },
+    {
+      "quarter": "2007Q3",
+      "release_date": "2007-11-30",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/071130/dq071130-eng.pdf",
+      "sha256": "18db5003754c804e2e4162f1c10524a8e0db45f797ab064012f13d4cd3ac9e3f"
+    },
+    {
+      "quarter": "2007Q4",
+      "release_date": "2008-03-03",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/080303/dq080303-eng.pdf",
+      "sha256": "76128aaab11a7f3f3023cdb1b5b4ca6abdd766afb0ab93241753dbf4d0a435be"
+    },
+    {
+      "quarter": "2008Q1",
+      "release_date": "2008-05-30",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/080530/dq080530-eng.pdf",
+      "sha256": "ed493b1d0891c80f675c11c3dfc93141b0663fca0cbbae74c51f56766c74287a"
+    },
+    {
+      "quarter": "2008Q2",
+      "release_date": "2008-08-29",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/080829/dq080829-eng.pdf",
+      "sha256": "032cb562dc568dbb49398e843d5eef3423af0eb7f4f29e1064bb0a6e6b0ee60e"
+    },
+    {
+      "quarter": "2008Q3",
+      "release_date": "2008-12-01",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/081201/dq081201-eng.pdf",
+      "sha256": "3d49739d06c091326e0c692b0dd3c20829fc98fdb3cf375bc5e8798889835a68"
+    },
+    {
+      "quarter": "2008Q4",
+      "release_date": "2009-03-02",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/090302/dq090302-eng.pdf",
+      "sha256": "74cc6846460e59fba4f21d4a282c858852f6787f8c8d52498ad9bf3d9abb6ce4"
+    },
+    {
+      "quarter": "2009Q1",
+      "release_date": "2009-06-01",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/090601/dq090601-eng.pdf",
+      "sha256": "1c76f670c8e41733a3ff2ea15ff5f657ac305601b0efb987d80c7d37e0bdbe92"
+    },
+    {
+      "quarter": "2009Q2",
+      "release_date": "2009-08-31",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/090831/dq090831-eng.pdf",
+      "sha256": "7b6855667a54bd7c825c8f79baa4b97d7dadb69d8b458dc1b3e433faf38f391b"
+    },
+    {
+      "quarter": "2009Q3",
+      "release_date": "2009-11-30",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/091130/dq091130-eng.pdf",
+      "sha256": "d5c310519f3bf1a65e1d56a96bcf903e9b90953baf5ae12ea192eb20714a63a0"
+    },
+    {
+      "quarter": "2009Q4",
+      "release_date": "2010-03-01",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/100301/dq100301-eng.pdf",
+      "sha256": "ff5b95531aefe3c5af4a126fc24aa807df669cebd964c146ea46d9aa0a5b38f7"
+    },
+    {
+      "quarter": "2010Q1",
+      "release_date": "2010-05-31",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/100531/dq100531-eng.pdf",
+      "sha256": "9b9def76ea01590f4b10e1b82d996d64f6f481ba8ac93ba23aee5f029163b796"
+    },
+    {
+      "quarter": "2010Q2",
+      "release_date": "2010-08-31",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/100831/dq100831-eng.pdf",
+      "sha256": "4533c4880553b8c88916ab10c5e5c2a8e408e7e1a7270115cb710db072c2d66d"
+    },
+    {
+      "quarter": "2010Q3",
+      "release_date": "2010-11-30",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/101130/dq101130-eng.pdf",
+      "sha256": "2e208e8605878cbc77f48a3fe7fbd9418dabc696a352bbbe492c3bfbe4f12795"
+    },
+    {
+      "quarter": "2010Q4",
+      "release_date": "2011-02-28",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/110228/dq110228-eng.pdf",
+      "sha256": "00aa366728b031b3fab0317fd96072d37ee3ef2a4592f0af95c820b76dadf1f3"
+    },
+    {
+      "quarter": "2011Q1",
+      "release_date": "2011-05-30",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/110530/dq110530-eng.pdf",
+      "sha256": "704c042a2074f3d5de6013b4db804acdd6bc5dfe14890d095ed531f618756e30"
+    },
+    {
+      "quarter": "2011Q2",
+      "release_date": "2011-08-31",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/110831/dq110831-eng.pdf",
+      "sha256": "6487ee6d2184e17e8675a8c41871ff5c744c67bf8cdee9fee0c66d9cec5f944a"
+    },
+    {
+      "quarter": "2011Q3",
+      "release_date": "2011-11-30",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/111130/dq111130-eng.pdf",
+      "sha256": "1243f5e219ebdfdf6df6b182b6c6b23394643bb1c8c4785b40fa189a5caf3a09"
+    },
+    {
+      "quarter": "2011Q4",
+      "release_date": "2012-03-02",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/120302/dq120302-eng.pdf",
+      "sha256": "252693d97af9760a810ed63bd3065b369e2e112888618f1f945415696095c4d2"
+    },
+    {
+      "quarter": "2012Q1",
+      "release_date": "2012-06-01",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/120601/dq120601-eng.pdf",
+      "sha256": "5911a734cde9954430642d0c94592042c3020f4249c57867dc0b3cb586d0003f"
+    },
+    {
+      "quarter": "2012Q2",
+      "release_date": "2012-08-31",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/120831/dq120831-eng.pdf",
+      "sha256": "2d5124ed41e6c69fe9168e766d5e31d53793bb3e283ea98295c475bee0225205"
+    },
+    {
+      "quarter": "2012Q3",
+      "release_date": "2012-11-30",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/121130/t121130a002-eng.htm",
+      "sha256": "b71355758d9bbb23231ccb3a226db14c8d062f59dd0c4e53a9c54847d2eb0e7c",
+      "issue_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/121130/dq121130a-eng.htm",
+      "html_content_sha256": "4d3d5431bc81070aba78c16e68025d74b2eeea9d4172ba6e7c003cefb6abeebb"
+    },
+    {
+      "quarter": "2012Q4",
+      "release_date": "2013-03-01",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/130301/t130301a002-eng.htm",
+      "sha256": "069b5923ae895512bbbebd46e8ba197c67ba7f928575dd6d912a5217fea3fc36",
+      "issue_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/130301/dq130301a-eng.htm",
+      "html_content_sha256": "38a67544511ab3d4f8603e3f366a026195dac768aebeac7fbd09975e73c222c3"
+    },
+    {
+      "quarter": "2013Q1",
+      "release_date": "2013-05-31",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/130531/t130531a002-eng.htm",
+      "sha256": "b50505fc43eae4d63b8985da0c7b513f36e0ec69b93ecf0b0b114d3ba9a91fd4",
+      "issue_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/130531/dq130531a-eng.htm",
+      "html_content_sha256": "bb8159bdf78b6868c1487f6d7f683b058391016732e87fb711d739498ba02c7e"
+    },
+    {
+      "quarter": "2013Q2",
+      "release_date": "2013-08-30",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/130830/t130830a002-eng.htm",
+      "sha256": "fd84cc05977ad132815267b99606ba5b8e865ed1072c57eabc39f29b02e8de90",
+      "issue_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/130830/dq130830a-eng.htm",
+      "html_content_sha256": "4c4821dad6b3638f521bad06cbf42205d7b03c5fd432ad71ca4937c8dcef34be"
+    },
+    {
+      "quarter": "2013Q3",
+      "release_date": "2013-11-29",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/131129/t131129a002-eng.htm",
+      "sha256": "026c517d4c97a202ab81e22282838e20b6ae98196bbffef4dc2a92fe03d48fd2",
+      "issue_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/131129/dq131129a-eng.htm",
+      "html_content_sha256": "aa7239d7aedb3798e9140304c498e96c718ec5d7d77d67c284a1df3ff49dc39a"
+    },
+    {
+      "quarter": "2013Q4",
+      "release_date": "2014-02-28",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/140228/t140228a002-eng.htm",
+      "sha256": "279df1a4ea7488f27f58c3aa7b3945dcd2a6e4dadeb4567559169affc2365b94",
+      "issue_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/140228/dq140228a-eng.htm",
+      "html_content_sha256": "7fe9294893c3e5c17c7fa4fb81179e5fc5fa5a9c9745565a8c683e45a49e3abc"
+    },
+    {
+      "quarter": "2014Q1",
+      "release_date": "2014-05-30",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/140530/t140530a002-eng.htm",
+      "sha256": "bc1d4d5efc7ad22f232b0e4342c6b475dde34365279f524e642d302486179278",
+      "issue_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/140530/dq140530a-eng.htm",
+      "html_content_sha256": "105c69b729c83afd1907a55feafae39bbce816b3d528b9ee6bee64849a8260f3"
+    },
+    {
+      "quarter": "2014Q2",
+      "release_date": "2014-08-29",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/140829/t140829a002-eng.htm",
+      "sha256": "f4aeabc3cfc1b9aaf2b33dcd10457eca57280729066e186545af227ed24a95d8",
+      "issue_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/140829/dq140829a-eng.htm",
+      "html_content_sha256": "d65c7d7003ac0246af96bdefb2278a3dc6717032061b11acb1dbe89f7d10ca00"
+    },
+    {
+      "quarter": "2014Q3",
+      "release_date": "2014-11-28",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/141128/t141128a002-eng.htm",
+      "sha256": "f88469a579993aefcd0a080a7ea41bb7f3527dd2755f322d0fe56985458a38ee",
+      "issue_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/141128/dq141128a-eng.htm",
+      "html_content_sha256": "4af225e0470e00e200c395d370e68d6b45e153e4e5f1b77aec605bd598383fdb"
+    },
+    {
+      "quarter": "2014Q4",
+      "release_date": "2015-03-03",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/150303/t150303a002-eng.htm",
+      "sha256": "dcaec08349715203dbe827dca6be760ed795d9891d0ee83764e6ecb2004fa240",
+      "issue_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/150303/dq150303a-eng.htm",
+      "html_content_sha256": "4d2477e2b79cc66deb80950eeacb71221bf20b83580817831006d0acb2280fdd"
+    },
+    {
+      "quarter": "2015Q1",
+      "release_date": "2015-05-29",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/150529/t002a-eng.htm",
+      "sha256": "2f8851c624cb38974f2669f7166101ab07f2dcf1582410493eccb49de310c62d",
+      "issue_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/150529/dq150529a-eng.htm",
+      "html_content_sha256": "75505cea7c4b24a15bfe699b6619b0a065f5250fae26814bb792c8a185fbcb92"
+    },
+    {
+      "quarter": "2015Q2",
+      "release_date": "2015-09-01",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/150901/t002a-eng.htm",
+      "sha256": "7601a3de5fe86414383e3d04450b58012a5d0e5971ddd7204e362bd34040004c",
+      "issue_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/150901/dq150901a-eng.htm",
+      "html_content_sha256": "24bd29f84b0805a2c400f54836ec4e73a1ec6fbd72e3210a4a152766f8040c29"
+    },
+    {
+      "quarter": "2015Q3",
+      "release_date": "2015-12-01",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/151201/t002a-eng.htm",
+      "sha256": "558478d3f83fa971f40e6d4a63f4c2f197067b22b70fdb50176f8ef5bac5da9c",
+      "issue_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/151201/dq151201a-eng.htm",
+      "html_content_sha256": "f96a8451e01044f55ac887d139b54ce6849ef333fa376a5b1322da3bb591151a"
+    },
+    {
+      "quarter": "2015Q4",
+      "release_date": "2016-03-01",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/160301/t002a-eng.htm",
+      "sha256": "fc19449baf8a8b794c585bd8d6648ca4f6e47a5bdddb1dab4dd6cbd451e6e3cf",
+      "issue_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/160301/dq160301a-eng.htm",
+      "html_content_sha256": "31bd3ef98021707ae8b948b335ae4907b3e6700358ab38cd632fbb5f1c778312"
+    },
+    {
+      "quarter": "2016Q1",
+      "release_date": "2016-05-31",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/160531/t002a-eng.htm",
+      "sha256": "f1d7634ade241ca121c28a4bb3b9c0e09c73ac490235bed103227ce6994057c9",
+      "issue_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/160531/dq160531a-eng.htm",
+      "html_content_sha256": "fc19e592b0129aebd90a5ab40b8f2863dfcefdbc0004507ff43658eb4de8bb9c"
+    },
+    {
+      "quarter": "2016Q2",
+      "release_date": "2016-08-31",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/160831/t002a-eng.htm",
+      "sha256": "78a98c220d0d6fdb8164850e318520b3c65b339e029d37c41744948ecea14e26",
+      "issue_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/160831/dq160831a-eng.htm",
+      "html_content_sha256": "398901f0f296bd473af86188f8f6bccf02e70ff84ea97b94f87fdfb27bead894"
+    },
+    {
+      "quarter": "2016Q3",
+      "release_date": "2016-11-30",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/161130/t002a-eng.htm",
+      "sha256": "60b130e75647b597f1a2bd2f06383d0dae74d944432994dd3d7d45154e5da94d",
+      "issue_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/161130/dq161130a-eng.htm",
+      "html_content_sha256": "66005eae925ec7f74abf621bcb4f9a0800665d6d4df366b6e7de07795c56c9cf"
+    },
+    {
+      "quarter": "2016Q4",
+      "release_date": "2017-03-02",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/170302/t002a-eng.htm",
+      "sha256": "3102b497f4cdc4e970844d190a9558bb76984031b9e8f370e579249a14e71156",
+      "issue_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/170302/dq170302a-eng.htm",
+      "html_content_sha256": "3262ea7bf69cdfc85cc36a95f18c4d5cc01947f0603d6c46545d150cd62d249d"
+    },
+    {
+      "quarter": "2017Q1",
+      "release_date": "2017-05-31",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/170531/t002a-eng.htm",
+      "sha256": "539cf912f3b4a1aa054b0658d7bec3ee306e833dc3d768a688752a87ad8da2a8",
+      "issue_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/170531/dq170531a-eng.htm",
+      "html_content_sha256": "58fa768a8138e6a0c1522383370a6af3ad76f39230eb9da1a66c418f37f85d60"
+    },
+    {
+      "quarter": "2017Q2",
+      "release_date": "2017-08-31",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/170831/t002a-eng.htm",
+      "sha256": "22a44158a23cfecbcc20df730a002b71b48c79f3d7a318d9ac135ee66a729182",
+      "issue_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/170831/dq170831a-eng.htm",
+      "html_content_sha256": "1807dc8fb1c3580040f87004fc4745f3478663a33be937a1e34a0f3e16fc7ac8"
+    },
+    {
+      "quarter": "2017Q3",
+      "release_date": "2017-12-01",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/171201/t002b-eng.htm",
+      "sha256": "c2302a97b0d3e69ced341a2fb365b1c10dff5338847d5f15c4e0072b1b6cff38",
+      "issue_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/171201/dq171201b-eng.htm",
+      "html_content_sha256": "40527085e831549b9bfeeac468b5fd262c9ca37b0cfc1159ede0f14b737e841c"
+    },
+    {
+      "quarter": "2017Q4",
+      "release_date": "2018-03-02",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/180302/t002a-eng.htm",
+      "sha256": "447ff3ccab544f8feffcbe2d6435a9cca12fa1811c2e6d0954b1984784f2ca39",
+      "issue_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/180302/dq180302a-eng.htm",
+      "html_content_sha256": "4b08f998d88e747e796c7bcc77fea955c6219172b2389dbe724b9295723055da"
+    },
+    {
+      "quarter": "2018Q1",
+      "release_date": "2018-05-31",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/180531/t002a-eng.htm",
+      "sha256": "5a7f91be79d302bdedebf09b1e1a08f15fd6d3813e37b6f003129c8bd222f9c6",
+      "issue_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/180531/dq180531a-eng.htm",
+      "html_content_sha256": "dfeaa72f4884db3eff7fa25d3d9dd50d9bbf5ad55433bd109497e0954d2aec5e"
+    },
+    {
+      "quarter": "2018Q2",
+      "release_date": "2018-08-30",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/180830/t002a-eng.htm",
+      "sha256": "4fad7f77ee9c79e2d6992006d5282d68c5ef6192304a27ef49725b825385d2de",
+      "issue_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/180830/dq180830a-eng.htm",
+      "html_content_sha256": "6d8cde645003206884d1552181b381701ccb60ae6f13aa453bba011edb9a580e"
+    },
+    {
+      "quarter": "2018Q3",
+      "release_date": "2018-11-30",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/181130/t002a-eng.htm",
+      "sha256": "ddb2e1df4732c9d1362160d1d5da6d27aec9b7917613f767bd5ff4730d3a36a2",
+      "issue_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/181130/dq181130a-eng.htm",
+      "html_content_sha256": "149b1a8514916c5bf74624d539d5e44cedf7c7b2dbc22299e942ce8a85d3f43c"
+    },
+    {
+      "quarter": "2018Q4",
+      "release_date": "2019-03-01",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/190301/t002a-eng.htm",
+      "sha256": "1b09d725d2ce9b069d7a822863216c0f8237e554232d922bbf436398bf5dc9a8",
+      "issue_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/190301/dq190301a-eng.htm",
+      "html_content_sha256": "01081ea9f31b8b4edfc331248ce51ce3d4f7d4f1b8ebe51c9610714625324d87"
+    },
+    {
+      "quarter": "2019Q1",
+      "release_date": "2019-05-31",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/190531/t002a-eng.htm",
+      "sha256": "b1334cff0de804f1a77f72f6986762d0174b95220090edb04f651a507826dc62",
+      "issue_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/190531/dq190531a-eng.htm",
+      "html_content_sha256": "b841ebb48adf280c7fc35e346e4a83dcabd64dc53ba932ed41c7c60466e004ff"
+    },
+    {
+      "quarter": "2019Q2",
+      "release_date": "2019-08-30",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/190830/t002a-eng.htm",
+      "sha256": "e0a63fcaf1003742c905d027999b4d6d8a37b44ab6084fbdf5a6cb38b6772700",
+      "issue_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/190830/dq190830a-eng.htm",
+      "html_content_sha256": "87bd9a7b2aa60a2b8306592553043d34dd4a781db61aebbc0e44a88ed56d1267"
+    },
+    {
+      "quarter": "2019Q3",
+      "release_date": "2019-11-29",
+      "source_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/191129/t002a-eng.htm",
+      "sha256": "677870ebdcd2971c0a542efc082231409285ff472e58df162ea30705a220ee69",
+      "issue_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/191129/dq191129a-eng.htm",
+      "html_content_sha256": "021302d3ed17ebfb623a3f3b900da6bedd86176ca8288fb3fb368bc556df7e9a"
+    }
+  ]
+}

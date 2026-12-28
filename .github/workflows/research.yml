@@ -48,3 +48,23 @@ jobs:
         run: python3 -B tools/plan.py verify A03
       - name: Compare the five-quarter production example with BeforeIT
         run: python3 -B tools/plan.py verify F01
+
+  independent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Compare the settled economy with the cited one-asset model
+        run: |
+          export HANK_SOURCE="$RUNNER_TEMP/hank-source"
+          export HANK_PYTHON="$RUNNER_TEMP/hank-env/bin/python"
+          git init "$HANK_SOURCE"
+          git -C "$HANK_SOURCE" fetch --depth=1 https://github.com/shade-econ/sequence-jacobian.git eb4ac4c3157357a4cacbea4b5a7a281f5b48cab9
+          git -C "$HANK_SOURCE" checkout --detach FETCH_HEAD
+          python3 -m venv "$RUNNER_TEMP/hank-env"
+          "$HANK_PYTHON" -m pip install --only-binary=:all: numpy scipy numba
+          "$HANK_PYTHON" -B -m unittest benchmarks.independent.test_replay -v
+          "$HANK_PYTHON" -I -B -m unittest discover -s benchmarks/independent/nonlinear -v
+          python3 -B tools/plan.py verify G02

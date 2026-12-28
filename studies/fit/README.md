@@ -1,4 +1,65 @@
-# Can six quarters distinguish the rules?
+# Can the stationary fiat economy reproduce Canadian growth?
+
+**It fails this historical check.** None of 136 searched combinations met all four training tolerances on fresh worlds. All simulation paths completed. The dominant discrepancy is economic. In a stationary economy, temporary productivity changes produce almost no average growth. The Canadian series have sustained growth.
+
+| Real quarterly growth | Canadian mean (%) | Sticky mean (%) | Flexible mean (%) | Canadian SD (pp) | Sticky SD (pp) | Flexible SD (pp) |
+|---|---:|---:|---:|---:|---:|---:|
+| Household consumption | 0.7475 | 0.0052 | 0.0065 | 0.4568 | 0.5700 | 0.6194 |
+| GDP | 0.6350 | 0.0052 | 0.0065 | 0.6270 | 0.5700 | 0.6194 |
+
+The simulated entries are fresh-world averages at the minimum initial equal-domain loss for each price rule. Both minima used a productivity innovation half-width of 0.023 and a wage slope of 0.9, at the top of its search range. These are rejected candidates. Across all fresh batches the mean growth rate never reached 0.01% for either series. The [discrepancy report](canada/fit-summary.json) gives the signed residuals, simulation errors, loss profiles and singular values.
+
+An additional [fixed-candidate replication](canada/replication.py) held both rejected minima fixed and used 64 new training histories per rule (42101–42164, paired across rules). Mean quarterly growth was 0.00138% with sticky prices and 0.00165% with flexible prices. Monte Carlo standard errors were 0.00088 and 0.00107 percentage points respectively. No individual history reached 0.02% average growth. This post-fit check assesses simulation noise at two fixed settings. It leaves the original selection and verdict unchanged.
+
+## Historical evidence
+
+The [Statistics Canada vintage panel](canada/README.md) uses 70 nonannualized quarterly changes in real household consumption and GDP, from 1997 Q2 through 2014 Q3. The November 28, 2014 vintage is the last before the March 1, 2015 cutoff. It describes a single training information set. Use [the dated archive](vintages/README.md) to study first estimates. It records 91 quarterly issues and keeps the older, broader personal spending concept separate. Across 21 shared releases, 42 growth rates computed from adjacent volumes agree exactly. A further 210 quarterly rates agree within the published half-step of 0.05 percentage points. These are two publication routes from the same producer.
+
+A [development replay](origins/README.md) of simple forecasts uses all releases through November 2019. It compares persistence, AR(1) and flat levels at one and four quarters. It uses the state actually available after 45 days. The 2019 Q4 release is unavailable at the scoring cutoff. The reported forecast errors belong to those simple models. No structural model advanced to a frozen forecast challenge.
+
+## What went into the search
+
+- The [fiat benchmark](../../benchmarks/independent/fiat/README.md) produces a single perishable good. Measure the actual volumes bought and produced. These are deliberately narrow proxies for national expenditure and GDP. There is no government demand, investment, net trade or nominal deflation of survey spending in this experiment.
+- Estimate the half-width of uniform productivity innovations from 0.002 to 0.030 and the wage response from 0.1 to 0.9. Impose the other reference settings. Start the economy at steady productivity, then multiply the last deviation by 0.8 and add a fresh innovation each quarter. Use training study 1, global actor and peer 0, innovation channel 1 and slot 1 at times 1–70. The first level anchors the first growth observation. Worlds 42001–42004 guide the search and 42005–42008 independently recheck every candidate. These are short diagnostic batches with uncertain Monte Carlo errors.
+- Fit the mean and sample standard deviation of each series. Impose a 0.20 percentage point discrepancy limit per moment and a 0.10 point ceiling on each simulation standard error. A persistent 0.20 point quarterly miss amounts to about 0.8 points of growth in a year. The same limit on quarterly volatility allows a substantial fraction of either observed standard deviation. The simulation ceiling reserves half this discrepancy budget for simulation error as a separate screen. These are retrospective diagnostic choices. They have no status as publisher uncertainty estimates or registered tests.
+- Average squared scaled residuals within consumption and GDP. Weight both domains equally, then double the weight on consumption. Run three dispersed starts for each rule and weighting. Search by 25% and 12.5% of each range. Profile each coordinate at five fixed values plus the anchor with two nuisance starts and a 25% step. Recheck all 73 sticky and 63 flexible proposals on fresh worlds. The [search engine](search/README.md) retains misses, budgets and rival parameter vectors. The local scaled Jacobians at steps of 4%, 2% and 1% of each range have effective rank one under the declared simulation error threshold for both price rules. The data and this finite exercise cannot identify both coefficients.
+
+## Would adding trend fix the problem?
+
+After observing the failure, multiply each real level by the same time-varying index growing at the training GDP geometric rate of 0.633045% per quarter. This accounting sensitivity changes neither orders nor settlement. At gross trend factor H, each quarterly percent growth g becomes `H × g + 100 × (H − 1)`. Standard deviations and both Monte Carlo errors scale by H. Do not use this check to reclassify any original fit.
+
+| Price rule | Pass initial batch | Pass fresh batch | Pass both |
+|---|---:|---:|---:|
+| Sticky | 12 | 15 | 10 |
+| Flexible | 14 | 17 | 14 |
+
+The trend can make the four summary figures look plausible. Yet every unit produced on every completed historical simulation path was sold to households. Simulated consumption and output growth were identical in each quarter. A common trend preserves that identity. In the Canadian training vintage the standard deviation of consumption growth minus GDP growth was **0.6173 percentage points**. In five of 70 training quarters, growth even had opposite signs. In 2009 Q2, for example, real household spending rose 0.690% as GDP fell 0.905%. The [training figure](canada/figure.py) renders all 70 observations against the equal-growth line. This additional diagnostic was selected after the initial run. Distinguishing investment, inventories and other final demand is a priority for the next specification. The current evidence cannot support a policy counterfactual.
+
+## Reproduce
+
+Set up the [reference Python environment](../../README.md#reference-implementation) and install Poppler's `pdftotext`. Keep the two captures in a dedicated directory outside the repository. Run the first block once with network access. Both acquisitions stop before 2020.
+
+```sh
+umask 077
+scratch=$(mktemp -d)
+export CANADA_WDS="$scratch/wds" CANADA_DAILY="$scratch/daily"
+python -B -m studies.fit.canada.panel "$CANADA_WDS" --live
+python -B -m studies.fit.vintages.daily --cache "$CANADA_DAILY" --fetch
+```
+
+Run the following offline. The full G01 command repeats the panel construction, archive cross-check, development scores, recovery suite and parameter search. The [experiment](canada/experiment.py) writes all candidates, profile diagnostics, draws, budgets and input fingerprints to `all-fits.json` in the WDS directory. Use fresh directories to preserve earlier runs.
+
+```sh
+python -B -m studies.fit.origins.score "$CANADA_WDS/growth.csv" --summary
+python -B -m studies.fit.canada.experiment "$CANADA_WDS"
+python -B -m studies.fit.canada.figure "$CANADA_WDS"
+python -B -m studies.fit.canada.replication
+python -B tools/plan.py verify G01
+```
+
+A successful replay reproduces a rejection. The G01 research gate remains open. The model lacks the historical distribution of household income, liquid buffers, mortgage vintages, credit exclusions and subsequent hardship required to support borrower claims. No pandemic or evaluation observations enter the analysis. A discovery search for the missing 2019 Q4 publication surfaced a 2020 release in snippets. No 2020 source page was opened or used. The inventory stops in November 2019.
+
+## Can six synthetic quarters distinguish the rules?
 
 This is the synthetic recovery exercise for G01. A known, invented country generates the observations. The exercise asks which other rules on a finite grid could have produced the same record. It makes no use of Canadian data and leaves historical calibration open.
 
@@ -28,4 +89,4 @@ The four search histories have different labour availability. **All four produce
 
 For example, the factory produces 9, 6, 7, 2, 1 and 1 goods in the first history. Turning off the wage response preserves that sequence but changes second-quarter payroll from 320 to 304 ticks. Turning off the expectation response instead preserves both output and observed payroll but changes third-quarter transaction CPI from 328 to 336 ticks. In the last three quarters no full basket trades, so CPI remains missing.
 
-The exact match uses the same model family and known shocks that generated the data. A unique match within this grid provides no guarantee of identification between grid points, under measurement error or in an actual economy. These simulations cannot stand in for the required Canadian training vintages, a comparable fiat policy, empirical tolerances, alternative structures and estimation diagnostics. The G01 acceptance command remains incomplete.
+The exact match uses the same model family and known shocks that generated the data. A unique match within this grid provides no guarantee of identification between grid points, under measurement error or in an actual economy. These simulations cannot stand in for the required Canadian training vintages, a comparable fiat policy, empirical tolerances, alternative structures and estimation diagnostics. The separate historical check above uses the fiat benchmark and a larger set of moments.
