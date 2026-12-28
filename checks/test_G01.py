@@ -36,6 +36,12 @@ class CanadianReplay(unittest.TestCase):
         result = compare(rows, issues)
         self.assertEqual(result["counts"], {"same_release_volume_ratio": 42, "published_quarter_percent": 210})
         self.assertLessEqual(result["max_absolute_difference_pp"], .05)
+        index = next(i for i, r in enumerate(issues) if r["available_at"] == "2014-11-28")
+        for key in ("geography", "concept", "vintage"):
+            altered = issues.copy()
+            altered[index] = altered[index] | {key: "other"}
+            with self.assertRaisesRegex(ValueError, "inconsistent release metadata"):
+                compare(rows, altered)
         tampered = list(rows)
         tampered[-1] = (*tampered[-1][:-1], tampered[-1][-1] + 1)
         with self.assertRaisesRegex(ValueError, "unreconciled"):

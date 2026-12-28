@@ -25,6 +25,9 @@ def compare(rows, newspaper):
         key = KEYS[row["measure"]], row["observed_period"], day
         if key not in remaining or key not in target:
             raise ValueError(f"duplicate or unmatched release {key}")
+        concept = "household_final_consumption" if key[0] == "C" else "expenditure_gdp_at_market_prices"
+        if (row["geography"], row["concept"], row["vintage"]) != ("Canada", concept, day):
+            raise ValueError(f"inconsistent release metadata {key}")
         remaining.remove(key)
         basis = "chained_2007" if day < "2018-11-30" else "chained_2012"
         if (row["unit"], row["volume_basis"], row["status"], row["seasonal_basis"]) != (
