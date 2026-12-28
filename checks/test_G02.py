@@ -28,6 +28,7 @@ class IndependentResponses(unittest.TestCase):
                     self.assertAlmostEqual(response["sum_pct_quarters"], expected[1], delta=1e-6)
                     self.assertEqual(sum(response["quarterly_pct"]), response["sum_pct_quarters"])
                 self.assertTrue(report["same_impact_sign"] and report["same_sum_sign"])
+                self.assertEqual(report["opposite_quarters"], [4] if mode == "flexible" else [])
                 self.assertLess(report["max_half_step_difference_pp"], .001)
         self.assertLess(self.report["flexible"]["Y"]["fiat"]["quarterly_pct"][-1], 0)
         self.assertGreater(self.report["flexible"]["Y"]["hank"]["quarterly_pct"][-1], 0)
