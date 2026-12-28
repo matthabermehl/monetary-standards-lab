@@ -1,0 +1,1905 @@
+{
+  "scope": "Retrospective G01 aggregate diagnostics. No policy ranking.",
+  "observations": {
+    "C_mean": 0.7475121479202241,
+    "C_sd": 0.4568295232267617,
+    "Y_mean": 0.6349835930271174,
+    "Y_sd": 0.626962866871253,
+    "C_minus_Y_mean": 0.11252855489310679,
+    "C_minus_Y_sd": 0.617286965850471,
+    "inflation_4q_mean": 1.9383553062683145,
+    "inflation_4q_sd": 0.9012629462348452,
+    "opposite_sign_frequency": 0.07142857142857142,
+    "C_Y_correlation": 0.3853365532574738,
+    "C_lag1": 0.21755392614339383,
+    "Y_lag1": 0.5561613468734821,
+    "inflation_4q_lag1": 0.705527257471342,
+    "inflation_4q_lag4": -0.19739403767419966
+  },
+  "current_price_shares": {
+    "opening": {
+      "household_consumption": 0.5534618458662404,
+      "fixed_investment": 0.19858031130196832,
+      "government_consumption": 0.20211598639916553,
+      "residual": 0.04584185643262575
+    },
+    "mean": {
+      "household_consumption": 0.5405180189931853,
+      "fixed_investment": 0.21945228268370778,
+      "government_consumption": 0.2029786076376317,
+      "residual": 0.03705109068547521
+    },
+    "closing": {
+      "household_consumption": 0.5432082152547786,
+      "fixed_investment": 0.23703813795056466,
+      "government_consumption": 0.20985011136707352,
+      "residual": 0.009903535427583285
+    }
+  },
+  "relative_prices": {
+    "volume_ratio_growth": 0.08206047290733576,
+    "deflator_ratio_growth": -0.09295860109711773,
+    "implied_conversion_growth": 0.0030380584674523092,
+    "domestic_opening": {
+      "household_consumption": 0.5800525307020656,
+      "fixed_investment": 0.20812096258962162,
+      "government_consumption": 0.21182650670831263
+    }
+  },
+  "search_paths": 47872,
+  "failures": 0,
+  "status": "underidentified",
+  "limits": [
+    "multiple admissible structures",
+    "uniform: admissible trend span 0.4375",
+    "uniform: admissible technology_sd span 0.75",
+    "uniform: admissible demand_sd span 1",
+    "uniform: admissible cost_sd span 1",
+    "downturn: admissible trend span 0.375",
+    "downturn: admissible technology_sd span 0.75",
+    "downturn: admissible demand_sd span 1",
+    "downturn: admissible cost_sd span 1"
+  ],
+  "specifications": {
+    "uniform": {
+      "searched": 348,
+      "replayed": 348,
+      "both": 179,
+      "rank": [
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ]
+      ],
+      "parameters": {
+        "trend": 0.00425,
+        "technology_sd": 0.0080625,
+        "demand_sd": 0.0035,
+        "cost_sd": 0.007375,
+        "repricing": 0.65,
+        "opening_investment": 0.2081,
+        "conversion_growth": 0.00305,
+        "interest_response": 0.55,
+        "credit_multiple": 2.0,
+        "expectation_anchor": 0.02,
+        "scarcity_response": 0.22,
+        "retain": true
+      },
+      "replication": {
+        "worlds": 128,
+        "failures": [],
+        "fixed_twins_equal": true,
+        "estimates": {
+          "F": {
+            "C_mean": {
+              "mean": 0.6717328848217813,
+              "n": 128,
+              "mcse": 0.018801913227512478
+            },
+            "C_sd": {
+              "mean": 0.45457267240415294,
+              "n": 128,
+              "mcse": 0.00490981803779329
+            },
+            "Y_mean": {
+              "mean": 0.5983746850257934,
+              "n": 128,
+              "mcse": 0.020116737461165202
+            },
+            "Y_sd": {
+              "mean": 0.5905686499582541,
+              "n": 128,
+              "mcse": 0.004668514687748958
+            },
+            "C_minus_Y_mean": {
+              "mean": 0.07335819979598798,
+              "n": 128,
+              "mcse": 0.0024462532774182054
+            },
+            "C_minus_Y_sd": {
+              "mean": 0.6358872654095903,
+              "n": 128,
+              "mcse": 0.004438397229575445
+            },
+            "inflation_4q_mean": {
+              "mean": 1.9713296192325722,
+              "n": 128,
+              "mcse": 0.036300983380023626
+            },
+            "inflation_4q_sd": {
+              "mean": 0.897846864447738,
+              "n": 128,
+              "mcse": 0.012460106800551
+            },
+            "opposite_sign_frequency": {
+              "mean": 0.19776785714285713,
+              "n": 128,
+              "mcse": 0.008861442671374793
+            },
+            "C_Y_correlation": {
+              "mean": 0.2677698916715445,
+              "n": 128,
+              "mcse": 0.012425021215086957
+            },
+            "C_lag1": {
+              "mean": 0.2909425064639216,
+              "n": 128,
+              "mcse": 0.014667839605366188
+            },
+            "Y_lag1": {
+              "mean": 0.5020173100376979,
+              "n": 128,
+              "mcse": 0.008714510394323537
+            },
+            "inflation_4q_lag1": {
+              "mean": 0.622807878596594,
+              "n": 128,
+              "mcse": 0.010725674942993401
+            },
+            "inflation_4q_lag4": {
+              "mean": 0.02887783603465752,
+              "n": 128,
+              "mcse": 0.021611808974753927
+            },
+            "first_rationed_quarter": {
+              "mean": null,
+              "n": 0,
+              "mcse": null
+            },
+            "rationed_fraction": {
+              "mean": 0.0,
+              "n": 128,
+              "mcse": 0.0
+            },
+            "payroll_limited_fraction": {
+              "mean": 0.0,
+              "n": 128,
+              "mcse": 0.0
+            },
+            "unfilled_fraction": {
+              "mean": 0.0,
+              "n": 128,
+              "mcse": 0.0
+            },
+            "floor_fraction": {
+              "mean": 0.032477678571428574,
+              "n": 128,
+              "mcse": 0.005314119618579815
+            },
+            "final_inventory_over_output": {
+              "mean": 0.1891068360962704,
+              "n": 128,
+              "mcse": 0.004411461108589831
+            },
+            "base_multiple": {
+              "mean": 2.3551700061704377,
+              "n": 128,
+              "mcse": 0.019725620102008026
+            },
+            "deposit_multiple": {
+              "mean": 2.355170006170164,
+              "n": 128,
+              "mcse": 0.019725620102011503
+            }
+          },
+          "B": {
+            "C_mean": {
+              "mean": 0.4485008874773543,
+              "n": 128,
+              "mcse": 0.0153247796736815
+            },
+            "C_sd": {
+              "mean": 0.4152007727767029,
+              "n": 128,
+              "mcse": 0.0036071707524148937
+            },
+            "Y_mean": {
+              "mean": 0.4316407235647781,
+              "n": 128,
+              "mcse": 0.017502360295738487
+            },
+            "Y_sd": {
+              "mean": 0.6034412735987756,
+              "n": 128,
+              "mcse": 0.004892140022774006
+            },
+            "C_minus_Y_mean": {
+              "mean": 0.01686016391257615,
+              "n": 128,
+              "mcse": 0.003395470453177173
+            },
+            "C_minus_Y_sd": {
+              "mean": 0.6471998522767155,
+              "n": 128,
+              "mcse": 0.004670959619919984
+            },
+            "inflation_4q_mean": {
+              "mean": -1.5069659148923962,
+              "n": 128,
+              "mcse": 0.0658773685441106
+            },
+            "inflation_4q_sd": {
+              "mean": 1.5542036073586531,
+              "n": 128,
+              "mcse": 0.02880174984940448
+            },
+            "opposite_sign_frequency": {
+              "mean": 0.2870535714285714,
+              "n": 128,
+              "mcse": 0.008403332589753456
+            },
+            "C_Y_correlation": {
+              "mean": 0.22917690910010735,
+              "n": 128,
+              "mcse": 0.010775210594842244
+            },
+            "C_lag1": {
+              "mean": 0.16589758044206915,
+              "n": 128,
+              "mcse": 0.01358252228315118
+            },
+            "Y_lag1": {
+              "mean": 0.5228020971103474,
+              "n": 128,
+              "mcse": 0.00789732639872724
+            },
+            "inflation_4q_lag1": {
+              "mean": 0.8596152704707399,
+              "n": 128,
+              "mcse": 0.0062835635504908775
+            },
+            "inflation_4q_lag4": {
+              "mean": 0.5681437100376768,
+              "n": 128,
+              "mcse": 0.018897488784074882
+            },
+            "first_rationed_quarter": {
+              "mean": null,
+              "n": 0,
+              "mcse": null
+            },
+            "rationed_fraction": {
+              "mean": 0.0,
+              "n": 128,
+              "mcse": 0.0
+            },
+            "payroll_limited_fraction": {
+              "mean": 0.0,
+              "n": 128,
+              "mcse": 0.0
+            },
+            "unfilled_fraction": {
+              "mean": 0.0,
+              "n": 128,
+              "mcse": 0.0
+            },
+            "floor_fraction": {
+              "mean": 0.0,
+              "n": 128,
+              "mcse": 0.0
+            },
+            "final_inventory_over_output": {
+              "mean": 0.49548865452499496,
+              "n": 128,
+              "mcse": 0.00521918523279857
+            },
+            "base_multiple": {
+              "mean": 1.0,
+              "n": 128,
+              "mcse": 0.0
+            },
+            "deposit_multiple": {
+              "mean": 1.14789138592075,
+              "n": 128,
+              "mcse": 0.0022091556771002504
+            }
+          }
+        },
+        "fiat_check": {
+          "C_mean": {
+            "residual": -0.07577926309844285,
+            "passes": true
+          },
+          "C_sd": {
+            "residual": -0.002256850822608736,
+            "passes": true
+          },
+          "Y_mean": {
+            "residual": -0.03660890800132399,
+            "passes": true
+          },
+          "Y_sd": {
+            "residual": -0.03639421691299893,
+            "passes": true
+          },
+          "C_minus_Y_mean": {
+            "residual": -0.0391703550971188,
+            "passes": true
+          },
+          "C_minus_Y_sd": {
+            "residual": 0.018600299559119238,
+            "passes": true
+          },
+          "inflation_4q_mean": {
+            "residual": 0.03297431296425768,
+            "passes": true
+          },
+          "inflation_4q_sd": {
+            "residual": -0.0034160817871071725,
+            "passes": true
+          }
+        },
+        "all_eight": true,
+        "fiat_closing_shares": {
+          "household_consumption": {
+            "mean": 0.5560524024770382,
+            "n": 128,
+            "mcse": 0.0009901575599402925
+          },
+          "fixed_investment": {
+            "mean": 0.2317379635313157,
+            "n": 128,
+            "mcse": 0.0009626732495441
+          },
+          "government_consumption": {
+            "mean": 0.21190916084267006,
+            "n": 128,
+            "mcse": 9.415193258259927e-05
+          },
+          "inventory_change": {
+            "mean": 0.00030047314897596773,
+            "n": 128,
+            "mcse": 0.0006533629347541097
+          }
+        },
+        "sensitivity": {
+          "no_scarcity_in_expectations": {
+            "F": {
+              "C_mean": 0.6717328848217813,
+              "C_sd": 0.45457267240415294,
+              "Y_mean": 0.5983746850257934,
+              "Y_sd": 0.5905686499582541,
+              "C_minus_Y_mean": 0.07335819979598798,
+              "C_minus_Y_sd": 0.6358872654095903,
+              "inflation_4q_mean": 1.9713296192325722,
+              "inflation_4q_sd": 0.897846864447738,
+              "rationed_fraction": 0.0
+            },
+            "B": {
+              "C_mean": 0.5016898180400315,
+              "C_sd": 0.4137294860866967,
+              "Y_mean": 0.4776162555484123,
+              "Y_sd": 0.5953034529215524,
+              "C_minus_Y_mean": 0.02407356249161926,
+              "C_minus_Y_sd": 0.6383135406235296,
+              "inflation_4q_mean": 1.659657005644778,
+              "inflation_4q_sd": 0.9208341683710874,
+              "rationed_fraction": 0.07064732142857143
+            }
+          },
+          "one_price": {
+            "F": {
+              "C_mean": 0.3862742629235582,
+              "C_sd": 0.4442121024388418,
+              "Y_mean": 0.436195489713867,
+              "Y_sd": 0.5868810965223543,
+              "C_minus_Y_mean": -0.04992122679030883,
+              "C_minus_Y_sd": 0.6305247696975077,
+              "inflation_4q_mean": 2.092442943639275,
+              "inflation_4q_sd": 0.8975563165660144,
+              "rationed_fraction": 0.0
+            },
+            "B": {
+              "C_mean": 0.2282561019666604,
+              "C_sd": 0.4035602956252495,
+              "Y_mean": 0.32041412850030443,
+              "Y_sd": 0.5933179812645542,
+              "C_minus_Y_mean": -0.09215802653364402,
+              "C_minus_Y_sd": 0.637839479754189,
+              "inflation_4q_mean": -0.6522494878971754,
+              "inflation_4q_sd": 1.3660530341847297,
+              "rationed_fraction": 0.0
+            }
+          },
+          "no_household_rate_response": {
+            "F": {
+              "C_mean": 0.6731501194873798,
+              "C_sd": 0.42633079686009434,
+              "Y_mean": 0.5992962228248151,
+              "Y_sd": 0.5863196530822046,
+              "C_minus_Y_mean": 0.07385389666256464,
+              "C_minus_Y_sd": 0.6301586107742965,
+              "inflation_4q_mean": 1.9527648889269071,
+              "inflation_4q_sd": 0.8943008172083533,
+              "rationed_fraction": 0.0
+            },
+            "B": {
+              "C_mean": 0.6288655117429633,
+              "C_sd": 0.4235731302905964,
+              "Y_mean": 0.5523437081729639,
+              "Y_sd": 0.5866437036392511,
+              "C_minus_Y_mean": 0.0765218035699995,
+              "C_minus_Y_sd": 0.6349404510667668,
+              "inflation_4q_mean": -1.6931917845069027,
+              "inflation_4q_sd": 1.6242462387776109,
+              "rationed_fraction": 0.0
+            }
+          },
+          "zero_expectation_anchor": {
+            "F": {
+              "C_mean": 0.654010771435398,
+              "C_sd": 0.4504086978344403,
+              "Y_mean": 0.5866204567773868,
+              "Y_sd": 0.5915674051931347,
+              "C_minus_Y_mean": 0.06739031465801108,
+              "C_minus_Y_sd": 0.6394610305781476,
+              "inflation_4q_mean": -0.11489274189320348,
+              "inflation_4q_sd": 0.8769478568757215,
+              "rationed_fraction": 0.0
+            },
+            "B": {
+              "C_mean": 0.4535795677027974,
+              "C_sd": 0.43396499375080294,
+              "Y_mean": 0.43536741007723506,
+              "Y_sd": 0.6082135336581416,
+              "C_minus_Y_mean": 0.018212157625562345,
+              "C_minus_Y_sd": 0.6521495589398778,
+              "inflation_4q_mean": -1.9499098648817599,
+              "inflation_4q_sd": 1.23452137404423,
+              "rationed_fraction": 0.0
+            }
+          }
+        }
+      },
+      "long_runs": {
+        "reference": {
+          "F": {
+            "first_rationed_quarter": null,
+            "rationed_fraction": 0.0,
+            "payroll_limited_fraction": 0.0,
+            "unfilled_fraction": 0.0,
+            "floor_fraction": 0.11785714285714285,
+            "final_inventory_over_output": 0.33388782944692674,
+            "base_multiple": 24.362014046334,
+            "deposit_multiple": 22.663052922627,
+            "shares_q70": {
+              "household_consumption": 0.5550534899600443,
+              "fixed_investment": 0.23216218395574917,
+              "government_consumption": 0.21190398513333467,
+              "inventory_change": 0.0008803409508717497
+            },
+            "shares_q280": {
+              "household_consumption": 0.5397093383575392,
+              "fixed_investment": 0.24664636485143993,
+              "government_consumption": 0.21174653225069717,
+              "inventory_change": 0.0018977645403236432
+            },
+            "windows": [
+              {
+                "C_mean": 0.6746606692018701,
+                "Y_mean": 0.6027021687889343,
+                "C_minus_Y_mean": 0.07195850041293575,
+                "inflation_4q_mean": 1.9735641611772814
+              },
+              {
+                "C_mean": 0.6873593966964304,
+                "Y_mean": 0.5659795349577901,
+                "C_minus_Y_mean": 0.12137986173864032,
+                "inflation_4q_mean": 1.9426233864396116
+              },
+              {
+                "C_mean": 0.7084816380883467,
+                "Y_mean": 0.5762403281119429,
+                "C_minus_Y_mean": 0.13224130997640385,
+                "inflation_4q_mean": 1.3897110685534422
+              }
+            ]
+          },
+          "B": {
+            "first_rationed_quarter": null,
+            "rationed_fraction": 0.0,
+            "payroll_limited_fraction": 0.0,
+            "unfilled_fraction": 0.0,
+            "floor_fraction": 0.0,
+            "final_inventory_over_output": 0.5803682686140255,
+            "base_multiple": 1.0,
+            "deposit_multiple": 1.144597861524,
+            "shares_q70": {
+              "household_consumption": 0.5320005709941605,
+              "fixed_investment": 0.2524209156488917,
+              "government_consumption": 0.2115832140995721,
+              "inventory_change": 0.0039952992573756285
+            },
+            "shares_q280": {
+              "household_consumption": 0.5269325424083484,
+              "fixed_investment": 0.25910130028823364,
+              "government_consumption": 0.21150443128180166,
+              "inventory_change": 0.0024617260216163173
+            },
+            "windows": [
+              {
+                "C_mean": 0.4485050962392134,
+                "Y_mean": 0.4336012079419725,
+                "C_minus_Y_mean": 0.014903888297240922,
+                "inflation_4q_mean": -1.5274216808727892
+              },
+              {
+                "C_mean": 0.686554949527289,
+                "Y_mean": 0.5540287339499494,
+                "C_minus_Y_mean": 0.1325262155773396,
+                "inflation_4q_mean": -2.762516835191428
+              },
+              {
+                "C_mean": 0.7303074608163383,
+                "Y_mean": 0.5855730862425897,
+                "C_minus_Y_mean": 0.14473437457374855,
+                "inflation_4q_mean": -2.8699639016879397
+              }
+            ]
+          }
+        },
+        "full_payout": {
+          "F": {
+            "first_rationed_quarter": 132,
+            "rationed_fraction": 0.5321428571428571,
+            "payroll_limited_fraction": 0.0,
+            "unfilled_fraction": 0.0,
+            "floor_fraction": 0.45357142857142857,
+            "final_inventory_over_output": 1.4411719969153307,
+            "base_multiple": 5.0,
+            "deposit_multiple": 5.0,
+            "shares_q70": {
+              "household_consumption": 0.5550534899600443,
+              "fixed_investment": 0.23216218395574917,
+              "government_consumption": 0.21190398513333467,
+              "inventory_change": 0.0008803409508717497
+            },
+            "shares_q280": {
+              "household_consumption": 0.44114494619345346,
+              "fixed_investment": 0.34180183528061575,
+              "government_consumption": 0.21089230575475285,
+              "inventory_change": 0.006160912771177918
+            },
+            "windows": [
+              {
+                "C_mean": 0.6746606692018701,
+                "Y_mean": 0.6027021687889343,
+                "C_minus_Y_mean": 0.07195850041293575,
+                "inflation_4q_mean": 1.9735641611772814
+              },
+              {
+                "C_mean": 0.6867507618856591,
+                "Y_mean": 0.5752660506184177,
+                "C_minus_Y_mean": 0.1114847112672414,
+                "inflation_4q_mean": 2.0135371860789384
+              },
+              {
+                "C_mean": 0.6685384312259909,
+                "Y_mean": 0.5063900966620908,
+                "C_minus_Y_mean": 0.16214833456390013,
+                "inflation_4q_mean": -2.319732008305979
+              }
+            ]
+          },
+          "B": {
+            "first_rationed_quarter": null,
+            "rationed_fraction": 0.0,
+            "payroll_limited_fraction": 0.0,
+            "unfilled_fraction": 0.0,
+            "floor_fraction": 0.0,
+            "final_inventory_over_output": 0.5803682686140255,
+            "base_multiple": 1.0,
+            "deposit_multiple": 1.144597861524,
+            "shares_q70": {
+              "household_consumption": 0.5320005709941605,
+              "fixed_investment": 0.2524209156488917,
+              "government_consumption": 0.2115832140995721,
+              "inventory_change": 0.0039952992573756285
+            },
+            "shares_q280": {
+              "household_consumption": 0.5269325424083484,
+              "fixed_investment": 0.25910130028823364,
+              "government_consumption": 0.21150443128180166,
+              "inventory_change": 0.0024617260216163173
+            },
+            "windows": [
+              {
+                "C_mean": 0.4485050962392134,
+                "Y_mean": 0.4336012079419725,
+                "C_minus_Y_mean": 0.014903888297240922,
+                "inflation_4q_mean": -1.5274216808727892
+              },
+              {
+                "C_mean": 0.686554949527289,
+                "Y_mean": 0.5540287339499494,
+                "C_minus_Y_mean": 0.1325262155773396,
+                "inflation_4q_mean": -2.762516835191428
+              },
+              {
+                "C_mean": 0.7303074608163383,
+                "Y_mean": 0.5855730862425897,
+                "C_minus_Y_mean": 0.14473437457374855,
+                "inflation_4q_mean": -2.8699639016879397
+              }
+            ]
+          }
+        },
+        "steady_investment": {
+          "F": {
+            "first_rationed_quarter": null,
+            "rationed_fraction": 0.0,
+            "payroll_limited_fraction": 0.0,
+            "unfilled_fraction": 0.0,
+            "floor_fraction": 0.11785714285714285,
+            "final_inventory_over_output": 0.33398939290774454,
+            "base_multiple": 24.408289362094,
+            "deposit_multiple": 22.7056262131255,
+            "shares_q70": {
+              "household_consumption": 0.5557966588561043,
+              "fixed_investment": 0.23140956590300837,
+              "government_consumption": 0.21190240868860288,
+              "inventory_change": 0.0008913665522845005
+            },
+            "shares_q280": {
+              "household_consumption": 0.5397017905237749,
+              "fixed_investment": 0.24665357094085819,
+              "government_consumption": 0.21174649043142998,
+              "inventory_change": 0.0018981481039368475
+            },
+            "windows": [
+              {
+                "C_mean": 0.7317529117792757,
+                "Y_mean": 0.6005429773117291,
+                "C_minus_Y_mean": 0.13120993446754659,
+                "inflation_4q_mean": 1.9978109933318668
+              },
+              {
+                "C_mean": 0.6862300078075353,
+                "Y_mean": 0.5667595505314822,
+                "C_minus_Y_mean": 0.11947045727605314,
+                "inflation_4q_mean": 1.9340791219872857
+              },
+              {
+                "C_mean": 0.7084851092006447,
+                "Y_mean": 0.576239147878248,
+                "C_minus_Y_mean": 0.13224596132239666,
+                "inflation_4q_mean": 1.3893219659539409
+              }
+            ]
+          },
+          "B": {
+            "first_rationed_quarter": null,
+            "rationed_fraction": 0.0,
+            "payroll_limited_fraction": 0.0,
+            "unfilled_fraction": 0.0,
+            "floor_fraction": 0.0,
+            "final_inventory_over_output": 0.5804135973352061,
+            "base_multiple": 1.0,
+            "deposit_multiple": 1.144594527003,
+            "shares_q70": {
+              "household_consumption": 0.5330104776081035,
+              "fixed_investment": 0.2512362084907186,
+              "government_consumption": 0.2115879774940812,
+              "inventory_change": 0.004165336407096709
+            },
+            "shares_q280": {
+              "household_consumption": 0.5269284079858432,
+              "fixed_investment": 0.2591059895223688,
+              "government_consumption": 0.21150453842888722,
+              "inventory_change": 0.0024610640629008085
+            },
+            "windows": [
+              {
+                "C_mean": 0.5085657927472386,
+                "Y_mean": 0.4337779704927686,
+                "C_minus_Y_mean": 0.07478782225446988,
+                "inflation_4q_mean": -1.5424607232131666
+              },
+              {
+                "C_mean": 0.681096240929543,
+                "Y_mean": 0.5515356067013747,
+                "C_minus_Y_mean": 0.12956063422816838,
+                "inflation_4q_mean": -2.745436624259723
+              },
+              {
+                "C_mean": 0.730561888889346,
+                "Y_mean": 0.58574980389505,
+                "C_minus_Y_mean": 0.14481208499429593,
+                "inflation_4q_mean": -2.8706348400610757
+              }
+            ]
+          }
+        },
+        "no_trends": {
+          "F": {
+            "first_rationed_quarter": null,
+            "rationed_fraction": 0.0,
+            "payroll_limited_fraction": 0.0,
+            "unfilled_fraction": 0.0,
+            "floor_fraction": 0.925,
+            "final_inventory_over_output": 0.6328969591667456,
+            "base_multiple": 1.15206398047,
+            "deposit_multiple": 1.15206398047,
+            "shares_q70": {
+              "household_consumption": 0.5723642191974302,
+              "fixed_investment": 0.2141167537244458,
+              "government_consumption": 0.21158084308236563,
+              "inventory_change": 0.0019381839957584024
+            },
+            "shares_q280": {
+              "household_consumption": 0.5651245699604214,
+              "fixed_investment": 0.22337682441908555,
+              "government_consumption": 0.21145817208052511,
+              "inventory_change": 4.0433539967965615e-05
+            },
+            "windows": [
+              {
+                "C_mean": -0.16386693511029585,
+                "Y_mean": -0.1449686382705587,
+                "C_minus_Y_mean": -0.018898296839737126,
+                "inflation_4q_mean": 1.0960341742240547
+              },
+              {
+                "C_mean": -0.05914820032560735,
+                "Y_mean": -0.04585275271471456,
+                "C_minus_Y_mean": -0.013295447610892788,
+                "inflation_4q_mean": 0.34491660683848235
+              },
+              {
+                "C_mean": -0.004260136159696591,
+                "Y_mean": -0.003252372460166773,
+                "C_minus_Y_mean": -0.0010077636995298178,
+                "inflation_4q_mean": 0.06657861080068504
+              }
+            ]
+          },
+          "B": {
+            "first_rationed_quarter": null,
+            "rationed_fraction": 0.0,
+            "payroll_limited_fraction": 0.0,
+            "unfilled_fraction": 0.0,
+            "floor_fraction": 0.0,
+            "final_inventory_over_output": 0.8304216990005806,
+            "base_multiple": 1.0,
+            "deposit_multiple": 0.969523746765,
+            "shares_q70": {
+              "household_consumption": 0.5620173191506472,
+              "fixed_investment": 0.22390241479389453,
+              "government_consumption": 0.21141095964935935,
+              "inventory_change": 0.002669306406098859
+            },
+            "shares_q280": {
+              "household_consumption": 0.5539164984941523,
+              "fixed_investment": 0.23477170658221264,
+              "government_consumption": 0.2112957687096802,
+              "inventory_change": 1.602621395491166e-05
+            },
+            "windows": [
+              {
+                "C_mean": -0.2842509614069092,
+                "Y_mean": -0.2393709628588089,
+                "C_minus_Y_mean": -0.044879998548100285,
+                "inflation_4q_mean": 0.8122096097131551
+              },
+              {
+                "C_mean": -0.06762104424197764,
+                "Y_mean": -0.05009226119049066,
+                "C_minus_Y_mean": -0.017528783051486974,
+                "inflation_4q_mean": 0.165332591515567
+              },
+              {
+                "C_mean": -0.0019285710936308867,
+                "Y_mean": -0.001471526962172184,
+                "C_minus_Y_mean": -0.00045704413145870274,
+                "inflation_4q_mean": 0.004709854887910798
+              }
+            ]
+          }
+        }
+      },
+      "development": {
+        "window": [
+          "2015-Q1",
+          "2019-Q3"
+        ],
+        "quarters": 19,
+        "histories": 128,
+        "first_release_days": {
+          "2015-Q1": "2015-05-29",
+          "2015-Q2": "2015-09-01",
+          "2015-Q3": "2015-12-01",
+          "2015-Q4": "2016-03-01",
+          "2016-Q1": "2016-05-31",
+          "2016-Q2": "2016-08-31",
+          "2016-Q3": "2016-11-30",
+          "2016-Q4": "2017-03-02",
+          "2017-Q1": "2017-05-31",
+          "2017-Q2": "2017-08-31",
+          "2017-Q3": "2017-12-01",
+          "2017-Q4": "2018-03-02",
+          "2018-Q1": "2018-05-31",
+          "2018-Q2": "2018-08-30",
+          "2018-Q3": "2018-11-30",
+          "2018-Q4": "2019-03-01",
+          "2019-Q1": "2019-05-31",
+          "2019-Q2": "2019-08-30",
+          "2019-Q3": "2019-11-29"
+        },
+        "snapshot_day": "2019-11-29",
+        "observed": {
+          "C_mean": 0.540053543494153,
+          "C_sd": 0.30659926575866475,
+          "Y_mean": 0.42248298265493717,
+          "Y_sd": 0.40212155521335596,
+          "C_minus_Y_mean": 0.11757056083921584,
+          "C_minus_Y_sd": 0.39759613307857505,
+          "inflation_4q_mean": 1.6516294360368768,
+          "inflation_4q_sd": 0.46362569115092256,
+          "opposite_sign_frequency": 0.15789473684210525,
+          "C_Y_correlation": 0.3959040978769245
+        },
+        "observed_november_2019": {
+          "C_mean": 0.5526673994522225,
+          "C_sd": 0.34057721491976745,
+          "Y_mean": 0.39810309001451466,
+          "Y_sd": 0.4841188215345103,
+          "C_minus_Y_mean": 0.15456430943770785,
+          "C_minus_Y_sd": 0.4623091160986813,
+          "opposite_sign_frequency": 0.15789473684210525,
+          "C_Y_correlation": 0.414344634000755
+        },
+        "simulated": {
+          "C_mean": {
+            "mean": 0.731557537504472,
+            "p05": 0.2064514035915715,
+            "p50": 0.727521348809677,
+            "p95": 1.1938639777362607,
+            "min": -0.03806861577801208,
+            "max": 1.459901775501087,
+            "count": 128
+          },
+          "C_sd": {
+            "mean": 0.40466594655533156,
+            "p05": 0.30867628955748216,
+            "p50": 0.40012085908305617,
+            "p95": 0.4974980477181871,
+            "min": 0.2607502277260557,
+            "max": 0.5992772111708419,
+            "count": 128
+          },
+          "Y_mean": {
+            "mean": 0.6003902805665515,
+            "p05": 0.010080383714114401,
+            "p50": 0.6089585870553135,
+            "p95": 1.1353728107222087,
+            "min": -0.20796917332542328,
+            "max": 1.4990707361633595,
+            "count": 128
+          },
+          "Y_sd": {
+            "mean": 0.5676579381273662,
+            "p05": 0.3876055339600388,
+            "p50": 0.5724300775100998,
+            "p95": 0.7254316301245558,
+            "min": 0.3037645839760886,
+            "max": 0.8554110463463275,
+            "count": 128
+          },
+          "C_minus_Y_mean": {
+            "mean": 0.1311672569379205,
+            "p05": -0.058021913809562606,
+            "p50": 0.12342915577392041,
+            "p95": 0.3547235292407976,
+            "min": -0.12297846394763577,
+            "max": 0.48685728850688464,
+            "count": 128
+          },
+          "C_minus_Y_sd": {
+            "mean": 0.6291569003943114,
+            "p05": 0.4657725972988859,
+            "p50": 0.629315442386732,
+            "p95": 0.7875151955908963,
+            "min": 0.3580085464810158,
+            "max": 0.9096062033996247,
+            "count": 128
+          },
+          "inflation_4q_mean": {
+            "mean": 2.0196586284862414,
+            "p05": 0.9844261063672078,
+            "p50": 1.965494877722319,
+            "p95": 3.089272370125439,
+            "min": 0.4172527592643883,
+            "max": 3.7359718718986747,
+            "count": 128
+          },
+          "inflation_4q_sd": {
+            "mean": 0.7902609301886008,
+            "p05": 0.5443367036573182,
+            "p50": 0.7520103893844814,
+            "p95": 1.1448844630767685,
+            "min": 0.4765685692921179,
+            "max": 1.4055856510229228,
+            "count": 128
+          },
+          "opposite_sign_frequency": {
+            "mean": 0.18708881578947367,
+            "p05": 0.0,
+            "p50": 0.15789473684210525,
+            "p95": 0.4552631578947368,
+            "min": 0.0,
+            "max": 0.631578947368421,
+            "count": 128
+          },
+          "C_Y_correlation": {
+            "mean": 0.1762247970029797,
+            "p05": -0.20935323423019767,
+            "p50": 0.20347569383965328,
+            "p95": 0.5278265989871452,
+            "min": -0.4912003862197769,
+            "max": 0.8630802435712199,
+            "count": 128
+          }
+        },
+        "simulated_mean_minus_observed": {
+          "C_mean": 0.19150399401031903,
+          "C_sd": 0.0980666807966668,
+          "Y_mean": 0.17790729791161436,
+          "Y_sd": 0.16553638291401024,
+          "C_minus_Y_mean": 0.013596696098704661,
+          "C_minus_Y_sd": 0.23156076731573633,
+          "inflation_4q_mean": 0.3680291924493646,
+          "inflation_4q_sd": 0.3266352390376782,
+          "opposite_sign_frequency": 0.029194078947368418,
+          "C_Y_correlation": -0.2196793008739448
+        },
+        "method": "Retrospective 19-quarter moments with overlapping year-over-year inflation. Empirical simulation ranges summarize whole paths at fixed settings."
+      }
+    },
+    "downturn": {
+      "searched": 352,
+      "replayed": 352,
+      "both": 177,
+      "rank": [
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ]
+      ],
+      "parameters": {
+        "trend": 0.00425,
+        "technology_sd": 0.0085,
+        "demand_sd": 0.0032500000000000003,
+        "cost_sd": 0.006625000000000001,
+        "repricing": 0.65,
+        "opening_investment": 0.2081,
+        "conversion_growth": 0.00305,
+        "interest_response": 0.55,
+        "credit_multiple": 2.0,
+        "expectation_anchor": 0.02,
+        "scarcity_response": 0.22,
+        "retain": true
+      },
+      "replication": {
+        "worlds": 128,
+        "failures": [],
+        "fixed_twins_equal": true,
+        "estimates": {
+          "F": {
+            "C_mean": {
+              "mean": 0.6642179708424242,
+              "n": 128,
+              "mcse": 0.022719549007807805
+            },
+            "C_sd": {
+              "mean": 0.4354258527025799,
+              "n": 128,
+              "mcse": 0.008683785070635375
+            },
+            "Y_mean": {
+              "mean": 0.5916190899006261,
+              "n": 128,
+              "mcse": 0.023957335019162196
+            },
+            "Y_sd": {
+              "mean": 0.6017199180809463,
+              "n": 128,
+              "mcse": 0.01775609315861868
+            },
+            "C_minus_Y_mean": {
+              "mean": 0.07259888094179814,
+              "n": 128,
+              "mcse": 0.0026669236353170475
+            },
+            "C_minus_Y_sd": {
+              "mean": 0.6291962893274529,
+              "n": 128,
+              "mcse": 0.015046112827286875
+            },
+            "inflation_4q_mean": {
+              "mean": 1.9888607935581126,
+              "n": 128,
+              "mcse": 0.040400496847894415
+            },
+            "inflation_4q_sd": {
+              "mean": 0.881022660153093,
+              "n": 128,
+              "mcse": 0.01583431782444176
+            },
+            "opposite_sign_frequency": {
+              "mean": 0.10290178571428571,
+              "n": 128,
+              "mcse": 0.007051509849158548
+            },
+            "C_Y_correlation": {
+              "mean": 0.3186175538243469,
+              "n": 128,
+              "mcse": 0.0133892608435065
+            },
+            "C_lag1": {
+              "mean": 0.4256846834978256,
+              "n": 128,
+              "mcse": 0.01968446545891594
+            },
+            "Y_lag1": {
+              "mean": 0.5272563648351694,
+              "n": 128,
+              "mcse": 0.007445958777661635
+            },
+            "inflation_4q_lag1": {
+              "mean": 0.6649350924260715,
+              "n": 128,
+              "mcse": 0.010842188035157902
+            },
+            "inflation_4q_lag4": {
+              "mean": 0.10099391444649097,
+              "n": 128,
+              "mcse": 0.021919632073808173
+            },
+            "first_rationed_quarter": {
+              "mean": null,
+              "n": 0,
+              "mcse": null
+            },
+            "rationed_fraction": {
+              "mean": 0.0,
+              "n": 128,
+              "mcse": 0.0
+            },
+            "payroll_limited_fraction": {
+              "mean": 0.0,
+              "n": 128,
+              "mcse": 0.0
+            },
+            "unfilled_fraction": {
+              "mean": 0.0003348214285714286,
+              "n": 128,
+              "mcse": 0.0003348214285714286
+            },
+            "floor_fraction": {
+              "mean": 0.009486607142857142,
+              "n": 128,
+              "mcse": 0.0022480582426340798
+            },
+            "final_inventory_over_output": {
+              "mean": 0.19227760922236078,
+              "n": 128,
+              "mcse": 0.006160770240302623
+            },
+            "base_multiple": {
+              "mean": 2.355101182856672,
+              "n": 128,
+              "mcse": 0.02365537974974205
+            },
+            "deposit_multiple": {
+              "mean": 2.3551011828563984,
+              "n": 128,
+              "mcse": 0.023655379749741776
+            }
+          },
+          "B": {
+            "C_mean": {
+              "mean": 0.44075057037657495,
+              "n": 128,
+              "mcse": 0.018538387285380736
+            },
+            "C_sd": {
+              "mean": 0.3847400688283408,
+              "n": 128,
+              "mcse": 0.008224161597508535
+            },
+            "Y_mean": {
+              "mean": 0.4250280727079273,
+              "n": 128,
+              "mcse": 0.020796731094050232
+            },
+            "Y_sd": {
+              "mean": 0.6155173907065735,
+              "n": 128,
+              "mcse": 0.01819869245095003
+            },
+            "C_minus_Y_mean": {
+              "mean": 0.015722497668647584,
+              "n": 128,
+              "mcse": 0.0037325414494798446
+            },
+            "C_minus_Y_sd": {
+              "mean": 0.6415515984009632,
+              "n": 128,
+              "mcse": 0.015199491661685258
+            },
+            "inflation_4q_mean": {
+              "mean": -1.475025327951115,
+              "n": 128,
+              "mcse": 0.07898064076665391
+            },
+            "inflation_4q_sd": {
+              "mean": 1.5898609519546354,
+              "n": 128,
+              "mcse": 0.026674115707502326
+            },
+            "opposite_sign_frequency": {
+              "mean": 0.11584821428571429,
+              "n": 128,
+              "mcse": 0.007569901591610076
+            },
+            "C_Y_correlation": {
+              "mean": 0.2871191804034969,
+              "n": 128,
+              "mcse": 0.013021830821652014
+            },
+            "C_lag1": {
+              "mean": 0.2921972967818626,
+              "n": 128,
+              "mcse": 0.01929551212727748
+            },
+            "Y_lag1": {
+              "mean": 0.546270923388901,
+              "n": 128,
+              "mcse": 0.006947370441934339
+            },
+            "inflation_4q_lag1": {
+              "mean": 0.8898831365776251,
+              "n": 128,
+              "mcse": 0.004667345275705186
+            },
+            "inflation_4q_lag4": {
+              "mean": 0.6301532740617914,
+              "n": 128,
+              "mcse": 0.01697244424430818
+            },
+            "first_rationed_quarter": {
+              "mean": null,
+              "n": 0,
+              "mcse": null
+            },
+            "rationed_fraction": {
+              "mean": 0.0,
+              "n": 128,
+              "mcse": 0.0
+            },
+            "payroll_limited_fraction": {
+              "mean": 0.0,
+              "n": 128,
+              "mcse": 0.0
+            },
+            "unfilled_fraction": {
+              "mean": 0.0002232142857142857,
+              "n": 128,
+              "mcse": 0.00022321428571428568
+            },
+            "floor_fraction": {
+              "mean": 0.0,
+              "n": 128,
+              "mcse": 0.0
+            },
+            "final_inventory_over_output": {
+              "mean": 0.49876860577658,
+              "n": 128,
+              "mcse": 0.005676596146444862
+            },
+            "base_multiple": {
+              "mean": 1.0,
+              "n": 128,
+              "mcse": 0.0
+            },
+            "deposit_multiple": {
+              "mean": 1.1479874205218594,
+              "n": 128,
+              "mcse": 0.0024334319493752514
+            }
+          }
+        },
+        "fiat_check": {
+          "C_mean": {
+            "residual": -0.08329417707779996,
+            "passes": true
+          },
+          "C_sd": {
+            "residual": -0.021403670524181795,
+            "passes": true
+          },
+          "Y_mean": {
+            "residual": -0.043364503126491316,
+            "passes": true
+          },
+          "Y_sd": {
+            "residual": -0.025242948790306752,
+            "passes": true
+          },
+          "C_minus_Y_mean": {
+            "residual": -0.03992967395130864,
+            "passes": true
+          },
+          "C_minus_Y_sd": {
+            "residual": 0.011909323476981815,
+            "passes": true
+          },
+          "inflation_4q_mean": {
+            "residual": 0.05050548728979809,
+            "passes": true
+          },
+          "inflation_4q_sd": {
+            "residual": -0.0202402860817521,
+            "passes": true
+          }
+        },
+        "all_eight": true,
+        "fiat_closing_shares": {
+          "household_consumption": {
+            "mean": 0.555968190341709,
+            "n": 128,
+            "mcse": 0.0011101285337544221
+          },
+          "fixed_investment": {
+            "mean": 0.23188303742995606,
+            "n": 128,
+            "mcse": 0.001064557768495376
+          },
+          "government_consumption": {
+            "mean": 0.21191092811295137,
+            "n": 128,
+            "mcse": 8.142022593185407e-05
+          },
+          "inventory_change": {
+            "mean": 0.00023784411538361853,
+            "n": 128,
+            "mcse": 0.0006794642586588905
+          }
+        },
+        "sensitivity": {
+          "no_scarcity_in_expectations": {
+            "F": {
+              "C_mean": 0.6642183859585591,
+              "C_sd": 0.43543065116593205,
+              "Y_mean": 0.5916192679823761,
+              "Y_sd": 0.6017186684944619,
+              "C_minus_Y_mean": 0.07259911797618303,
+              "C_minus_Y_sd": 0.6291678735594333,
+              "inflation_4q_mean": 1.9886420155553488,
+              "inflation_4q_sd": 0.8807072170234035,
+              "rationed_fraction": 0.0
+            },
+            "B": {
+              "C_mean": 0.4921235151886387,
+              "C_sd": 0.38286398919921694,
+              "Y_mean": 0.4701000637314749,
+              "Y_sd": 0.6042528601945653,
+              "C_minus_Y_mean": 0.022023451457163865,
+              "C_minus_Y_sd": 0.6316201527417716,
+              "inflation_4q_mean": 1.6898026630847987,
+              "inflation_4q_sd": 0.9102746432253652,
+              "rationed_fraction": 0.07299107142857143
+            }
+          },
+          "one_price": {
+            "F": {
+              "C_mean": 0.37847044875516334,
+              "C_sd": 0.42368952082296674,
+              "Y_mean": 0.42905593062799363,
+              "Y_sd": 0.5969607991349356,
+              "C_minus_Y_mean": -0.05058548187283029,
+              "C_minus_Y_sd": 0.6240315227847707,
+              "inflation_4q_mean": 2.1088197944363922,
+              "inflation_4q_sd": 0.8796227481077353,
+              "rationed_fraction": 0.0
+            },
+            "B": {
+              "C_mean": 0.2202998128452973,
+              "C_sd": 0.3724261482666377,
+              "Y_mean": 0.313396584457062,
+              "Y_sd": 0.6046006405018713,
+              "C_minus_Y_mean": -0.09309677161176472,
+              "C_minus_Y_sd": 0.6317668145424179,
+              "inflation_4q_mean": -0.6198076398154853,
+              "inflation_4q_sd": 1.3988839072638235,
+              "rationed_fraction": 0.0
+            }
+          },
+          "no_household_rate_response": {
+            "F": {
+              "C_mean": 0.66399776527638,
+              "C_sd": 0.4025826662026952,
+              "Y_mean": 0.5916732930669028,
+              "Y_sd": 0.5977454033551228,
+              "C_minus_Y_mean": 0.07232447220947716,
+              "C_minus_Y_sd": 0.6235833003901032,
+              "inflation_4q_mean": 1.979610345008936,
+              "inflation_4q_sd": 0.8735090835681951,
+              "rationed_fraction": 0.0
+            },
+            "B": {
+              "C_mean": 0.6205565588524878,
+              "C_sd": 0.3965718811275436,
+              "Y_mean": 0.5450827017976915,
+              "Y_sd": 0.5973281176585189,
+              "C_minus_Y_mean": 0.07547385705479638,
+              "C_minus_Y_sd": 0.6271491175130587,
+              "inflation_4q_mean": -1.6605650494066784,
+              "inflation_4q_sd": 1.6607677334383497,
+              "rationed_fraction": 0.0
+            }
+          },
+          "zero_expectation_anchor": {
+            "F": {
+              "C_mean": 0.6434364391831233,
+              "C_sd": 0.43073174117417506,
+              "Y_mean": 0.5775869264991214,
+              "Y_sd": 0.6037669905496291,
+              "C_minus_Y_mean": 0.06584951268400192,
+              "C_minus_Y_sd": 0.6337749796236003,
+              "inflation_4q_mean": -0.10140351980541114,
+              "inflation_4q_sd": 0.8645459929522035,
+              "rationed_fraction": 0.0
+            },
+            "B": {
+              "C_mean": 0.4458547463821955,
+              "C_sd": 0.4059462804927785,
+              "Y_mean": 0.4287830880150191,
+              "Y_sd": 0.6225167937735485,
+              "C_minus_Y_mean": 0.017071658367176445,
+              "C_minus_Y_sd": 0.6465761803982392,
+              "inflation_4q_mean": -1.9183422712211533,
+              "inflation_4q_sd": 1.2633055907407555,
+              "rationed_fraction": 0.0
+            }
+          }
+        }
+      },
+      "long_runs": {
+        "reference": {
+          "F": {
+            "first_rationed_quarter": null,
+            "rationed_fraction": 0.0,
+            "payroll_limited_fraction": 0.0,
+            "unfilled_fraction": 0.0,
+            "floor_fraction": 0.11785714285714285,
+            "final_inventory_over_output": 0.33388782944692674,
+            "base_multiple": 24.362014046334,
+            "deposit_multiple": 22.663052922627,
+            "shares_q70": {
+              "household_consumption": 0.5550534899600443,
+              "fixed_investment": 0.23216218395574917,
+              "government_consumption": 0.21190398513333467,
+              "inventory_change": 0.0008803409508717497
+            },
+            "shares_q280": {
+              "household_consumption": 0.5397093383575392,
+              "fixed_investment": 0.24664636485143993,
+              "government_consumption": 0.21174653225069717,
+              "inventory_change": 0.0018977645403236432
+            },
+            "windows": [
+              {
+                "C_mean": 0.6746606692018701,
+                "Y_mean": 0.6027021687889343,
+                "C_minus_Y_mean": 0.07195850041293575,
+                "inflation_4q_mean": 1.9735641611772814
+              },
+              {
+                "C_mean": 0.6873593966964304,
+                "Y_mean": 0.5659795349577901,
+                "C_minus_Y_mean": 0.12137986173864032,
+                "inflation_4q_mean": 1.9426233864396116
+              },
+              {
+                "C_mean": 0.7084816380883467,
+                "Y_mean": 0.5762403281119429,
+                "C_minus_Y_mean": 0.13224130997640385,
+                "inflation_4q_mean": 1.3897110685534422
+              }
+            ]
+          },
+          "B": {
+            "first_rationed_quarter": null,
+            "rationed_fraction": 0.0,
+            "payroll_limited_fraction": 0.0,
+            "unfilled_fraction": 0.0,
+            "floor_fraction": 0.0,
+            "final_inventory_over_output": 0.5803682686140255,
+            "base_multiple": 1.0,
+            "deposit_multiple": 1.144597861524,
+            "shares_q70": {
+              "household_consumption": 0.5320005709941605,
+              "fixed_investment": 0.2524209156488917,
+              "government_consumption": 0.2115832140995721,
+              "inventory_change": 0.0039952992573756285
+            },
+            "shares_q280": {
+              "household_consumption": 0.5269325424083484,
+              "fixed_investment": 0.25910130028823364,
+              "government_consumption": 0.21150443128180166,
+              "inventory_change": 0.0024617260216163173
+            },
+            "windows": [
+              {
+                "C_mean": 0.4485050962392134,
+                "Y_mean": 0.4336012079419725,
+                "C_minus_Y_mean": 0.014903888297240922,
+                "inflation_4q_mean": -1.5274216808727892
+              },
+              {
+                "C_mean": 0.686554949527289,
+                "Y_mean": 0.5540287339499494,
+                "C_minus_Y_mean": 0.1325262155773396,
+                "inflation_4q_mean": -2.762516835191428
+              },
+              {
+                "C_mean": 0.7303074608163383,
+                "Y_mean": 0.5855730862425897,
+                "C_minus_Y_mean": 0.14473437457374855,
+                "inflation_4q_mean": -2.8699639016879397
+              }
+            ]
+          }
+        },
+        "full_payout": {
+          "F": {
+            "first_rationed_quarter": 132,
+            "rationed_fraction": 0.5321428571428571,
+            "payroll_limited_fraction": 0.0,
+            "unfilled_fraction": 0.0,
+            "floor_fraction": 0.45357142857142857,
+            "final_inventory_over_output": 1.4411719969153307,
+            "base_multiple": 5.0,
+            "deposit_multiple": 5.0,
+            "shares_q70": {
+              "household_consumption": 0.5550534899600443,
+              "fixed_investment": 0.23216218395574917,
+              "government_consumption": 0.21190398513333467,
+              "inventory_change": 0.0008803409508717497
+            },
+            "shares_q280": {
+              "household_consumption": 0.44114494619345346,
+              "fixed_investment": 0.34180183528061575,
+              "government_consumption": 0.21089230575475285,
+              "inventory_change": 0.006160912771177918
+            },
+            "windows": [
+              {
+                "C_mean": 0.6746606692018701,
+                "Y_mean": 0.6027021687889343,
+                "C_minus_Y_mean": 0.07195850041293575,
+                "inflation_4q_mean": 1.9735641611772814
+              },
+              {
+                "C_mean": 0.6867507618856591,
+                "Y_mean": 0.5752660506184177,
+                "C_minus_Y_mean": 0.1114847112672414,
+                "inflation_4q_mean": 2.0135371860789384
+              },
+              {
+                "C_mean": 0.6685384312259909,
+                "Y_mean": 0.5063900966620908,
+                "C_minus_Y_mean": 0.16214833456390013,
+                "inflation_4q_mean": -2.319732008305979
+              }
+            ]
+          },
+          "B": {
+            "first_rationed_quarter": null,
+            "rationed_fraction": 0.0,
+            "payroll_limited_fraction": 0.0,
+            "unfilled_fraction": 0.0,
+            "floor_fraction": 0.0,
+            "final_inventory_over_output": 0.5803682686140255,
+            "base_multiple": 1.0,
+            "deposit_multiple": 1.144597861524,
+            "shares_q70": {
+              "household_consumption": 0.5320005709941605,
+              "fixed_investment": 0.2524209156488917,
+              "government_consumption": 0.2115832140995721,
+              "inventory_change": 0.0039952992573756285
+            },
+            "shares_q280": {
+              "household_consumption": 0.5269325424083484,
+              "fixed_investment": 0.25910130028823364,
+              "government_consumption": 0.21150443128180166,
+              "inventory_change": 0.0024617260216163173
+            },
+            "windows": [
+              {
+                "C_mean": 0.4485050962392134,
+                "Y_mean": 0.4336012079419725,
+                "C_minus_Y_mean": 0.014903888297240922,
+                "inflation_4q_mean": -1.5274216808727892
+              },
+              {
+                "C_mean": 0.686554949527289,
+                "Y_mean": 0.5540287339499494,
+                "C_minus_Y_mean": 0.1325262155773396,
+                "inflation_4q_mean": -2.762516835191428
+              },
+              {
+                "C_mean": 0.7303074608163383,
+                "Y_mean": 0.5855730862425897,
+                "C_minus_Y_mean": 0.14473437457374855,
+                "inflation_4q_mean": -2.8699639016879397
+              }
+            ]
+          }
+        },
+        "steady_investment": {
+          "F": {
+            "first_rationed_quarter": null,
+            "rationed_fraction": 0.0,
+            "payroll_limited_fraction": 0.0,
+            "unfilled_fraction": 0.0,
+            "floor_fraction": 0.11785714285714285,
+            "final_inventory_over_output": 0.33398939290774454,
+            "base_multiple": 24.408289362094,
+            "deposit_multiple": 22.7056262131255,
+            "shares_q70": {
+              "household_consumption": 0.5557966588561043,
+              "fixed_investment": 0.23140956590300837,
+              "government_consumption": 0.21190240868860288,
+              "inventory_change": 0.0008913665522845005
+            },
+            "shares_q280": {
+              "household_consumption": 0.5397017905237749,
+              "fixed_investment": 0.24665357094085819,
+              "government_consumption": 0.21174649043142998,
+              "inventory_change": 0.0018981481039368475
+            },
+            "windows": [
+              {
+                "C_mean": 0.7317529117792757,
+                "Y_mean": 0.6005429773117291,
+                "C_minus_Y_mean": 0.13120993446754659,
+                "inflation_4q_mean": 1.9978109933318668
+              },
+              {
+                "C_mean": 0.6862300078075353,
+                "Y_mean": 0.5667595505314822,
+                "C_minus_Y_mean": 0.11947045727605314,
+                "inflation_4q_mean": 1.9340791219872857
+              },
+              {
+                "C_mean": 0.7084851092006447,
+                "Y_mean": 0.576239147878248,
+                "C_minus_Y_mean": 0.13224596132239666,
+                "inflation_4q_mean": 1.3893219659539409
+              }
+            ]
+          },
+          "B": {
+            "first_rationed_quarter": null,
+            "rationed_fraction": 0.0,
+            "payroll_limited_fraction": 0.0,
+            "unfilled_fraction": 0.0,
+            "floor_fraction": 0.0,
+            "final_inventory_over_output": 0.5804135973352061,
+            "base_multiple": 1.0,
+            "deposit_multiple": 1.144594527003,
+            "shares_q70": {
+              "household_consumption": 0.5330104776081035,
+              "fixed_investment": 0.2512362084907186,
+              "government_consumption": 0.2115879774940812,
+              "inventory_change": 0.004165336407096709
+            },
+            "shares_q280": {
+              "household_consumption": 0.5269284079858432,
+              "fixed_investment": 0.2591059895223688,
+              "government_consumption": 0.21150453842888722,
+              "inventory_change": 0.0024610640629008085
+            },
+            "windows": [
+              {
+                "C_mean": 0.5085657927472386,
+                "Y_mean": 0.4337779704927686,
+                "C_minus_Y_mean": 0.07478782225446988,
+                "inflation_4q_mean": -1.5424607232131666
+              },
+              {
+                "C_mean": 0.681096240929543,
+                "Y_mean": 0.5515356067013747,
+                "C_minus_Y_mean": 0.12956063422816838,
+                "inflation_4q_mean": -2.745436624259723
+              },
+              {
+                "C_mean": 0.730561888889346,
+                "Y_mean": 0.58574980389505,
+                "C_minus_Y_mean": 0.14481208499429593,
+                "inflation_4q_mean": -2.8706348400610757
+              }
+            ]
+          }
+        },
+        "no_trends": {
+          "F": {
+            "first_rationed_quarter": null,
+            "rationed_fraction": 0.0,
+            "payroll_limited_fraction": 0.0,
+            "unfilled_fraction": 0.0,
+            "floor_fraction": 0.925,
+            "final_inventory_over_output": 0.6328969591667456,
+            "base_multiple": 1.15206398047,
+            "deposit_multiple": 1.15206398047,
+            "shares_q70": {
+              "household_consumption": 0.5723642191974302,
+              "fixed_investment": 0.2141167537244458,
+              "government_consumption": 0.21158084308236563,
+              "inventory_change": 0.0019381839957584024
+            },
+            "shares_q280": {
+              "household_consumption": 0.5651245699604214,
+              "fixed_investment": 0.22337682441908555,
+              "government_consumption": 0.21145817208052511,
+              "inventory_change": 4.0433539967965615e-05
+            },
+            "windows": [
+              {
+                "C_mean": -0.16386693511029585,
+                "Y_mean": -0.1449686382705587,
+                "C_minus_Y_mean": -0.018898296839737126,
+                "inflation_4q_mean": 1.0960341742240547
+              },
+              {
+                "C_mean": -0.05914820032560735,
+                "Y_mean": -0.04585275271471456,
+                "C_minus_Y_mean": -0.013295447610892788,
+                "inflation_4q_mean": 0.34491660683848235
+              },
+              {
+                "C_mean": -0.004260136159696591,
+                "Y_mean": -0.003252372460166773,
+                "C_minus_Y_mean": -0.0010077636995298178,
+                "inflation_4q_mean": 0.06657861080068504
+              }
+            ]
+          },
+          "B": {
+            "first_rationed_quarter": null,
+            "rationed_fraction": 0.0,
+            "payroll_limited_fraction": 0.0,
+            "unfilled_fraction": 0.0,
+            "floor_fraction": 0.0,
+            "final_inventory_over_output": 0.8304216990005806,
+            "base_multiple": 1.0,
+            "deposit_multiple": 0.969523746765,
+            "shares_q70": {
+              "household_consumption": 0.5620173191506472,
+              "fixed_investment": 0.22390241479389453,
+              "government_consumption": 0.21141095964935935,
+              "inventory_change": 0.002669306406098859
+            },
+            "shares_q280": {
+              "household_consumption": 0.5539164984941523,
+              "fixed_investment": 0.23477170658221264,
+              "government_consumption": 0.2112957687096802,
+              "inventory_change": 1.602621395491166e-05
+            },
+            "windows": [
+              {
+                "C_mean": -0.2842509614069092,
+                "Y_mean": -0.2393709628588089,
+                "C_minus_Y_mean": -0.044879998548100285,
+                "inflation_4q_mean": 0.8122096097131551
+              },
+              {
+                "C_mean": -0.06762104424197764,
+                "Y_mean": -0.05009226119049066,
+                "C_minus_Y_mean": -0.017528783051486974,
+                "inflation_4q_mean": 0.165332591515567
+              },
+              {
+                "C_mean": -0.0019285710936308867,
+                "Y_mean": -0.001471526962172184,
+                "C_minus_Y_mean": -0.00045704413145870274,
+                "inflation_4q_mean": 0.004709854887910798
+              }
+            ]
+          }
+        }
+      },
+      "development": {
+        "window": [
+          "2015-Q1",
+          "2019-Q3"
+        ],
+        "quarters": 19,
+        "histories": 128,
+        "first_release_days": {
+          "2015-Q1": "2015-05-29",
+          "2015-Q2": "2015-09-01",
+          "2015-Q3": "2015-12-01",
+          "2015-Q4": "2016-03-01",
+          "2016-Q1": "2016-05-31",
+          "2016-Q2": "2016-08-31",
+          "2016-Q3": "2016-11-30",
+          "2016-Q4": "2017-03-02",
+          "2017-Q1": "2017-05-31",
+          "2017-Q2": "2017-08-31",
+          "2017-Q3": "2017-12-01",
+          "2017-Q4": "2018-03-02",
+          "2018-Q1": "2018-05-31",
+          "2018-Q2": "2018-08-30",
+          "2018-Q3": "2018-11-30",
+          "2018-Q4": "2019-03-01",
+          "2019-Q1": "2019-05-31",
+          "2019-Q2": "2019-08-30",
+          "2019-Q3": "2019-11-29"
+        },
+        "snapshot_day": "2019-11-29",
+        "observed": {
+          "C_mean": 0.540053543494153,
+          "C_sd": 0.30659926575866475,
+          "Y_mean": 0.42248298265493717,
+          "Y_sd": 0.40212155521335596,
+          "C_minus_Y_mean": 0.11757056083921584,
+          "C_minus_Y_sd": 0.39759613307857505,
+          "inflation_4q_mean": 1.6516294360368768,
+          "inflation_4q_sd": 0.46362569115092256,
+          "opposite_sign_frequency": 0.15789473684210525,
+          "C_Y_correlation": 0.3959040978769245
+        },
+        "observed_november_2019": {
+          "C_mean": 0.5526673994522225,
+          "C_sd": 0.34057721491976745,
+          "Y_mean": 0.39810309001451466,
+          "Y_sd": 0.4841188215345103,
+          "C_minus_Y_mean": 0.15456430943770785,
+          "C_minus_Y_sd": 0.4623091160986813,
+          "opposite_sign_frequency": 0.15789473684210525,
+          "C_Y_correlation": 0.414344634000755
+        },
+        "simulated": {
+          "C_mean": {
+            "mean": 0.7209730756053463,
+            "p05": 0.18335884479126205,
+            "p50": 0.7838389880749743,
+            "p95": 1.1460815487481457,
+            "min": -0.2173852771874628,
+            "max": 1.3872568436411754,
+            "count": 128
+          },
+          "C_sd": {
+            "mean": 0.3307584983591663,
+            "p05": 0.13273881539015747,
+            "p50": 0.2804655610586309,
+            "p95": 0.6988185233329425,
+            "min": 0.10185611580133104,
+            "max": 0.8368467513736423,
+            "count": 128
+          },
+          "Y_mean": {
+            "mean": 0.5995460647419221,
+            "p05": 0.06473824209221557,
+            "p50": 0.6270333942152565,
+            "p95": 1.023387160694547,
+            "min": -0.38537658906676364,
+            "max": 1.219663969960911,
+            "count": 128
+          },
+          "Y_sd": {
+            "mean": 0.489662405274905,
+            "p05": 0.20219689069112073,
+            "p50": 0.32166097687823747,
+            "p95": 1.0388514535741205,
+            "min": 0.16155753771190895,
+            "max": 1.4371580097916814,
+            "count": 128
+          },
+          "C_minus_Y_mean": {
+            "mean": 0.12142701086342429,
+            "p05": -0.08482259291552444,
+            "p50": 0.11591761111931179,
+            "p95": 0.3405474096540465,
+            "min": -0.16535687730684484,
+            "max": 0.5245408402721095,
+            "count": 128
+          },
+          "C_minus_Y_sd": {
+            "mean": 0.5614774304412387,
+            "p05": 0.22052128699675427,
+            "p50": 0.5673145468412399,
+            "p95": 0.9841400083575479,
+            "min": 0.18155631167943195,
+            "max": 1.2190682695915942,
+            "count": 128
+          },
+          "inflation_4q_mean": {
+            "mean": 2.0085112172318964,
+            "p05": 1.1589234190895277,
+            "p50": 1.874825230870126,
+            "p95": 3.078129392445237,
+            "min": 0.7826346042733947,
+            "max": 4.02393059855763,
+            "count": 128
+          },
+          "inflation_4q_sd": {
+            "mean": 0.7423693040320302,
+            "p05": 0.46690627611550983,
+            "p50": 0.7084456583629534,
+            "p95": 1.154680769983827,
+            "min": 0.35989709597043434,
+            "max": 1.397852109517326,
+            "count": 128
+          },
+          "opposite_sign_frequency": {
+            "mean": 0.10361842105263157,
+            "p05": 0.0,
+            "p50": 0.10526315789473684,
+            "p95": 0.3157894736842105,
+            "min": 0.0,
+            "max": 0.47368421052631576,
+            "count": 128
+          },
+          "C_Y_correlation": {
+            "mean": 0.20726303217275857,
+            "p05": -0.22275368368866105,
+            "p50": 0.22873756329582928,
+            "p95": 0.6003269892468953,
+            "min": -0.5609072349074433,
+            "max": 0.8134156699696846,
+            "count": 128
+          }
+        },
+        "simulated_mean_minus_observed": {
+          "C_mean": 0.18091953211119327,
+          "C_sd": 0.024159232600501568,
+          "Y_mean": 0.1770630820869849,
+          "Y_sd": 0.08754085006154905,
+          "C_minus_Y_mean": 0.003856450024208452,
+          "C_minus_Y_sd": 0.1638812973626636,
+          "inflation_4q_mean": 0.35688178119501957,
+          "inflation_4q_sd": 0.2787436128811076,
+          "opposite_sign_frequency": -0.054276315789473686,
+          "C_Y_correlation": -0.18864106570416592
+        },
+        "method": "Retrospective 19-quarter moments with overlapping year-over-year inflation. Empirical simulation ranges summarize whole paths at fixed settings."
+      }
+    }
+  }
+}
