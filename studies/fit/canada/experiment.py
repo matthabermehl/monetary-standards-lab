@@ -72,11 +72,12 @@ def trend_sensitivity(growth, report, gap):
     """A post-fit accounting change for the same candidates, with no new estimation."""
     trend = geometric_mean(1 + g / 100 for g in growth["Y"])
     targets = {row.name: row for row in report.moments}
-    counts = {structure.name: [0, 0] for structure in report.structures}
+    counts = {structure.name: dict(search=0, replay=0, both=0) for structure in report.structures}
     for candidate in report.candidates:
         if candidate.replay is None:
             continue
-        for i, batch in enumerate((candidate.search, candidate.replay)):
+        verdicts = []
+        for batch in (candidate.search, candidate.replay):
             matches = True
             for name, target in targets.items():
                 cell = batch.by_moment[name]
@@ -86,9 +87,11 @@ def trend_sensitivity(growth, report, gap):
                 shifted = cell.simulated * trend + (100 * (trend - 1) if name.endswith("_mean") else 0)
                 matches &= (abs(shifted - target.observed) <= target.tolerance and
                             cell.mcse * trend <= target.max_mcse)
-            counts[candidate.structure][i] += int(matches)
+            verdicts.append(matches)
+        for label, passes in zip(("search", "replay", "both"), (*verdicts, all(verdicts)), strict=True):
+            counts[candidate.structure][label] += int(passes)
     return {"common_volume_growth_pct": 100 * (trend - 1),
-            "passing_counts_search_then_replay": counts,
+            "passing_counts": counts,
             "observed_growth_spread_sd_pp": stdev(c - y for c, y in zip(growth["C"], growth["Y"], strict=True)),
             "largest_completed_path_output_consumption_gap": gap}
 
