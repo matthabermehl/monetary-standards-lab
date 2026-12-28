@@ -347,3 +347,23 @@ Reviewed by `transition-economics-ai` on `4e8d4c2e4c`.
 All ten tests passed. The transition reviewer classified 1,050 redemption cases. Of these, 346 faced a reserve constraint, 434 lacked a funded executable tender and 270 settled fully. The reviewer also traced 1,920 conversion and loan paths, 624 IOU and exit cases, 168 competing inheritances and 400 mixed paths. The exit exercise kept the later-born household and the merchant's write-off. Rescaling, renaming currencies and shuffling inputs preserved the real outcomes.
 
 An independent accounting reviewer, `national-accounts-ai`, reconciled 1,875 quarters across 250 paths plus scaled replicas. A duplicate credit failed the stock test. The corrected empty path retains opening wallets and claims. A further 500 paired cases preserved both currency stocks, balances at the new scale, household outcomes and exit decisions. Official conversion terms can differ from private exchange marks. Inheritance here transfers existing balances. Succession of liabilities, insolvency law and real voting preferences remain outside the example.
+
+## G02 · Local monetary comparisons, 28 December 2026
+
+The independent GPT-6.3 Astra reviewers `fiat-economics-ai`, `credit-accounting-ai` and `independent-replicator-ai` approved the reduced comparison. The integrated replication covers `ffa99d1600`. All six G02 acceptance tests passed against the isolated one-asset source at `eb4ac4c315`.
+
+The economic reviewer reconstructed eight 160-quarter paths without settlement rounding. The maximum level difference was below 5.0 × 10⁻¹¹. The reviewer verified cash changes against postings in ten runs. Redirecting any of five payment waves to the wrong party triggered rejection. The corrected report distinguishes the quarter-four order decomposition from a change to the entire path. The fourth-quarter sign disagreement in the flexible case remains visible.
+
+The credit reviewer independently checked 960 event rows under 96 variants. The reviewer reproduced 58 reserve refusals, 38 settlements and two additional capital-floor refusals. The comparison verifies an independent financial benchmark against bank events. It leaves physical delivery imposed.
+
+The replicator ran both external models at an additional 120-quarter horizon across all five shock sizes. The first four quarterly consumption and output responses matched the 80-quarter nonlinear run to within 10⁻⁹ percentage points. The 20 standard nonlinear paths had a maximum level residual below 6.5 × 10⁻⁹.
+
+These results apply to a reduced one-good production economy with a real public note, two households, wages, purchases, taxes and cash settlement. The full F04 housing and credit economy remains unmatched. See [differences in policy, asset trading and information](../benchmarks/independent/README.md#a-common-shock-in-the-coupled-fiat-model). No validation of Canadian behaviour, large defaults or a monetary transition follows.
+
+## G01 · Interim review, 28 December 2026
+
+No pass is recorded. The independent GPT-6.3 Astra econometrics reviewer found two cases in `9c4575b`. A flat profile could be reported as identified, and a constrained search could miss a better admissible point already in its own archive. After correction, the first example signals underidentification despite full local rank. The second reports the available minimum of 0.28125. The reviewer checked both cases, all 140 dated training changes and the 1,172 simulated paths in the integrated exercise. All 136 candidate vectors failed the original historical screen. An independent check of all 1,088 candidate-world paths reproduced the post-fit trend sensitivity. This [negative result](../studies/fit/README.md) blocks supported counterfactuals.
+
+The data steward independently reconstructed the 3,360 overlapping growth entries, the 184 revised-only debt-service ratios and 198 forecasts from 66 scored series-origin pairs across three models. Separate checks covered input-order changes, missing releases and changes of price base. These are retrospective development results.
+
+The release review found that multiline headings and footnotes concealed 72 quarterly growth observations and additional checks in older issues of *The Daily*. The revised extraction keeps all 838 earlier entries and produces 910 dated rows, with 480 comparisons of printed rates to volume ratios. It narrows the exception for a changing delivery-network footer and rejects conflicting geography, consumption concept or vintage before comparing the two sources.

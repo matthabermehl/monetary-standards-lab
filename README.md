@@ -8,6 +8,8 @@ This is a **research prototype**. It includes worked financial examples, a sourc
 
 [Read the full plan](PLAN.md) · [Inspect the scientific protocol](docs/RESEARCH.md) · [Start an implementation task](AGENTS.md)
 
+**[Canadian historical check](studies/fit/README.md)** · Zero of 136 tested specifications of the stationary fiat economy reproduced the selected training moments. The model spent every unit produced on household consumption. In five of 70 Canadian training quarters, household spending and GDP moved in opposite directions.
+
 **[Read the household credit methods note](release/benchmark/README.md)** · Follow the same three families under four loan schedules. Reproduce the figure, investor valuations, forecast scores and sample-size calculation using only the Python standard library.
 
 ## An example that changes the conclusion
@@ -72,6 +74,8 @@ The [review register](protocol/reviewed.json) records accepted tasks only. The q
 | [F02 · Fiscal and rate operations](lab/policy/README.md) | Trace the lagged rate decision, funded bond bids, arrears, reserve interest and remittances. |
 | [F03 · Settlement rules](lab/money/README.md) | Match Bitcoin against an otherwise identical conventional ledger. Account separately for locked balances, fees, subsidies and emergency funding. |
 | [F04 · Single country](lab/country/README.md) | Reconcile the bank advance, payroll, housing starts and production. Compare the goods that households buy with the change in inventories. |
+| [G01 · Canadian training and development](studies/fit/README.md) | Rebuild dated releases, score forecasts and reproduce the negative growth fit. The research gate stays open. |
+| [G02 · Independent comparison](benchmarks/independent/README.md) | Compare the issued-currency economy to a one-asset model at small shocks and reconcile the separate two-bank credit benchmark. |
 | [H01 · Uncertainty](lab/statistics/README.md) | Compare four arms per world. Measure the uncertainty that remains when no difference in breaches is observed. |
 | [H02 · CPU and restart](benchmarks/speed/README.md) | Compare one process with two workers and resume after interruption. Detect a trace from a different opening balance. |
 | [I01 · Durable service](lab/durables/README.md) | Follow a washer through a failure, a wait for parts and a change of owner. Check cash and delivered kilograms separately. |
@@ -143,7 +147,7 @@ In the [synthetic recovery exercise](studies/fit/README.md), six of 27 sets of r
 
 Run `python -B -m studies.fit.recovery` to see the surviving combinations. This exercise assumes known shocks, exact observations and a small set of candidate rules.
 
-The separate [one-asset economic benchmark](benchmarks/independent/README.md) reproduces how spending and output respond to a small productivity change. Its flexible-price calculation omits a nominal rule that produced an unstable inflation path. Matching this exercise to the country model requires a sustained fiat economy and comparable accounting rules.
+The separate [one-asset economic benchmark](benchmarks/independent/README.md) reproduces how spending and output respond to a small productivity change. Its flexible-price calculation omits a nominal rule that produced an unstable inflation path. The [reduced fiat economy](benchmarks/independent/fiat/README.md) gives smaller responses to the common 0.1% productivity shock. With flexible pricing, the two economies disagree on the direction of the fourth-quarter change relative to steady output.
 
 ## What would erase a resource saving?
 
@@ -155,7 +159,7 @@ Run `python -B -m lab.footprint` to check the separate contributions.
 
 ## What is still missing
 
-The [review log](docs/REVIEWS.md) records 34 of the 42 work items as passed. The first cohort assumes that investors subscribe. The country replay finances a producer. Bringing competing mortgage offers into that economy, modelling the fiat policy response and testing both against historical observations remain open. The [delivery plan](docs/exec-plans/completed/households-and-banks.md) explains what the synthetic examples can establish.
+The [review log](docs/REVIEWS.md) records 35 of the 42 work items as passed. The first cohort assumes that investors subscribe. The country replay finances a producer. The next model needs separate household and investment demand, sustained production growth and competing mortgage offers under fiat policy. Borrower evidence on excluded applicants, arrears and hardship remains missing. The [delivery plan](docs/exec-plans/completed/fiat-and-history.md) explains the test limits and next steps.
 
 ## Reading guide
 

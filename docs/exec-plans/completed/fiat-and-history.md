@@ -1,0 +1,21 @@
+# Fiat production and a Canadian historical check
+
+Starting point is the reviewed tree merged at c5af007. The two open tasks are [G01 and G02](../../../protocol/work.json). [Stage G](../../../PLAN.md#G--external-challenge) and the [inference rules](../../INFERENCE.md) govern the scope.
+
+1. Acquire only the Canadian training and development slices. The data builder extracts dated releases from The Daily. Integration independently resolves WDS vintage members and cross-checks growth. Keep raw responses outside Git. Keep present-day revisions separate. Stop before 2020.
+2. The fiat builder owns the two-household monetary production model. A separate builder compares an independent stock-flow implementation with settled bank events. Integration compares consumption and output under common shocks with the isolated one-asset benchmark and records closure differences.
+3. The fitting builder owns the parameter search and recovery. Historical moments must come from training vintages. Use the last vintage available before the existing March 2015 training freeze. Treat 1997 Q1 as a level and the first available growth as 1997 Q2. For the initial stationary model, test mean and standard deviation of real quarterly consumption and GDP growth in percentage points, without subtracting historic trend. Keep model failures. Do not infer changes in household hardship from an aggregate fit.
+4. A separate builder scores rolling development forecasts against first releases. Report missing targets. Independent internal reviews cover economics, econometrics and data stewardship before acceptance. Reproduce all runnable checks from a clean export. Record the reviewed revision and remaining limits.
+
+No registration, evaluation scores or release. If a source changes, isolate its capture and withhold dependent results. A failed empirical fit stays in the report. Reverting this branch leaves the reviewed F04 reference in place. No old receipts are changed by adding new comparison cases.
+
+## Outcome on 28 December 2026
+
+- [G02](../../../benchmarks/independent/README.md) passes as a local comparison. Under immediate repricing the two models disagree on the sign in quarter four. The full housing economy, default tail and bank runs remain outside the match. The reviewed source and [review evidence](../../REVIEWS.md) specify the limitations.
+- The [G01 negative fit](../../../studies/fit/README.md) holds across 136 parameter and structure combinations. No G01 receipt. Each production path gives the same growth to output and household spending. Adding an exogenous trend to both series cannot explain the historical spread. Four training worlds per batch suffice to exhibit this identity. They do not measure rare events.
+- The [historical panel](../../../studies/fit/canada/README.md) and [archive](../../../studies/fit/vintages/README.md) are independently reproducible. All computation uses 1997–2019 reference periods and release vintages for the historical fit and development scores. Contemporary data revisions are checked separately. An archive search surfaced a 2020 snippet. No post-2019 release body or observation was used.
+- Verification uses Python 3.12, the NumPy reference environment, the isolated one-asset environment, Poppler and Julia. Run `sh tools/check_python.sh`, verify A03 and F01 with the Julia environment, then use the G01 and G02 commands linked above. The complete search took about 85–88 seconds on one local CPU process. The upstream nonlinear replay took about five seconds. No scale or confirmation forecast follows from these runs.
+
+## Next decision
+
+Retain the stationary model as a local control. A separate growing specification needs funded investment and inventory decisions, a capital owner, a depreciating stock, and evidence distinguishing income from wealth effects. Measure the growth spread in addition to the four historical summaries. Include alternative wage and credit structures before reconsidering acceptance. Canadian mortgage, income, funding and rejected-applicant histories remain gaps. Plan two to four focused implementation and review cycles for the new accounting, behavioural specification and re-estimation if the observations are available. Access to missing microeconomic evidence has no reliable schedule. G03 and dependent studies remain blocked.
