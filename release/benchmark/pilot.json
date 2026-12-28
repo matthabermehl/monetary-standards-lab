@@ -1,0 +1,19 @@
+{
+  "fixture_version": "1.0.0",
+  "data_class": "synthetic",
+  "worlds": 32,
+  "eligible_households_per_world": 2,
+  "training_mean_request_baskets": 50,
+  "normalized_investor_support": [-0.1, 0.1],
+  "support_basis": "By construction this fixture permits at most ten baskets of net cash flow in magnitude per arm. No economic support has been established for the proposed study.",
+  "per_world_outcomes": {
+    "BC": {"shortfall": 0.6, "settled": 1, "net_of_custody": -5, "breach": false},
+    "BX": {"shortfall": 0.4, "settled": 2, "net_of_custody": 5, "breach": false},
+    "FC": {"shortfall": 0.8, "settled": 2, "net_of_custody": 10, "breach": false},
+    "FX": {"shortfall": 0.7, "settled": 1, "net_of_custody": -10, "breach": false}
+  },
+  "hypothetical_planning": {
+    "max_worlds": 131072,
+    "higher_discordance": {"neither": 30, "x_only": 1, "c_only": 1, "both": 0}
+  }
+}

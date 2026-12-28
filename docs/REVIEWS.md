@@ -123,3 +123,227 @@ Reviewed by `pool-accounting-ai` on `454ae33613`.
 The first implementation could recycle a loan into subscription capital, change payout priority at liquidation and count a self-paid fee as an investor gain. The correction limits subscription to opening resources before commitment, preserves the priority of declared payouts and separates operating counterparties from investors for matched valuation.
 
 All ten tests passed. An independent GPT-6.3 Astra reviewer checked 441 prefunding cases, 96 terminal cash cases and 486 matched real-value paths. Four 60-quarter runs agreed across equivalent monetary labels. In the full noncollection case, an 80-tick loss did not trigger a missed binding commitment. These are synthetic calculations with supplied valuations, service events and counterparties.
+
+## D04 · Needs, buffers and rental option
+
+Reviewed by `household-economics-ai` on `3f9d32697b`.
+
+All nine tests passed. An independent GPT-6.3 Astra reviewer reconciled 2,841 budgets and rejected 972 excessive claims. With earnings of 70, a basket costing 56 and half protected, a collection of 28 left a shortfall of 3/10. Collecting 14 or adding 14 ticks of liquidity removed it. Full coverage eliminated the service effect in 200 cases.
+
+Tests distinguished a listing from a completed sale, a queue from a move, and lost work from zero required hours. The reviewer retained all eight person-quarters in a mixed example and detected all eight deliberate faults. The rule floors protection to a whole tick. Finer ticks can change fractional entitlements. The cohort study must supply every original person-quarter, including exits.
+
+## B02 · Durable failure channel
+
+Reviewed by `draw-registry-ai` on `5ef9ac5e20`.
+
+The integration owner reserved channel 3 for the occurrence and cause of a machine failure. An independent GPT-6.3 Astra reviewer reproduced all six original vectors, checked 54 addresses across three channels and confirmed that a change of owner or policy name preserved the two draws for a machine. The draw algorithm and existing allocations are unchanged. All seven B02 and five B04 tests passed. The checkpoint manifest includes the revision and channel map, so resume an older run with its original code.
+
+## E03 · Deposit bank and settlement
+
+Reviewed by `bank-accounting-ai` on `5af183e2c1`.
+
+All 12 checks passed. The independent GPT-6.3 Astra reviewer uncovered an interbank lending floor bypass, an unavailable liability accepted during netting, missing household account categories and insufficient checks on workouts and interest. The corrected version passed 6,144 origination cases, 1,458 settlement waves, 120 priority permutations, 2,688 facility cases and 25 mapped workouts. Journal replay of 1,000 transfers under each base representation reconciled 878 settlements and 122 refusals in both cases.
+
+The external advance leaves 20 reserves against 100 deposits. An additional tick is refused. A separate loss of 15 leaves equity at −5 and another customer's 100 intact. These are serial accounting checks. The caller must authenticate payments and authorize estate proceeds. A line competes for funding at draw time.
+
+## D05 · Reference cohort replay
+
+Reviewed by `cohort-replication-ai` on `da2d7cc4de`.
+
+The first version labelled some borrowers as denied after their loans closed. It also omitted the opening custody offset from a valuation check. The corrected replay passed all five tests and preserves the three original needs over 60 quarters. An independent GPT-6.3 Astra reviewer checked ten variations, including 2,400 person-quarters, 600 denied household-quarters and 528 funded household-quarters after exit. The audit covered 610 fund dates and 5,434 pool and custody cash movements.
+
+Under the longer cap, unit-weight investor value relative to custody is −6.325 baskets. Discounting at 1% per quarter makes it +4.5497 because distributions arrive earlier. The 22,240 ticks still outstanding at expiry are face value. Neither valuation establishes that anyone would subscribe voluntarily. All opportunities and prices here are synthetic. The independent reconstruction also caught a changed moving delay outside the original assertions. The cash verifier alone cannot detect arbitrary edits to status fields or offsetting reclassifications.
+
+## I01 · Durables and service
+
+Reviewed by `durable-economics-ai` on `114485419d`.
+
+The independent GPT-6.3 Astra reviewer found that a replaced machine could be stranded outside retirement, a working unit could evade exposure and a provider could shift its own warranty obligation to the household. All 12 tests passed after correction. A separate check followed 1,000 machines for five quarters. Reversing submission order and multiplying all settlement quantities by 23 preserved physical results. Cash and installed cycles reconciled. The reviewer also matched 1,000 component-failure draws and the exact replacement cost of 1,903.9207968.
+
+The cases use supplied plans, one possible fault per installed unit per quarter and exogenous repair capacity. They distinguish possession, disposal and delivered laundry. They do not estimate service lifetimes or environmental effects.
+
+### I01 follow-up on `fcf8004688`
+
+Automated review raised a question about sales of absent inventory. An unlisted machine gives the buyer a no-offer outcome. A seller listing a missing serial fails opening validation. Both cases already behaved as intended. The new test and explicit lookup preserve that distinction. The independent `durable-economics-ai` reviewer passed all 13 tests and found identical outcomes and exceptions across 576 combinations before and after the change.
+
+## E04 · Runs and resolution
+
+Reviewed by `prudential-review-ai` on `c0920e0f61`.
+
+All 12 checks passed. The independent GPT-6.3 Astra reviewer found that excessive requests could trigger an unnecessary sale or freeze and an empty reserve could bypass a restriction on its issuer liability. The corrected code passed 224 sale and replay cases, 252 liquidation and insurance cases and a 1,000-depositor queue in both orders.
+
+A withdrawal request of 30 against 20 leaves 10 unpaid. Selling a claim carried at 12 for 10 covers the residual and costs owners 2. Another example assigns losses of 10 to equity, 6 to junior creditors and 9 to depositors. The resolution is a single-wave branch. The caller must adopt a single outcome, post subsequent operations and enforce any lending hold.
+
+## E01 · Participation and pricing
+
+Reviewed by `pricing-economics-ai` on `1c797c6ba6`.
+
+The independent GPT-6.3 Astra reviewer checked all 129 grid points and 72 viable prices. A 12% ceiling gives no offer. The first viable price of 12.25% yields 0.025 baskets on the pricing sample and loses 11.20 on the separate recheck. Changing the composition of borrowers makes 12.50% lose 101 in another example. This rules out a monotonic search for these cases.
+
+The draft admitted negative hurdles, ambiguous capacity labels, mutable continuation inputs and a draw dated before the corresponding quote. All seven tests passed after correction. The valuation also matched each D05 schedule under both sets of weights. This benchmark has a single investor. Disjoint identifiers alone cannot establish independence of the underlying scenarios.
+
+## F02 · Fiscal and rate operations
+
+Reviewed by `policy-economics-ai` on `7261ca8eef`.
+
+All eight tests passed. The independent GPT-6.3 Astra reviewer found stranded collateral on 38 of 398 repayment paths. None remained after the correction. The reviewer also checked 720 release orders, 720 bid permutations, 120 shortfall priorities, 200 bond maturities and eight allowance paths. Corrected bids no longer permit an unsupported bank asset or a partial posting on malformed input.
+
+The lagged rule moves from 3% to 3.375% on the example shock. The issuer pays 2 reserve-interest ticks from designated funds and remits 8. Impairment reduces issuer carrying value and distributable income separately from legal principal. Buyers of government bonds are nonbanks. Service all due obligations before reporting the quarter close.
+
+## K01 · Reproducible research note
+
+Reviewed by `replication-editor-ai` on `c14b506f83`.
+
+An uninvolved GPT-6.3 Astra reviewer used a clean export containing only the proposed public materials. The integration owner verified the tree against the builder's commit. The documented replay regenerated the figure byte for byte with Python 3.12.16 and the standard library. All 29 K01, C04, D05 and H01 checks passed. The reviewer reconstructed all six loan comparisons and 12 plotted values, the four score rows and 13 planning steps. The note catches a change to the moving delay that the original cohort tests missed.
+
+Of 80 forecast rows, 21 could be scored in pairs, 49 lacked targets and 10 were outside the window. The 32-world synthetic fixture failed all eight joint margin and precision requirements. The independent reviewer confirmed eight versioned claims and six exclusions. The [methods note](../release/benchmark/README.md) remains a draft with no empirical or monetary-standard verdict.
+
+## B02 · Independent draw streams follow-up
+
+Reviewed by `draw-registry-ai` on `c5b516d0a9`.
+
+The independent Astra reviewer checked the additional equal-risk credit lottery channel. All 864 sampled prior draws remained unchanged. Direct reconstruction of eight scores and all 256 subsets preserved the relative order of surviving applicants, even with reversed submissions. B02, B04 and I01 all passed. This verifies rank stability only.
+
+## C04 · Reference forecasts and exhibits follow-up
+
+Reviewed by `replication-editor-ai` on `91b27c955f`.
+
+The first replication found a fixed range for jointly carrying secured debt and having no cash buffer. Changing only the population weights left the endpoints unchanged at 0 and 5/12. The exhibit now computes both endpoints from household weights. The original example remains unchanged. The new test requires 1/6 and 2/6 for the altered weights. An independent GPT-6.3 Astra reviewer reproduced the failure against the prior implementation. All six C04 tests and all four K01 tests passed on the corrected input calculation.
+
+## K01 · Reproducible research note follow-up
+
+Reviewed by `replication-editor-ai` on `a1334ebd64`.
+
+The same independent replication editor regenerated draft 0.1.1 from a second clean export after the C04 correction. All 30 focused tests passed in integration. The four source revisions match the register, the figure is byte-identical, and all eight claims and six exclusions remain unchanged. Changes to the generated JSON are limited to version and revision metadata and the representation of zero.
+
+## E03 · Deposit bank and settlement follow-up
+
+Reviewed by `paired-balance-review-ai` on `42a81ce064`.
+
+An issuer-side hold could allow an advance with 19 spendable reserves against a floor of 20. It could also abort a wave instead of reporting the unpaid balance. The revised calculation uses both sides of the claim and their release dates. A shared hold counts once. The independent Astra reviewer verified 961 restriction pairs and atomic refusal of underfunded transfers. All 15 bank tests passed.
+
+## F02 · Fiscal and rate operations follow-up
+
+Reviewed by `paired-balance-review-ai` on `42a81ce064`.
+
+A first bid could take up the entire auction target with unavailable cash. A maturing advance could abort instead of leaving the unpaid principal outstanding. Fiscal and issuer calculations now use the bank’s dated spending capacity. Ten tests and independent checks of 144 auctions, 121 maturities and six delayed sources passed. The corrected examples allocate 9 and 1 across bidders and pay 1 coupon plus 99 principal while retaining a lien on the last tick.
+
+## K01 · Reproducible research note follow-up
+
+Reviewed by `replication-editor-ai` on `f8519535a1`.
+
+The synthetic pilot belongs to the note and first appeared in c14b506. The manifest now distinguishes that fixture from the H01 implementation. An independent clean replay confirmed the same figure and numerical results. The reviewer verified all 15 upstream paths against their recorded Git blobs and checked the note fixture separately.
+
+## E04 · Runs and resolution follow-up
+
+Reviewed by `paired-balance-review-ai` on `2936e553ef`.
+
+With an empty withdrawal queue, an expired issuer left 20 book reserves incorrectly available for the prudential test. The corrected bank remains on hold with zero spendable reserves. The reviewer confirmed that the issuer is active through its exit quarter. A completed sale adds spendable proceeds before the next payout. All 13 tests, 576 empty-wave cases and 400 projected sales passed. The original ledger remains unchanged across alternative resolution branches.
+
+## E02 · Market clearing and strategic response
+
+Reviewed by `market-strategy-ai` on `a0f41e780c`.
+
+All ten tests passed. The independent GPT-6.3 Astra reviewer found mismatched lender lottery addresses, priority and capacity errors after displacement and repricing order driven by segment names. The corrected implementation matched 516 price rows and 7,232 trajectories across 3,616 synthetic games. Six games gave different fixed points from low and high starts. Sixteen trajectories cycled.
+
+The reviewer enumerated all 81 assignments in each of 400 further examples. Of these, 394 supported lending, three supported no lending and three cycled without a stable assignment. An unresolved result has no executable intents. An allocation still needs funded ledger settlement before it counts as an origination. The model takes the forecasts and private willingness to borrow as inputs.
+
+## F03 · Settlement regimes
+
+Reviewed by `monetary-ledger-ai` on `cd46370438`.
+
+The independent GPT-6.3 Astra reviewer found paths that bypassed the emergency limit, drew reserves outside the policy book and sent emergency funds to the treasury without a fiscal entry. The corrections passed all 12 tests. B and K matched at six full checkpoints and nine refused events in each of four orderings. Independent probes covered 35 subsidy boundaries, 120 quarters of uniform transfers, 12 asymmetric funding cases and ten resolution cases.
+
+In the loss example, 5 ticks became inaccessible. A separate funded response provided 3 and a repeat above the limit failed. The reference uses a fixed channel network and supplied block counts. Withdrawal waves are live. The caller must select and adopt a resolution outcome and authenticate event purposes before continuation.
+
+## E02 · Market clearing and strategic response follow-up
+
+Reviewed by `market-strategy-ai` on `e8d7710cf0`.
+
+A stopped price search returned no settlement instructions but still reported provisional allocations and new exposure. Those positions now stay in the diagnostic sweeps. The public clearing retains the original needs and opening commitments. Prior exposure remains on the lender input. The reviewer reproduced the issue and checked 35 unresolved cases across price and allocation cycles and iteration limits. All 11 market tests passed.
+
+## F03 · Settlement regimes follow-up
+
+Reviewed by `monetary-ledger-ai` on `b7b537bc5c`.
+
+A future bill to a reserve account could block valid benefits when it came due. Ordinary payments could also change Treasury and issuer balances without corresponding entries in their policy books. Both failures were reproduced. The corrected ledger rejected 42 unauthorized wallet operations, 102 mixed declarations with protected destinations and 12 deferred reserve bills. Valid replacements settled with the original identifiers. The reviewer traced a five-tick authorized remittance through both books and checked resolution previews, taxes and official advances. All 15 F03, 15 E03, 13 E04 and 10 F02 tests passed. This check covers serial settlement in the synthetic branches.
+
+## F04 · Coupled single-country engine
+
+Reviewed by `macro-closure-ai` on `87c7455b2c`.
+
+Two independent reviews covered the fixed-stock B/K country and its accounts. All ten tests passed, including a binding credit freeze, independent feedback changes, a labour-limited productivity shock and exact nominal scaling. The macro reviewer reconciled 240 seven-quarter paths at scales 1 and 17. Moving opening reserves from 339 to 340 ticks allowed the firm to borrow 340 and produce nine units. Removing the offer cut first-quarter production to zero. An unposted tick and a missing public bill both broke reconciliation.
+
+A second reviewer, `national-accounts-ai`, inspected 100 twelve-quarter stress paths and replayed the 216 control pairs in `tools/check_country.py` at `a152fd6`. Restoring either of two assembly errors failed the replay. Inventory and construction perturbations also broke the GDP identity. The example carries 424 ticks of public arrears by quarter six. Its fixed-base treatment, single quote, input prices and missing transaction CPI in quarters four to six limit interpretation.
+
+## Synthetic recovery exercise · partial G01
+
+Reviewed by `recovery-methods-ai` on `6dfd2f9acc` for the [exercise](../studies/fit/README.md) only.
+
+The reviewer independently reconstructed the draws and compared material use, wages plus tax and payments for goods and housing. All 27 candidates and the conditional replay decisions agreed. Twelve of 24 initial CPI observations and ten of 24 replay observations were missing. Changing the availability of an observation failed the joint comparison in all 24 positions. Six candidates matched output in the initial search and four still matched on fresh inputs. Only one matched output, payroll and available prices in both batches. Three tests passed. The Canadian fit, fiat policy comparison and historical gate remain open. No G01 receipt was issued.
+
+## H02 · Performance and restart
+
+Reviewed by `numerical-replay-ai` on `f5716de56e`.
+
+All five tests passed. The reviewer matched four paired runs to independent country calls, including 522 journal entries, 1,512 postings, 252 money events and 172 fiscal entries. Worker and submission order preserved the traces. Three genuine process exits left previously completed pairs intact. A stale pair from a different reserve configuration formerly passed its own checksum. The revised reader binds each pair to its configuration. Two concurrent recoveries and a later resume also left the original files byte-identical.
+
+An independent cold run and five warmed repetitions per mode reproduced the [profile](../benchmarks/speed/README.md). The largest shared rental queue had 18,792 of 34,128 person-quarters without housing. A 2,139-household counterexample missed both rounding tolerances. These observations cover pair-level process restart and rental rationing. They leave full-country population convergence and confirmation feasibility open.
+
+## J01 · Bilateral settlement
+
+Reviewed by `international-accounts-ai` on `d9dc724eea`.
+
+All seven tests passed. The reviewer checked 144 shipments, 36 funding and default paths, 12 three-party orderings, 2,286 region-quarters and ten split comparisons. Splitting one importer into two, three, four, six or twelve regions preserved cash, escrow, goods and external positions on delivery and interruption. Separate checks reconciled 3,200 events in 40 four-region cases. Corrections distinguish user credit identifiers from generated payment identifiers and reject changed delivery quantities, ownership, missing loan postings and goods moved without a shipment.
+
+The F04 partition holds matching fixed. The single-currency trade exercise uses its own synthetic endowments, exogenous orders and zero-interest credit. It does not estimate international effects.
+
+## I02 · Producer power and warranty
+
+Reviewed by `industrial-economics-ai` on `77f333236f`.
+
+Nine tests passed. The reviewer reconciled 372 sales and 186 faults in 320 synthetic fixtures, including repair labour, parts, escrow, failed promises and household service. An alternate menu reproduced a saving of zero at a 6% covered failure rate, eight ticks at 10% and a 12-tick cost with hidden quality and household-paid repairs. With equal aggregate funds, independent parents charged 700 and the consolidated producer charged 760. A parts shortage left a 40-tick obligation and 10 kg of unmet laundry. A further 192 combinations reconciled each account. The result covers a finite menu, prescribed faults, a single service period and one-way resource limits from the country.
+
+## I04 · Projects and risk capital
+
+Reviewed by `venture-finance-ai` on `1729df9598`.
+
+Eleven venture tests and 40 prerequisite checks passed. Independent calculations covered 5,796 exit waterfalls, 361 dilution paths and 216 funding decisions. Investing 20 at a pre-money valuation of 80 paid 10 on common or 20 on preferred at a 50-tick exit. The reviewer traced four funding methods, 240 time and stock cases, 32 staged investments, 24 shared-account orderings, 200 liquidations and 72 spillover cases. The draft lost rounding records on 47 of 75 early exits and maturities. The corrected code retained all 75 and rejected mutable resource requirements that could enable unfunded success. The exercise imposes forecasts, technical shocks and resource availability. It supports one preferred lot and a single currency.
+
+## Isolated one-asset benchmark · partial G02
+
+Reviewed by `outside-replication-ai` on `ceb11e55a6` for the [standalone calculation](../benchmarks/independent/README.md) only.
+
+The reviewer checked the cited upstream revision and solved the equilibrium conditions independently using the upstream household derivatives. The first four output and consumption responses agreed within 8.4 × 10⁻¹⁷ in reported units. A symmetric nonlinear check agreed within 1.32 × 10⁻⁶ percentage points. A fixed-intercept nominal rule gave an unstable inflation path when applied to the flexible-price real allocation. That allocation excludes the unstable rule.
+
+The initial wrong-source test failed in an export without Git metadata. Both tests now pass in the checkout and a clean export. Missing numerical dependencies remain distinguishable from incompatible upstream source. Reproduction needs a separate Python environment and the cited upstream checkout. These tests run separately from the regular CI jobs. A matched coupled fiat experiment and a separate stock-flow benchmark remain outstanding.
+
+## I03 · Resource accounts
+
+Reviewed by `lifecycle-accounts-ai` on `29a5dfff7f`.
+
+The reviewer checked 324 service and material cases, ten acceptance tests and an independent input-output calculation. Moving 800 grams of recovered material to another region initially counted the recovery twice. It now counts once. Removing electricity, dropping households or counting exported waste as processed failed the checks. Losing service for one buyer blocked a saving claim even at unchanged total service. A separate 400 input-output calculations matched known production, energy, emissions and imported inputs.
+
+Changing additional infrastructure emissions from 39,999 to 40,000 to 40,001 grams changed the first case's net saving from +1 to 0 to −1 gram. With imposed consumption and electricity inputs, the two rebound examples move from 60% and 120% before the payment increment to 100% and 160% including it. The two-quarter window leaves washers installed and cannot establish a sustainability ranking.
+
+## J02 · Currency and regional evidence
+
+Reviewed by `regional-fx-ai` on `6612fbc2f0`.
+
+Eight acceptance tests passed. The independent reviewer checked 2,048 funded exchange windows, including 624 stale quotes, 556 marginal allocations and 409 trades in 100 consecutive windows. Both currencies, wallet balances and corresponding issuer liabilities reconciled. A further 800 shuffled auctions matched a separate calculation of feasible volumes. The corrected debt path starts revaluation at the draw quote and includes unpaid assessed coupons in both positions. Missing policy periods cannot be skipped while servicing the loan.
+
+The six comparisons covered deliveries and interrupted routes under national fiat, common fiat and a fixed base. Nine invalid vintage and geography cases failed as expected. The three regions, prices and common production table are synthetic. Delivery is simultaneous and separate from the earlier transit example. No world estimate is supported.
+
+## J02 · Currency and regional evidence follow-up
+
+Reviewed by `regional-fx-ai` on `04d8c5adce`.
+
+The reviewer checked the date of the valuation in the regional table. Eight contract ticks at the end of quarter one were worth 16, 8 and 8 quote ticks under N, F and B. After service in quarter two, 8, 3 and 2 contract ticks remained. The revised heading identifies the first valuation. All eight tests passed with the same implementation.
+
+## J03 · Adoption and exit
+
+Reviewed by `transition-economics-ai` on `4e8d4c2e4c`.
+
+All ten tests passed. The transition reviewer classified 1,050 redemption cases. Of these, 346 faced a reserve constraint, 434 lacked a funded executable tender and 270 settled fully. The reviewer also traced 1,920 conversion and loan paths, 624 IOU and exit cases, 168 competing inheritances and 400 mixed paths. The exit exercise kept the later-born household and the merchant's write-off. Rescaling, renaming currencies and shuffling inputs preserved the real outcomes.
+
+An independent accounting reviewer, `national-accounts-ai`, reconciled 1,875 quarters across 250 paths plus scaled replicas. A duplicate credit failed the stock test. The corrected empty path retains opening wallets and claims. A further 500 paired cases preserved both currency stocks, balances at the new scale, household outcomes and exit decisions. Official conversion terms can differ from private exchange marks. Inheritance here transfers existing balances. Succession of liabilities, insolvency law and real voting preferences remain outside the example.

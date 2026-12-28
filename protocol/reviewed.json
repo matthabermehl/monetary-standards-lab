@@ -29,9 +29,9 @@
   },
   "B02": {
     "decision": "pass",
-    "builder": "draws-builder-agent",
-    "reviewer": "draw-replication-ai",
-    "revision": "2c7f2df39c24eae5462d4f7347431e04252d6335",
+    "builder": "integration-agent",
+    "reviewer": "draw-registry-ai",
+    "revision": "c5b516d0a9cd067abb5691277d24d4cfd72bf5f4",
     "evidence": "docs/REVIEWS.md"
   },
   "B03": {
@@ -71,9 +71,9 @@
   },
   "C04": {
     "decision": "pass",
-    "builder": "forecast-builder-agent",
-    "reviewer": "forecast-replication-ai",
-    "revision": "ba8e3d975fe1f3dc2909aab70c55dd84b49489d0",
+    "builder": "integration-agent",
+    "reviewer": "replication-editor-ai",
+    "revision": "91b27c955f9d7cd37dfcb53422ffa561b14654c0",
     "evidence": "docs/REVIEWS.md"
   },
   "D01": {
@@ -97,6 +97,48 @@
     "revision": "454ae33613148d0afe9360b2634820c148d09fcb",
     "evidence": "docs/REVIEWS.md"
   },
+  "D04": {
+    "decision": "pass",
+    "builder": "household-builder-agent",
+    "reviewer": "household-economics-ai",
+    "revision": "3f9d32697bb3cb84149153cb6a4c90960c3fd0e3",
+    "evidence": "docs/REVIEWS.md"
+  },
+  "D05": {
+    "decision": "pass",
+    "builder": "cohort-builder-agent",
+    "reviewer": "cohort-replication-ai",
+    "revision": "da2d7cc4de8d065f901ea17711247f46ade47866",
+    "evidence": "docs/REVIEWS.md"
+  },
+  "E01": {
+    "decision": "pass",
+    "builder": "pricing-builder-agent",
+    "reviewer": "pricing-economics-ai",
+    "revision": "1c797c6ba668b8b3c568bd2556503034e98c415e",
+    "evidence": "docs/REVIEWS.md"
+  },
+  "E02": {
+    "decision": "pass",
+    "builder": "market-builder-agent",
+    "reviewer": "market-strategy-ai",
+    "revision": "e8d7710cf022fa6ffafc9e8d8024427745fbaa65",
+    "evidence": "docs/REVIEWS.md"
+  },
+  "E03": {
+    "decision": "pass",
+    "builder": "integration-agent",
+    "reviewer": "paired-balance-review-ai",
+    "revision": "42a81ce064d8f3b503c1d6a86dfdde7058a5a430",
+    "evidence": "docs/REVIEWS.md"
+  },
+  "E04": {
+    "decision": "pass",
+    "builder": "integration-agent",
+    "reviewer": "paired-balance-review-ai",
+    "revision": "2936e553ef1649e6917d39f8cb0712d3971954f2",
+    "evidence": "docs/REVIEWS.md"
+  },
   "F01": {
     "decision": "pass",
     "builder": "production-builder-agent",
@@ -104,11 +146,95 @@
     "revision": "0d1c03879f1236785804a215790131a43e3c8339",
     "evidence": "docs/REVIEWS.md"
   },
+  "F02": {
+    "decision": "pass",
+    "builder": "integration-agent",
+    "reviewer": "paired-balance-review-ai",
+    "revision": "42a81ce064d8f3b503c1d6a86dfdde7058a5a430",
+    "evidence": "docs/REVIEWS.md"
+  },
+  "F03": {
+    "decision": "pass",
+    "builder": "settlement-builder-agent",
+    "reviewer": "monetary-ledger-ai",
+    "revision": "b7b537bc5c7dce7e14ce7e9540fbefeaa54267c3",
+    "evidence": "docs/REVIEWS.md"
+  },
+  "F04": {
+    "decision": "pass",
+    "builder": "country-builder-agent",
+    "reviewer": "macro-closure-ai",
+    "revision": "87c7455b2cecdadb175a4056c81f0c3b86577d41",
+    "evidence": "docs/REVIEWS.md"
+  },
   "H01": {
     "decision": "pass",
     "builder": "statistics-builder-agent",
     "reviewer": "statistical-replication-ai",
     "revision": "79ee4ea88ce3c90c21cf8af7ac3306753ccd5c1f",
+    "evidence": "docs/REVIEWS.md"
+  },
+  "H02": {
+    "decision": "pass",
+    "builder": "cpu-reference-agent",
+    "reviewer": "numerical-replay-ai",
+    "revision": "f5716de56eecab3fbc141853ae1c6e6ef84c1d20",
+    "evidence": "docs/REVIEWS.md"
+  },
+  "I01": {
+    "decision": "pass",
+    "builder": "durables-builder-agent",
+    "reviewer": "durable-economics-ai",
+    "revision": "fcf8004688568f2c83c478603ad57546ca37fdfd",
+    "evidence": "docs/REVIEWS.md"
+  },
+  "I02": {
+    "decision": "pass",
+    "builder": "country-builder-agent",
+    "reviewer": "industrial-economics-ai",
+    "revision": "77f333236f1ba34aba709bf475a589fe4de36ff5",
+    "evidence": "docs/REVIEWS.md"
+  },
+  "I03": {
+    "decision": "pass",
+    "builder": "country-builder-agent",
+    "reviewer": "lifecycle-accounts-ai",
+    "revision": "29a5dfff7f19214185aa11fa872ea70fbad19934",
+    "evidence": "docs/REVIEWS.md"
+  },
+  "I04": {
+    "decision": "pass",
+    "builder": "market-builder-agent",
+    "reviewer": "venture-finance-ai",
+    "revision": "1729df9598856e98db0ca2fa100f03eea815aa65",
+    "evidence": "docs/REVIEWS.md"
+  },
+  "J01": {
+    "decision": "pass",
+    "builder": "settlement-builder-agent",
+    "reviewer": "international-accounts-ai",
+    "revision": "d9dc724eea3546ef6d2c9cb8699d679239709100",
+    "evidence": "docs/REVIEWS.md"
+  },
+  "J02": {
+    "decision": "pass",
+    "builder": "settlement-builder-agent",
+    "reviewer": "regional-fx-ai",
+    "revision": "04d8c5adce2c625cff073f408568dbbb5b24b12b",
+    "evidence": "docs/REVIEWS.md"
+  },
+  "J03": {
+    "decision": "pass",
+    "builder": "market-builder-agent",
+    "reviewer": "transition-economics-ai",
+    "revision": "4e8d4c2e4c1b1550fe75586a16442dcf29683d5d",
+    "evidence": "docs/REVIEWS.md"
+  },
+  "K01": {
+    "decision": "pass",
+    "builder": "integration-agent",
+    "reviewer": "replication-editor-ai",
+    "revision": "f8519535a1dba2d89b8196a86f010a306cf6c83f",
     "evidence": "docs/REVIEWS.md"
   }
 }

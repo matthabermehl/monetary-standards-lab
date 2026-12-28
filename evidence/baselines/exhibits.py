@@ -34,10 +34,16 @@ def fixed_payment(panel):
     ]
 
 
-def buffer_margins():
+def joint_exposure(population):
+    exposed = sum((cell.weight for cell in population.cells
+                   if cell.household.secured_debt_ticks > 0
+                   and cell.household.liquid_buffer_ticks == 0), Fraction(0))
+    return exposed / population.total_weight
+
+
+def buffer_margins(populations):
     need_cents = 200000
-    for structure in ("concentrated", "dispersed"):
-        population = synthetic_population(structure)
+    for structure, population in populations.items():
         keys = sorted({(cell.household.tenure, cell.household.quarterly_earnings_ticks)
                        for cell in population.cells})
         for tenure, income in keys:
@@ -64,10 +70,12 @@ def main():
         cpi = synthetic_report("ingest/quarterly.py", "2016-10-01T00:00:00Z")
         finance = synthetic_report("finance/moments.py", "2019-07-20T00:00:00Z")
         delayed = synthetic_report("finance/moments.py", "2019-07-08T00:00:00Z")
+        populations = {name: synthetic_population(name) for name in ("concentrated", "dispersed")}
+        shares = sorted(float(joint_exposure(pop)) for pop in populations.values())
         report = {
             "data_class": "synthetic",
             "fixed_payment": fixed_payment(cpi["quarters"]),
-            "buffer_margins": list(buffer_margins()),
+            "buffer_margins": list(buffer_margins(populations)),
             "discrepancies": [
                 {"moment": "scheduled debt service", "catalog_source": "household-debt-service",
                  "synthetic_period_end": finance["period_end"], "synthetic_value_pct": finance["debt_service"]["scheduled_service_pct"],
@@ -83,7 +91,7 @@ def main():
                  "calibration_status": "missing_behavioral_test",
                  "gap": "Comparable borrower-level observations are required to assess payment relief."},
                 {"moment": "joint debt and liquidity exposure", "catalog_source": "sfs-pumf",
-                 "synthetic_zero_buffer_and_secured_debt_share_range": [0, 5/12],
+                 "synthetic_zero_buffer_and_secured_debt_share_range": shares,
                  "observed_value": None, "observed_uncertainty": None, "calibration_status": "unvalidated",
                  "gap": "The fixture varies dependence at fixed margins. A weighted joint historical sample is still required."},
             ],

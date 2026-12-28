@@ -8,6 +8,8 @@ This is a **research prototype**. It includes worked financial examples, a sourc
 
 [Read the full plan](PLAN.md) · [Inspect the scientific protocol](docs/RESEARCH.md) · [Start an implementation task](AGENTS.md)
 
+**[Read the household credit methods note](release/benchmark/README.md)** · Follow the same three families under four loan schedules. Reproduce the figure, investor valuations, forecast scores and sample-size calculation using only the Python standard library.
+
 ## An example that changes the conclusion
 
 A zero-interest loan of 1,000 calls for 25 each quarter. In a specified synthetic downturn, a lender who writes off the balance after three instalments' worth of arrears collects 320. A cap and longer term recover the full 1,000. Change the conventional lender's default threshold from three to four instalments. It too recovers 1,000. This [worked example](docs/CREDIT.md) shows why repayment timing, business viability and real hardship need separate tests.
@@ -60,8 +62,25 @@ The [review register](protocol/reviewed.json) records accepted tasks only. The q
 | [D01 · Servicing](lab/contracts/README.md) | Reproduce the repayment reversal above and trace interest, arrears, payments and fractional remainders separately. |
 | [D02 · Workout](lab/workout/README.md) | Follow an unpaid loan through cure, delayed sale, displacement and recovery. Explain how the initial allowance changes the loss still to book. |
 | [D03 · Funding](lab/pool/README.md) | Distinguish a lower variable distribution from failure to meet a binding invoice. Compare the pool with custody of the same contributions. |
+| [D04 · Households](lab/households/README.md) | Separate legal protection from actual deliveries. Trace a displaced household through a rental queue without losing its members from hardship totals. |
+| [D05 · Cohort](studies/cohort/README.md) | Compare four contracts on the same three needs. Retain borrowers after default, denied applicants and outstanding claims at expiry. |
+| [E01 · Pricing](lab/quotes/README.md) | Explore all 129 candidate rates. Recheck the winning quote against a separate set of borrower paths. |
+| [E02 · Market](lab/market/README.md) | Change the pool of applicants, the available cash and the opening quotes. Distinguish a refusal from a cycle that leaves the allocation unresolved. |
+| [E03 · Deposit banks](lab/bank/README.md) | Compare an internal repayment with a transfer to another bank. See why one additional tick of external lending can fail a reserve requirement. |
+| [E04 · Bank runs](lab/resolution/README.md) | Follow a 30-tick withdrawal against 20 of reserves. A discounted asset sale can pay depositors while reducing equity. |
 | [F01 · Production](lab/production/README.md) | Compare two firms over five quarters with BeforeIT, including labour, materials, capital and demand limits. |
+| [F02 · Fiscal and rate operations](lab/policy/README.md) | Trace the lagged rate decision, funded bond bids, arrears, reserve interest and remittances. |
+| [F03 · Settlement rules](lab/money/README.md) | Match Bitcoin against an otherwise identical conventional ledger. Account separately for locked balances, fees, subsidies and emergency funding. |
+| [F04 · Single country](lab/country/README.md) | Reconcile the bank advance, payroll, housing starts and production. Compare the goods that households buy with the change in inventories. |
 | [H01 · Uncertainty](lab/statistics/README.md) | Compare four arms per world. Measure the uncertainty that remains when no difference in breaches is observed. |
+| [H02 · CPU and restart](benchmarks/speed/README.md) | Compare one process with two workers and resume after interruption. Detect a trace from a different opening balance. |
+| [I01 · Durable service](lab/durables/README.md) | Follow a washer through a failure, a wait for parts and a change of owner. Check cash and delivered kilograms separately. |
+| [I02 · Production and warranties](lab/products/README.md) | Compare independent and consolidated brands. Account for the unpaid warranty and missed laundry when a part is unavailable. |
+| [I03 · Materials and emissions](lab/footprint/README.md) | Trace service, electricity, imported materials and waste. Calculate the extra infrastructure emissions that would offset the saving. |
+| [I04 · Risk capital](lab/venture/README.md) | Compare a loan, founder savings, common and preferred shares. Trace the labour and materials a project needs before it can deliver a service. |
+| [J01 · Trade](lab/trade/README.md) | With three ticks of cash and seven from exports, an importer can pay for ten of twelve units. Follow the two-tick loan that closes the gap through default and partial recovery. |
+| [J02 · Currency markets](lab/regions/README.md) | Settle a two-currency auction and revalue a loan. When exchange funding is scarce, five of six goods arrive. Both common-unit controls deliver six. |
+| [J03 · Adoption and exit](lab/adoption/README.md) | Distinguish a change of units from a transfer of ownership. Follow limited exchange reserves, legacy claims and households born after the switch. |
 
 The [mortgage example](evidence/finance/README.md) shows why a delinquency rate needs a denominator. On 30 June 2019, one fictional mortgage is 90 days late and the other is 89 days late. The first loan represents **50% of loans and 25% of balances**. Removing the due date for one loan leaves a range of possible rates. The earlier and later reports show both cases.
 
@@ -90,11 +109,53 @@ sh tools/check_python.sh
 
 For a short accounting demonstration, run `python -B -m tools.replay_transfers`. It generates the same 1,000 payment requests in two orders, settles them in a fixed order, and rebuilds the balances from journal entries. The synthetic example settles 634 requests. The other 366 lack sufficient funds and leave the books unchanged.
 
+Run `python -B -m tools.replay_housing` to follow 3,000 two-person families over 60 quarters. They all apply at once. Fifty new rental units open each quarter and tenants keep their homes. Each waiting family retains 30 ticks of unspent rent per quarter. The model checks every family's balance and tenancy against its place in line, even when submissions arrive in reverse order.
+
+The replay counts 177,000 of 360,000 person-quarters without housing. Everyone receives food, heat and transportation in this example. Housing has a quarter of the basket weight, so mean shortfall is 59/480. These totals follow from the invented supply schedule.
+
+## What changes when a loan lasts longer?
+
+Run `python -B -m studies.cohort` for a synthetic, fixed-price comparison. Two of three families receive financing. Following all four people for 60 quarters gives 240 person-quarters in every case.
+
+With payments capped at 27% of earnings, extending the deadline from quarter 40 to 60 reduces outstanding face value from 73,560 to 22,240 ticks. The mean shortfall in essential services stays at 9/40. In this example, extending the loan changes the lender’s receipts without improving the household service measure.
+
+The longer cap returns 6.325 fewer baskets to investors than leaving the subscription in custody. Investors receive distributions earlier under the loan. Giving earlier flows more weight with a 1% quarterly discount changes the difference to +4.5497 baskets. The [replay](studies/cohort/README.md) gives both calculations and shows which claims remain unpaid.
+
+## Would the lender make the next loan?
+
+Run `python -B -m lab.quotes`. In a separate synthetic example, a one-year loan of 100 costs 1 to service even on default. With a 90% probability of full repayment and otherwise no recovery, 12.25% is the first viable rate on a quarter-point grid. A 12% ceiling leaves the lender without an offer.
+
+Rechecking the same 12.25% quote on a different repayment mix turns a gain of 0.025 baskets into a loss of 11.20. Repricing on that second sample would hide how the original choice performed.
+
+Two lenders can keep changing their offers without finding a stable outcome. In one [market example](lab/market/README.md), their prices repeat every four sweeps. In another, starting with low prices and starting with high prices lead to different stable outcomes. An unresolved run has no settlement instructions. Even a stable allocation requires the lender to post the advance before the household counts as funded.
+
+## What does the payroll loan change?
+
+In the [six-quarter country example](lab/country/README.md), the factory starts with 240 ticks. Payroll for the planned production and construction costs 568. The bank lends in multiples of 20, so the firm draws 340, pays its workers and has 12 left before sales. In quarter five it pays 340 in principal and 17 in interest. The Treasury still ends quarter six with 424 ticks of unpaid bills. A repaid loan can coexist with serious hardship elsewhere.
+
+Close credit before the first draw. The factory produces zero new goods in that quarter, down from nine. One worker can still build a home from two goods already in inventory. The distinction matters when tracing what credit finances.
+
+Run `python -B -m lab.country` for the example and `python -B -m tools.check_country` for 216 pairs of scenarios. Each compares a Bitcoin label with a conventional label using identical fixed-stock rules. Equality here is a control for a change of name. The example has three households, one factory and a single standing quote. It cannot tell us how real banks would price this risk.
+
+## Can we recover the rules from output alone?
+
+In the [synthetic recovery exercise](studies/fit/README.md), six of 27 sets of rules match the same factory output. Four still match on fresh inputs. Adding payroll and transaction prices leaves just the rules that generated the example. The first four histories have different labour availability but identical observations. Counting histories alone can overstate how much we learn from them.
+
+Run `python -B -m studies.fit.recovery` to see the surviving combinations. This exercise assumes known shocks, exact observations and a small set of candidate rules.
+
+The separate [one-asset economic benchmark](benchmarks/independent/README.md) reproduces how spending and output respond to a small productivity change. Its flexible-price calculation omits a nominal rule that produced an unstable inflation path. Matching this exercise to the country model requires a sustained fiat economy and comparable accounting rules.
+
+## What would erase a resource saving?
+
+In the [synthetic resource comparison](lab/footprint/README.md), changing the washer design saves 100 kg of CO₂e at the same service level. Other spending adds back 60 kg in one example and 120 kg in another. An assumed 40 kg of additional payment infrastructure then brings the first case to break-even and the second to a 60 kg increase.
+
+These numbers come from invented electricity use, spending and emissions factors. They illustrate how to account for the difference. They cannot rank actual monetary systems. A missing part that cuts a household's laundry service also blocks a saving claim, even if the total kilograms delivered to all households stay the same.
+
+Run `python -B -m lab.footprint` to check the separate contributions.
+
 ## What is still missing
 
-The [review log](docs/REVIEWS.md) covers 16 of the 42 work items. The next two are household budgets after displacement and deposit-bank settlement. The single-estate example calculates creditor recoveries but cannot establish whether a displaced household can obtain a rental. The ledger records a payment, but bank lending decisions still require explicit capital and funding constraints.
-
-The resulting household and bank paths will need to be joined to pricing, market clearing, macroeconomic feedback and historical validation. The [delivery plan](docs/exec-plans/completed/foundations.md) explains which conclusions remain out of reach.
+The [review log](docs/REVIEWS.md) records 34 of the 42 work items as passed. The first cohort assumes that investors subscribe. The country replay finances a producer. Bringing competing mortgage offers into that economy, modelling the fiat policy response and testing both against historical observations remain open. The [delivery plan](docs/exec-plans/completed/households-and-banks.md) explains what the synthetic examples can establish.
 
 ## Reading guide
 

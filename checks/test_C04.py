@@ -86,6 +86,33 @@ class ForecastAcceptance(unittest.TestCase):
         self.assertTrue(report["buffer_margins"])
         self.assertTrue(all(row["observed_value"] is None for row in report["discrepancies"]))
 
+    def test_joint_exposure_comes_from_both_population_weights(self):
+        from contextlib import redirect_stdout
+        from dataclasses import replace
+        from io import StringIO
+        from unittest.mock import patch
+        from evidence.baselines import exhibits
+        from evidence.population import synthetic_population
+
+        # Both structures have the same single-variable margins. Count secured
+        # debt only, even though the renter also carries unsecured debt.
+        def population(structure):
+            original = synthetic_population(structure)
+            together = 2 if structure == "concentrated" else 1
+            cells = []
+            for cell in original.cells:
+                owner = cell.household.tenure == "owner"
+                empty = cell.household.liquid_buffer_ticks == 0
+                cells.append(replace(cell, weight=together if owner == empty else 3 - together))
+            return replace(original, cells=tuple(cells))
+
+        output = StringIO()
+        with patch.object(exhibits, "synthetic_population", population), redirect_stdout(output):
+            exhibits.main()
+        gaps = json.loads(output.getvalue())["discrepancies"]
+        joint = next(row for row in gaps if row["catalog_source"] == "sfs-pumf")
+        self.assertEqual(joint["synthetic_zero_buffer_and_secured_debt_share_range"], [1/6, 2/6])
+
     def test_spot_check_rejects_wrong_values_dates_and_identity_without_echo(self):
         rows = [{"refPer": f"{year}-{month:02d}-01", "frequencyCode": 6, "scalarFactorCode": 0,
                  "decimals": 1, "statusCode": 0, "securityLevelCode": 0, "value": 800.1}
