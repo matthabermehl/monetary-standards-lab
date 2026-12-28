@@ -1,6 +1,6 @@
 # G02 independent one-asset HANK replay
 
-This is a partial G02 deliverable. The benchmark calls the unmodified `hank.dag()` at the project's cited Sequence-Jacobian revision. Upstream code stays in a separate checkout. The example uses its built-in calibration. [Source](https://github.com/shade-econ/sequence-jacobian/blob/eb4ac4c3157357a4cacbea4b5a7a281f5b48cab9/src/sequence_jacobian/examples/hank.py) · [MIT license](https://github.com/shade-econ/sequence-jacobian/blob/eb4ac4c3157357a4cacbea4b5a7a281f5b48cab9/LICENSE)
+The isolated solve supplies the first part of [G02](../../protocol/work.json). The benchmark calls the unmodified `hank.dag()` at the project's cited Sequence-Jacobian revision. Upstream code stays in a separate checkout. The example uses its built-in calibration. [Source](https://github.com/shade-econ/sequence-jacobian/blob/eb4ac4c3157357a4cacbea4b5a7a281f5b48cab9/src/sequence_jacobian/examples/hank.py) · [MIT license](https://github.com/shade-econ/sequence-jacobian/blob/eb4ac4c3157357a4cacbea4b5a7a281f5b48cab9/LICENSE)
 
 ## Design
 
@@ -40,6 +40,26 @@ The steady goods gap is `−5.40e-9` in normalized real output units. The maximu
 
 The flexible real allocation fails to give a bounded local nominal path under the original lagged monetary rule with zero inherited inflation and a fixed intercept. Its linearized recurrence is `d_pi_t = (phi × d_pi_(t-1) − d_r_t) / (1+r_ss)`. The coefficient on past inflation is `1.5 / 1.005`, which exceeds one. The maximum implied absolute deviations grow from about `3.33e10` at 80 quarters to `2.73e24` at 160, in decimal rate units. These values diagnose the breakdown of that linear nominal closure. They have no economic interpretation as inflation forecasts.
 
-## Missing comparison with the coupled engine
+## A common shock in the coupled fiat model
 
-The F04 reference replays a six-quarter fixed-base country under two equivalent labels. A coupled fiat steady state, shared normalized asset supply and fiscal closure, and a flexible-price counterpart are unavailable. A matched test needs a stationary coupled fiat baseline, aligned real consumption and output accounting, and a common dated and scaled productivity path under comparable fiscal and monetary rules. F04 GDP includes inventory and construction flows. In upstream HANK, output equals consumption to first order around the steady state. An unmatched sign comparison would combine these differences with the shock response. G02 therefore remains partial, and this local linear experiment supplies no evidence for large defaults, bank runs or policy effects in the study. [F04 reference](../../lab/country/README.md)
+Run the complete comparison after the source checkout and environment setup above. The command executes the isolated upstream solver again. The local engine uses the reference environment from the [project instructions](../../README.md).
+
+```sh
+export HANK_SOURCE="$scratch/hank-source"
+export HANK_PYTHON="$scratch/hank-env/bin/python"
+python3 -B -m benchmarks.independent.compare
+python3 -B tools/plan.py verify G02
+```
+
+The [coupled economy](fiat/README.md) uses the issued settlement ledger, funded payroll, two household types, sales and dividends, indexed public notes, current taxes and a lagged policy decision. It is a reduced one-good comparator for the [fixed-base country](../../lab/country/README.md). The credit and housing modules are outside this steady-state comparison. The [stock-flow credit benchmark](stockflow/README.md) separately reconciles a mortgage and interbank loan to the exact tick after each event.
+
+Match the normalized steady consumption, output, price, productivity and effective labour at 1, quarterly real rate at 0.005, constant real public debt at 5.6, gross markup at 1.2, no household borrowing and taxes funding real interest. Both sticky cases use the same lagged nominal feedback slope and intercept around the steady state. The simulated rate floor is inactive for this shock. Both models face the same unexpected productivity increase and subsequent decay. HANK knows the path after impact. The settlement model bases each order on current quotes and past information.
+
+| Price rule | Quantity | HANK impact (%) | Settled impact (%) | HANK four-quarter sum | Settled four-quarter sum |
+|---|---|---:|---:|---:|---:|
+| Sticky | Consumption and output | +0.025681 | +0.019922 | +0.145301 | +0.074334 |
+| Flexible | Consumption and output | +0.073768 | +0.037699 | +0.216985 | +0.115108 |
+
+Sums are in percent-quarters. Equal numbers for the two quantities follow from first-order goods clearing in the linear solve and full sales of a single good in these settlement paths. Impact and cumulative signs agree. The magnitude differs substantially. With flexible prices, quarter four differs even in sign. The linear real allocation remains 0.037419% above steady output. The settlement model falls 0.006785% below it. The [order decomposition](fiat/README.md#baseline-and-local-results) traces this to the expected real rate in household spending. Doubling the half-size response changes the four individual positive-shock responses by less than 0.000011 percentage points each. The sign difference survives this numerical check.
+
+Households in the settlement model hold fixed shares of notes, have an additional cash instrument (0.3 for households and 1 for the firm), and follow spending rules with fixed earnings types. HANK households trade one asset under idiosyncratic transitions and optimize labour supply. The settlement economy uses demand-led employment. Its flexible nominal wage equation anchors the price path, while flexible HANK determines a real allocation only. This comparison cannot isolate the effect of one closure choice. It tests local responses and provides no calibration of a default tail, run or monetary transition.

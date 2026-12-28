@@ -348,7 +348,7 @@ class _FiatEconomy:
             'note_return_ticks': revaluation + accrued - nominal_rate * sum(old_debt),
             'coupon_rounding_ticks': sum(due) + self.interest_remainder - accrued - opening_remainder,
             'fiscal_cash_ticks': closing[3] - (opening[3] + paid_tax - paid_interest),
-            'fiscal_primary_balance_ticks': paid_tax - paid_interest,
+            'fiscal_balance_ticks': paid_tax - paid_interest,
             'firm_cash_ticks': closing[2] - (opening[2] + sum(receipts) - sum(wages) - sum(dividends)),
             'goods_units': output - consumption - scrappage,
             'labour_units': effort - sum(hours_i * 2 * share for hours_i, share in zip(hours, SHARES, strict=True)),
