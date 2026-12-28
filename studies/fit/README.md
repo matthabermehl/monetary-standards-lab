@@ -31,7 +31,7 @@ After observing the failure, multiply each real level by the same time-varying i
 | Sticky | 12 | 15 | 10 |
 | Flexible | 14 | 17 | 14 |
 
-The trend can make the four summary figures look plausible. Yet every unit produced on every completed historical simulation path was sold to households. Simulated consumption and output growth were identical in each quarter. A common trend preserves that identity. In the Canadian training vintage the standard deviation of consumption growth minus GDP growth was **0.6173 percentage points**. This additional diagnostic was selected after the initial run. Distinguishing investment, inventories and other final demand is a priority for the next specification. The current evidence cannot support a policy counterfactual.
+The trend can make the four summary figures look plausible. Yet every unit produced on every completed historical simulation path was sold to households. Simulated consumption and output growth were identical in each quarter. A common trend preserves that identity. In the Canadian training vintage the standard deviation of consumption growth minus GDP growth was **0.6173 percentage points**. In five of 70 training quarters, growth even had opposite signs. In 2009 Q2, for example, real household spending rose 0.690% as GDP fell 0.905%. The [training figure](canada/figure.py) renders all 70 observations against the equal-growth line. This additional diagnostic was selected after the initial run. Distinguishing investment, inventories and other final demand is a priority for the next specification. The current evidence cannot support a policy counterfactual.
 
 ## Reproduce
 
@@ -50,6 +50,7 @@ Run the following offline. The full G01 command repeats the panel construction, 
 ```sh
 python -B -m studies.fit.origins.score "$CANADA_WDS/growth.csv" --summary
 python -B -m studies.fit.canada.experiment "$CANADA_WDS"
+python -B -m studies.fit.canada.figure "$CANADA_WDS"
 python -B tools/plan.py verify G01
 ```
 

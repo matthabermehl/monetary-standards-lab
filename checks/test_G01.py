@@ -51,6 +51,16 @@ class CanadianReplay(unittest.TestCase):
         expected = json.loads((FIT / "origins/development-summary.json").read_text())
         self.assertEqual(actual, expected)
 
+    def test_growth_figure(self):
+        from xml.etree import ElementTree
+        self.command("canada.figure", self.wds)
+        svg = ElementTree.parse(self.wds / "growth-gap.svg")
+        dots = svg.findall(".//{*}circle")
+        self.assertEqual(len(dots), 70)
+        self.assertEqual(sum((float(dot.get("cx")) - 310) * (422 - float(dot.get("cy"))) < 0
+                             for dot in dots), 5)
+        self.assertIn("2009-Q2 · GDP -0.905% · Consumption +0.690%", "".join(svg.getroot().itertext()))
+
     def test_training_rejection_and_profiles(self):
         observed = json.loads(self.command("canada.experiment", self.wds))
         expected = json.loads((FIT / "canada/fit-summary.json").read_text())
