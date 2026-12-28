@@ -1,0 +1,393 @@
+{
+  "analysis": "retrospective_development_only",
+  "fit_split": "train",
+  "score_split": "development",
+  "units": "real, seasonally adjusted quarter-on-quarter growth, percent",
+  "train_freeze": "2015-03-01T00:00:00Z",
+  "score_freeze": "2019-12-31T23:59:59Z",
+  "release_date_clock": "23:59:59 America/Toronto",
+  "origin_lag_days": 45,
+  "horizons": [
+    1,
+    4
+  ],
+  "training": {
+    "C": {
+      "growth_count": 70,
+      "first_quarter": "1997-Q2",
+      "last_quarter": "2014-Q3",
+      "fit": {
+        "status": "fitted",
+        "pair_count": 69,
+        "intercept": 0.5843273732451144,
+        "slope": 0.21756548595913316
+      }
+    },
+    "Y": {
+      "growth_count": 70,
+      "first_quarter": "1997-Q2",
+      "last_quarter": "2014-Q3",
+      "fit": {
+        "status": "fitted",
+        "pair_count": 69,
+        "intercept": 0.27677385379185776,
+        "slope": 0.5536181174611581
+      }
+    }
+  },
+  "interval_calibration": {
+    "C": {
+      "2": {
+        "persistence": {
+          "count": 68,
+          "offsets": [
+            -0.7244956618002305,
+            0.6260053118513016
+          ]
+        },
+        "ar1": {
+          "count": 68,
+          "offsets": [
+            -0.583781269332762,
+            0.532182637857502
+          ]
+        },
+        "zero_growth": {
+          "count": 68,
+          "offsets": [
+            0.1690509790088448,
+            1.2852498129538357
+          ]
+        }
+      },
+      "5": {
+        "persistence": {
+          "count": 65,
+          "offsets": [
+            -0.6841227737868432,
+            0.8169527661948326
+          ]
+        },
+        "ar1": {
+          "count": 65,
+          "offsets": [
+            -0.5751822592937335,
+            0.5359437823333643
+          ]
+        },
+        "zero_growth": {
+          "count": 65,
+          "offsets": [
+            0.17174572377780342,
+            1.2828851754026351
+          ]
+        }
+      }
+    },
+    "Y": {
+      "2": {
+        "persistence": {
+          "count": 68,
+          "offsets": [
+            -0.8532291890117307,
+            0.8328086227437066
+          ]
+        },
+        "ar1": {
+          "count": 68,
+          "offsets": [
+            -0.6333417722959029,
+            0.7577537986908692
+          ]
+        },
+        "zero_growth": {
+          "count": 68,
+          "offsets": [
+            0.029522860712800934,
+            1.3653079694039403
+          ]
+        }
+      },
+      "5": {
+        "persistence": {
+          "count": 65,
+          "offsets": [
+            -1.2043865437072636,
+            0.8573246586090055
+          ]
+        },
+        "ar1": {
+          "count": 65,
+          "offsets": [
+            -0.5896181606231915,
+            0.6900614137150477
+          ]
+        },
+        "zero_growth": {
+          "count": 65,
+          "offsets": [
+            0.018690464565697954,
+            1.3363480341869136
+          ]
+        }
+      }
+    }
+  },
+  "scores": [
+    {
+      "series": "C",
+      "horizon": 1,
+      "origin_count": 20,
+      "statuses": {
+        "outside_development": 1,
+        "paired_scored": 18,
+        "target_unavailable": 1
+      },
+      "paired_count": 18,
+      "scored_steps_from_state": {
+        "2": 18
+      },
+      "models": {
+        "persistence": {
+          "bias": 0.003965770795137411,
+          "mae": 0.297387585113556,
+          "interval_80_count": 18,
+          "interval_80_width": 1.350500973651532,
+          "interval_80_coverage": 1
+        },
+        "ar1": {
+          "bias": 0.1738278118115284,
+          "mae": 0.2924715414498812,
+          "interval_80_count": 18,
+          "interval_80_width": 1.1159639071902638,
+          "interval_80_coverage": 1
+        },
+        "zero_growth": {
+          "bias": -0.5645390590492552,
+          "mae": 0.5645390590492552,
+          "interval_80_count": 18,
+          "interval_80_width": 1.1161988339449909,
+          "interval_80_coverage": 0.9444444444444444
+        }
+      }
+    },
+    {
+      "series": "C",
+      "horizon": 4,
+      "origin_count": 20,
+      "statuses": {
+        "outside_development": 4,
+        "paired_scored": 15,
+        "target_unavailable": 1
+      },
+      "paired_count": 15,
+      "scored_steps_from_state": {
+        "5": 15
+      },
+      "models": {
+        "persistence": {
+          "bias": -0.0006824799898301068,
+          "mae": 0.394683750302014,
+          "interval_80_count": 15,
+          "interval_80_width": 1.5010755399816758,
+          "interval_80_coverage": 0.8666666666666667
+        },
+        "ar1": {
+          "bias": 0.15323547037110305,
+          "mae": 0.293545850536429,
+          "interval_80_count": 15,
+          "interval_80_width": 1.1111260416270978,
+          "interval_80_coverage": 0.9333333333333333
+        },
+        "zero_growth": {
+          "bias": -0.5934962081036453,
+          "mae": 0.5934962081036453,
+          "interval_80_count": 15,
+          "interval_80_width": 1.1111394516248319,
+          "interval_80_coverage": 0.9333333333333333
+        }
+      }
+    },
+    {
+      "series": "Y",
+      "horizon": 1,
+      "origin_count": 20,
+      "statuses": {
+        "outside_development": 1,
+        "paired_scored": 18,
+        "target_unavailable": 1
+      },
+      "paired_count": 18,
+      "scored_steps_from_state": {
+        "2": 18
+      },
+      "models": {
+        "persistence": {
+          "bias": -0.043696792604996856,
+          "mae": 0.4430705781385028,
+          "interval_80_count": 18,
+          "interval_80_width": 1.6860378117554373,
+          "interval_80_coverage": 0.9444444444444444
+        },
+        "ar1": {
+          "bias": 0.10163186663041658,
+          "mae": 0.3317394638305097,
+          "interval_80_count": 18,
+          "interval_80_width": 1.3910955709867723,
+          "interval_80_coverage": 0.8888888888888888
+        },
+        "zero_growth": {
+          "bias": -0.45417891125282994,
+          "mae": 0.5141049219648598,
+          "interval_80_count": 18,
+          "interval_80_width": 1.3357851086911394,
+          "interval_80_coverage": 0.8888888888888888
+        }
+      }
+    },
+    {
+      "series": "Y",
+      "horizon": 4,
+      "origin_count": 20,
+      "statuses": {
+        "outside_development": 4,
+        "paired_scored": 15,
+        "target_unavailable": 1
+      },
+      "paired_count": 15,
+      "scored_steps_from_state": {
+        "5": 15
+      },
+      "models": {
+        "persistence": {
+          "bias": -0.0561195360841812,
+          "mae": 0.43447970374773975,
+          "interval_80_count": 15,
+          "interval_80_width": 2.0617112023162694,
+          "interval_80_coverage": 0.9333333333333333
+        },
+        "ar1": {
+          "bias": 0.10880238711794196,
+          "mae": 0.30573965162468064,
+          "interval_80_count": 15,
+          "interval_80_width": 1.2796795743382392,
+          "interval_80_coverage": 0.9333333333333333
+        },
+        "zero_growth": {
+          "bias": -0.5021884831435124,
+          "mae": 0.5561308153138894,
+          "interval_80_count": 15,
+          "interval_80_width": 1.3176575696212158,
+          "interval_80_coverage": 0.9333333333333333
+        }
+      }
+    }
+  ],
+  "archive": {
+    "csv_sha256": "00fc341346a6d76b923566c904b5cfeeb7c63ba841f79edb7518d75228fa69dc",
+    "observation_count": 3360,
+    "release_count": 21,
+    "first_release_day": "2014-11-28",
+    "last_release_day": "2019-11-29"
+  },
+  "unscored_origins": [
+    {
+      "series": "C",
+      "origin": "2018-Q4",
+      "horizon": 4,
+      "target": "2019-Q4",
+      "score_status": "target_unavailable"
+    },
+    {
+      "series": "C",
+      "origin": "2019-Q1",
+      "horizon": 4,
+      "target": "2020-Q1",
+      "score_status": "outside_development"
+    },
+    {
+      "series": "C",
+      "origin": "2019-Q2",
+      "horizon": 4,
+      "target": "2020-Q2",
+      "score_status": "outside_development"
+    },
+    {
+      "series": "C",
+      "origin": "2019-Q3",
+      "horizon": 1,
+      "target": "2019-Q4",
+      "score_status": "target_unavailable"
+    },
+    {
+      "series": "C",
+      "origin": "2019-Q3",
+      "horizon": 4,
+      "target": "2020-Q3",
+      "score_status": "outside_development"
+    },
+    {
+      "series": "C",
+      "origin": "2019-Q4",
+      "horizon": 1,
+      "target": "2020-Q1",
+      "score_status": "outside_development"
+    },
+    {
+      "series": "C",
+      "origin": "2019-Q4",
+      "horizon": 4,
+      "target": "2020-Q4",
+      "score_status": "outside_development"
+    },
+    {
+      "series": "Y",
+      "origin": "2018-Q4",
+      "horizon": 4,
+      "target": "2019-Q4",
+      "score_status": "target_unavailable"
+    },
+    {
+      "series": "Y",
+      "origin": "2019-Q1",
+      "horizon": 4,
+      "target": "2020-Q1",
+      "score_status": "outside_development"
+    },
+    {
+      "series": "Y",
+      "origin": "2019-Q2",
+      "horizon": 4,
+      "target": "2020-Q2",
+      "score_status": "outside_development"
+    },
+    {
+      "series": "Y",
+      "origin": "2019-Q3",
+      "horizon": 1,
+      "target": "2019-Q4",
+      "score_status": "target_unavailable"
+    },
+    {
+      "series": "Y",
+      "origin": "2019-Q3",
+      "horizon": 4,
+      "target": "2020-Q3",
+      "score_status": "outside_development"
+    },
+    {
+      "series": "Y",
+      "origin": "2019-Q4",
+      "horizon": 1,
+      "target": "2020-Q1",
+      "score_status": "outside_development"
+    },
+    {
+      "series": "Y",
+      "origin": "2019-Q4",
+      "horizon": 4,
+      "target": "2020-Q4",
+      "score_status": "outside_development"
+    }
+  ]
+}
