@@ -41,7 +41,8 @@ Gross domestic product, expenditure-based
                                                             quarter
                                                                1997
                                seasonally adjusted at annual rates
-                                                   % change at quarterly rates
+                                                   % change at quar-
+                                                                terly rates
                                $ millions at current prices
 Personal expenditure on consumer goods and services    99   99   800   880   10.0
 Gross domestic product at market prices                99   99   800   880   10.0
@@ -49,6 +50,23 @@ Gross domestic product at market prices                99   99   800   880   10.
 Personal expenditure on consumer goods and
   services                                             98   98   800   808   1.0
 Gross domestic product at market prices                98   98   800   784  -2.0
+"""
+KEY_INDICATORS_PDF = """
+The Daily, Monday, March 2, 2009
+Canadian economic accounts key indicators
+    Second    Third     Fourth    2007    2008
+   quarter  quarter    quarter
+      2008     2008       2008
+    seasonally adjusted at annual rates
+    millions of chained (2002) dollars
+Personal expenditure on consumer goods and
+   services    500   495   490     500     495
+               0.3  -1.0  -1.0     9.9     9.8
+Gross domestic product at market prices    1000  1010  1030  1000  1010
+                                            -0.1   1.0   2.0   9.7   9.6
+1. The first line is the series itself expressed in millions of dollars,
+   seasonally adjusted at annual rates. The second line is the
+   quarter-to-quarter percentage change at quarterly rates.
 """
 COMPACT_PDF_TEXT = """
 The Daily, Friday, August 30, 2002
@@ -106,6 +124,7 @@ class DailyVintagesTest(unittest.TestCase):
             "real_personal_expenditure_growth_qoq": Decimal("0.01"),
         })
         self.assertEqual({r.volume_basis for r in rows}, {"constant_1986"})
+        self.assertEqual({r.published_qoq_percent for r in rows}, {Decimal("-2.0"), Decimal("1.0")})
         self.assertTrue(all(r.permitted_role == "train" for r in rows))
 
     def test_cannot_infer_a_first_release_from_a_revision(self):
@@ -127,6 +146,20 @@ class DailyVintagesTest(unittest.TestCase):
         self.assertEqual(keyed["real_gdp_growth_qoq", "2002Q1"].value, Decimal("-0.003"))
         self.assertEqual(len(rows), 8)
 
+    def test_key_indicators_preserve_earliest_rate_and_exclude_annual_columns(self):
+        url = f"{PDF_URL.split('/970602/')[0]}/090302/dq090302-eng.pdf"
+        info = item("2008Q4", "2009-03-02", url)
+        for wording in ("quarter-to-quarter ", "quarter to quarter ", "period-to-period ", ""):
+            with self.subTest(wording=wording):
+                pdf = KEY_INDICATORS_PDF.replace("quarter-to-quarter ", wording)
+                rows = observations_for(info, parse_pdf(pdf, info))
+                keyed = {(r.measure, r.observed_period): r for r in rows}
+                early = keyed["real_personal_expenditure_growth_qoq", "2008Q2"]
+                self.assertEqual(early.value, Decimal("0.003"))
+                self.assertEqual(early.transform_id, "published_quarter_percent")
+                self.assertEqual(keyed["real_gdp_growth_qoq", "2008Q4"].published_qoq_percent, Decimal("2.0"))
+                self.assertEqual(len(rows), 6)
+
     def test_cache_needs_recorded_bytes(self):
         raw = SYNTHETIC_HTML.encode()
         info = release({
@@ -144,7 +177,7 @@ class DailyVintagesTest(unittest.TestCase):
                 source_bytes(info, cache, fetch=False)
 
     def test_only_request_specific_footer_may_change(self):
-        raw = SYNTHETIC_HTML.encode() + b'<script>window.__CF$cv$params={t:"a"};</script></body>\r\n'
+        raw = SYNTHETIC_HTML.encode() + b'<script>window.__CF$cv$params={t:"a"};</script></body>\r\n</html>\r\n'
         refreshed = raw.replace(b't:"a"', b't:"b"')
         info = release({
             "quarter": "2019Q3", "release_date": "2019-11-29", "source_url": URL,
@@ -157,6 +190,9 @@ class DailyVintagesTest(unittest.TestCase):
             path.write_bytes(refreshed)
             self.assertEqual(source_bytes(info, cache, fetch=False)[2], hashlib.sha256(refreshed).hexdigest())
             path.write_bytes(refreshed.replace(b"404,000", b"404,001"))
+            with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
+                source_bytes(info, cache, fetch=False)
+            path.write_bytes(refreshed.replace(b"</body>", b"<a>changed</a><script>extra</script></body>"))
             with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
                 source_bytes(info, cache, fetch=False)
 

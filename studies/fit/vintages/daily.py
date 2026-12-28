@@ -25,7 +25,9 @@ SAAR = "seasonally adjusted at annual rates"
 PDF_TABLE = re.compile(r"^(Gross domestic product, expenditure-based|Canadian economic accounts key indicators)", re.I)
 REAL_UNITS = re.compile(r"millions (?:at (\d{4}) prices|(?:of )?chained \(?(\d{4})\)?(?: dollars)?)", re.I)
 # The CDN appends a request-specific script to the archived page footer.
-HTML_CDN_FOOTER = re.compile(rb"(?m)^<script>window\.__CF\$cv\$params=[^\r\n]*?</script>(?=</body>\r?$)")
+HTML_CDN_FOOTER = re.compile(
+    rb"(?m)^<script>window\.__CF\$cv\$params=[^<\r\n]*</script>(?=</body>\r?\n</html>\r?\n?\Z)"
+)
 QUARTER_NAMES = ("first", "second", "third", "fourth")
 LABELS = {
     "gross domestic product at market prices": ("real_gdp_growth_qoq", "expenditure_gdp_at_market_prices"),
@@ -240,7 +242,7 @@ def pdf_heading(lines, info):
         is_expenditure_table = "expenditure-based" in match[1].lower()
         if not quarter_positions:
             continue
-        legend = norm(" ".join(lines[i:i + 16])).lower()
+        legend = norm(" ".join(lines[i:i + 16])).lower().replace("quar- terly", "quarterly")
         if SAAR not in legend:
             continue
         if is_expenditure_table:
@@ -315,6 +317,10 @@ def parse_pdf(text, info):
     if first_unit + 1 < len(body) and re.match(r"\s*dollars\s{2,}", body[first_unit + 1], re.I):
         own_units = True
     candidate_lines = body if own_units else body[first_unit + 1:]
+    has_percentage_row = re.search(
+        r"the second line is the (?:(?:quarter[ -]to[ -]quarter|period-to-period) )?percentage change",
+        norm(" ".join(candidate_lines)), re.I,
+    )
     levels, rates, bases = {}, {}, set()
     labels = (next(iter(LABELS)), next(reversed(LABELS)))
     for label in labels:
@@ -330,6 +336,11 @@ def parse_pdf(text, info):
                 raise ValueError("expected growth compared with preceding period")
             if len(values := rate_cells[1].split()) != column_count:
                 raise ValueError("misaligned preceding-period growth")
+            rates[label] = {q: number(values[j]) for q, j in columns.items()}
+        elif has_percentage_row:
+            values = candidate_lines[i + 1].split()
+            if len(values) != column_count:
+                raise ValueError("misaligned key-indicator growth")
             rates[label] = {q: number(values[j]) for q, j in columns.items()}
     if len(bases) != 1:
         raise ValueError("PDF series disagree on real price basis")
