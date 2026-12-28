@@ -40,6 +40,8 @@ The steady goods gap is `−5.40e-9` in normalized real output units. The maximu
 
 The flexible real allocation fails to give a bounded local nominal path under the original lagged monetary rule with zero inherited inflation and a fixed intercept. Its linearized recurrence is `d_pi_t = (phi × d_pi_(t-1) − d_r_t) / (1+r_ss)`. The coefficient on past inflation is `1.5 / 1.005`, which exceeds one. The maximum implied absolute deviations grow from about `3.33e10` at 80 quarters to `2.73e24` at 160, in decimal rate units. These values diagnose the breakdown of that linear nominal closure. They have no economic interpretation as inflation forecasts.
 
+The [nonlinear robustness check](nonlinear/README.md) solves the same upstream models at both horizons and both shock sizes and signs. Across 20 paths including placebos, all solves converged. At a positive 0.1% shock, the nonlinear sticky-price impacts are +0.025686% for consumption and +0.026055% for output. This difference reflects the resources used to change prices.
+
 ## A common shock in the coupled fiat model
 
 Run the complete comparison after the source checkout and environment setup above. The command executes the isolated upstream solver again. The local engine uses the reference environment from the [project instructions](../../README.md).

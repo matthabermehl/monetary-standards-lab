@@ -27,7 +27,7 @@ All 20 nonlinear cases converged within the 30-iteration budget. The maximum sol
 
 The zero-shock nonlinear paths have first-four-quarter deviations as large as `3.63e-7` percentage points with sticky prices and `3.29e-7` for the flexible real allocation. The JSON includes a second comparison that subtracts the corresponding placebo. After subtraction, the largest sticky output difference is `3.76e-4` percentage points at full size and `9.39e-5` at half size. The largest flexible real difference moves from `2.00e-6` to `6.47e-7`. These checks show smaller discrepancies at half size. They do not establish an exact convergence rate for the finite-grid example or its numerically differentiated Jacobian.
 
-This is a local robustness check of one synthetic calibration. The flexible-price allocation specifies real-market closure only, with the nominal-closure limitation documented in the linear replay. A matched stationary coupled fiat economy and common accounting remain open. These experiments provide no evidence about large defaults, bank runs or welfare.
+This is a local robustness check of one synthetic calibration. The flexible-price allocation specifies real-market closure only, with the nominal-closure limitation documented in the linear replay. The [coupled comparison](../README.md#a-common-shock-in-the-coupled-fiat-model) uses the linear reference and reports its separate settlement and information assumptions. These experiments provide no evidence about large defaults, bank runs or welfare.
 
 ## Reproduce
 
