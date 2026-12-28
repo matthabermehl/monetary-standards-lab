@@ -67,6 +67,13 @@ class CanadianReplay(unittest.TestCase):
                              for dot in dots), 5)
         self.assertIn("2009-Q2 · GDP -0.905% · Consumption +0.690%", "".join(svg.getroot().itertext()))
 
+    def test_fixed_candidate_replication(self):
+        extra = json.loads(self.command("canada.replication"))
+        for mode, mean in (("sticky", .0013810591), ("flexible", .0016480108)):
+            self.assertEqual(extra[mode]["worlds"], 64)
+            self.assertAlmostEqual(extra[mode]["growth_pct"], mean, places=8)
+            self.assertLess(extra[mode]["max_path_mean"], .02)
+
     def test_training_rejection_and_profiles(self):
         observed = json.loads(self.command("canada.experiment", self.wds))
         expected = json.loads((FIT / "canada/fit-summary.json").read_text())

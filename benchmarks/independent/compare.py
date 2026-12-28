@@ -57,7 +57,8 @@ def compare(reference):
         report[mode] = {}
         for key, measure in (("C", "consumption"), ("Y", "output")):
             rates = {size: [float(100 * (getattr(q, measure) / getattr(b, measure) - 1))
-                            for q, b in zip(path, rows[0], strict=True)] for size, path in rows.items()}
+                            for q, b in zip(first_four, rows[0], strict=True)]
+                     for size, first_four in rows.items()}
             hank = summarize(reference["models"][model]["quarterly_percent"][key])
             fiat = summarize(rates[1])
             report[mode][key] = dict(

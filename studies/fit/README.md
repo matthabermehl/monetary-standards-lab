@@ -9,6 +9,8 @@
 
 The simulated entries are fresh-world averages at the minimum initial equal-domain loss for each price rule. Both minima used a productivity innovation half-width of 0.023 and a wage slope of 0.9, at the top of its search range. These are rejected candidates. Across all fresh batches the mean growth rate never reached 0.01% for either series. The [discrepancy report](canada/fit-summary.json) gives the signed residuals, simulation errors, loss profiles and singular values.
 
+An additional [fixed-candidate replication](canada/replication.py) held both rejected minima fixed and used 64 new training histories per rule (42101–42164, paired across rules). Mean quarterly growth was 0.00138% with sticky prices and 0.00165% with flexible prices. Monte Carlo standard errors were 0.00088 and 0.00107 percentage points respectively. No individual history reached 0.02% average growth. This post-fit check assesses simulation noise at two fixed settings. It leaves the original selection and verdict unchanged.
+
 ## Historical evidence
 
 The [Statistics Canada vintage panel](canada/README.md) uses 70 nonannualized quarterly changes in real household consumption and GDP, from 1997 Q2 through 2014 Q3. The November 28, 2014 vintage is the last before the March 1, 2015 cutoff. It describes a single training information set. Use [the dated archive](vintages/README.md) to study first estimates. It records 91 quarterly issues and keeps the older, broader personal spending concept separate. Across 21 shared releases, 42 growth rates computed from adjacent volumes agree exactly. A further 210 quarterly rates agree within the published half-step of 0.05 percentage points. These are two publication routes from the same producer.
@@ -51,6 +53,7 @@ Run the following offline. The full G01 command repeats the panel construction, 
 python -B -m studies.fit.origins.score "$CANADA_WDS/growth.csv" --summary
 python -B -m studies.fit.canada.experiment "$CANADA_WDS"
 python -B -m studies.fit.canada.figure "$CANADA_WDS"
+python -B -m studies.fit.canada.replication
 python -B tools/plan.py verify G01
 ```
 

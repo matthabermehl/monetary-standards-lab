@@ -237,17 +237,19 @@ def revised_table(data):
     """Keep currently published history out of the dated growth panel."""
     result = []
     months = periods(6)
-    for i, stamp in enumerate(periods()):
+    dates = periods()
+    debt_series = [k for k, spec in SERIES.items() if spec.table == 11100065]
+    for i, stamp in enumerate(dates):
         group = months[3 * i:3 * i + 3]
         cpi, unemployment = (sum(data[key][m] for m in group) / 3 for key in ("cpi", "unemployment"))
-        errors = reconcile({key: values[stamp] for key, values in data.items()})
+        errors = reconcile({key: data[key][stamp] for key in debt_series})
         row = dict(quarter=quarter(stamp), cpi=cpi, unemployment_pct=unemployment,
                    cpi_yoy_pct=(cpi / result[i-4]["cpi"] - 1) * 100 if i >= 4 else None,
                    service_pct=data["dsr"][stamp], mortgage_pct=data["mdsr"][stamp],
                    service_error_pp=errors[0], mortgage_error_pp=errors[1])
         for key in ("consumption", "gdp_real"):
             row[key + "_growth_pct"] = (
-                (data[key][stamp] / data[key][periods()[i-1]] - 1) * 100 if i else None)
+                (data[key][stamp] / data[key][dates[i-1]] - 1) * 100 if i > 0 else None)
         result.append(row)
     return result
 

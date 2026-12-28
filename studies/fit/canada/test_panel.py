@@ -55,3 +55,21 @@ class CanadianPanelTests(unittest.TestCase):
         for patch in ({"refPerRaw": "1997-04-01"}, {"decimals": 2}, {"value": D("123.45")}):
             with self.assertRaises(ValueError):
                 observations(spec, [row | patch], ["1997-01-01"])
+
+    def test_first_growth_never_uses_the_last_quarter(self):
+        from .panel import periods, revised_table
+        amounts = dict(income=10000, service=1500, principal=1000, interest=500,
+                       mortgage=950, mprincipal=600, minterest=350, dsr=15, mdsr=D("9.5"))
+        history = {k: dict.fromkeys(periods(), D(v)) for k, v in amounts.items()}
+        for key in ("gdp_real", "consumption"):
+            history[key] = dict.fromkeys(periods(), D(250))
+            history[key]["1997-04-01"] = D(275)
+            history[key]["2019-10-01"] = D(1000)
+        for key in ("cpi", "unemployment"):
+            history[key] = dict.fromkeys(periods(6), D(100))
+        table = revised_table(history)
+        for key in ("gdp_real_growth_pct", "consumption_growth_pct"):
+            self.assertIsNone(table[0][key])
+            self.assertEqual(table[1][key], 10)
+        self.assertIsNone(table[3]["cpi_yoy_pct"])
+        self.assertEqual(table[4]["cpi_yoy_pct"], 0)

@@ -8,7 +8,7 @@ This is a **research prototype**. It includes worked financial examples, a sourc
 
 [Read the full plan](PLAN.md) · [Inspect the scientific protocol](docs/RESEARCH.md) · [Start an implementation task](AGENTS.md)
 
-**[Canadian historical check](studies/fit/README.md)** · Zero of 136 tested specifications of the stationary fiat economy reproduced the selected training moments. The model spent every unit produced on household consumption. In five of 70 Canadian training quarters, household spending and GDP moved in opposite directions.
+**[Canadian historical check](studies/fit/README.md)** · Zero of 136 tested specifications of the stationary fiat economy reproduced the selected training moments. Households bought every unit the model produced. In five of 70 Canadian training quarters, household spending and GDP moved in opposite directions.
 
 **[Read the household credit methods note](release/benchmark/README.md)** · Follow the same three families under four loan schedules. Reproduce the figure, investor valuations, forecast scores and sample-size calculation using only the Python standard library.
 
@@ -143,11 +143,11 @@ Run `python -B -m lab.country` for the example and `python -B -m tools.check_cou
 
 ## Can we recover the rules from output alone?
 
-In the [synthetic recovery exercise](studies/fit/README.md), six of 27 sets of rules match the same factory output. Four still match on fresh inputs. Adding payroll and transaction prices leaves just the rules that generated the example. The first four histories have different labour availability but identical observations. Counting histories alone can overstate how much we learn from them.
+In the [synthetic recovery exercise](studies/fit/README.md#can-six-synthetic-quarters-distinguish-the-rules), six of 27 sets of rules match the same factory output. Four still match on fresh inputs. Adding payroll and transaction prices leaves just the rules that generated the example. The first four histories have different labour availability but identical observations. Counting histories alone can overstate how much we learn from them.
 
 Run `python -B -m studies.fit.recovery` to see the surviving combinations. This exercise assumes known shocks, exact observations and a small set of candidate rules.
 
-The separate [one-asset economic benchmark](benchmarks/independent/README.md) reproduces how spending and output respond to a small productivity change. Its flexible-price calculation omits a nominal rule that produced an unstable inflation path. The [reduced fiat economy](benchmarks/independent/fiat/README.md) gives smaller responses to the common 0.1% productivity shock. With flexible pricing, the two economies disagree on the direction of the fourth-quarter change relative to steady output.
+The separate [one-asset economic benchmark](benchmarks/independent/README.md) reproduces how spending and output respond to a small productivity change. Its flexible-price calculation omits a nominal rule that produced an unstable inflation path. The [reduced fiat economy](benchmarks/independent/fiat/README.md) has a smaller initial response and a smaller four-quarter sum after the common 0.1% productivity shock. The ordering can change in individual quarters. With flexible pricing, the two economies disagree on the direction of the fourth-quarter change relative to steady output.
 
 ## What would erase a resource saving?
 
