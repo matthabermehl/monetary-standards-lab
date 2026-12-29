@@ -1,5 +1,7 @@
 # Canadian training and development
 
+**[Canada’s 2015–16 investment decline](investment/README.md)** · Direct oil and gas extraction accounted for 85% of the national drop in 2015 and 41% in 2016. The recalibrated model captures a small first-year decline and misses the second. Inflation improves while growth runs too high.
+
 **[Canadian labour and productivity](labour/README.md)** · Measured labour inputs brought average consumption growth closer to Canada’s but worsened the quarterly fit. Real investment per worker fell in Canada and rose in the simulations. Compare the nine specifications and inspect the original control.
 
 **[Shared growing economy](growing/README.md)** · The new model reproduces the selected growth, growth-gap and inflation summaries within retrospective training tolerances. It overstates later growth and inflation. Both monetary systems share production, household, investment, inventory, credit accounting and pricing rules. Funding rates and monetary operations differ. The next sections preserve the earlier control experiment and its rejection.
