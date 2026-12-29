@@ -56,3 +56,22 @@ class WDSCaptureTest(TestCase):
             self.assertEqual(wds.replay(folder, requests, verified, require_timezone=True), result)
             with self.assertRaisesRegex(ValueError, "new capture"):
                 wds.capture(folder, requests, verified)
+
+    def test_failed_manifest_write_can_retry_and_preserves_unrelated_files(self):
+        requests = {"cube": (WDS + "getCubeMetadata", None)}
+        raw = b'[{"status":"SUCCESS","object":{"responseStatusCode":0}}]'
+        with TemporaryDirectory() as tmp, patch.object(wds.subprocess, "check_output", return_value=raw):
+            folder = Path(tmp) / "cache"
+            for existing in (False, True):
+                if existing:
+                    folder.mkdir()
+                    (folder / "notes.txt").write_text("preserve")
+                with patch.object(wds.json, "dump", side_effect=OSError("full disk")):
+                    with self.assertRaisesRegex(OSError, "full disk"):
+                        wds.capture(folder, requests, lambda get: get("cube"), allow_existing=existing)
+                self.assertEqual(folder.exists(), existing)
+                self.assertFalse((folder / "cube.json").exists())
+                self.assertFalse((folder / "capture.json").exists())
+            wds.capture(folder, requests, lambda get: get("cube"), allow_existing=True)
+            self.assertEqual((folder / "notes.txt").read_text(), "preserve")
+            self.assertEqual((folder / "cube.json").read_bytes(), raw)

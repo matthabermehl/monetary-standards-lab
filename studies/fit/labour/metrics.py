@@ -56,22 +56,24 @@ def benchmarks(real_wage, productivity, employment, stock, investment):
     def annual_quarterly(values):
         return fmean(change(values[quarter(i)], values[quarter(i-4)]) for i in DATES)
 
+    return dict(real_hourly_pay=annual_quarterly(real_wage),
+                output_per_hour=annual_quarterly(productivity),
+                **capital_growth(employment, stock, investment))
+
+
+def capital_growth(employment, stock, investment):
     def annual_per_worker(values):
         ratios = [values[str(y)] / fmean(year_values(employment, y)) for y in YEARS]
         return fmean(change(b, a) for a, b in zip(ratios, ratios[1:]))
 
-    return dict(real_hourly_pay=annual_quarterly(real_wage),
-                output_per_hour=annual_quarterly(productivity),
-                stock_per_worker=annual_per_worker(stock),
+    return dict(stock_per_worker=annual_per_worker(stock),
                 investment_per_worker=annual_per_worker(investment))
 
 
 def matched_capital(data):
     """Move only the Canadian employment denominator to the model's reference lag."""
     lagged = {quarter(i): data["employment"][quarter(i-1)] for i in range(68, 88)}
-    values = benchmarks(data["real_wage"], data["productivity"], lagged,
-                        data["stock"], data["investment"])
-    return {key: values[key] for key in ("stock_per_worker", "investment_per_worker")}
+    return capital_growth(lagged, data["stock"], data["investment"])
 
 
 def simulated_benchmarks(rows, labour):

@@ -1,4 +1,5 @@
 """Capture and verify bounded Statistics Canada Web Data Service requests."""
+from contextlib import ExitStack
 from datetime import datetime, timezone
 from decimal import Decimal
 from hashlib import sha256
@@ -53,13 +54,23 @@ def capture(folder, requests, read, *, allow_existing=False, receipt=None):
 
     result = read(get)
     manifest = manifest if receipt is None else receipt(manifest, result)
-    folder.mkdir(mode=0o700, parents=True, exist_ok=allow_existing)
-    for name, raw in responses.items():
-        with (folder / f"{name}.json").open("xb") as target:
-            target.write(raw)
-    with (folder / "capture.json").open("x") as target:
-        json.dump(manifest, target, indent=2)
-        target.write("\n")
+    # Create exclusively. If writing or closing fails, undo only entries
+    # created by this attempt. The manifest is always the last file written.
+    with ExitStack() as rollback:
+        if not (allow_existing and folder.is_dir()):
+            folder.mkdir(mode=0o700, parents=True)
+            rollback.callback(folder.rmdir)
+        for name, raw in responses.items():
+            path = folder / f"{name}.json"
+            with path.open("xb") as target:
+                rollback.callback(path.unlink, missing_ok=True)
+                target.write(raw)
+        path = folder / "capture.json"
+        with path.open("x") as target:
+            rollback.callback(path.unlink, missing_ok=True)
+            json.dump(manifest, target, indent=2)
+            target.write("\n")
+        rollback.pop_all()
     return result
 
 

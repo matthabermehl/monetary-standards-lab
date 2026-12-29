@@ -8,7 +8,7 @@ from unittest.mock import patch
 from studies.fit.growing.model import Parameters, Shock, innovations
 from .metrics import benchmarks, errors, matched_capital, series
 from .model import compare
-from .replay import evaluate, same_moments, settings
+from .replay import FROZEN, evaluate, same_moments, settings, verify_control
 from .supply import path, quarter
 from .test_supply import fixture
 
@@ -82,6 +82,18 @@ class ReplayTests(TestCase):
         self.assertEqual(cell["failures"], [{"world": 2, "failures": {"F": "synthetic failure"}}])
         self.assertNotIn("F", cell)
         self.assertNotIn("B_minus_F", cell)
+        self.assertIsNone(cell["fixed_twins_equal"])
+
+    def test_failed_window_cannot_hide_control_regression_in_other_window(self):
+        prior = json.loads(FROZEN.read_text())["specifications"]["uniform"]
+        for window, other in (("training", "development"), ("development", "training")):
+            values = (prior["replication"]["estimates"]["F"] if window == "training"
+                      else prior["development"]["simulated"])
+            control = {window: dict(F=values, failures=[]), other: dict(failures=["unfunded"])}
+            verify_control(control, prior)
+            control[window]["F"] = values | {"C_mean": {"mean": 99}}
+            with self.assertRaisesRegex(ArithmeticError, window):
+                verify_control(control, prior)
 
     def test_vintage_reconciliation(self):
         self.assertTrue(same_moments({"x": .1 + .2}, {"x": .3}))

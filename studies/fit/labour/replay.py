@@ -79,7 +79,9 @@ def evaluate(scenario, p, supply, tapes, actual, training, archive):
             if archive is not None:
                 archive.write(json.dumps(dict(scenario=scenario, world=world, arm=arm,
                                               metrics=values), allow_nan=False) + "\n")
-    result = dict(worlds=len(tapes), failures=failures, fixed_twins_equal=True)
+    # compare() checks B and K including any failed prefixes. Only certify
+    # equality over a full window if every history reached its endpoint.
+    result = dict(worlds=len(tapes), failures=failures, fixed_twins_equal=None if failures else True)
     if failures:
         return result
     for arm in rows:
@@ -93,14 +95,15 @@ def evaluate(scenario, p, supply, tapes, actual, training, archive):
 
 
 def verify_control(control, prior):
-    if any(cell["failures"] for cell in control.values()):
-        return
-    for key in KEYS:
-        original = prior["replication"]["estimates"]["F"][key]["mean"]
-        later = prior["development"]["simulated"][key]["mean"]
-        for name, target in (("training", original), ("development", later)):
-            if not isclose(control[name]["F"][key]["mean"], target, rel_tol=0, abs_tol=1e-10):
-                raise ArithmeticError(f"frozen {name} control changed for {key}")
+    reference = {"training": prior["replication"]["estimates"]["F"],
+                 "development": prior["development"]["simulated"]}
+    for window, expected in reference.items():
+        if control[window]["failures"]:
+            continue
+        for key in KEYS:
+            actual = control[window]["F"][key]["mean"]
+            if not isclose(actual, expected[key]["mean"], rel_tol=0, abs_tol=1e-10):
+                raise ArithmeticError(f"frozen {window} control changed for {key}")
 
 
 def same_moments(current, reference):
