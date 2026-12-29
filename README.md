@@ -10,7 +10,7 @@ This is a **research prototype**. It includes worked financial examples, a sourc
 
 **[Sequential experiment grid](studies/grid/README.md)** · Inspect 180,586 synthetic cases covering inflation expectations, credit, redemption, population, mortgages, pensions and mobility. The ordered design keeps incomplete outcomes visible.
 
-**[Canadian historical check](studies/fit/README.md)** · Zero of 136 tested specifications of the stationary fiat economy reproduced the selected training moments. Households bought every unit the model produced. In five of 70 Canadian training quarters, household spending and GDP moved in opposite directions.
+**[Canadian growth and inflation](studies/fit/growing/README.md)** · Two versions of a shared growing economy meet eight retrospective training tolerances on new simulations. Both overstate average growth and inflation over 2015 Q1–2019 Q3. Changing a single assumption about reserve scarcity reverses the sign of simulated Bitcoin inflation. The [stationary model's original failure](studies/fit/README.md) remains reproducible.
 
 **[Read the household credit methods note](release/benchmark/README.md)** · Follow the same three families under four loan schedules. Reproduce the figure, investor valuations, forecast scores and sample-size calculation using only the Python standard library.
 
@@ -76,7 +76,7 @@ The [review register](protocol/reviewed.json) records accepted tasks only. The q
 | [F02 · Fiscal and rate operations](lab/policy/README.md) | Trace the lagged rate decision, funded bond bids, arrears, reserve interest and remittances. |
 | [F03 · Settlement rules](lab/money/README.md) | Match Bitcoin against an otherwise identical conventional ledger. Account separately for locked balances, fees, subsidies and emergency funding. |
 | [F04 · Single country](lab/country/README.md) | Reconcile the bank advance, payroll, housing starts and production. Compare the goods that households buy with the change in inventories. |
-| [G01 · Canadian training and development](studies/fit/README.md) | Rebuild dated releases, score forecasts and reproduce the negative growth fit. The research gate stays open. |
+| [G01 · Canadian training and development](studies/fit/README.md) | Rebuild dated releases, reproduce the stationary failure and compare the shared model with Canadian growth and prices. The research gate stays open. |
 | [G02 · Independent comparison](benchmarks/independent/README.md) | Compare the issued-currency economy to a one-asset model at small shocks and reconcile the separate two-bank credit benchmark. |
 | [H01 · Uncertainty](lab/statistics/README.md) | Compare four arms per world. Measure the uncertainty that remains when no difference in breaches is observed. |
 | [H02 · CPU and restart](benchmarks/speed/README.md) | Compare one process with two workers and resume after interruption. Detect a trace from a different opening balance. |

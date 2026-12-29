@@ -1,10 +1,11 @@
-"""Rebuild Canadian releases, forecast origins and the failed historical fit offline."""
+"""Replay Canadian releases, the stationary failure and the shared growth study offline."""
 import csv
 import json
 import os
 from pathlib import Path
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 import unittest
 
 from studies.fit.canada.crosscheck import compare
@@ -25,6 +26,34 @@ class CanadianReplay(unittest.TestCase):
     def command(self, module, *args):
         return subprocess.check_output([sys.executable, "-B", "-m", "studies.fit." + module, *args],
                                        text=True)
+
+    def test_shared_model_reproduction(self):
+        if not all(os.environ.get(key) for key in ("CANADA_CPI", "CANADA_SHARES")):
+            self.fail("supply CANADA_CPI and CANADA_SHARES as described in studies/fit/README.md")
+        expected = json.loads((FIT / "growing/report.json").read_text())
+        with TemporaryDirectory() as cache:
+            archive = Path(cache) / "search.json"
+            result = json.loads(self.command("growing", self.wds, os.environ["CANADA_CPI"],
+                                             os.environ["CANADA_SHARES"], archive))
+            full = json.loads(archive.read_text())
+        self.assertEqual(len(full["fit"]["candidates"]), sum(
+            row["searched"] for row in result["specifications"].values()))
+
+        def match(actual, reference, key):
+            if isinstance(reference, dict):
+                self.assertEqual(actual.keys(), reference.keys(), key)
+                for field in reference:
+                    match(actual[field], reference[field], f"{key}.{field}")
+            elif isinstance(reference, list):
+                self.assertEqual(len(actual), len(reference), key)
+                for i, entry in enumerate(reference):
+                    match(actual[i], entry, f"{key}[{i}]")
+            elif isinstance(reference, float):
+                self.assertAlmostEqual(actual, reference, places=8, msg=key)
+            else:
+                self.assertEqual(actual, reference, key)
+
+        match(result, expected, "shared growth")
 
     def test_separate_archives(self):
         self.command("vintages.daily", "--cache", self.daily)

@@ -20,4 +20,7 @@ python3 -B -m unittest studies.fit.search.test_search studies.fit.canada.test_pa
   studies.fit.canada.test_experiment studies.fit.origins.test_score studies.fit.vintages.test_daily -v
 python3 -B -m unittest benchmarks.independent.fiat.test_fiat \
   benchmarks.independent.stockflow.test_stockflow -v
-python3 -B -m unittest discover -s studies/grid -t . -v
+python3 -B -m unittest studies.fit.cpi.test_archive studies.fit.shares.test_nominal \
+  studies.fit.growing.test_credit studies.fit.growing.test_model studies.fit.growing.test_fit \
+  studies.fit.growing.test_development -v
+GROWTH_SOURCE="$PWD" python3 -B -m unittest discover -s studies/grid -t . -v
