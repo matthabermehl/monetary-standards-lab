@@ -8,6 +8,8 @@ This is a **research prototype**. It includes worked financial examples, a sourc
 
 [Read the full plan](PLAN.md) · [Inspect the scientific protocol](docs/RESEARCH.md) · [Start an implementation task](AGENTS.md)
 
+**[Sequential experiment grid](studies/grid/README.md)** · Inspect 180,586 synthetic cases covering inflation expectations, credit, redemption, population, mortgages, pensions and mobility. The ordered design keeps incomplete outcomes visible.
+
 **[Canadian historical check](studies/fit/README.md)** · Zero of 136 tested specifications of the stationary fiat economy reproduced the selected training moments. Households bought every unit the model produced. In five of 70 Canadian training quarters, household spending and GDP moved in opposite directions.
 
 **[Read the household credit methods note](release/benchmark/README.md)** · Follow the same three families under four loan schedules. Reproduce the figure, investor valuations, forecast scores and sample-size calculation using only the Python standard library.

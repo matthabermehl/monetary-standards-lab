@@ -1,0 +1,110 @@
+{
+  "anchor_bound_pairs": 148,
+  "expectation_row_world_pairs_stopped": 148,
+  "expectation_rows_with_estimates": {
+    "1": 60,
+    "10": 48,
+    "5": 60
+  },
+  "files": {
+    "choice": {
+      "rows": 40,
+      "sha256": "d670b07bd3e7efafadba93e5169d975b067dc79030e18af706723848f8165826"
+    },
+    "credit": {
+      "rows": 936,
+      "sha256": "021af07c966524d0d8c1eace2f2ab0817bfc32e23bb83d99c2e481b29deb394e"
+    },
+    "demography": {
+      "rows": 174960,
+      "sha256": "5fdfff56c6978c0a6475f6d4f1bce9798537c855371bcfe97a9af5db975b8256"
+    },
+    "expectations": {
+      "rows": 62,
+      "sha256": "f43ded47c5b7f3ff77a59a5e6ef0922dff845e0c1037c645d446063221576cb9"
+    },
+    "liquidity": {
+      "rows": 1840,
+      "sha256": "da9cf81d8ff2cb03eccaa78526969278f3b0a5d47321f40b969dd70dee755986"
+    },
+    "mobility": {
+      "rows": 1296,
+      "sha256": "ada2c75435cb20fb658c6488871e13a891f6f5f78553c506e0cb01c2452dda73"
+    },
+    "money": {
+      "rows": 190,
+      "sha256": "7f715a7933d4d805b730f42bbc130777dc098f9a800487122415419235fa2852"
+    },
+    "pensions": {
+      "rows": 1080,
+      "sha256": "3a8e6758d00b1a6be9953f75b10b5fff8d01848343a3eac732e9686ad85e4651"
+    },
+    "reference": {
+      "rows": 36,
+      "sha256": "e5d9da72c9ab08ee475f453bc7d68f53fc34f34609510b3575ee7747bf45462b"
+    },
+    "resources": {
+      "rows": 72,
+      "sha256": "8d641e4ce14401f9eea7607ccba3637369c765838ecce31a394eb42b6a93fa9b"
+    },
+    "transfers": {
+      "rows": 10,
+      "sha256": "2ce8893e4a2023d46ab58c0072c1cfb3eee267f61c1de180c43d3b1653a0e45b"
+    },
+    "transition": {
+      "rows": 24,
+      "sha256": "cace92227ce2bfb0369abcdddf72e0348c7cf7866564e982030cb733e40319e0"
+    },
+    "venture": {
+      "rows": 40,
+      "sha256": "5ddb4945e630ee0c9a179a10d5cccfec310f36e685724f68b9abebb582b97f68"
+    }
+  },
+  "grid_sha256": "80dba3b0545359fa3cf7685443a29e51fe90aaaa3f1309b9a0137146ece7cce5",
+  "mortgage_burden_compared_with_fiat": {
+    "btc_backed_fixed_below_replacement": {
+      "higher": 5124,
+      "lower": 4110,
+      "same": 486
+    },
+    "btc_backed_fixed_nominal": {
+      "higher": 14358,
+      "lower": 4272,
+      "same": 810
+    },
+    "btc_backed_fixed_peak": {
+      "higher": 16659,
+      "lower": 945,
+      "same": 1836
+    },
+    "btc_backed_income_linked": {
+      "same": 19440
+    },
+    "btc_backed_indexed": {
+      "same": 19440
+    },
+    "btc_fixed_below_replacement": {
+      "higher": 8838,
+      "lower": 882
+    },
+    "btc_fixed_nominal": {
+      "higher": 18558,
+      "lower": 882
+    },
+    "btc_fixed_peak": {
+      "higher": 19440
+    },
+    "btc_income_linked": {
+      "same": 19440
+    },
+    "btc_indexed": {
+      "same": 19440
+    }
+  },
+  "rows": 180586,
+  "scope": "Synthetic sensitivity cases. Counts are neither independent draws nor probabilities.",
+  "verified_comparisons": [
+    "matched fixed-base labels in bank and credit cases",
+    "common physical and pension paths in demographic cases"
+  ]
+}
