@@ -24,3 +24,4 @@ python3 -B -m unittest studies.fit.cpi.test_archive studies.fit.shares.test_nomi
   studies.fit.growing.test_credit studies.fit.growing.test_model studies.fit.growing.test_fit \
   studies.fit.growing.test_development -v
 GROWTH_SOURCE="$PWD" python3 -B -m unittest discover -s studies/grid -t . -v
+python3 -B -m unittest discover -s studies/linked -t . -v

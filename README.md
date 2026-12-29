@@ -8,6 +8,8 @@ This is a **research prototype**. It includes worked financial examples, a sourc
 
 [Read the full plan](PLAN.md) · [Inspect the scientific protocol](docs/RESEARCH.md) · [Start an implementation task](AGENTS.md)
 
+**[Population, credit and production](studies/linked/README.md)** · In a synthetic economy shrinking to 14% of its initial population, Bitcoin produced more in the last quarter of all 32 histories. Fiat produced more across the full century in 31 of those same histories. The comparison includes mortgage losses, lending constraints, pensions and a sensitivity to hardship affecting births.
+
 **[Sequential experiment grid](studies/grid/README.md)** · Inspect 180,586 synthetic cases covering inflation expectations, credit, redemption, population, mortgages, pensions and mobility. The ordered design keeps incomplete outcomes visible.
 
 **[Canadian growth and inflation](studies/fit/growing/README.md)** · Two versions of a shared growing economy meet eight retrospective training tolerances on new simulations. Both overstate average growth and inflation over 2015 Q1–2019 Q3. Changing a single assumption about reserve scarcity reverses the sign of simulated Bitcoin inflation. The [stationary model's original failure](studies/fit/README.md) remains reproducible.
