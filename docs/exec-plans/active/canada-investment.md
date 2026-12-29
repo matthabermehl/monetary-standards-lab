@@ -11,3 +11,7 @@ PR #8 merged at fb2579a. It showed an investment increase while Canada contracte
 ## Progress
 
 The graph, oracle and 24 opening tests passed. Economic design review flagged the annual-to-quarterly mapping, shock persistence, use of real shares and the importance of fresh draws. This design is exploratory and cannot identify the effect of changing currencies.
+
+The first four searches evaluated 1,494 parameter sets. No candidate passed both batches. Excess growth volatility motivated an additional exploratory refit of the four-quarter geometric smoothing rule already in PR #8. Give it the same four specifications, bounds, draws, scoring and separate profiles. Retain the primary results, label this as a follow-up and do not select between rules on development outcomes. After the preliminary two-year breakdown, also tabulate which industries outside mining contracted in the second year.
+
+In the completed first replay the main case still predicted an increase in 2016. To diagnose this miss, decompose the 2015 and 2016 investment changes in each existing path. Hold the previous year's quarterly investment shares fixed while accounting for changes in potential per worker, then let the shares change. Use logarithmic mean weights to separate efficiency, hours and installed capital. This is a retrospective accounting check. Freeze the search and all economic rules.

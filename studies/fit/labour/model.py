@@ -44,7 +44,7 @@ def _step(regime, p, s, old, inflation, previous, current):
                      + .95 * (old.investment / old.potential - normal_i)
                      + .01 * (1 - old.capital / (CAPITAL_RATIO * potential))
                      - .01 * producer_gap)
-    plan_i = max(0, round(potential * planned_share))
+    plan_i = max(0, round(potential * planned_share * current.investment_factor))
     sales = old.purchases + old.public + old.short_orders
     desired = round(.75 * potential + .25 * (factor * sales + plan_i) - .30 * excess * potential)
     planned = max(0, min(desired, int(1.15 * potential)))
