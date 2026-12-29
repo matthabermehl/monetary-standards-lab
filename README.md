@@ -8,6 +8,8 @@ This is a **research prototype**. It includes worked financial examples, a sourc
 
 [Read the full plan](PLAN.md) · [Inspect the scientific protocol](docs/RESEARCH.md) · [Start an implementation task](AGENTS.md)
 
+**[Sequential experiment grid](studies/grid/README.md)** · Inspect 180,586 synthetic cases covering inflation expectations, credit, redemption, population, mortgages, pensions and mobility. The ordered design keeps incomplete outcomes visible.
+
 **[Canadian growth and inflation](studies/fit/growing/README.md)** · Two versions of a shared growing economy meet eight retrospective training tolerances on new simulations. Both overstate average growth and inflation over 2015 Q1–2019 Q3. Changing a single assumption about reserve scarcity reverses the sign of simulated Bitcoin inflation. The [stationary model's original failure](studies/fit/README.md) remains reproducible.
 
 **[Read the household credit methods note](release/benchmark/README.md)** · Follow the same three families under four loan schedules. Reproduce the figure, investor valuations, forecast scores and sample-size calculation using only the Python standard library.
