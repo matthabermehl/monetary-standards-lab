@@ -1,4 +1,6 @@
 from dataclasses import replace
+from io import StringIO
+import json
 from math import sqrt
 from unittest import TestCase
 from unittest.mock import patch
@@ -72,8 +74,11 @@ class ReplayTests(TestCase):
         tape = innovations(46001, 70)
         good = compare(tape, p, labour[:71])
         bad = {**good, "F": replace(good["F"], failure="synthetic failure")}
+        archive = StringIO()
         with patch("studies.fit.labour.replay.compare", side_effect=[good, bad]):
-            cell = evaluate("mfp", p, labour, {1: tape, 2: tape}, {}, True, None)
+            cell = evaluate("mfp", p, labour, {1: tape, 2: tape}, {}, True, archive)
+        last = json.loads(archive.getvalue().splitlines()[-1])
+        self.assertEqual(last, dict(scenario='mfp', world=2, failures={'F': 'synthetic failure'}))
         self.assertEqual(cell["failures"], [{"world": 2, "failures": {"F": "synthetic failure"}}])
         self.assertNotIn("F", cell)
         self.assertNotIn("B_minus_F", cell)

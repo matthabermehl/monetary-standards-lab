@@ -60,7 +60,10 @@ def evaluate(scenario, p, supply, tapes, actual, training, archive):
         group = compare(tape, p, labour, common=common)
         missing = {arm: run.failure for arm, run in group.items() if run.failure}
         if missing:
-            failures.append(dict(world=world, failures=missing))
+            record = dict(world=world, failures=missing)
+            failures.append(record)
+            if archive is not None:
+                archive.write(json.dumps(dict(scenario=scenario, **record)) + "\n")
             continue
         for arm in rows:
             history = group[arm].rows
