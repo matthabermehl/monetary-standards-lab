@@ -78,7 +78,7 @@ def opening(p, policy, *, firm_cash=None):
                         low_savings=low, high_savings=high)
 
 
-def validate(old, prior, row, state, policy, *, term=None, household_payment=0):
+def validate(old, prior, row, state, policy, *, term=None, household_payment=0, protected=(0, 0)):
     delta = ZERO
     if policy.trade_credit:
         for i, face in enumerate(prior.claims):
@@ -112,7 +112,7 @@ def validate(old, prior, row, state, policy, *, term=None, household_payment=0):
             raise ArithmeticError("incorrect savings release")
         for before, after, balance, original, dividend, share in (
                 (prior.low_savings, state.low_savings, row.book.low, old.book.low, 0, .18),
-                (prior.high_savings, state.high_savings, row.book.high, old.book.high,
+                (prior.high_savings, state.high_savings, row.book.high-protected[1], old.book.high-protected[0],
                  row.dividend, .40)):
             if term is not None:
                 term.validate_settlement(before, after, balance, original, dividend,
@@ -128,7 +128,7 @@ def validate(old, prior, row, state, policy, *, term=None, household_payment=0):
 
 
 def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflation, equipment_history,
-          *, investment=None, term=None, wage_factor=None, demand_shift=0., operations=None):
+          *, investment=None, term=None, wage_factor=None, demand_shift=0., operations=None, sectors=None):
     if not old.book.reserves:
         raise FundingError("zero reserves for scarcity signal")
     rate = round(_rates(arm, old, inflation), 12)
@@ -140,6 +140,8 @@ def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflat
     scale = (efficiency * current.hours / LOTS) ** .75
     capacities = tuple(initial.sales[i] * scale * (prior.capital[i] / initial.capital[i]) ** .25
                        if prior.active[i] else 0. for i in I)
+    if sectors is not None:
+        capacities = sectors.capacities(capacities, prior, initial.sales, scale)
     potential = sum(capacities)
     if potential <= 0:
         raise FundingError("no operating capacity")
@@ -178,7 +180,8 @@ def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflat
         maturity = finance.collect(old.book, prior.claims, old.annual_rate, prior.spread)
         paid, losses = maturity.paid, maturity.losses
         settled = replace(old, book=maturity.book)
-    quote = underwriting.provisional(arm, p, policy, settled, prior, price, oil, rate)
+    security = prior if sectors is None else sectors.security(prior)
+    quote = underwriting.provisional(arm, p, policy, settled, security, price, oil, rate)
     defaults, spread = quote.funding.defaults, quote.spread
     active = tuple(prior.active[i] and not defaults[i] for i in I)
     producer_gap = (1 + rate) / (1 + lot_inflation) ** 4 - 1 - .01 + spread - .015
@@ -194,6 +197,8 @@ def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflat
         quote=quote, facility=prior.facility, trade_credit=policy.trade_credit)
     if funded.defaults != defaults:
         raise ArithmeticError("new lending changed earlier service decisions")
+    if sectors is not None:
+        buffers = sectors.working_capital(buffers, credit, payroll_plan=planned, unit_pay=unit_pay)
     b = funded.book
     produced = tuple(renewal.affordable(planned[i], b.cash[i], unit_pay) if active[i] else 0 for i in I)
     output = sum(produced)
@@ -220,9 +225,11 @@ def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflat
     high_cash = b.high + pay - low_pay - tax_high
     real_gap = (1 + rate) / (1 + expected) ** 4 - 1 - .01
 
+    spending_factor = factor if sectors is None else sectors.spending_factor(factor)
+
     def order(last, income, balance, target, buffer, sensitivity):
         resources = .40 * target * potential + .60 * income / price + .15 * ((balance - income) / price - buffer * potential)
-        desired = ((1 - sensitivity) * last * factor / sqrt(1 + p.conversion_growth) + sensitivity * resources
+        desired = ((1 - sensitivity) * last * spending_factor / sqrt(1 + p.conversion_growth) + sensitivity * resources
                    - last * .2 * p.interest_response * real_gap + last * p.demand_sd * s.demand
                    + last * demand_shift)
         return min(balance // price, max(0, round(desired)))
@@ -240,8 +247,12 @@ def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflat
     if operations is not None and policy.mortgage:
         if not policy.restricted:
             raise ValueError("mortgage settlement needs liquid deposit accounts")
-        household_payment = operations.payment(poor.liquid, policy)
-        principal_paid = operations.service.principal_paid
+        if sectors is None:
+            household_payment = operations.payment(poor.liquid, policy)
+            principal_paid = operations.service.principal_paid
+        else:
+            household_payment, principal_paid = sectors.settle(
+                poor, rich, low_pay-tax_low, rate, prediction, price)
         low_cash -= household_payment
         high_cash += household_payment
         low_available -= household_payment
@@ -251,8 +262,15 @@ def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflat
     # Renewal classifies net cash saved. Consumption treats a principal
     # transfer as a change in liquid balances, with only interest as income.
     low = order(old.low, low_cash - old.book.low + principal_paid, low_available, .18, low_buffer, .16)
-    high = order(old.high, high_cash - old.book.high + old.dividend - principal_paid,
-                 high_available, .40, high_buffer, .12)
+    last_high = old.high
+    if sectors is not None:
+        high_available, last_high = sectors.domestic(high_available, last_high)
+    high_income = high_cash - old.book.high + old.dividend - principal_paid
+    if sectors is not None:
+        high_income -= sectors.investor_rent
+    high = order(last_high, high_income, high_available, .40, high_buffer, .12)
+    if sectors is not None:
+        high = sectors.education(high, price)
     delivered = _fill(available - public, low, high)
     if not sum(delivered):
         raise FundingError("no transaction price")
@@ -265,6 +283,11 @@ def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflat
     balances = tuple(collections[i] - dividends[i] for i in I)
     closing, repaid = sweep(arm, b, balances, bridge, low_cash - price * delivered[0],
                             high_cash - price * delivered[1] + dividend)
+    protected = (0, 0)
+    if sectors is not None:
+        protected = sectors.deliver(delivered[1], price)
+        rich = replace(rich, liquid=rich.liquid-protected[1],
+                       income=rich.income+protected[0]-protected[1])
     low_savings = high_savings = None
     released = 0
     if policy.restricted:
@@ -312,7 +335,8 @@ def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflat
                   trade.payments, final, funded.defaults, funded.losses, limited, trade.denied, trade.unfilled,
                   maintenance, repairs, expansion, plans, credit, pressure,
                   claims, paid, losses, facility, low_savings, high_savings, planned, released)
-    validate(old, prior, row, state, policy, term=term, household_payment=household_payment)
+    validate(old, prior, row, state, policy, term=term, household_payment=household_payment,
+             protected=protected)
     return row, state
 
 

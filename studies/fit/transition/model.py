@@ -101,8 +101,11 @@ class Operations:
         self.service = household.service(self.before.balance, liquid, policy.account_rule)
         return self.service.paid
 
+    def installations(self, state, policy, intent):
+        return capital.installations(state.investment, policy.demand_model.weights, intent)
+
     def close(self, row, state, sale, policy, intent):
-        additions = capital.installations(state.investment, policy.demand_model.weights, intent)
+        additions = self.installations(state, policy, intent)
         stocks = capital.close(self.before.stocks, self.depreciation, additions)
         if capital.buyer_totals(stocks) != state.capital:
             raise ArithmeticError("capital categories disagree with physical ledger")
@@ -206,7 +209,7 @@ def history(p, policy, *, opening_cash=None):
     return _prefix(seed, _policy(before), opening_cash)
 
 
-def simulate(arm, shocks, p, labour, policy, oil):
+def simulate(arm, shocks, p, labour, policy, oil, *, extension=None):
     if arm not in ("F", "B", "K"):
         raise ValueError("unknown monetary arm")
     if len(oil) != len(labour)-1 or any(q.investment_factor != 1 for q in labour):
@@ -233,11 +236,18 @@ def simulate(arm, shocks, p, labour, policy, oil):
             context = replace(context, matrix=formation.surviving_links(policy.matrix, state.active))
         belief = replace(beliefs.initial(p.expectation_anchor), credibility=context.credibility)
         state = states[start] = replace(state, belief=belief, expected=p.expectation_anchor)
+    step = _step
+    if extension is not None:
+        try:
+            details[0] = extension.opening(row, state, details[0], context)
+        except FundingError as error:
+            return Run((row,), f"opening: {error}", (state,), prefix, tuple(allocations), tuple(details))
+        step = partial(extension.step, opening=details[0])
     projection = prices.Projection()
     failure = None
     for shock, previous, current, signal in zip(shocks, labour[:-1], labour[1:], oil, strict=True):
         try:
-            row, state, detail = _step(arm, p, shock, rows, states, details[-1], previous,
+            row, state, detail = step(arm, p, shock, rows, states, details[-1], previous,
                                        current, context, signal, t=len(details), projection=projection)
         except FundingError as error:
             failure = f"quarter {len(details)}: {error}"
@@ -249,10 +259,10 @@ def simulate(arm, shocks, p, labour, policy, oil):
     return Run(tuple(rows[start:]), failure, tuple(states[start:]), prefix, tuple(allocations), tuple(details))
 
 
-def compare(shocks, p, labour, policy, oil, common=False):
+def compare(shocks, p, labour, policy, oil, common=False, *, extension=None):
     fixed = p if common else replace(p, expectation_anchor=-.02)
     tape = tuple(shocks)
-    runs = {arm: simulate(arm, tape, p if arm=="F" else fixed, labour, policy, oil)
+    runs = {arm: simulate(arm, tape, p if arm=="F" else fixed, labour, policy, oil, extension=extension)
             for arm in ("F", "B", "K")}
     if runs["B"] != runs["K"]:
         raise ArithmeticError("fixed-stock label changed outcomes")
