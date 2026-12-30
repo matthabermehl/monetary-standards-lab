@@ -95,10 +95,12 @@ def installments(rows, dates):
                 next_service_shortfall=due-paid, positive_bills=bills, missed_bills=missed)
 
 
-def evaluate(case, tapes, actual, training=False):
+def evaluate(case, tapes, actual, training=False, *, extra=None,
+             failure_detail=renewal_replay.failed_path):
     if not tapes:
         raise ValueError("empty replay")
     operations_case = replace(case, engine="renewal")
+    extra = diagnostics.extra if extra is None else extra
     records = {arm: {} for arm in ARMS}
     dated = {arm: [] for arm in ARMS}
     log, failures = [], []
@@ -111,7 +113,7 @@ def evaluate(case, tapes, actual, training=False):
         missing = {arm: group[arm].failure for arm in ARMS if group[arm].failure}
         if missing:
             entry = dict(world=world, failures=missing,
-                         partial_paths={arm: renewal_replay.failed_path(group[arm]) for arm in missing})
+                         partial_paths={arm: failure_detail(group[arm]) for arm in missing})
             log.append(entry)
             failures.append(entry)
         for arm in ARMS:
@@ -125,12 +127,12 @@ def evaluate(case, tapes, actual, training=False):
                 values = measures(run.rows, detail=False)
             else:
                 values = renewal_replay.development(run, operations_case)
-                if case.engine == "continuity":
+                if case.engine != "renewal":
                     dates = range(metrics.DATES.start, metrics.DATES.stop - 1)
                     values.update(installments(run.rows, dates))
                 dated[arm].append(metrics.trajectory(run.rows))
                 entry["trajectory"] = dated[arm][-1]
-            values.update(diagnostics.extra(run, case))
+            values.update(extra(run, case))
             records[arm][world] = values
             log.append(dict(**entry, metrics=values))
 
