@@ -36,6 +36,14 @@ class ReplayTests(TestCase):
         states = run.states[72:91]
         self.assertTrue(cell["fixed_twins_equal"])
         self.assertEqual(cell["dated_errors"]["F"]["Y"]["rmse"], 0.)
+        first, last = run.rows[70].book, run.rows[89].book
+        self.assertAlmostEqual(got["pressure_from_loans"] + got["pressure_from_reserves"],
+                               (last.loan/last.reserves-first.loan/first.reserves)/(4*19))
+        self.assertEqual(got["waiting_project_lots"], sum(
+            sum(c.lots for queue in d.pending for c in queue)
+            for state in states for d in state.decisions) / 19)
+        self.assertEqual(got["cash_denied_lots"], sum(sum(s.denied) for s in states))
+        self.assertTrue(0 <= got["idle_estate_share"] <= 1)
         self.assertEqual(got["line_draws"], sum(sum(s.bridge) for s in states))
         self.assertEqual(got["current_invoices"], sum(sum(s.credit.invoices) for s in states))
         self.assertEqual(got["next_service"], sum(sum(s.credit.next_service) for s in states))

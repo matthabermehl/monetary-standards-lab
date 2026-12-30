@@ -196,10 +196,33 @@ def renewal_operations(run, case):
     )
 
 
+def constraints(run):
+    """Separate loan and reserve movements, then account for idle plants and queues."""
+    initial = run.states[0]
+    loan = reserves = idle = waiting = denied = 0
+    for t in metrics.DATES:
+        a, b = run.rows[t-2].book, run.rows[t-1].book
+        loan += (b.loan - a.loan) / (4 * a.reserves)
+        reserves += b.loan / 4 * (1/b.reserves - 1/a.reserves)
+        prior, now = run.states[t-1], run.states[t]
+        # The common efficiency and hours factors cancel in the plant share.
+        weights = [sales * (k / k0) ** .25 for sales, k, k0 in
+                   zip(initial.sales, prior.capital, initial.capital, strict=True)]
+        idle += sum(w for w, active in zip(weights, prior.active, strict=True)
+                    if not active) / sum(weights)
+        waiting += sum(now.backlog)
+        denied += sum(now.denied)
+    n = len(metrics.DATES)
+    return dict(pressure_from_loans=loan/n, pressure_from_reserves=reserves/n,
+                idle_estate_share=idle/n, waiting_project_lots=waiting/n,
+                cash_denied_lots=denied)
+
+
 def development(run, case):
     out = adaptive_development(run, case.labour, diagnostics=True)
     out.update(attribution.explain(run, case.p, case.labour))
     out.update(starting_conditions(run))
+    out.update(constraints(run))
     out.update(forecast_split(run, case))
     if case.engine == "renewal":
         out.update(renewal_operations(run, case))
@@ -356,6 +379,11 @@ def run(labour, external, network, wds, cpi, adaptive, shares, renewal, archive,
         units=dict(investment_growth="percent", I_contribution="percentage points, 2014 to 2016 per worker",
                    log_terms="100 × log changes, quarterly output and C−Y gap, rolling four-quarter CPI",
                    reserve_pressure_mean="preceding loan balance / (4 × preceding reserves) − 1",
+                   pressure_from_loans="mean change in lagged pressure from loans at previous reserves",
+                   pressure_from_reserves="mean remaining change from reserves at updated loans",
+                   idle_estate_share="mean share of pre-service capacity in previously closed plants",
+                   waiting_project_lots="mean end-quarter project queue, lots",
+                   cash_denied_lots="approved purchases denied for cash, lots summed over scoring quarters",
                    forecast_pressure_log="total reserve adjustment including clipping",
                    forecast_reserve_log="unclipped reserve adjustment when gross expected CPI is positive",
                    forecast_clipping_log="change from raw to bounded expectation when raw gross CPI is positive",
