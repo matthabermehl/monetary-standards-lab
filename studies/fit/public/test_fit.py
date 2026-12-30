@@ -1,4 +1,5 @@
 """Synthetic search, measurement and reporting checks."""
+import json
 from unittest import TestCase
 from studies.fit.labour.supply import quarter
 from . import fit, replay
@@ -6,6 +7,33 @@ from .test_model import synthetic
 
 
 class DesignTest(TestCase):
+    def test_published_accounting_and_denominators(self):
+        report = json.loads((replay.HERE / "report.json").read_text())
+        calibration = json.loads((replay.HERE / "calibration.json").read_text())
+        replay.selection(calibration, report["training_sha256"], report["training"])
+        self.assertEqual(fit.fingerprint(calibration), report["calibration_sha256"])
+        self.assertEqual(round(report["development"]["I_2014_16"], 2), -10.84)
+        self.assertEqual(round(report["development"]["lagged_broad_2014_16"], 2), -10.75)
+        for law in fit.LAWS:
+            group = report["laws"][law]
+            self.assertFalse(calibration["fits"][law]["passes"])
+            self.assertEqual(set(group), set(replay.CONTROLS) | {"training"})
+            self.assertEqual(sum(x["passes"] for x in group["training"]["checks"].values()), 3)
+            for arm in group.values():
+                self.assertFalse(arm["failures"])
+                self.assertEqual(arm["worlds"], 128)
+                for x in arm["estimates"].values():
+                    self.assertEqual(x["mean"] is None, x["n"] < arm["worlds"])
+            public = group["public"]["estimates"]
+            self.assertEqual(public["asset_government_2014_16"]["n"], 0)
+            self.assertEqual(public["no_capital_quarters"]["mean"], 19)
+            self.assertGreater(public["new_capital_plans_gdp_share"]["mean"], 0)
+            self.assertAlmostEqual(public["output_contribution_mean"]["mean"], public["Y_mean"]["mean"])
+            self.assertEqual(group["no_bonds"]["estimates"]["gross_issuance_gdp_share"]["mean"], 0)
+            self.assertEqual(group["funded_no_primary"]["estimates"]["gross_central_share"]["mean"], 0)
+            self.assertEqual(group["funded_no_foreign"]["estimates"]["gross_foreign_share"]["mean"], 0)
+            self.assertGreater(group["funded_contracts"]["estimates"]["gross_foreign_share"]["mean"], 0)
+
     def test_training_ids_and_grid(self):
         ids = fit.SEARCH+fit.CONFIRM+replay.TRAINING+replay.DEVELOPMENT
         self.assertEqual(len(ids), len(set(ids)))

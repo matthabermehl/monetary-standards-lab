@@ -31,6 +31,8 @@ From PR #17 onward, prioritize the Canadian fiat backtest. Pause new Bitcoin exp
 
 Before resuming comparisons, review the Canadian backtest, bring the shared parts of all three models to the same level of detail and rerun them on matched inputs and draws. Retain failures and check that Bitcoin and its identical fixed-base control still agree. A successful fiat backtest alone cannot validate a Bitcoin counterfactual.
 
+The [fiat public economy study](studies/fit/public/README.md) adds market and public labour boundaries, public services and capital cohorts, fiscal transfers, asset-specific project screens, foreign trade and settlement, a broader consumer price signal, and contemporaneous worker denominators. Before a monetary comparison, port these shared decisions, accounting rules, measurements and tests to both fixed-base arms. Design an explicit fixed-base fiscal funding rule and external settlement counterpart. A federal central-bank allotment that creates reserves belongs to the Canadian fiat mechanism. Recalibrate, rerun and check label equivalence before making any comparison.
+
 ## Prerequisites and order
 
 See [the protocol](docs/RESEARCH.md) for the contrasts, [the machine-readable study](protocol/study.json) for proposed H1 decisions, and [the work register](protocol/work.json) for the exact prerequisites. Lettered stages group tasks by subject. Follow task dependencies for parallel work. Completion of one isolated test never licenses a broader empirical claim.
