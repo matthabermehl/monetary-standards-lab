@@ -1,6 +1,6 @@
 # Expectations, corporate vulnerability and external demand in Canada
 
-In progress, 30 December 2026 UTC. The firm study was merged at 8cb2e56. Keep the earlier results and the G01 acceptance rules intact. Deliver this retrospective extension on a separate branch. Reverting it should leave the earlier studies usable.
+Completed as a diagnostic, 30 December 2026 UTC. The firm study was merged at 8cb2e56. Keep the earlier results and the G01 acceptance rules intact. Deliver this retrospective extension on a separate branch. Reverting it should leave the earlier studies usable.
 
 ## Objective and responsibilities
 
@@ -18,3 +18,13 @@ The previous model produced rapid growth outside extraction and a large swing in
 ## Verification
 
 The initial graph, oracle and 24 tests passed. Start with synthetic inputs and deliberate violations. Then verify the source captures and calendar, run a training pilot, freeze choices, fit and replay, repeat from a clean checkout and obtain independent reviews. Keep raw captures, search histories and the handoff outside Git.
+
+## Outcome and decisions
+
+The shared model and search were frozen at `7a25a1d`. The paired replay and decomposition are at `7652af3`. Prior to fitting, a one-world training pilot using the prior uniform settings produced −4.87% annual inflation. Dividends before final sales trapped liquidity at suppliers selling to households. The revised model settles after final collections and protects the operating line. In the same pilot mean inflation was −1.94%. Testing a credibility-weighted reserve term instead of the inherited pressure weight gave −2.16% for fiat and −8.68% for fixed stock in that pilot. We retained the inherited pressure coefficient as the shared control. These pilot observations influenced design and supply no independent validation.
+
+The [new results](../../../studies/fit/adaptive/README.md) reject both fitted variants. All 30,816 calibration histories and 10,752 replay histories completed. The search window stops at 2013 Q4. An inherited conversion parameter used observations through 2014 Q3. This limits any independence claim for the bridge year. No protocol status was changed.
+
+Source recapture reproduced all retained payloads. A clean checkout reproduced both candidate archives and the calibration using three workers after the initial five-worker search. The complete new report and world archive reproduced byte for byte using four workers in a clean checkout. The earlier five-business replay reproduced its full archive and published results. The historical G01 command passed all 16 reproduction checks. The integrated Python suite passed 697 checks including 51 adaptive tests. See [independent reviews](../../REVIEWS.md) and [diagnostic follow-ups](../../../studies/fit/adaptive/diagnosis.md).
+
+The first fit took about five minutes on five workers and the paired replay about two minutes. Resource needs are small relative to new data and modeling work. Household credit and default measurement, project renewal and working-capital timing, and defensible expectation formation remain open. Historical and comparative acceptance cannot be scheduled from these results.
