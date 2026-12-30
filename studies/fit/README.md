@@ -1,5 +1,7 @@
 # Canadian training and development
 
+**[Project cancellations, supplier payments and bank losses](firms/README.md)** · Canada’s investment per worker fell 18.58% in 2014–16. The recalibrated fiat model predicts a 2.98% increase under uniform shocks. A lost order can trigger a default in a stress test, but no firm fails in the main historical replay.
+
 **[Industry investment and supplier orders](network/README.md)** · Canada’s investment per worker fell 18.58% over two years. Five simulated industries produce a 3.56% increase under uniform fiat shocks. Trace the missed contraction through supplier orders, postponed projects and credit decisions.
 
 **[Canada’s 2015–16 investment decline](investment/README.md)** · Direct oil and gas extraction accounted for 85% of the national drop in 2015 and 41% in 2016. The recalibrated model captures a small first-year decline and misses the second. Inflation improves while growth runs too high.
