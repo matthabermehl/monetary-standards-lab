@@ -8,6 +8,8 @@ This is a **research prototype**. It includes worked financial examples, a sourc
 
 [Read the full plan](PLAN.md) · [Inspect the scientific protocol](docs/RESEARCH.md) · [Start an implementation task](AGENTS.md)
 
+**[Project renewal and working capital](studies/fit/renewal/README.md)** · The new fiat model tracks average Canadian growth closely under uniform shocks. GDP swings too sharply, inflation runs high and investment per worker rises 2.27% as Canada’s nonresidential measure falls 18.58%. [Trace the opening contraction and the fixed-stock investment shutdown](studies/fit/renewal/diagnosis.md).
+
 **[Adaptive expectations and corporate finance](studies/fit/adaptive/README.md)** · The ten-firm model brings average growth closer to Canada but misses inflation and the investment decline. All ten businesses can stop investing together. See [why the averages mislead](studies/fit/adaptive/diagnosis.md).
 
 **[Project cancellations, supplier payments and bank losses](studies/fit/firms/README.md)** · Canada’s investment per worker fell 18.58% in 2014–16. The recalibrated fiat model predicts a 2.98% increase under uniform shocks. A lost order can trigger a default in a stress test, but no firm fails in the main historical replay.
