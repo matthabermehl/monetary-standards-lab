@@ -1,0 +1,16 @@
+# Pre-start operations and buyer investment decisions
+
+Start at f18193e, 30 December 2026 UTC. The historical criterion remains open with 35 of 42 tasks reviewed. This is retrospective development. Keep evaluation and pandemic observations out of the exercise. Preserve the original model, controls and every scored quarter.
+
+1. Reconstruct operating balances by carrying the same synthetic businesses through eight quarters of fiat transactions using lagged 1995–96 Canadian activity. This covers the longest project horizon. No random shocks or fitted growth drift during initialization. Carry through defaults, projects, payroll constraints and past invoices. Retire any outstanding issuer advance with matching reserves for every arm. Compare with the imposed opening. Reset starting beliefs to +2% in fiat and −2% under fixed reserves.
+2. Allow replacement delays without forgiving physical wear. Separate the expansion response of exposed buyers. Track extraction and supplier investment, cancellations and credit. Compare these rules jointly and separately including with the previous opening.
+3. Translate business expectations from the eight-quarter survey horizon. Compare direct survey weights, longer lag, omitted crisis responses, alternative reserve signals and a common positive anchor.
+4. Renew term savings within existing balances. Measure any remaining coverage gaps. Give asset categories separate responses estimated before 2014 and reconcile all deliveries to a common installed stock.
+
+Use the previous lending and ordering rules for the shared prehistory so project and expectation controls start from identical physical and financial stocks. Separate builders cover prehistory, projects, survey inference, deposits, asset demand and reporting. Integration owns the common transition, calibration and acceptance. Seek independent economics, ledger, source and replication reviews. Exercise timing and deliberate failures on synthetic and training data before freezing. Keep source captures, search trials and individual worlds outside Git.
+
+## Protocol
+
+Retain bounds, three starts, two weights and eight moments from continuity. Fit fiat only through 2013 Q4, 67 quarterly growth rates and 64 four-quarter CPI rates. Require all absolute errors at most 0.20 percentage points and all Monte Carlo standard errors at most 0.10 in both 32-world batches. Study 1 uses 121001–121032 for search and 121033–121064 for recheck. Select the lowest equal-domain search loss among dual passes or preserve the best complete diagnostic if none qualify.
+
+Compare the new model with continuity at both settings on 128 fresh training tapes from 122001. Use 128 matched study 2 worlds from 123001 for each scenario, from 1997 Q1 through 2019 Q3, scoring 2015 Q1–2019 Q3. Include a sensitivity restoring renewal's nonzero amplitudes at the revised drift. Apply the same settings and mechanisms to fiat, Bitcoin and the fixed-stock twin. Check exact twin equality. Report zero bases, eligible denominators, changes of mean levels and failures. Suppress comparisons for incomplete arms. Count distinct trajectories separately from scheduled repetitions. Reproduce selected calibration batches and complete replay from a clean checkout. Preserve failures and withhold monetary rankings.
