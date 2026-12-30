@@ -24,3 +24,7 @@ A single trial using the prior macro settings and training world 81001 gave all 
 ## Controls and audit
 
 Before examining development results, add two matched variations at the selected settings. Remove the replacement premium and merge the queues, or let surviving firms keep waiting through expiry and through the cancellation threshold. Neither variation affects the fitted primary specification. Compare like expectations for the network controls. Round the annual project margin difference to twelve decimal places for strict threshold decisions. Separate actual loan shortfalls from project limits and available purchasing cash.
+
+## Additional diagnostics after viewing the first replay
+
+In the uniform model, allowing indefinite waiting from opening reduced fiat investment growth by nearly three points even though no return-based cancellations occurred during 2015–16. The fixed-base arm also changed substantially with a common expectations anchor. At unchanged settings, test waiting only in 2015–16 and moving all arms to a common +2 percent anchor after the first four transitions. Check unchanged prefixes. Keep the original comparisons. Report cancellations and expiries across the full replay as well as the episode.

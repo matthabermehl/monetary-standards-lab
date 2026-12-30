@@ -66,6 +66,22 @@ class FirmTests(TestCase):
             with self.assertRaises(ArithmeticError):
                 validate(old, prior, bad, current)
 
+    def test_timing_controls_leave_prefixes_and_fiat_anchor_intact(self):
+        policy, oil = example()
+        p = Parameters()
+        args = (innovations(12, 90), p, path(fixture(), p), policy, oil)
+        reference = compare(*args)
+        first = compare(*args, experiment="first_year")
+        wait = compare(*args, experiment="episode_waiting")
+        self.assertEqual(first["F"], reference["F"])
+        for arm, base in reference.items():
+            self.assertEqual(first[arm].rows[:5], base.rows[:5])
+            self.assertEqual(first[arm].states[:5], base.states[:5])
+            self.assertEqual(wait[arm].rows[:72], base.rows[:72])
+            self.assertEqual(wait[arm].states[:72], base.states[:72])
+            self.assertTrue(all(not sum(s.expired) for s in wait[arm].states[72:80]))
+        self.assertNotEqual(first["B"].rows[5], reference["B"].rows[5])
+
     def test_refuse_calendar_and_double_oil(self):
         policy, oil = example()
         p = Parameters()

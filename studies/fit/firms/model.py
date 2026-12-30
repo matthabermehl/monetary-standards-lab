@@ -232,7 +232,7 @@ def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflat
 
 
 def simulate(arm, shocks, p, labour, policy, oil, experiment=None):
-    if experiment not in (None, 'single_return', 'keep_waiting'):
+    if experiment not in (None, "single_return", "keep_waiting", "episode_waiting", "first_year"):
         raise ValueError('unknown experiment')
     if arm not in ("F", "B", "K") or not all((policy.suppliers, policy.delay, policy.credit)):
         raise ValueError("expected a monetary arm and full supplier policy")
@@ -241,13 +241,20 @@ def simulate(arm, shocks, p, labour, policy, oil, experiment=None):
     row, state = opening(p, policy)
     rows, states = [row], [state]
     for shock, previous, current, crude in zip(shocks, labour[:-1], labour[1:], oil, strict=True):
+        if experiment == "first_year" and len(rows) == 5:
+            # The starting priors last four transitions. Then every arm has
+            # the same persistent anchor and its own realized inflation.
+            p = replace(p, expectation_anchor=.02)
+        rule = experiment
+        if experiment == "episode_waiting":
+            rule = "keep_waiting" if 72 <= len(rows) <= 79 else None
         if len(rows) >= 5:
             inflation = row.price / rows[-5].price - 1
         else:
             inflation = row.price / PRICE * (1 + p.expectation_anchor) ** ((5 - len(rows)) / 4) - 1
         try:
             row, state = _step(arm, p, shock, row, state, states[0], previous, current,
-                               policy, crude, inflation, experiment)
+                               policy, crude, inflation, rule)
         except FundingError as error:
             return History(tuple(rows), f"quarter {len(rows)}: {error}", tuple(states))
         rows.append(row)

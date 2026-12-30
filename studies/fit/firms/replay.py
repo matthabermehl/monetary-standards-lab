@@ -44,7 +44,7 @@ def development(run, labour, engine="firms"):
     labels = {"limited": "denied", "denied": "cash_shortfall"}
     for field in fields:
         out[labels.get(field, field)] = sum(sum(getattr(s, field)) for s in episode)
-    for field in ("defaults", "losses"):
+    for field in ("defaults", "losses", "cancelled", "expired", "proposed"):
         out[f"{field}_all_quarters"] = sum(sum(getattr(s, field)) for s in run.states[1:])
     out["default_frequency"] = float(out["defaults"] > 0)
     for reason in ("bank_shortfall", "collateral_shortfall"):
@@ -95,7 +95,9 @@ def cases(data, prices, policy, selected, frozen):
     same = replace(base, engine="network")
     return dict(firms=base, common_prior=replace(base, common=True),
                 single_return=replace(base, experiment='single_return'),
-                keep_waiting=replace(base, experiment='keep_waiting'), network=old,
+                keep_waiting=replace(base, experiment="keep_waiting"),
+                episode_waiting=replace(base, experiment="episode_waiting"),
+                first_year=replace(base, experiment="first_year"), network=old,
                 network_common_prior=replace(old, common=True), network_same_parameters=same,
                 network_same_parameters_common_prior=replace(same, common=True))
 
@@ -112,7 +114,6 @@ def evaluate(case, tapes, actual, training):
     records = {arm: {} for arm in ARMS}
     dated = {arm: [] for arm in ARMS}
     log, failures = [], []
-    twins = True
     for world, tape in tapes.items():
         group = case.run(tape)
         if set(group) != set(ARMS):
@@ -135,7 +136,7 @@ def evaluate(case, tapes, actual, training):
             log.append(dict(world=world, arm=arm, metrics=values,
                             **({"trajectory": dated[arm][-1]} if not training else {})))
     result = dict(worlds=len(tapes), failures=failures, inference_available=not failures,
-                  fixed_twins_equal=None if failures else twins)
+                  fixed_twins_equal=None if failures else True)
     if failures:
         return result, None, log
     if not tapes:
@@ -183,7 +184,7 @@ def replay(task):
             results[name][window] = cell
             if not train:
                 records[name] = rows
-    for base, common in (("firms", "common_prior"), ("network", "network_common_prior"),
+    for base, common in (("firms", "common_prior"), ("firms", "first_year"), ("network", "network_common_prior"),
                          ("network_same_parameters", "network_same_parameters_common_prior")):
         if records[base] and records[common] and records[base]["F"] != records[common]["F"]:
             raise ArithmeticError("common prior changed fiat")
