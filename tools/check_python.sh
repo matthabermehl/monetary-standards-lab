@@ -27,3 +27,4 @@ GROWTH_SOURCE="$PWD" python3 -B -m unittest discover -s studies/grid -t . -v
 python3 -B -m unittest discover -s studies/linked -t . -v
 python3 -B -m unittest discover -s studies/fit/labour -t . -v
 python3 -B -m unittest discover -s studies/fit/investment -t . -v
+python3 -B -m unittest discover -s studies/fit/network -t . -v

@@ -1,5 +1,7 @@
 # Canadian training and development
 
+**[Industry investment and supplier orders](network/README.md)** · Canada’s investment per worker fell 18.58% over two years. Five simulated industries produce a 3.56% increase under uniform fiat shocks. Trace the missed contraction through supplier orders, postponed projects and credit decisions.
+
 **[Canada’s 2015–16 investment decline](investment/README.md)** · Direct oil and gas extraction accounted for 85% of the national drop in 2015 and 41% in 2016. The recalibrated model captures a small first-year decline and misses the second. Inflation improves while growth runs too high.
 
 **[Canadian labour and productivity](labour/README.md)** · Measured labour inputs brought average consumption growth closer to Canada’s but worsened the quarterly fit. Real investment per worker fell in Canada and rose in the simulations. Compare the nine specifications and inspect the original control.

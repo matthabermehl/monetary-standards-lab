@@ -1,0 +1,2371 @@
+{
+  "through": "2013Q4",
+  "training": {
+    "C_mean": 0.7489311698954313,
+    "C_sd": 0.4630589689105346,
+    "Y_mean": 0.6358010958695922,
+    "Y_sd": 0.6385910658531868,
+    "C_minus_Y_mean": 0.11313007402583912,
+    "C_minus_Y_sd": 0.6309273960488003,
+    "inflation_4q_mean": 1.9401852102314079,
+    "inflation_4q_sd": 0.9189924577878932,
+    "opposite_sign_frequency": 0.07462686567164178,
+    "C_Y_correlation": 0.37901377392347074
+  },
+  "levels_sha256": {
+    "workforce": "66fb8d4623719ce67280ec5ac2d2dcfbc810d48ec656c7cbb9a77e86db95abc5",
+    "productivity": "7f764b2afca7b0bace4aeb0509a60e06f33e99b9ae2f96f3d3c181fe46ab96f4",
+    "mfp": "1c201d6cdfea35c1a66bbf7850321e2a4d0aa5adeaddcc145d51833bf43f9a58",
+    "wages": "7748a84c182aa02c36ae45803c2a2fdb8d363a16ee1b5e69292a1c31fb2d2233",
+    "capital": "a3e120a01fc130dec4cdc7a819448688d706978ebc2ee8dbee9f57e704e3cb69",
+    "sectors": "0b86895d2f2617d104d4b677b1697913bfac8b0761ce2ad2e776d9132c935fc6",
+    "oil": "a3cc1d785e27bf2420df0735d832bfd6eee0ace700fed64f51402df2623f06df",
+    "history": "e8a45cb399502584f161081e75540ff10eb0d48426b09369848e69cfec35029c",
+    "suppliers": "0cd8349dcd58baa0b6ea76ca919c7c2cf20d48bb4a4431f8d6ae75c2df8df296"
+  },
+  "policy": {
+    "weights": [
+      182723356,
+      18710571,
+      108349567,
+      67658962,
+      622557544
+    ],
+    "sensitivity": [
+      3.6089626940260477,
+      1.229550428496951,
+      1.4789099459317419,
+      2.8778402968711663,
+      0.631888243120022
+    ],
+    "matrix": [
+      [
+        0,
+        643447,
+        86807,
+        0,
+        142070
+      ],
+      [
+        0,
+        12895,
+        73383,
+        0,
+        3071
+      ],
+      [
+        0,
+        87434,
+        256544,
+        0,
+        139483
+      ],
+      [
+        0,
+        158723,
+        136797,
+        0,
+        19178
+      ],
+      [
+        0,
+        1409400,
+        910313,
+        0,
+        613241
+      ]
+    ],
+    "slope": 0.5574248243542316,
+    "suppliers": true,
+    "delay": true,
+    "credit": true
+  },
+  "order": [
+    "extraction",
+    "construction",
+    "manufacturing",
+    "transportation",
+    "other"
+  ],
+  "response": {
+    "first_change": 1998,
+    "last_change": 2013,
+    "n": 16,
+    "slope": 0.5574248243542316,
+    "intercept": -0.029390065943483534,
+    "share": 0.18272335573268328,
+    "exposure": 0.10185453447470676,
+    "omit_year": {
+      "1998": 0.5568432448423692,
+      "1999": 0.5759181994177821,
+      "2000": 0.5022869276554492,
+      "2001": 0.5531541269718864,
+      "2002": 0.5538036410276054,
+      "2003": 0.5498541113010398,
+      "2004": 0.5561249687778446,
+      "2005": 0.5661969705180551,
+      "2006": 0.5972976310550653,
+      "2007": 0.549566214328343,
+      "2008": 0.618607232771087,
+      "2009": 0.40866352949888746,
+      "2010": 0.6293098231697828,
+      "2011": 0.5486545477523233,
+      "2012": 0.5571828562793398,
+      "2013": 0.5754493315086925
+    }
+  },
+  "draws": {
+    "search": [
+      71001,
+      71002,
+      71003,
+      71004,
+      71005,
+      71006,
+      71007,
+      71008,
+      71009,
+      71010,
+      71011,
+      71012,
+      71013,
+      71014,
+      71015,
+      71016,
+      71017,
+      71018,
+      71019,
+      71020,
+      71021,
+      71022,
+      71023,
+      71024,
+      71025,
+      71026,
+      71027,
+      71028,
+      71029,
+      71030,
+      71031,
+      71032
+    ],
+    "replay": [
+      71033,
+      71034,
+      71035,
+      71036,
+      71037,
+      71038,
+      71039,
+      71040,
+      71041,
+      71042,
+      71043,
+      71044,
+      71045,
+      71046,
+      71047,
+      71048,
+      71049,
+      71050,
+      71051,
+      71052,
+      71053,
+      71054,
+      71055,
+      71056,
+      71057,
+      71058,
+      71059,
+      71060,
+      71061,
+      71062,
+      71063,
+      71064
+    ]
+  },
+  "design": {
+    "starts": 3,
+    "search_steps": [
+      0.25,
+      0.125,
+      0.0625
+    ],
+    "profile_steps": [
+      0.25
+    ],
+    "profile_grid": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "jacobian_steps": [
+      0.04,
+      0.02,
+      0.01
+    ],
+    "minimum_singular_value": 0.05,
+    "maximum_profile_width": 0.25,
+    "jacobian_mcse_multiplier": 2.0
+  },
+  "bounds": [
+    {
+      "name": "drift",
+      "lower": -0.002,
+      "upper": 0.006
+    },
+    {
+      "name": "technology_sd",
+      "lower": 0.0,
+      "upper": 0.012
+    },
+    {
+      "name": "demand_sd",
+      "lower": 0.0,
+      "upper": 0.006
+    },
+    {
+      "name": "cost_sd",
+      "lower": 0.0,
+      "upper": 0.012
+    }
+  ],
+  "fits": {
+    "uniform": {
+      "aggregate": {
+        "exposure": 0.10185453447470676,
+        "paths": 22720,
+        "failures": 0,
+        "searched": 334,
+        "recheck_status": "no_admissible_fit",
+        "recheck_limits": [],
+        "selected_passes_search": false,
+        "selected_passes_recheck": false,
+        "diagnostic_only": true,
+        "admissible": 0,
+        "parameters": {
+          "drift": 0.002,
+          "technology_sd": 0.0,
+          "demand_sd": 0.0022500000000000003,
+          "cost_sd": 0.00825
+        },
+        "search_loss": 1.6337205206837966,
+        "recheck_loss": 1.6331789499552503,
+        "diagnostics": [
+          {
+            "structure": "uniform",
+            "weighting": "domain_equal",
+            "profile_anchor": {
+              "drift": 0.002,
+              "technology_sd": 0.0,
+              "demand_sd": 0.0022500000000000003,
+              "cost_sd": 0.00825
+            },
+            "profiles": [
+              {
+                "parameter": "drift",
+                "points": [
+                  {
+                    "value": -0.002,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0022500000000000003,
+                      "cost_sd": 0.00525
+                    },
+                    "search_loss": 4.246060779693243,
+                    "replay_loss": 4.3501339910155385,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.002,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0022500000000000003,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.6337205206837966,
+                    "replay_loss": 1.6331789499552503,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.006,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 2.8832769395386895,
+                    "replay_loss": 2.826779974527552,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "technology_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0022500000000000003,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.6337205206837966,
+                    "replay_loss": 1.6331789499552503,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.006,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.8530734954817059,
+                    "replay_loss": 1.8960005453555264,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.012,
+                    "parameters": {
+                      "drift": 0.001,
+                      "technology_sd": 0.012,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0045000000000000005
+                    },
+                    "search_loss": 3.1234207480963816,
+                    "replay_loss": 3.2362301652607695,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "demand_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.6659554970017139,
+                    "replay_loss": 1.638644832408709,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.0022500000000000003,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0022500000000000003,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.6337205206837966,
+                    "replay_loss": 1.6331789499552503,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.003,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.003,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.641765064701825,
+                    "replay_loss": 1.6515619735022113,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.006,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 2.0270131178492288,
+                    "replay_loss": 2.125239155275836,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "cost_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": 0.001,
+                      "technology_sd": 0.0045000000000000005,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 2.118097507901145,
+                    "replay_loss": 2.1426110958017515,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0022500000000000003,
+                      "cost_sd": 0.006
+                    },
+                    "search_loss": 1.7239536702842793,
+                    "replay_loss": 1.7259887583075861,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.00825,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0022500000000000003,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.6337205206837966,
+                    "replay_loss": 1.6331789499552503,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.012,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0022500000000000003,
+                      "cost_sd": 0.012
+                    },
+                    "search_loss": 1.9473957474251522,
+                    "replay_loss": 1.9659058228190547,
+                    "permissible": false
+                  }
+                ]
+              }
+            ],
+            "jacobian_anchor": {
+              "drift": 0.002,
+              "technology_sd": 0.0,
+              "demand_sd": 0.0022500000000000003,
+              "cost_sd": 0.00825
+            },
+            "jacobian_anchor_kind": "search_loss",
+            "jacobian": [
+              {
+                "step": 0.04,
+                "singular_values": [
+                  8.998437622298775,
+                  4.742181853702086,
+                  1.7207270079688282,
+                  0.16909702459253878
+                ],
+                "derivative_mcse_norm": 0.9856131067116876,
+                "rank_threshold": 1.9712262134233751,
+                "rank": 2
+              },
+              {
+                "step": 0.02,
+                "singular_values": [
+                  9.034597182029529,
+                  4.745912785243468,
+                  1.6873413537451551,
+                  0.15857366110305832
+                ],
+                "derivative_mcse_norm": 1.1100130769665668,
+                "rank_threshold": 2.2200261539331336,
+                "rank": 2
+              },
+              {
+                "step": 0.01,
+                "singular_values": [
+                  9.072332178652816,
+                  4.7484156038522665,
+                  1.6591712360035087,
+                  0.1497752328443614
+                ],
+                "derivative_mcse_norm": 1.34325402130276,
+                "rank_threshold": 2.68650804260552,
+                "rank": 2
+              }
+            ]
+          },
+          {
+            "structure": "uniform",
+            "weighting": "alternate",
+            "profile_anchor": {
+              "drift": 0.0025000000000000005,
+              "technology_sd": 0.0,
+              "demand_sd": 0.00075,
+              "cost_sd": 0.00825
+            },
+            "profiles": [
+              {
+                "parameter": "drift",
+                "points": [
+                  {
+                    "value": -0.002,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0022500000000000003,
+                      "cost_sd": 0.00525
+                    },
+                    "search_loss": 4.805168979116485,
+                    "replay_loss": 4.923324332117514,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.002,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.7720215083635817,
+                    "replay_loss": 1.7645564453278362,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.0025000000000000005,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.7337842738591605,
+                    "replay_loss": 1.7271938613168683,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.006,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 2.7792833630427967,
+                    "replay_loss": 2.737814464695241,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "technology_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.7337842738591605,
+                    "replay_loss": 1.7271938613168683,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.006,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.00525
+                    },
+                    "search_loss": 1.9998165096470468,
+                    "replay_loss": 2.052153402364377,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.012,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.012,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.00525
+                    },
+                    "search_loss": 3.2711304505104613,
+                    "replay_loss": 3.289634696390792,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "demand_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.7397878715798993,
+                    "replay_loss": 1.7191401023985893,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.00075,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.7337842738591605,
+                    "replay_loss": 1.7271938613168683,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.003,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.003,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.8329861766334883,
+                    "replay_loss": 1.8587299440937326,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.006,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 2.450106009591845,
+                    "replay_loss": 2.6250693396006177,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "cost_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.003,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 2.197142712140863,
+                    "replay_loss": 2.2290165360365073,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.006
+                    },
+                    "search_loss": 1.8090964103269462,
+                    "replay_loss": 1.80763081640319,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.00825,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.7337842738591605,
+                    "replay_loss": 1.7271938613168683,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.012,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.012
+                    },
+                    "search_loss": 1.9817980428077062,
+                    "replay_loss": 1.9869730961719803,
+                    "permissible": false
+                  }
+                ]
+              }
+            ],
+            "jacobian_anchor": {
+              "drift": 0.0025000000000000005,
+              "technology_sd": 0.0,
+              "demand_sd": 0.00075,
+              "cost_sd": 0.00825
+            },
+            "jacobian_anchor_kind": "search_loss",
+            "jacobian": [
+              {
+                "step": 0.04,
+                "singular_values": [
+                  8.6235640442511,
+                  4.799593244419274,
+                  0.7967807861552971,
+                  0.14618809760896284
+                ],
+                "derivative_mcse_norm": 0.9836650311015603,
+                "rank_threshold": 1.9673300622031207,
+                "rank": 2
+              },
+              {
+                "step": 0.02,
+                "singular_values": [
+                  8.556380813678942,
+                  4.799300852672201,
+                  0.698653024784179,
+                  0.11158490782875384
+                ],
+                "derivative_mcse_norm": 1.1746565824922113,
+                "rank_threshold": 2.3493131649844226,
+                "rank": 2
+              },
+              {
+                "step": 0.01,
+                "singular_values": [
+                  8.532018561392729,
+                  4.797527092015214,
+                  0.6795127130890236,
+                  0.1035839322524139
+                ],
+                "derivative_mcse_norm": 1.4551048831768023,
+                "rank_threshold": 2.9102097663536046,
+                "rank": 2
+              }
+            ]
+          }
+        ]
+      },
+      "network": {
+        "exposure": 0.5574248243542316,
+        "paths": 25632,
+        "failures": 0,
+        "searched": 378,
+        "recheck_status": "no_admissible_fit",
+        "recheck_limits": [],
+        "selected_passes_search": false,
+        "selected_passes_recheck": false,
+        "diagnostic_only": true,
+        "admissible": 0,
+        "parameters": {
+          "drift": 0.0025000000000000005,
+          "technology_sd": 0.0,
+          "demand_sd": 0.0022500000000000003,
+          "cost_sd": 0.0075
+        },
+        "search_loss": 1.822277782634655,
+        "recheck_loss": 1.83056176811366,
+        "diagnostics": [
+          {
+            "structure": "uniform",
+            "weighting": "domain_equal",
+            "profile_anchor": {
+              "drift": 0.0025000000000000005,
+              "technology_sd": 0.0,
+              "demand_sd": 0.002625,
+              "cost_sd": 0.0075
+            },
+            "profiles": [
+              {
+                "parameter": "drift",
+                "points": [
+                  {
+                    "value": -0.002,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.002625,
+                      "cost_sd": 0.0045000000000000005
+                    },
+                    "search_loss": 5.527950377823785,
+                    "replay_loss": 5.690025087317908,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.002,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.002625,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 1.8371365999370493,
+                    "replay_loss": 1.8902420467876735,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.0025000000000000005,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0022500000000000003,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 1.822277782634655,
+                    "replay_loss": 1.83056176811366,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.006,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 3.3687873159611854,
+                    "replay_loss": 3.3083208086081815,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "technology_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0022500000000000003,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 1.822277782634655,
+                    "replay_loss": 1.83056176811366,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.006,
+                      "demand_sd": 0.0011250000000000001,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 2.0069918851463733,
+                    "replay_loss": 2.053233635217571,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.012,
+                    "parameters": {
+                      "drift": 0.003,
+                      "technology_sd": 0.012,
+                      "demand_sd": 0.000375,
+                      "cost_sd": 0.0045000000000000005
+                    },
+                    "search_loss": 3.08841834979116,
+                    "replay_loss": 3.2004598409374103,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "demand_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": 0.003,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 1.8512077978256056,
+                    "replay_loss": 1.832249645127872,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.002625,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.002625,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 1.8238055202070673,
+                    "replay_loss": 1.8425520121178804,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.003,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.003,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 1.829914203254758,
+                    "replay_loss": 1.859719027876342,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.006,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 2.2422373511257567,
+                    "replay_loss": 2.430640252293088,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "cost_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.003,
+                      "demand_sd": 0.0011250000000000001,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 2.277450323352348,
+                    "replay_loss": 2.3056926647821276,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.002625,
+                      "cost_sd": 0.006
+                    },
+                    "search_loss": 1.8767631390102975,
+                    "replay_loss": 1.896327915329525,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.0075,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0022500000000000003,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 1.822277782634655,
+                    "replay_loss": 1.83056176811366,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.012,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.002625,
+                      "cost_sd": 0.012
+                    },
+                    "search_loss": 2.17557908747831,
+                    "replay_loss": 2.224633119072545,
+                    "permissible": false
+                  }
+                ]
+              }
+            ],
+            "jacobian_anchor": {
+              "drift": 0.0025000000000000005,
+              "technology_sd": 0.0,
+              "demand_sd": 0.002625,
+              "cost_sd": 0.0075
+            },
+            "jacobian_anchor_kind": "search_loss",
+            "jacobian": [
+              {
+                "step": 0.04,
+                "singular_values": [
+                  9.492466697554905,
+                  4.451166309109088,
+                  1.8484655192204889,
+                  0.13252158049639462
+                ],
+                "derivative_mcse_norm": 0.9108070284654898,
+                "rank_threshold": 1.8216140569309796,
+                "rank": 3
+              },
+              {
+                "step": 0.02,
+                "singular_values": [
+                  9.419616560899897,
+                  4.451501827542628,
+                  1.819872637118395,
+                  0.14441913824752792
+                ],
+                "derivative_mcse_norm": 0.9779811167734146,
+                "rank_threshold": 1.9559622335468292,
+                "rank": 2
+              },
+              {
+                "step": 0.01,
+                "singular_values": [
+                  9.449685547881083,
+                  4.453615045613623,
+                  1.825443820166015,
+                  0.18630640609891447
+                ],
+                "derivative_mcse_norm": 1.152507439990439,
+                "rank_threshold": 2.305014879980878,
+                "rank": 2
+              }
+            ]
+          },
+          {
+            "structure": "uniform",
+            "weighting": "alternate",
+            "profile_anchor": {
+              "drift": 0.003,
+              "technology_sd": 0.00075,
+              "demand_sd": 0.000375,
+              "cost_sd": 0.0075
+            },
+            "profiles": [
+              {
+                "parameter": "drift",
+                "points": [
+                  {
+                    "value": -0.002,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.0045000000000000005
+                    },
+                    "search_loss": 6.183258633560522,
+                    "replay_loss": 6.261800642957557,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.002,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0015,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 2.0622354750444165,
+                    "replay_loss": 2.1078719329340423,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.003,
+                    "parameters": {
+                      "drift": 0.003,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 1.9191201008672136,
+                    "replay_loss": 1.9087571234300382,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.006,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 3.2504013672668703,
+                    "replay_loss": 3.206373215516292,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "technology_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": 0.003,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 1.9191201008672136,
+                    "replay_loss": 1.9087571234300382,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.00075,
+                    "parameters": {
+                      "drift": 0.003,
+                      "technology_sd": 0.00075,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 1.9369733615337346,
+                    "replay_loss": 1.9312395037327488,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.003,
+                      "technology_sd": 0.006,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 2.1608557536499973,
+                    "replay_loss": 2.1931636740765197,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.012,
+                    "parameters": {
+                      "drift": 0.003,
+                      "technology_sd": 0.012,
+                      "demand_sd": 0.000375,
+                      "cost_sd": 0.0045000000000000005
+                    },
+                    "search_loss": 3.157695022055775,
+                    "replay_loss": 3.2191678632123994,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "demand_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": 0.003,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 1.9191201008672136,
+                    "replay_loss": 1.9087571234300382,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.000375,
+                    "parameters": {
+                      "drift": 0.003,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.000375,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 1.9194677827712616,
+                    "replay_loss": 1.9132191865225208,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.003,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.003,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 2.042305552650185,
+                    "replay_loss": 2.112204368767087,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.006,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 2.702906873326439,
+                    "replay_loss": 2.9741825737183967,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "cost_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": 0.003,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 2.304521753570005,
+                    "replay_loss": 2.304521753570005,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.003,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.006
+                    },
+                    "search_loss": 1.9645282416205578,
+                    "replay_loss": 1.954456198815331,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.0075,
+                    "parameters": {
+                      "drift": 0.003,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 1.9191201008672136,
+                    "replay_loss": 1.9087571234300382,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.012,
+                    "parameters": {
+                      "drift": 0.003,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.000375,
+                      "cost_sd": 0.012
+                    },
+                    "search_loss": 2.205173303755093,
+                    "replay_loss": 2.214978512447551,
+                    "permissible": false
+                  }
+                ]
+              }
+            ],
+            "jacobian_anchor": {
+              "drift": 0.003,
+              "technology_sd": 0.00075,
+              "demand_sd": 0.000375,
+              "cost_sd": 0.0075
+            },
+            "jacobian_anchor_kind": "search_loss",
+            "jacobian": [
+              {
+                "step": 0.04,
+                "singular_values": [
+                  9.116977909979665,
+                  4.509012309994545,
+                  0.5016704610391508,
+                  0.10269823157626452
+                ],
+                "derivative_mcse_norm": 0.9293905731359631,
+                "rank_threshold": 1.8587811462719261,
+                "rank": 2
+              },
+              {
+                "step": 0.02,
+                "singular_values": [
+                  9.127566393080894,
+                  4.519615806296124,
+                  0.5277979872849388,
+                  0.12223775296213941
+                ],
+                "derivative_mcse_norm": 1.0609756643039767,
+                "rank_threshold": 2.1219513286079534,
+                "rank": 2
+              },
+              {
+                "step": 0.01,
+                "singular_values": [
+                  9.27303916653534,
+                  4.515063674912382,
+                  0.5729129734112212,
+                  0.09990843403466819
+                ],
+                "derivative_mcse_norm": 1.3664414316020803,
+                "rank_threshold": 2.7328828632041606,
+                "rank": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "downturn": {
+      "aggregate": {
+        "exposure": 0.10185453447470676,
+        "paths": 21728,
+        "failures": 0,
+        "searched": 320,
+        "recheck_status": "no_admissible_fit",
+        "recheck_limits": [],
+        "selected_passes_search": false,
+        "selected_passes_recheck": false,
+        "diagnostic_only": true,
+        "admissible": 0,
+        "parameters": {
+          "drift": 0.002,
+          "technology_sd": 0.0,
+          "demand_sd": 0.0022500000000000003,
+          "cost_sd": 0.00825
+        },
+        "search_loss": 1.65207832551942,
+        "recheck_loss": 1.6663034711118268,
+        "diagnostics": [
+          {
+            "structure": "downturn",
+            "weighting": "domain_equal",
+            "profile_anchor": {
+              "drift": 0.002,
+              "technology_sd": 0.0,
+              "demand_sd": 0.0022500000000000003,
+              "cost_sd": 0.00825
+            },
+            "profiles": [
+              {
+                "parameter": "drift",
+                "points": [
+                  {
+                    "value": -0.002,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.00375,
+                      "cost_sd": 0.00525
+                    },
+                    "search_loss": 4.188820292516789,
+                    "replay_loss": 4.5017510914460965,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.002,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0022500000000000003,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.65207832551942,
+                    "replay_loss": 1.6663034711118268,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.006,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 2.8832769395386895,
+                    "replay_loss": 2.826779974527552,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "technology_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0022500000000000003,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.65207832551942,
+                    "replay_loss": 1.6663034711118268,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.001,
+                      "technology_sd": 0.006,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 2.0808223960432755,
+                    "replay_loss": 1.8247915439815392,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.012,
+                    "parameters": {
+                      "drift": 0.001,
+                      "technology_sd": 0.012,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0045000000000000005
+                    },
+                    "search_loss": 4.08079287660285,
+                    "replay_loss": 3.142689294445413,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "demand_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.6659554970017139,
+                    "replay_loss": 1.638644832408709,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.0022500000000000003,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0022500000000000003,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.65207832551942,
+                    "replay_loss": 1.6663034711118268,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.003,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.003,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.6575460103695474,
+                    "replay_loss": 1.7001428119120299,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.006,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.9197368707269227,
+                    "replay_loss": 2.2781673698950833,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "cost_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": 0.001,
+                      "technology_sd": 0.0045000000000000005,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 2.2082787752068294,
+                    "replay_loss": 2.1231832706781124,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0022500000000000003,
+                      "cost_sd": 0.006
+                    },
+                    "search_loss": 1.7415598944021093,
+                    "replay_loss": 1.7508171275047075,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.00825,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0022500000000000003,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.65207832551942,
+                    "replay_loss": 1.6663034711118268,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.012,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0022500000000000003,
+                      "cost_sd": 0.012
+                    },
+                    "search_loss": 1.963934606110406,
+                    "replay_loss": 1.9998150262664736,
+                    "permissible": false
+                  }
+                ]
+              }
+            ],
+            "jacobian_anchor": {
+              "drift": 0.002,
+              "technology_sd": 0.0,
+              "demand_sd": 0.0022500000000000003,
+              "cost_sd": 0.00825
+            },
+            "jacobian_anchor_kind": "search_loss",
+            "jacobian": [
+              {
+                "step": 0.04,
+                "singular_values": [
+                  8.991291539216098,
+                  4.746928981585168,
+                  1.2372828099040387,
+                  0.9695718934664883
+                ],
+                "derivative_mcse_norm": 0.9569168733237191,
+                "rank_threshold": 1.9138337466474382,
+                "rank": 2
+              },
+              {
+                "step": 0.02,
+                "singular_values": [
+                  8.97284203823419,
+                  4.747147607403867,
+                  1.2209020437641331,
+                  0.9638880909338582
+                ],
+                "derivative_mcse_norm": 0.9860442357001337,
+                "rank_threshold": 1.9720884714002673,
+                "rank": 2
+              },
+              {
+                "step": 0.01,
+                "singular_values": [
+                  9.045408463053986,
+                  4.745120995296272,
+                  1.2175925748319754,
+                  0.9225914218360932
+                ],
+                "derivative_mcse_norm": 1.3406524835077944,
+                "rank_threshold": 2.681304967015589,
+                "rank": 2
+              }
+            ]
+          },
+          {
+            "structure": "downturn",
+            "weighting": "alternate",
+            "profile_anchor": {
+              "drift": 0.0025000000000000005,
+              "technology_sd": 0.0,
+              "demand_sd": 0.0,
+              "cost_sd": 0.00825
+            },
+            "profiles": [
+              {
+                "parameter": "drift",
+                "points": [
+                  {
+                    "value": -0.002,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0022500000000000003,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 4.778953947451106,
+                    "replay_loss": 5.007700241896619,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.002,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.7751535890323846,
+                    "replay_loss": 1.757485449660196,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.0025000000000000005,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.7397878715798993,
+                    "replay_loss": 1.7191401023985893,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.006,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 2.7792833630427967,
+                    "replay_loss": 2.737814464695241,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "technology_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.7397878715798993,
+                    "replay_loss": 1.7191401023985893,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.006,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.00525
+                    },
+                    "search_loss": 2.229911071999656,
+                    "replay_loss": 2.0208426606164425,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.012,
+                    "parameters": {
+                      "drift": 0.001,
+                      "technology_sd": 0.012,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0045000000000000005
+                    },
+                    "search_loss": 4.250812533615806,
+                    "replay_loss": 3.3426078223790974,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "demand_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.7397878715798993,
+                    "replay_loss": 1.7191401023985893,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.003,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.003,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.8377374954011871,
+                    "replay_loss": 1.9615333742525212,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.006,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 2.303672562804947,
+                    "replay_loss": 2.854238788902254,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "cost_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 2.234259991445343,
+                    "replay_loss": 2.234259991445343,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.006
+                    },
+                    "search_loss": 1.8172197678239033,
+                    "replay_loss": 1.7975118393920733,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.00825,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.7397878715798993,
+                    "replay_loss": 1.7191401023985893,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.012,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.012
+                    },
+                    "search_loss": 1.986755492713178,
+                    "replay_loss": 1.9820519551552482,
+                    "permissible": false
+                  }
+                ]
+              }
+            ],
+            "jacobian_anchor": {
+              "drift": 0.0025000000000000005,
+              "technology_sd": 0.0,
+              "demand_sd": 0.0,
+              "cost_sd": 0.00825
+            },
+            "jacobian_anchor_kind": "search_loss",
+            "jacobian": [
+              {
+                "step": 0.04,
+                "singular_values": [
+                  8.551977588611221,
+                  4.800508513102779,
+                  1.1796677970088383,
+                  0.22283931113034317
+                ],
+                "derivative_mcse_norm": 0.9681712971595554,
+                "rank_threshold": 1.9363425943191108,
+                "rank": 2
+              },
+              {
+                "step": 0.02,
+                "singular_values": [
+                  8.534423527644652,
+                  4.796493719571881,
+                  1.0552517829680468,
+                  0.21965894637698122
+                ],
+                "derivative_mcse_norm": 1.1251128945128703,
+                "rank_threshold": 2.2502257890257407,
+                "rank": 2
+              },
+              {
+                "step": 0.01,
+                "singular_values": [
+                  8.56078066106584,
+                  4.79788089513338,
+                  1.0411556524955785,
+                  0.18114338879866076
+                ],
+                "derivative_mcse_norm": 1.2443175207804156,
+                "rank_threshold": 2.488635041560831,
+                "rank": 2
+              }
+            ]
+          }
+        ]
+      },
+      "network": {
+        "exposure": 0.5574248243542316,
+        "paths": 26208,
+        "failures": 0,
+        "searched": 387,
+        "recheck_status": "no_admissible_fit",
+        "recheck_limits": [],
+        "selected_passes_search": false,
+        "selected_passes_recheck": false,
+        "diagnostic_only": true,
+        "admissible": 0,
+        "parameters": {
+          "drift": 0.0025000000000000005,
+          "technology_sd": 0.0,
+          "demand_sd": 0.0022500000000000003,
+          "cost_sd": 0.0075
+        },
+        "search_loss": 1.837486217471191,
+        "recheck_loss": 1.8714697015770865,
+        "diagnostics": [
+          {
+            "structure": "downturn",
+            "weighting": "domain_equal",
+            "profile_anchor": {
+              "drift": 0.0025000000000000005,
+              "technology_sd": 0.0,
+              "demand_sd": 0.002625,
+              "cost_sd": 0.0075
+            },
+            "profiles": [
+              {
+                "parameter": "drift",
+                "points": [
+                  {
+                    "value": -0.002,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.002625,
+                      "cost_sd": 0.0045000000000000005
+                    },
+                    "search_loss": 5.4656135297510176,
+                    "replay_loss": 5.764475339885301,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.002,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.002625,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 1.8614638489413537,
+                    "replay_loss": 1.9395065834303062,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.0025000000000000005,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0022500000000000003,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 1.837486217471191,
+                    "replay_loss": 1.8714697015770865,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.006,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 3.3676598098021016,
+                    "replay_loss": 3.2976599475627384,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "technology_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0022500000000000003,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 1.837486217471191,
+                    "replay_loss": 1.8714697015770865,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.006,
+                      "demand_sd": 0.0011250000000000001,
+                      "cost_sd": 0.0045000000000000005
+                    },
+                    "search_loss": 2.2814530395808035,
+                    "replay_loss": 2.078214327113704,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.012,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.012,
+                      "demand_sd": 0.0011250000000000001,
+                      "cost_sd": 0.0045000000000000005
+                    },
+                    "search_loss": 4.222432840581697,
+                    "replay_loss": 3.343776850399347,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "demand_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": 0.003,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.8508217485832414,
+                    "replay_loss": 1.8321089901544143,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.002625,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.002625,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 1.83959026769814,
+                    "replay_loss": 1.8891706081893773,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.003,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.003,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 1.8442374919821105,
+                    "replay_loss": 1.9162241937720108,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.006,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 2.123684140542416,
+                    "replay_loss": 2.5650145918731027,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "cost_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.002625,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 2.297015863184469,
+                    "replay_loss": 2.359617970586494,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.002625,
+                      "cost_sd": 0.006
+                    },
+                    "search_loss": 1.8919757169881062,
+                    "replay_loss": 1.9392257516408435,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.0075,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0022500000000000003,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 1.837486217471191,
+                    "replay_loss": 1.8714697015770865,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.012,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.002625,
+                      "cost_sd": 0.012
+                    },
+                    "search_loss": 2.1951467993819955,
+                    "replay_loss": 2.2939253056545676,
+                    "permissible": false
+                  }
+                ]
+              }
+            ],
+            "jacobian_anchor": {
+              "drift": 0.0025000000000000005,
+              "technology_sd": 0.0,
+              "demand_sd": 0.002625,
+              "cost_sd": 0.0075
+            },
+            "jacobian_anchor_kind": "search_loss",
+            "jacobian": [
+              {
+                "step": 0.04,
+                "singular_values": [
+                  9.495478170613966,
+                  4.457560761048901,
+                  1.5843408443865599,
+                  0.9145662206527663
+                ],
+                "derivative_mcse_norm": 0.9739488380776363,
+                "rank_threshold": 1.9478976761552727,
+                "rank": 2
+              },
+              {
+                "step": 0.02,
+                "singular_values": [
+                  9.607720560162237,
+                  4.463531602059348,
+                  1.5101298539019339,
+                  0.9782220307971855
+                ],
+                "derivative_mcse_norm": 1.063052418572913,
+                "rank_threshold": 2.126104837145826,
+                "rank": 2
+              },
+              {
+                "step": 0.01,
+                "singular_values": [
+                  9.635918346014817,
+                  4.463309283577609,
+                  1.4781808223639314,
+                  0.9647464874006774
+                ],
+                "derivative_mcse_norm": 1.2819363222962363,
+                "rank_threshold": 2.5638726445924727,
+                "rank": 2
+              }
+            ]
+          },
+          {
+            "structure": "downturn",
+            "weighting": "alternate",
+            "profile_anchor": {
+              "drift": 0.003,
+              "technology_sd": 0.00075,
+              "demand_sd": 0.000375,
+              "cost_sd": 0.00825
+            },
+            "profiles": [
+              {
+                "parameter": "drift",
+                "points": [
+                  {
+                    "value": -0.002,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.001875,
+                      "cost_sd": 0.00525
+                    },
+                    "search_loss": 6.135544998976373,
+                    "replay_loss": 6.393224063017323,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.002,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0015,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 2.073126518198582,
+                    "replay_loss": 2.1370772839609717,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.003,
+                    "parameters": {
+                      "drift": 0.003,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 1.9191201008672136,
+                    "replay_loss": 1.9087571234300382,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.006,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 3.2504013672668703,
+                    "replay_loss": 3.206373215516292,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "technology_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": 0.003,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 1.9191201008672136,
+                    "replay_loss": 1.9087571234300382,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.00075,
+                    "parameters": {
+                      "drift": 0.003,
+                      "technology_sd": 0.00075,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.9465400922170049,
+                    "replay_loss": 1.9124934444032353,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.006,
+                      "demand_sd": 0.0011250000000000001,
+                      "cost_sd": 0.0045000000000000005
+                    },
+                    "search_loss": 2.4038832933885503,
+                    "replay_loss": 2.263369978555011,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.012,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.012,
+                      "demand_sd": 0.0011250000000000001,
+                      "cost_sd": 0.0045000000000000005
+                    },
+                    "search_loss": 4.313816474469567,
+                    "replay_loss": 3.51356634780481,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "demand_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": 0.003,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 1.9191201008672136,
+                    "replay_loss": 1.9087571234300382,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.000375,
+                    "parameters": {
+                      "drift": 0.003,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.000375,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.9239271034647385,
+                    "replay_loss": 1.919776191821557,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.003,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.003,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 2.038531166329416,
+                    "replay_loss": 2.1890063917639755,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.0025000000000000005,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.006,
+                      "cost_sd": 0.0075
+                    },
+                    "search_loss": 2.5121002140826283,
+                    "replay_loss": 3.149089485758914,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "cost_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": 0.003,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 2.304521753570005,
+                    "replay_loss": 2.304521753570005,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.003,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.006
+                    },
+                    "search_loss": 1.9645282416205578,
+                    "replay_loss": 1.954456198815331,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.00825,
+                    "parameters": {
+                      "drift": 0.003,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.00825
+                    },
+                    "search_loss": 1.9204388308841875,
+                    "replay_loss": 1.9101111901031118,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.012,
+                    "parameters": {
+                      "drift": 0.003,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.012
+                    },
+                    "search_loss": 2.2081555922174845,
+                    "replay_loss": 2.2144660915849324,
+                    "permissible": false
+                  }
+                ]
+              }
+            ],
+            "jacobian_anchor": {
+              "drift": 0.003,
+              "technology_sd": 0.00075,
+              "demand_sd": 0.000375,
+              "cost_sd": 0.00825
+            },
+            "jacobian_anchor_kind": "search_loss",
+            "jacobian": [
+              {
+                "step": 0.04,
+                "singular_values": [
+                  9.129651998943421,
+                  4.656980120523976,
+                  1.1920235348864037,
+                  0.23775554746097513
+                ],
+                "derivative_mcse_norm": 0.9517383406237436,
+                "rank_threshold": 1.9034766812474873,
+                "rank": 2
+              },
+              {
+                "step": 0.02,
+                "singular_values": [
+                  9.169347583882354,
+                  4.657329606206793,
+                  1.0944186497595292,
+                  0.36928372158916933
+                ],
+                "derivative_mcse_norm": 1.0910502744374233,
+                "rank_threshold": 2.1821005488748466,
+                "rank": 2
+              },
+              {
+                "step": 0.01,
+                "singular_values": [
+                  9.13148947788616,
+                  4.663353940654845,
+                  1.0489499638566844,
+                  0.36294569268529825
+                ],
+                "derivative_mcse_norm": 1.4317160641730653,
+                "rank_threshold": 2.8634321283461306,
+                "rank": 2
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

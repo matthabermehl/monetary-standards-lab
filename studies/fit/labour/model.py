@@ -12,7 +12,7 @@ from studies.fit.growing.model import (
 )
 
 
-def _step(regime, p, s, old, inflation, previous, current):
+def _step(regime, p, s, old, inflation, previous, current, projects=None):
     rate = round(_rates(regime, old, inflation), 12)
     # Current decisions see yesterday's information and today's innovation only.
     # Hourly efficiency and head count enter once each. Planned aggregate
@@ -44,7 +44,12 @@ def _step(regime, p, s, old, inflation, previous, current):
                      + .95 * (old.investment / old.potential - normal_i)
                      + .01 * (1 - old.capital / (CAPITAL_RATIO * potential))
                      - .01 * producer_gap)
-    plan_i = max(0, round(potential * planned_share * current.investment_factor))
+    collateral = old.capital * price
+    if projects is None:
+        plan_i = max(0, round(potential * planned_share * current.investment_factor))
+    else:
+        # A project authorization changes orders. Only Book.fund posts cash.
+        plan_i, collateral = projects.plan(old, potential, normal_i, producer_gap, price)
     sales = old.purchases + old.public + old.short_orders
     desired = round(.75 * potential + .25 * (factor * sales + plan_i) - .30 * excess * potential)
     planned = max(0, min(desired, int(1.15 * potential)))
@@ -52,7 +57,7 @@ def _step(regime, p, s, old, inflation, previous, current):
     interest = coupon_ticks(book.loan, old.annual_rate, .015)
     coupon = coupon_ticks(book.advance, old.annual_rate)
     funded = book.fund(regime, round(p.credit_multiple * price * planned),
-                       old.capital * price, interest, coupon, retain=p.retain)
+                       collateral, interest, coupon, retain=p.retain)
     unit_pay = wage / productivity
     output = min(planned, int(funded.book.firm / unit_pay))
     if not output:
@@ -99,7 +104,7 @@ def _step(regime, p, s, old, inflation, previous, current):
                    low + high - sum(delivered), planned - output)
 
 
-def simulate(regime, shocks, parameters, labour):
+def simulate(regime, shocks, parameters, labour, *, projects=None):
     if regime not in ("F", "B", "K"):
         raise ValueError("unknown monetary regime")
     rows = [replace(_open(parameters), inflation_signal=parameters.expectation_anchor)]
@@ -110,7 +115,10 @@ def simulate(regime, shocks, parameters, labour):
             # Before a full year is observed, fill only missing quarters with the prior.
             inflation = rows[-1].price / PRICE * (1 + parameters.expectation_anchor) ** ((5 - len(rows)) / 4) - 1
         try:
-            rows.append(_step(regime, parameters, shock, rows[-1], inflation, previous, current))
+            row = _step(regime, parameters, shock, rows[-1], inflation, previous, current, projects)
+            if projects is not None:
+                projects.settle(row)
+            rows.append(row)
         except FundingError as error:
             return History(tuple(rows), f"quarter {len(rows)}: {error}")
     return History(tuple(rows))
