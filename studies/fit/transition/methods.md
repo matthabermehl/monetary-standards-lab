@@ -14,14 +14,14 @@ The [study plan](../../../docs/exec-plans/completed/canada-transition.md) record
 
 ## Comparisons
 
-All economies use the same prior operating history, behavior, finance, project timing and physical resolution. Fiat permits issuer advances and follows a policy rate. Bitcoin uses a fixed settlement base. The neutral fixed-base label undergoes an independent run and must reproduce Bitcoin exactly, including failures. The +2% fiat and −2% Bitcoin beliefs remain anchors after initialization. Changes in bank loans relative to reserves affect expectations. This proxy does not measure unmined bitcoin. Monetary labels never enter the selection score.
+Within each case all three monetary arms use the same prior operating history, behavior, finance, project timing and physical resolution. Fiat permits issuer advances and follows a policy rate. Bitcoin uses a fixed settlement base. The neutral fixed-base label undergoes an independent run and must reproduce Bitcoin exactly, including failures. The +2% fiat and −2% Bitcoin beliefs remain anchors after initialization. Changes in bank loans relative to reserves affect expectations. This proxy does not measure unmined bitcoin. Monetary labels never enter the selection score.
 
 | Case | Change relative to `transition` |
 |---|---|
 | `transition` | Matched cash, switching and entry, structural price adjustment, five wear rates and a legacy mortgage pool |
 | `formation` | Previous model and its archived selection, on the new shocks |
 | `formation_same_parameters` | Previous model with the new fiat parameters |
-| `inherited_context` | Disable all five changes in the new engine and require the same results as `formation_same_parameters` |
+| `inherited_context` | Disable all changes in the new engine and require the same results as `formation_same_parameters` |
 | `prior_cash`, `payroll_cash`, `inherited_cash` | Restore the previous revenue rule, its broader payroll alternative or the inherited deposit allocation |
 | `no_switching`, `no_entry`, `no_recovery` | Remove temporary switching, reopening or both |
 | `revenue_network`, `revenue_switching`, `revenue_entry` | Apply the old revenue opening with neither recovery mechanism, switching alone or entry alone |
@@ -31,7 +31,7 @@ All economies use the same prior operating history, behavior, finance, project t
 | `no_mortgage` | Remove the fund and its household cash transfers |
 | `common_prior` | Start all arms with +2% beliefs and a persistent +2% anchor |
 
-In a pilot the original three-month spending reserve exceeded accessible deposits at the affected sites' first eligible sale. The main experiment protects one month and retains the three-month alternative. Both assumptions were set before fitting. As an additional diagnostic during fitting, [seven deterministic openings](opening.py) cross the two cash totals with different industry and within-industry weights. That check uses no post-split data and does not select a calibration. The stock comparisons added during fitting also leave selection unchanged.
+In a pilot the original three-month spending reserve exceeded accessible deposits at the affected sites' first eligible sale. The main experiment protects one month and retains the three-month alternative. Both assumptions were set before fitting. As an additional diagnostic during fitting, [seven deterministic openings](opening.py) test six combinations of two cash totals and allocation weights plus a sector-sales rule with its own total. That check uses no post-split data and does not select a calibration. The stock comparisons added during fitting also leave selection unchanged.
 
 ## Calibration and evaluation
 

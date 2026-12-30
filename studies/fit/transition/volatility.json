@@ -1,0 +1,166 @@
+{
+  "calibration_sha256": "852f28499b95463d1b2f6279a2bdfa6b07a9b1cf0d17e5c629fc179b3c88e62c",
+  "first": "1997Q2",
+  "last": "2013Q4",
+  "observed": {
+    "C_sd": 0.4630589689105346,
+    "Y_sd": 0.6385910658531868,
+    "C_Y_correlation": 0.37901377392347074
+  },
+  "uniform": {
+    "full": {
+      "completed": 128,
+      "C": {
+        "mean_path_sd": 0.7915598000212637,
+        "mean_sd": 0.8249063077104959,
+        "mean_variance": 0.681082613080643,
+        "common_variance": 0.6265669170097029,
+        "residual_variance": 0.05451569607094009,
+        "common_fraction": 0.9199572929569335
+      },
+      "Y": {
+        "mean_path_sd": 0.8547768026650631,
+        "mean_sd": 0.8646194264625507,
+        "mean_variance": 0.7478314136419252,
+        "common_variance": 0.7306433823743083,
+        "residual_variance": 0.017188031267616907,
+        "common_fraction": 0.9770161684116591
+      },
+      "C_Y_correlation": 0.8570819155127818,
+      "low_covariance": 0.22228236607037077,
+      "high_covariance": 0.45880024701027233,
+      "indexed_hours_covariance": 0.3106217181981301,
+      "indexed_efficiency_covariance": 0.23872850131925905,
+      "indexed_fraction": 0.8065838254666234,
+      "low_cash_quarters": 2.703125
+    },
+    "zero_shocks": {
+      "C_mean": 0.7839407492461942,
+      "C_sd": 0.7913739428165415,
+      "Y_mean": 0.637601918982489,
+      "Y_sd": 0.8512074961332072,
+      "C_minus_Y_mean": 0.14633883026370514,
+      "C_minus_Y_sd": 0.376318615726963,
+      "inflation_4q_mean": 1.896668410368556,
+      "inflation_4q_sd": 0.84282076879815
+    },
+    "zero_shocks_smooth_hours": {
+      "C_mean": 0.7878564834883987,
+      "C_sd": 0.5371139691624738,
+      "Y_mean": 0.6393329344669224,
+      "Y_sd": 0.605169254451803,
+      "C_minus_Y_mean": 0.1485235490214761,
+      "C_minus_Y_sd": 0.2631045247882043,
+      "inflation_4q_mean": 1.9400499496044492,
+      "inflation_4q_sd": 0.6429361192441009
+    },
+    "zero_shocks_smooth_efficiency": {
+      "C_mean": 0.8061230835767264,
+      "C_sd": 0.601006587649295,
+      "Y_mean": 0.6625479904741317,
+      "Y_sd": 0.6417823405052829,
+      "C_minus_Y_mean": 0.14357509310259473,
+      "C_minus_Y_sd": 0.3347732510805482,
+      "inflation_4q_mean": 1.907625987442181,
+      "inflation_4q_sd": 0.49091315924992124
+    },
+    "zero_shocks_smooth_both": {
+      "C_mean": 0.802620824821686,
+      "C_sd": 0.21304684607686095,
+      "Y_mean": 0.6556688014361113,
+      "Y_sd": 0.19872383846901326,
+      "C_minus_Y_mean": 0.14695202338557461,
+      "C_minus_Y_sd": 0.19403149235057415,
+      "inflation_4q_mean": 1.9471749157075515,
+      "inflation_4q_sd": 0.26919678836657485
+    },
+    "zero_shocks_no_fund": {
+      "C_mean": 0.7868205609033337,
+      "C_sd": 0.7477313445727262,
+      "Y_mean": 0.6444635324853722,
+      "Y_sd": 0.861491173216291,
+      "C_minus_Y_mean": 0.14235702841796144,
+      "C_minus_Y_sd": 0.3722864401752612,
+      "inflation_4q_mean": 2.1005892254809657,
+      "inflation_4q_sd": 0.8732016922957883
+    }
+  },
+  "downturn": {
+    "full": {
+      "completed": 128,
+      "C": {
+        "mean_path_sd": 0.7910472271645188,
+        "mean_sd": 0.8113570849943278,
+        "mean_variance": 0.6591032947904081,
+        "common_variance": 0.6257557156046738,
+        "residual_variance": 0.03334757918573422,
+        "common_fraction": 0.9494046237527326
+      },
+      "Y": {
+        "mean_path_sd": 0.8384651705022529,
+        "mean_sd": 0.8711027127363185,
+        "mean_variance": 0.7600313019554368,
+        "common_variance": 0.703023842145372,
+        "residual_variance": 0.057007459810064845,
+        "common_fraction": 0.924993273746234
+      },
+      "C_Y_correlation": 0.8630255964791268,
+      "low_covariance": 0.21559994627088658,
+      "high_covariance": 0.4435033485195214,
+      "indexed_hours_covariance": 0.3119047512760472,
+      "indexed_efficiency_covariance": 0.23815140730339482,
+      "indexed_fraction": 0.8345522817548006,
+      "low_cash_quarters": 2.640625
+    },
+    "zero_shocks": {
+      "C_mean": 0.7839407492461942,
+      "C_sd": 0.7913739428165415,
+      "Y_mean": 0.637601918982489,
+      "Y_sd": 0.8512074961332072,
+      "C_minus_Y_mean": 0.14633883026370514,
+      "C_minus_Y_sd": 0.376318615726963,
+      "inflation_4q_mean": 1.896668410368556,
+      "inflation_4q_sd": 0.84282076879815
+    },
+    "zero_shocks_smooth_hours": {
+      "C_mean": 0.7878564834883987,
+      "C_sd": 0.5371139691624738,
+      "Y_mean": 0.6393329344669224,
+      "Y_sd": 0.605169254451803,
+      "C_minus_Y_mean": 0.1485235490214761,
+      "C_minus_Y_sd": 0.2631045247882043,
+      "inflation_4q_mean": 1.9400499496044492,
+      "inflation_4q_sd": 0.6429361192441009
+    },
+    "zero_shocks_smooth_efficiency": {
+      "C_mean": 0.8061230835767264,
+      "C_sd": 0.601006587649295,
+      "Y_mean": 0.6625479904741317,
+      "Y_sd": 0.6417823405052829,
+      "C_minus_Y_mean": 0.14357509310259473,
+      "C_minus_Y_sd": 0.3347732510805482,
+      "inflation_4q_mean": 1.907625987442181,
+      "inflation_4q_sd": 0.49091315924992124
+    },
+    "zero_shocks_smooth_both": {
+      "C_mean": 0.802620824821686,
+      "C_sd": 0.21304684607686095,
+      "Y_mean": 0.6556688014361113,
+      "Y_sd": 0.19872383846901326,
+      "C_minus_Y_mean": 0.14695202338557461,
+      "C_minus_Y_sd": 0.19403149235057415,
+      "inflation_4q_mean": 1.9471749157075515,
+      "inflation_4q_sd": 0.26919678836657485
+    },
+    "zero_shocks_no_fund": {
+      "C_mean": 0.7868205609033337,
+      "C_sd": 0.7477313445727262,
+      "Y_mean": 0.6444635324853722,
+      "Y_sd": 0.861491173216291,
+      "C_minus_Y_mean": 0.14235702841796144,
+      "C_minus_Y_sd": 0.3722864401752612,
+      "inflation_4q_mean": 2.1005892254809657,
+      "inflation_4q_sd": 0.8732016922957883
+    }
+  }
+}
