@@ -1,4 +1,4 @@
-"""Loss-bearing one-bank balance sheet for five firms; nominal integer ticks.
+"""Loss-bearing bank balance sheet in nominal integer ticks. Default width is five firms.
 
 Retrospective diagnostic, not a calibrated insolvency or resolution model.
 Loans reset quarterly at the supplied opening annual effective rate plus spread.
@@ -15,9 +15,9 @@ def _ticks(*values):
         raise ValueError("expected nonnegative integer ticks")
 
 
-def _vector(values):
-    if type(values) is not tuple or len(values) != 5:
-        raise ValueError("expected immutable five-firm tuple")
+def _vector(values, width):
+    if type(values) is not tuple or len(values) != width:
+        raise ValueError("expected immutable firm tuple matching the bank's width")
     _ticks(*values)
 
 
@@ -36,6 +36,7 @@ spread = _spread
 
 @dataclass(frozen=True, slots=True)
 class Book:
+    SIZE = 5
     cash: tuple[int, ...]
     low: int
     high: int
@@ -44,8 +45,8 @@ class Book:
     advance: int = 0
 
     def __post_init__(self):
-        _vector(self.cash)
-        _vector(self.debt)
+        _vector(self.cash, self.SIZE)
+        _vector(self.debt, self.SIZE)
         _ticks(self.low, self.high, self.reserves, self.advance)
         # Deposits may exceed loans after losses; never erase that liability.
         # Insolvent states can be inspected. Operational failure is in fund().
@@ -79,8 +80,8 @@ class Book:
         Floors leave any indivisible residual unissued, avoiding index priority.
         New retained profit supports next quarter's capital, not this draw.
         """
-        _vector(targets)
-        _vector(collateral)
+        _vector(targets, self.SIZE)
+        _vector(collateral, self.SIZE)
         if regime not in ("F", "B", "K"):
             raise ValueError("unknown credit regime")
         if type(retain) is not bool:
@@ -148,8 +149,8 @@ class Book:
         # Negative net interest is borne by capital, never charged to depositors.
         distribution = max(0, profit) - retained
         # Issuer interest returns as low-household deposits, as in growing.credit.
-        book = Book(cash, self.low + repo_interest, self.high + distribution, debt,
-                    base + advance, advance)
+        book = type(self)(cash, self.low + repo_interest, self.high + distribution, debt,
+                          base + advance, advance)
         if book.equity < 0 or book.reserves < advance:
             raise FundingError("bank failure: funding settlement exhausts capital or reserves")
         bank_cut = tuple(x - y for x, y in zip(requests, issuance))
