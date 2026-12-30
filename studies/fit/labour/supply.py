@@ -19,9 +19,11 @@ class Labour:
     workers: float  # employed people relative to the opening quarter
     hours: float    # normal aggregate hours relative to the opening quarter
     growth: float   # quarterly efficiency change per normal hour, before innovations
+    investment_factor: float = 1.  # multiplier on planned investment, neutral in the original replay
 
     def __post_init__(self):
-        if not all(isfinite(x) and x > 0 for x in (self.workers, self.hours, 1 + self.growth)):
+        if not all(isfinite(x) and x > 0 for x in (self.workers, self.hours, 1 + self.growth,
+                                                   self.investment_factor)):
             raise ValueError("invalid supply input")
 
 
@@ -54,7 +56,9 @@ def contribution(data, year, method):
     raise ValueError("unknown productivity measure")
 
 
-def path(data, p, method="mfp", timing="lagged"):
+def path(data, p, method="mfp", timing="lagged", *, horizon=90):
+    if horizon not in (70, 90):
+        raise ValueError("expected training or development horizon")
     if timing not in ("lagged", "current_hours", "smooth_hours"):
         raise ValueError("unknown hours convention")
     if method not in ("mfp", "per_hour", "centred"):
@@ -65,7 +69,7 @@ def path(data, p, method="mfp", timing="lagged"):
     conversion = fisher(start.produced, start.purchases, start.produced, start.purchases,
                         1 + p.conversion_growth)
     annual = {y: contribution(data, y, "per_hour" if method == "per_hour" else "mfp")
-              for y in range(1995, 2018)}
+              for y in range(1995, 1996 + horizon // 4)}
 
     def level(date):
         workers = prod(workforce(data, date))
@@ -81,7 +85,7 @@ def path(data, p, method="mfp", timing="lagged"):
 
     w0, h0 = levels(0)
     rows = []
-    for i in range(91):
+    for i in range(horizon + 1):
         workers, hours = levels(i)
         annual_gain = annual[1997 + i // 4 - 2]
         growth = (annual_gain ** .25 / conversion) ** (1 / .75) - 1

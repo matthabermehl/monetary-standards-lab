@@ -8,6 +8,8 @@ This is a **research prototype**. It includes worked financial examples, a sourc
 
 [Read the full plan](PLAN.md) · [Inspect the scientific protocol](docs/RESEARCH.md) · [Start an implementation task](AGENTS.md)
 
+**[Canada’s 2015–16 investment decline](studies/fit/investment/README.md)** · Direct oil and gas extraction accounted for 85% of the national drop in 2015 and 41% in 2016. The recalibrated model captures a small first-year decline and misses the second. Inflation improves while growth runs too high.
+
 **[Canadian labour and productivity](studies/fit/labour/README.md)** · Measured labour inputs brought average consumption growth closer to Canada’s but worsened the quarterly fit. Real investment per worker fell in Canada and rose in the simulations. Compare the nine specifications and inspect the original control.
 
 **[Population, credit and production](studies/linked/README.md)** · In a synthetic economy shrinking to 14% of its initial population, Bitcoin produced more in the last quarter of all 32 histories. Fiat produced more across the full century in 31 of those same histories. The comparison includes mortgage losses, lending constraints, pensions and a sensitivity to hardship affecting births.
