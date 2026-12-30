@@ -2,6 +2,8 @@
 
 **The recalibrated fiat economy passes the eight training checks under both shock laws. It still grows too fast in 2015–19.** Investment per worker finally falls in the 2014–16 comparison, but the decline is too small and residential investment moves in the wrong direction. The model cannot yet support a welfare comparison.
 
+**[PR #17 research decision](../../../PLAN.md#bitcoin-experiments-at-pr-17)** · These Bitcoin experiments are preserved for later study. Canadian fiat validation comes first. Future fiat versions may include changes that have yet to reach Bitcoin or the fixed-base control.
+
 [Training and identification](search.md) · [Growth assumption](persistence.md) · [Foreign investors](investors.md) · [Household wealth](wealth.md) · [Methods and commands](methods.md)
 
 ## How well does fiat track Canada?

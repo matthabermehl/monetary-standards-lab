@@ -8,6 +8,8 @@ This is a **research prototype**. It includes worked financial examples, a sourc
 
 [Read the full plan](PLAN.md) · [Inspect the scientific protocol](docs/RESEARCH.md) · [Start an implementation task](AGENTS.md)
 
+**Research priority from PR #17 onward** · Improve the Canadian fiat backtest first. The [saved Bitcoin experiments](PLAN.md#bitcoin-experiments-at-pr-17) remain exploratory. Bitcoin may lag behind new fiat work until we bring both models back to the same level of detail and rerun them together.
+
 **[Housing, population and monetary savings](studies/fit/housing/README.md)** · Both fiat calibrations pass all eight training checks but overstate later growth. Investment now falls in 2014–16, with the wrong mix of housing and business assets. Explore [foreign demand for property](studies/fit/housing/investors.md), [mortgage debt and wealth](studies/fit/housing/wealth.md) and [the extra growth assumption](studies/fit/housing/persistence.md).
 
 **[Working capital and business recovery](studies/fit/transition/README.md)** · The revised opening keeps all ten firms operating. Uniform fiat inflation moves closer to Canada, while consumption and GDP grow too quickly. [Why the model still fails](studies/fit/transition/search.md) and [what happens when suppliers close](studies/fit/transition/recovery.md).
