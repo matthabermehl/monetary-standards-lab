@@ -21,10 +21,10 @@ def buyer_exposure(initial):
 
 
 def _investment(old, prior, initial, p, policy, oil, capacity, normal, gap, active,
-                *, asset_demand=None):
+                *, asset_demand=None, wear_by_buyer=None):
     defer = getattr(policy, "defer_replacement", False)
     expose = getattr(policy, "exposed_expansion", False)
-    if not policy.projects or (not defer and not expose and asset_demand is None):
+    if not policy.projects or (not defer and not expose and asset_demand is None and wear_by_buyer is None):
         return renewal_investment(old, prior, initial, p, policy, oil, capacity, normal, gap, active)
     if asset_demand is not None and (len(asset_demand) != len(I)
                                      or any(not isfinite(x) or x <= 0 for x in asset_demand)):
@@ -51,7 +51,8 @@ def _investment(old, prior, initial, p, policy, oil, capacity, normal, gap, acti
                      if active[i] else 0)
 
         pending = prior.decisions[i].pending if prior.decisions else ((), ())
-        offer = ledger.propose(old.period + 1, VINTAGES[i], pending, expansion, round(WEAR * stock),
+        wear = round(WEAR * stock) if wear_by_buyer is None else wear_by_buyer[i]
+        offer = ledger.propose(old.period + 1, VINTAGES[i], pending, expansion, wear,
                                maintenance_gap=maintenance, active=active[i])
         if defer and offer.replacement:
             # The annual weakness signal affects project starts. The existing

@@ -53,8 +53,14 @@ class State(renewal.State):
     released_savings: int = 0
 
 
-def opening(p, policy):
+def opening(p, policy, *, firm_cash=None):
     row, start = renewal.opening(p, policy)
+    if firm_cash is not None:
+        residual = row.book.deposits - sum(firm_cash)
+        if len(firm_cash) != len(I) or min(firm_cash) < 0 or residual <= 0:
+            raise ValueError("unfunded corporate allocation")
+        low, high = split(residual, (2, 3))
+        row = replace(row, book=replace(row.book, cash=firm_cash, low=low, high=high))
     state = State(**{f.name: getattr(start, f.name) for f in fields(start)})
     claims = ()
     if policy.trade_credit:
@@ -72,7 +78,7 @@ def opening(p, policy):
                         low_savings=low, high_savings=high)
 
 
-def validate(old, prior, row, state, policy, *, term=None):
+def validate(old, prior, row, state, policy, *, term=None, household_payment=0):
     delta = ZERO
     if policy.trade_credit:
         for i, face in enumerate(prior.claims):
@@ -118,11 +124,11 @@ def validate(old, prior, row, state, policy, *, term=None):
             if (after.due != before.due[1:] + (addition,) or balance - dividend < locked
                     or after.locked > balance):
                 raise ArithmeticError("invalid savings settlement")
-    renewal.validate(old, prior, row, state, policy, trade_net=delta)
+    renewal.validate(old, prior, row, state, policy, trade_net=delta, household_payment=household_payment)
 
 
 def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflation, equipment_history,
-          *, investment=None, term=None, wage_factor=None, demand_shift=0.):
+          *, investment=None, term=None, wage_factor=None, demand_shift=0., operations=None):
     if not old.book.reserves:
         raise FundingError("zero reserves for scarcity signal")
     rate = round(_rates(arm, old, inflation), 12)
@@ -150,6 +156,9 @@ def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflat
     lot_inflation = (1 + expected) * (1 + p.conversion_growth) - 1
     wage_base = .70 * old.wage + .30 * old.quote * WAGE_SHARE * (old.potential / (LOTS * previous.hours))
     wage = round(wage_base * (1 + lot_inflation + current.growth + .60 * impulse + .025 * gap - .003 * excess))
+    if operations is not None:
+        wage = round(wage_base * operations.wage_signal.apply(
+            1 + lot_inflation + current.growth + .60 * impulse))
     if wage_factor is not None:
         wage = round(old.wage * wage_factor)
     cost = wage / (WAGE_SHARE * productivity)
@@ -178,6 +187,8 @@ def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflat
         investment = renewal._investment
     decisions, approved, limited = investment(old, prior, initial, p, policy, oil, potential,
                                               normal, producer_gap, active)
+    if operations is not None:
+        policy, prior = operations.route(policy, prior, active, approved)
     funded, bridge, cuts, buffers, credit = finance.underwrite(
         arm, p, policy, settled, prior, planned, price, unit_pay, oil, approved, rate,
         quote=quote, facility=prior.facility, trade_credit=policy.trade_credit)
@@ -225,8 +236,23 @@ def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflat
         poor = savings.prepare(old.book.low, prior.low_savings, b.low-old.book.low+low_pay, tax_low)
         rich = savings.prepare(old.book.high, prior.high_savings, b.high-old.book.high+pay-low_pay, tax_high)
         low_available, high_available = poor.liquid, rich.liquid
-    low = order(old.low, low_cash - old.book.low, low_available, .18, low_buffer, .16)
-    high = order(old.high, high_cash - old.book.high + old.dividend, high_available, .40, high_buffer, .12)
+    household_payment = principal_paid = 0
+    if operations is not None and policy.mortgage:
+        if not policy.restricted:
+            raise ValueError("mortgage settlement needs liquid deposit accounts")
+        household_payment = operations.payment(poor.liquid, policy)
+        principal_paid = operations.service.principal_paid
+        low_cash -= household_payment
+        high_cash += household_payment
+        low_available -= household_payment
+        high_available += household_payment
+        poor = replace(poor, liquid=low_available, income=poor.income-household_payment)
+        rich = replace(rich, liquid=high_available, income=rich.income+household_payment)
+    # Renewal classifies net cash saved. Consumption treats a principal
+    # transfer as a change in liquid balances, with only interest as income.
+    low = order(old.low, low_cash - old.book.low + principal_paid, low_available, .18, low_buffer, .16)
+    high = order(old.high, high_cash - old.book.high + old.dividend - principal_paid,
+                 high_available, .40, high_buffer, .12)
     delivered = _fill(available - public, low, high)
     if not sum(delivered):
         raise FundingError("no transaction price")
@@ -253,12 +279,19 @@ def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflat
     h = 1 + p.conversion_growth
     sales = tuple(a+b for a, b in zip(final, receipt_totals(trade.shipments)))
     inventory = tuple(prior.inventory[i] + produced[i] - sales[i] for i in I)
-    wear = tuple(round(WEAR * k) for k in prior.capital)
+    wear = (operations.wear if operations is not None else tuple(round(WEAR * k) for k in prior.capital))
     capital = tuple(prior.capital[i] - wear[i] + trade.investment[i] for i in I)
     # One-lot offset gives a finite signal when a firm has no sales.
     confidence = tuple(.65 * prior.confidence[i] + .35 * log(
         (sales[i] + 1) / (prior.sales[i] + 1) * old.potential / potential) for i in I)
-    volume = fisher(old.produced, old.purchases, output, sum(delivered), h)
+    if operations is not None:
+        # A successor's first sale has no comparable quarter of its own.
+        confidence = tuple(0. if prior.active[i] and not operations.prior.active[i]
+                           else confidence[i] for i in I)
+    # Setup goods are intermediate use. Keep physical output in the plant
+    # ledger and measure final volume net of setup in both Fisher baskets.
+    before, now = (0, 0) if operations is None else operations.setup_costs()
+    volume = fisher(old.produced - before, old.purchases, output - now, sum(delivered), h)
     row = Quarter(old.period + 1, output, price, old.conversion * h, old.output * volume,
                   *delivered, sum(trade.investment), public, tax_low, tax_high,
                   sum(inventory), sum(capital), sum(wear), wage, low_pay, pay - low_pay,
@@ -279,7 +312,7 @@ def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflat
                   trade.payments, final, funded.defaults, funded.losses, limited, trade.denied, trade.unfilled,
                   maintenance, repairs, expansion, plans, credit, pressure,
                   claims, paid, losses, facility, low_savings, high_savings, planned, released)
-    validate(old, prior, row, state, policy, term=term)
+    validate(old, prior, row, state, policy, term=term, household_payment=household_payment)
     return row, state
 
 
