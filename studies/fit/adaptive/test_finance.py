@@ -16,6 +16,7 @@ class FinanceTests(unittest.TestCase):
                   revenue=Decimal(100), operating_profit=Decimal(10), interest=Decimal(2))
                   for p in finance.PERIODS} for s in finance.SECTORS}
         panel = finance.transform(levels)
+        self.assertEqual(panel['unit'], 'millions of current Canadian dollars')
         self.assertEqual(panel['quarterly']['construction']['1999-Q1']['cash_to_revenue'], .2)
         annual = panel['annual']['construction']['1999']
         self.assertEqual(annual['cash_to_revenue'], .05)
@@ -26,6 +27,13 @@ class FinanceTests(unittest.TestCase):
         levels['construction']['2014-01-01']['cash'] = Decimal(999)
         self.assertEqual(finance.transform(levels)['training_summary'], panel['training_summary'])
         self.assertNotIn('2019', panel['annual']['construction'])
+        for date, row in levels['construction'].items():
+            if date.startswith('2012-'):
+                row['interest'] = Decimal(0)
+        summary = finance.transform(levels)['training_summary']['construction']
+        for statistic in ('mean', 'median'):
+            self.assertIsNone(summary[statistic]['interest_coverage'])
+            self.assertAlmostEqual(summary[statistic]['cash_to_revenue'], .05)
 
     def test_negative_profit_is_observed_not_clipped(self):
         row = dict(assets=Decimal(500), cash=Decimal(20), liabilities=Decimal(300),

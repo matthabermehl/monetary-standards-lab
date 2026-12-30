@@ -18,7 +18,7 @@ Use year-end balance sheets and the sum of four quarterly flows of operating rev
 | `operating_margin` | Operating profit or loss / operating revenue |
 
 
-Borrowings exclude the separate affiliate account category. Liabilities include non-debt obligations. Interest expense covers borrowing and excludes principal. The annual training median is taken across 15 aggregate ratios per industry. Multiplying stock-to-annual-sales ratios by four gives a target relative to an average quarter of sales. Using these targets at the 1997 opening is retrospective.
+Borrowings exclude the separate affiliate account category. Liabilities include non-debt obligations. Interest expense covers borrowing and excludes principal. The annual training median is taken across 15 aggregate ratios per industry. A missing annual ratio leaves its training mean and median undefined. The model identifies any missing ratio it requires before scaling the stocks. Multiplying stock-to-annual-sales ratios by four gives a target relative to an average quarter of sales. Using these targets at the 1997 opening is retrospective.
 
 The source reports classification changes in 2010, IFRS/ASPE changes in 2011 and a lease standard change in January 2019. We retain the breaks and [publisher quality codes](https://www150.statcan.gc.ca/t1/wds/rest/getCodeSets). Assets less liabilities and equity differ from zero in 130 of 415 industry quarters. In 30 the discrepancy exceeds C$1 million, reaching C$5 million. The cause is unknown. The adapter preserves each residual. An initial one-million threshold failed on the published figures.
 

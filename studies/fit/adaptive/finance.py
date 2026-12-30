@@ -10,7 +10,7 @@ from evidence.ingest.metadata import WDS, coordinate, resolve_wds, unique
 from studies.fit.labour import wds
 
 TABLE = 33100007
-UNIT = 'millions of current Canadian dollars; non seasonally adjusted'
+UNIT = 'millions of current Canadian dollars'
 PERIODS = tuple(f'{y}-{m:02d}-01' for y in range(1999, 2020)
                 for m in (1, 4, 7, 10) if (y, m) <= (2019, 7))
 SECTORS = {
@@ -104,9 +104,10 @@ def transform(levels):
         summaries[sector] = {'years': 15, 'first': '1999', 'last': '2013',
                              'mean': {}, 'median': {}}
         for key in RATIO_NAMES:
-            values = [row[key] for row in training if row[key] is not None]
-            summaries[sector]['mean'][key] = mean(values) if values else None
-            summaries[sector]['median'][key] = median(values) if values else None
+            values = [row[key] for row in training]
+            # A 15-year profile must not silently drop a zero-denominator year.
+            summaries[sector]['mean'][key] = mean(values) if None not in values else None
+            summaries[sector]['median'][key] = median(values) if None not in values else None
     return {'unit': UNIT, 'quarterly': quarterly, 'annual': annual,
             'training_summary': summaries,
             'missing_years': ['1997', '1998'], 'vintage': 'revised historical replay',
