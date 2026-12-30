@@ -22,3 +22,7 @@ At continuity's uniform settings the first training pilot closed both constructi
 ## Supplemental training comparison
 
 The initial shortfall analysis showed both failures followed a customer cash constraint. Before development replay, extend the fresh training comparison to both alternative cash allocations to distinguish short-run volatility from lasting effects. This addition follows the uniform search and cannot change either selection. It adds 1,536 scheduled histories to the three planned training comparisons.
+
+## Post-selection supplier check
+
+The first uniform development histories showed persistent price declines after the two construction firms exited. Audit the destination of every funded but unfilled order in the main and payroll cases. Add a separate exploratory comparison at the selected settings. At the 1997 Q1 split only, remove firms already closed from the equipment supplier weights, preserving relative shares among existing alternatives. Keep prior transactions, the opening ledger and all industry links used for exposure measurement unchanged. Where there is no surviving link, retain the original order route and record any failure to fill. Intervene identically for all arms. This is an optimistic substitution test motivated by observed results. It cannot replace the frozen selection or the main replay.

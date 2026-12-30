@@ -21,6 +21,7 @@ class Design(base.Design):
     asset_demand: bool = True
     renewed_savings: bool = True
     horizon_beliefs: bool = True
+    redirect_at_split: bool = False
     extra_lag: bool = False
     omit_crisis: bool = False
     activity: tuple = ()
@@ -122,6 +123,15 @@ def history(p, policy):
     return _prefix(seed, _policy(before))
 
 
+def surviving_links(matrix, active):
+    """Drop closed suppliers once at the split, only if an alternative exists."""
+    rows = []
+    for row in matrix:
+        reduced = tuple(w if live else 0 for w, live in zip(row, active, strict=True))
+        rows.append(reduced if any(reduced) else row)
+    return tuple(rows)
+
+
 def simulate(arm, shocks, p, labour, policy, oil):
     if arm not in ("F", "B", "K"):
         raise ValueError("unknown monetary arm")
@@ -145,6 +155,8 @@ def simulate(arm, shocks, p, labour, policy, oil):
         scale = prod(1+d.hours_growth for d in policy.activity) / labour[0].hours
         row = rows[start] = replace(row, book=book, efficiency=row.efficiency*scale,
                                     wage=round(row.wage*scale))
+        if policy.redirect_at_split:
+            context = replace(context, matrix=surviving_links(policy.matrix, state.active))
         belief = replace(beliefs.initial(p.expectation_anchor), credibility=context.credibility)
         state = states[start] = replace(state, belief=belief, expected=p.expectation_anchor)
     term = savings if policy.renewed_savings else None
