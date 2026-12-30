@@ -72,7 +72,7 @@ def opening(p, policy):
                         low_savings=low, high_savings=high)
 
 
-def validate(old, prior, row, state, policy):
+def validate(old, prior, row, state, policy, *, term=None):
     delta = ZERO
     if policy.trade_credit:
         for i, face in enumerate(prior.claims):
@@ -108,6 +108,10 @@ def validate(old, prior, row, state, policy):
                 (prior.low_savings, state.low_savings, row.book.low, old.book.low, 0, .18),
                 (prior.high_savings, state.high_savings, row.book.high, old.book.high,
                  row.dividend, .40)):
+            if term is not None:
+                term.validate_settlement(before, after, balance, original, dividend,
+                                         round(share*row.quote*row.potential), policy.savings_rule)
+                continue
             locked = before.locked - before.due[0]
             target = policy.savings_rule.target(balance, round(share*row.quote*row.potential))
             addition = min(max(0, balance-original-dividend)+dividend, max(0, target-locked))
@@ -117,7 +121,8 @@ def validate(old, prior, row, state, policy):
     renewal.validate(old, prior, row, state, policy, trade_net=delta)
 
 
-def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflation, equipment_history):
+def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflation, equipment_history,
+          *, investment=None, term=None, wage_factor=None, demand_shift=0.):
     if not old.book.reserves:
         raise FundingError("zero reserves for scarcity signal")
     rate = round(_rates(arm, old, inflation), 12)
@@ -145,6 +150,8 @@ def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflat
     lot_inflation = (1 + expected) * (1 + p.conversion_growth) - 1
     wage_base = .70 * old.wage + .30 * old.quote * WAGE_SHARE * (old.potential / (LOTS * previous.hours))
     wage = round(wage_base * (1 + lot_inflation + current.growth + .60 * impulse + .025 * gap - .003 * excess))
+    if wage_factor is not None:
+        wage = round(old.wage * wage_factor)
     cost = wage / (WAGE_SHARE * productivity)
     price = round(old.quote * (1 + lot_inflation) * (1 - p.repricing)
                   + p.repricing * cost * (1 + p.cost_sd * s.costs))
@@ -167,7 +174,9 @@ def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflat
     active = tuple(prior.active[i] and not defaults[i] for i in I)
     producer_gap = (1 + rate) / (1 + lot_inflation) ** 4 - 1 - .01 + spread - .015
     normal = (WEAR + factor - 1) * CAPITAL_RATIO
-    decisions, approved, limited = renewal._investment(old, prior, initial, p, policy, oil, potential,
+    if investment is None:
+        investment = renewal._investment
+    decisions, approved, limited = investment(old, prior, initial, p, policy, oil, potential,
                                               normal, producer_gap, active)
     funded, bridge, cuts, buffers, credit = finance.underwrite(
         arm, p, policy, settled, prior, planned, price, unit_pay, oil, approved, rate,
@@ -203,7 +212,8 @@ def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflat
     def order(last, income, balance, target, buffer, sensitivity):
         resources = .40 * target * potential + .60 * income / price + .15 * ((balance - income) / price - buffer * potential)
         desired = ((1 - sensitivity) * last * factor / sqrt(1 + p.conversion_growth) + sensitivity * resources
-                   - last * .2 * p.interest_response * real_gap + last * p.demand_sd * s.demand)
+                   - last * .2 * p.interest_response * real_gap + last * p.demand_sd * s.demand
+                   + last * demand_shift)
         return min(balance // price, max(0, round(desired)))
 
     low_buffer, high_buffer = .32, .48
@@ -232,9 +242,10 @@ def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflat
     low_savings = high_savings = None
     released = 0
     if policy.restricted:
-        low_savings = savings.close_savings(poor, price*delivered[0], 0,
+        close = savings.close_savings if term is None else term.close_savings
+        low_savings = close(poor, price*delivered[0], 0,
                                             round(.18*price*potential), policy.savings_rule)
-        high_savings = savings.close_savings(rich, price*delivered[1], dividend,
+        high_savings = close(rich, price*delivered[1], dividend,
                                              round(.40*price*potential), policy.savings_rule)
         released = poor.released + rich.released
     facility = (finance.facility(final, trade.shipments, price, claims or None)
@@ -268,7 +279,7 @@ def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflat
                   trade.payments, final, funded.defaults, funded.losses, limited, trade.denied, trade.unfilled,
                   maintenance, repairs, expansion, plans, credit, pressure,
                   claims, paid, losses, facility, low_savings, high_savings, planned, released)
-    validate(old, prior, row, state, policy)
+    validate(old, prior, row, state, policy, term=term)
     return row, state
 
 

@@ -66,7 +66,8 @@ def batch(task):
     return results
 
 
-def search(law, pool, basis, labour, policy, signals, slope, jobs):
+def search(law, pool, basis, labour, policy, signals, slope, jobs, *,
+           draws_spec=DRAWS, engine_batch=batch):
     if len(labour) != END + 1 or len(signals) != END:
         raise ValueError("training input calendar mismatch")
     failures = []
@@ -75,14 +76,14 @@ def search(law, pool, basis, labour, policy, signals, slope, jobs):
     def candidate(name, values, world):
         # The search requests a complete 32-world panel in ascending order.
         # Never prefetch a confirmation draw while evaluating a search draw.
-        draws = DRAWS.search if world in DRAWS.search else DRAWS.replay
+        draws = draws_spec.search if world in draws_spec.search else draws_spec.replay
         key = (tuple(sorted(values.items())), draws)
         if key not in panels:
             p = config(values, basis)
             chunks = [(law, draws[len(draws)*i//jobs:len(draws)*(i+1)//jobs],
                        p, values["drift"], labour, policy, signals) for i in range(jobs)]
             rows = {}
-            for group in pool.map(batch, chunks):
+            for group in pool.map(engine_batch, chunks):
                 for seed, sample, reason in group:
                     rows[seed] = sample
                     if reason:
@@ -91,7 +92,7 @@ def search(law, pool, basis, labour, policy, signals, slope, jobs):
             panels[key] = rows
         return panels[key][world]
 
-    report = calibrate((Structure(law, prior.BOUNDS),), targets(basis["training"]), candidate, DRAWS,
+    report = calibrate((Structure(law, prior.BOUNDS),), targets(basis["training"]), candidate, draws_spec,
                        alternate_domain_weights={d: 2 if d == "C" else 1 for d in DOMAINS},
                        config=DESIGN)
     paths = sum(map(len, panels.values()))
