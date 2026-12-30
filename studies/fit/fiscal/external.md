@@ -13,8 +13,8 @@ All cash amounts are integer nominal ticks. Rates are annual fractions.
 
 The opening partition is explicit: `opening(cash, investor_bps=1000)` allocates
 10% of the supplied deposit to investors. This is an imposed synthetic portfolio
-assumption, not an estimate of Canadian holdings. Existing foreign sovereign
-claims remain the responsibility of the fiscal opening inventory; neither their
+assumption. Actual investor cash shares are unknown. Existing foreign sovereign
+claims remain the responsibility of the fiscal opening inventory. Neither their
 face value nor their anticipated service creates additional opening cash.
 
 At the quarter's opening, `prepare` compares the offered annual coupon with an
@@ -29,7 +29,7 @@ target = clip(1000 + trunc(10000 * (coupon - outside - expected_fx_change) / .04
 ```
 
 The investor earmark moves 25% of its integer distance toward the target each
-quarter; the change rounds toward zero. Favorable yields release working cash
+quarter. The change rounds toward zero. Favorable yields release working cash
 into the investor pool gradually. Unfavorable yields release investor cash back
 to trade gradually, permitting repatriation through purchases of Canadian
 exports rather than an unmodeled overseas cash sink. Sub-tick gaps persist.
@@ -38,12 +38,12 @@ not historical outcome calibration or external evidence of behavioral validity.
 
 The plan exposes one **net new** integer `bid`, shared across federal and
 provincial issues. In portfolio mode it is the investor cash after reallocation,
-provided the coupon meets the outside/FX hurdle; otherwise it is zero. It is a
+provided the coupon meets the outside/FX hurdle. Otherwise it is zero. It is a
 maximum, never an instruction to clear a deficit. In the integrated auction, eligible principal can renew. Coupons are paid into cash after the bid and cannot fund the same auction. Pass the sum of
 issuer allotments and actual service to `settle`, together with the plan bid.
 Both the net-new limit and gross investor cash ceiling are checked. Fiscal
-settlement must independently establish that debt-service payments are funded;
-the helper does not authorize circular unfunded rollover or create payments.
+settlement must independently establish that debt-service payments are funded.
+The helper does not authorize circular unfunded rollover or create payments.
 
 Before trade, `trade_controls` returns spendable cash and the fraction of this
 quarter's import proceeds to withhold from export purchases. In portfolio mode
@@ -55,15 +55,13 @@ foreign deposit is always `external.settle(...).cash`. The trade engine's closin
 working-cash result alone is not the full deposit. No ledger account should be
 added for these earmarks.
 
-Two controls preserve the earlier mechanism. `exhaustion` uses the ordinary
-20%-of-liquid-cash yield-sensitive sovereign bid, followed by zero import cash
-buffer. `fixed_buffer` uses the same bid, followed by a fixed 10% withholding of
-current import receipts. Both allow all remaining deposit cash to fund trade;
-they do not carry a dedicated sovereign-investor earmark. A separate caller flag
+Two controls restore pooled trade cash while retaining the new coupons and FX-adjusted hurdle. Use `pr18` and `pr18_same_fit` to reproduce the earlier financing rules. `exhaustion` uses a yield-sensitive bid of up to 20% of liquid cash and zero import cash buffer. `fixed_buffer` uses the same bid, followed by a fixed 10% withholding of
+current import receipts. Both allow all remaining deposit cash to fund trade.
+They do not carry a dedicated sovereign-investor earmark. A separate caller flag
 can suppress foreign sovereign bidding in any mode. Cash already supplied by
 imports may finance exports within the same trade phase in all modes.
 
-For every settlement, independently of mode:
+Every mode reconciles the same deposit.
 
 ```
 closing foreign deposit = opening foreign deposit
@@ -77,7 +75,7 @@ Overspending an earmark, negative or noninteger cash, invalid controls and bids
 above the aggregate net-new maximum fail explicitly. There is no residual buyer,
 external inflow plug or asserted deposit conservation tolerance.
 
-Run the offline examples with:
+The offline examples run from the repository root.
 
 ```
 python3 -B -m unittest studies.fit.fiscal.test_external -v

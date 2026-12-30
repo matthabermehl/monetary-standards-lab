@@ -7,7 +7,7 @@ are integer nominal ticks. Annual rates are exact rational values at settlement.
 The aggregate state exposes `principal`, `bonds`, `cash`, `central_principal`,
 `central_equity`, `quarter` and `reserve_counterpart`. The latter is the reserve
 liability contribution of these central-bank bond assets less retained coupon
-equity, not the entire monetary system's reserve stock.
+equity. Other balance-sheet items also back reserves.
 
 ## Integrated opening allocation
 
@@ -26,15 +26,13 @@ through `quarters`, with residual ticks placed at earlier maturities. The openin
 face and holder totals are conserved exactly. There are no provincial central
 claims. Central federal holdings have an equal opening reserve counterpart and
 zero opening retained equity. These shares and the uniform maturity distribution
-are exposed synthetic assumptions; historical faces and coupon inputs do not
+are exposed synthetic assumptions. Historical faces and coupon inputs do not
 establish the maturity or holder distributions.
 
 At maturity, private owners may exchange the selected fraction `rollover_bps` of
 their principal for new securities if the offered yield meets their observable
 hurdle. Domestic and foreign renewals are independent by jurisdiction and owner
-class. The default renews all eligible face. Renewal is funded by the surrendered
-claim's simultaneous redemption: its principal is added to that holder's auction
-capacity and settlement cash ceiling. Thus only purchases exceeding redeemed
+class. The default renews all eligible face. Simultaneous redemption adds the surrendered principal to that holder's auction capacity and settlement cash ceiling. Thus only purchases exceeding redeemed
 principal require unlocked deposits. Coupons are excluded from bid capacity and
 cannot fund same-auction purchases. Partial renewal and refusal remain possible.
 
@@ -42,15 +40,14 @@ The hurdle is the greater of the policy rate and expected inflation plus 0.005.
 `coupons(rate, inflation, provincial_spread=.005)` returns a federal offered
 coupon equal to the greater of policy plus 0.005 and expected inflation plus
 0.01, and a provincial coupon higher by the supplied spread. These are explicit
-behavioral assumptions, not an estimated yield curve or an empirical finding
-about investor participation. At these default offers owners meet the hurdle;
+behavioral assumptions. The yield curve and investor participation remain unestimated. At these default offers owners meet the hurdle.
 `rollover_bps` records the participation choice separately from liquid saving.
 
 New domestic deposits are divided between jurisdictions in proportion to their
 additional private funding needs, then `public.bonds.market_bid` applies the
 local offered yield, inflation outlook and policy alternative to each reserved
 pool. The common foreign cash offer is divided across the same needs exactly
-once. This reservation rule is predetermined; unused reservations do not become
+once. This reservation rule is predetermined. Unused reservations do not become
 a residual buyer or transfer between treasuries within the auction. As a result,
 a shortage can coexist with unused cash held by an unwilling bidder.
 
@@ -65,31 +62,31 @@ settle(state, *, federal_revenue, provincial_revenue,
        provincial_spread=.005, primary_limit=None, maturity=20)
 ```
 
-Revenue inputs have already been collected; requests include their respective
+Revenue inputs have already been collected. Requests include their respective
 mandatory portions and exclude `grant`. The federal request and mandatory payment
-are each increased by `grant`; provincial receipts are increased by the same
+are each increased by `grant`. Provincial receipts are increased by the same
 amount. Federal settlement occurs before provincial settlement. Inputs are
 immutable, so failure commits neither treasury. A federal grant cannot be paid
 from hypothetical provincial receipts. Consolidated `spending` and `revenue`
-exclude this internal transfer; subledger fields include their actual cash legs.
+exclude this internal transfer. Subledger fields include their actual cash legs.
 
 `foreign_bid` is one common maximum offer of new unlocked foreign cash before
 division. It excludes private maturity exchanges. `foreign_bids=False` disables
 both new foreign bids and foreign renewals. `primary=False` disables routine
 central purchases. Federal primary purchases, including replacement of maturing
 central claims, remain bounded by the dated federal auction-share cap from
-`public.bonds.primary_bps_for`; `primary_limit` supplies an optional further
+`public.bonds.primary_bps_for`. The parameter `primary_limit` supplies an optional further
 absolute ceiling. Central holdings do not renew outside that auction. No new
 central provincial purchases are permitted. Receipts and funded auctions pay
 interest and principal before mandatory payments and discretionary spending.
-Insufficient service or mandatory funds raise `FundingError`; discretionary
+Insufficient service or mandatory funds raise `FundingError`. Discretionary
 shortfalls remain `unfunded` rather than being filled by an external backstop.
 
 The result inherits all `public.bonds.Settlement` fields and derived properties,
 with `.federal`, `.provincial` and `.grant` added. Its state is the pair state.
 `domestic_delta` and `foreign_delta` are net holder cash changes after principal,
 coupons and purchases. Coupon remittances use prior-quarter retained central
-equity. The exact aggregate identities are:
+equity. Two identities hold at settlement.
 
 - Change in treasury cash + consolidated spending - consolidated revenue +
   domestic holder cash change + foreign holder cash change = reserve change.
@@ -110,10 +107,3 @@ cover an unfunded mandatory grant, unavailable coupon funds, foreign refusal,
 unconditional central rollover and attempted provincial central holdings.
 Tests also verify exact holder opening stocks, shared foreign cash, lagged
 remittance, distinct treasury carry cash and the cash/reserve identities.
-
-A repeated first-close timing probe with 100 opening bonds took 1.2173 seconds
-for 1,000 settlements (about 1.22 milliseconds per settlement) on the final code. This is
-an engineering throughput check on synthetic inputs, not a historical replay,
-research acceptance or release gate. Existing public settlement still carries
-exact fractions for coupon residuals and conserves the independent treasury cash
-and central balance-sheet entries.

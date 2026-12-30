@@ -1,5 +1,7 @@
 # Canadian training and development
 
+**[Federal and regional budgets, bondholders and housing](fiscal/README.md)** · The new fiat study traces the old investment freeze to both EI and payroll responses. It separates fiscal issuers, follows inherited bonds and tests the effects of foreign liquidity and contractor credit. The recalibration still fails.
+
 **[Public investment, financing and trade](public/README.md)** · The fiat-only study separates public payroll, benefits, procurement and capital, and follows government bonds through maturity. Mean growth moves closer to Canadian history. Public investment collapses and inflation timing deteriorates. Both training fits fail.
 
 **[Housing, population and monetary savings](housing/README.md)** · PR #17 is the last matched monetary comparison. Its fitted fiat model passes training and overstates later growth.

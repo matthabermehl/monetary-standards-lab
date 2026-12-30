@@ -2,7 +2,7 @@
 
 `programs.plan` wraps `public.services.plan` with immutable replacements of only the EI transfer and the market payroll tax. `ei_response=False` retains wage- and population-indexed opening EI but removes its activity response. `tax_response=False` assesses the realized business payroll at the activity-neutral effective rate. Neither switch removes the tax base. Public withholding, pension and child transfers, nonlabour taxes, staffing, procurement, capital and the caller's appropriation/sharing mechanism retain the earlier rules.
 
-The default `ei_mode="labour"` requires an independently estimated `EIResponse` and a dated `ei_deterioration_bps`. `ei_mode="slack"` reproduces the earlier capacity-slack EI rule, including its 50% floor and 300% ceiling, for diagnosis. The market payroll-tax response remains the earlier effective-rate assumption (32% baseline, activity adjustment, 30–36% bounds); it has its own switch. The two responses can be removed individually or together. No statutory Canadian tax schedule or individual EI eligibility is claimed.
+The default `ei_mode="labour"` requires an independently estimated `EIResponse` and a dated `ei_deterioration_bps`. `ei_mode="slack"` reproduces the earlier capacity-slack EI rule, including its 50% floor and 300% ceiling, for diagnosis. The market payroll-tax response remains the earlier effective-rate assumption (32% baseline, activity adjustment, 30–36% bounds). It has its own switch. The two responses can be removed individually or together. No statutory Canadian tax schedule or individual EI eligibility is claimed.
 
 ## Labour proxy and training boundary
 
@@ -11,21 +11,21 @@ For simulation quarter t the signed deterioration is
     x[t] = log((employment[t-5]/population[t-5]) /
                (employment[t-1]/population[t-1])).
 
-`deterioration_bps` rounds 10,000 times this log change. A positive value means employment per person fell over the preceding year. The caller must supply observations already available in the model's dated information set; the helper cannot infer dates from scalar values. For the initial four quarters, which lack a full annual history in the training panel, the model uses a neutral zero signal. This is an explicit initialization assumption. Later replay quarters may use the common conditional Canadian labour path, including 2014–2019 observations, only as lagged inputs; they never reestimate this rule. Revised reference-date data do not establish real-time release availability.
+`deterioration_bps` rounds 10,000 times this log change. A positive value means employment per person fell over the preceding year. The caller must supply observations already available in the model's dated information set. The helper cannot infer dates from scalar values. For the initial four quarters, which lack a full annual history in the training panel, the model uses a neutral zero signal. This is an explicit initialization assumption. Later replay quarters may use the common conditional Canadian labour path, including 2014–2019 observations, only as lagged inputs. They never reestimate this rule. Revised reference-date data do not establish real-time release availability.
 
-`estimate` fits an intercept and slope by OLS:
+`estimate` fits an intercept and slope by ordinary least squares.
 
     log(government_ei[t] / nominal_gdp[t]) = intercept + beta*x[t] + residual[t].
 
 It explicitly selects 63 quarters, 1998Q2–2013Q4, and preceding labour observations from 1997Q1. Later appended observations have no effect. Missing, nonpositive or nonfinite observations fail. The labour predictor must vary. A negative fitted sensitivity fails for economic review. Government cache dates `YYYY-Qn` and labour dates `YYYYQn` are both accepted.
 
-At runtime the EI multiplier is `exp(beta*x)`, with x restricted to the observed training range including zero. The intercept is not a policy effect. Zero deterioration therefore leaves the opening benefit multiplier at one. The opening EI amount still indexes to population and the business wage quote, using the public planner's integer rounding. The response is a reduced-form sensitivity of aggregate EI's GDP share, translated into a wage-indexed benefit response; that translation is an imposed approximation, not a causal estimate or a full benefit forecast. GDP denominators can move independently of eligibility, and EI contains components beyond unemployment benefits.
+At runtime the EI multiplier is `exp(beta*x)`, with x restricted to the observed training range including zero. The intercept is not a policy effect. Zero deterioration therefore leaves the opening benefit multiplier at one. The opening EI amount still indexes to population and the business wage quote, using the public planner's integer rounding. The response is a reduced-form sensitivity of aggregate EI's GDP share, translated into a wage-indexed benefit response. That translation is an imposed approximation. It does not identify causal effects. GDP denominators can move independently of eligibility, and EI contains components beyond unemployment benefits.
 
 ## Standalone archived-data evidence
 
 See the [EI and GDP sources](../public/sources.md), [workforce series](../labour/workforce.md) and [population series](../housing/demography.md).
 
-On prerequisite b2547ee, using `public.fit.prepare` with the existing 13 archived input directories, `public.sources.load_inputs(public-inputs/government)` and `housing.fit.inputs`, with `data['employment']` and total population from `case.policy.census`, the estimate is:
+On prerequisite b2547ee, using `public.fit.prepare` with the existing 13 archived input directories, `public.sources.load_inputs(public-inputs/government)` and `housing.fit.inputs`, with `data['employment']` and total population from `case.policy.census`, the regression gives the following estimates.
 
 | Quantity | Result |
 |---|---:|
@@ -42,7 +42,7 @@ The fit explains little of quarterly EI-share variation. It supplies a bounded i
 
 The normalized fit-row fingerprint is `a9dc2ecd5407b4cc2d62f11ef1c0d5490163ae78b101de4c52183321de9aec97`. This identifies the normalized regression rows. The government loader separately verifies the existing acquisition receipts.
 
-A standalone prior-engine run with uniform innovations, world 152001 and the existing selected public calibration completed 68 rows with no failure. Its actual opening public capital stock was 1,331,297 lots. Replanning that opening with 25-basis-point population growth, unchanged opening prices/wages, 520 billion payroll ticks, -1,000 activity basis points and 285 labour-deterioration basis points gave:
+A standalone prior-engine run with uniform innovations, world 152001 and the existing selected public calibration completed 68 rows with no failure. Its actual opening public capital stock was 1,331,297 lots. Replanning that opening with 25-basis-point population growth, unchanged opening prices/wages, 520 billion payroll ticks, -1,000 activity basis points and 285 labour-deterioration basis points produced the payments below.
 
 | EI rule | EI response | Tax response | EI ticks | Payroll tax ticks |
 |---|---|---|---:|---:|
@@ -52,9 +52,9 @@ A standalone prior-engine run with uniform innovations, world 152001 and the exi
 | Labour | off | off | 12,941,103,389 | 166,400,000,000 |
 | Slack diagnostic | on | on | 19,411,655,084 | 156,000,000,000 |
 
-Every row retained pension transfers of 52,842,838,840 ticks and child transfers of 6,362,709,166 ticks. The opening state, sector plans, goods limit and nonlabour taxes are also preserved by construction and unit checks. This is a planner demonstration using actual inherited assets; it does not verify fiscal financing or release acceptance of the integrated fiscal engine.
+Every row retained pension transfers of 52,842,838,840 ticks and child transfers of 6,362,709,166 ticks. The opening state, sector plans, goods limit and nonlabour taxes are also preserved by construction and unit checks. This is a planner demonstration using actual inherited assets. It does not verify fiscal financing or release acceptance of the integrated fiscal engine.
 
-Reproduce the fit from the repository root (all inputs already exist; no acquisition):
+## Reproduce the fit from archived inputs
 
 ```python
 from pathlib import Path
@@ -75,7 +75,7 @@ response = programs.estimate(g['government_ei'], g['gdp_nominal'],
 print(response)
 ```
 
-Offline unit entry point:
+## Offline test
 
 ```sh
 python3 -B -m unittest studies.fit.fiscal.test_programs -v
