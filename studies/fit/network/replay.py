@@ -3,7 +3,7 @@ from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, replace
 from hashlib import sha256
 import json
-from math import isclose
+from math import isclose, isfinite
 from pathlib import Path
 from statistics import fmean
 
@@ -12,7 +12,7 @@ from studies.fit.growing.fit import measures
 from studies.fit.growing.model import Parameters, innovations
 from studies.fit.growing.replay import check, summaries
 from studies.fit.investment import fit as prior, response
-from studies.fit.investment.replay import differences, growth
+from studies.fit.investment.replay import differences
 from studies.fit.labour import metrics, model as national
 from studies.fit.labour.replay import FROZEN, same_moments
 from studies.fit.labour.supply import path, quarter, year_values
@@ -23,10 +23,18 @@ HERE = Path(__file__).resolve().parent
 YEARS = range(2014, 2019)
 
 
+def flow_growth(current, previous):
+    if not all(isfinite(x) and x >= 0 for x in (current, previous)):
+        raise ValueError("invalid investment or loan level")
+    if previous == 0:
+        return None
+    return percent_change(current, previous) if current else -100.
+
+
 def changes(levels, prefix):
-    result = growth(levels)
-    result["I_2014_16"] = percent_change(levels[2016], levels[2014])
-    return {prefix + key[1:]: x for key, x in result.items()}
+    result = {f"{prefix}_{y}": flow_growth(levels[y], levels[y-1]) for y in YEARS[1:]}
+    result[f"{prefix}_2014_16"] = flow_growth(levels[2016], levels[2014])
+    return result
 
 
 def actuals(data, panel):
@@ -38,6 +46,14 @@ def actuals(data, panel):
     return result
 
 
+def denial_rate(proposed, backlog_change, denied):
+    # New proposals minus postponements plus resubmissions reach the bank.
+    requested = proposed - backlog_change
+    if not 0 <= denied <= requested:
+        raise ValueError("denied lots must be a subset of requested lots")
+    return 100 * denied / requested if requested else None
+
+
 def development(run, labour):
     out = simulated_moments(run.rows)
     ranges = {y: range(4*(y-1997), 4*(y-1996)) for y in YEARS}
@@ -47,14 +63,14 @@ def development(run, labour):
     episode = run.rows[72:80]
     out.update(bank_rationing=float(any(q.funding.rationed for q in episode)),
                payroll_limited=float(any(q.short_production > 0 for q in episode)),
-               lending_growth=percent_change(run.rows[79].book.loan, run.rows[71].book.loan))
+               lending_growth=flow_growth(run.rows[79].book.loan, run.rows[71].book.loan))
     if not isinstance(run, model.History):
         return out
     for j, k in enumerate(KEYS):
         amounts = {y: sum(run.states[i].investment[j] for i in span) for y, span in ranges.items()}
         out.update(changes(amounts, k))
         if j == 0:
-            out["extraction_share_2014"] = 100 * amounts[2014] / totals[2014]
+            out["extraction_share_2014"] = 100 * amounts[2014] / totals[2014] if totals[2014] else None
     states = run.states[72:80]
     for key in ("proposed", "deferred", "released", "denied", "unfilled"):
         out[key] = sum(sum(getattr(q, key)) for q in states)
@@ -62,7 +78,7 @@ def development(run, labour):
     out["denial_frequency"] = float(out["denied"] > 0)
     out["outside_extraction_denied"] = sum(sum(q.denied[1:]) for q in states)
     out["investment_lots"] = totals[2015] + totals[2016]
-    out["denial_pct"] = 100 * out["denied"] / (out["proposed"] - out["backlog_change"])
+    out["denial_pct"] = denial_rate(out["proposed"], out["backlog_change"], out["denied"])
     return out
 
 

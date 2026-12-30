@@ -67,3 +67,24 @@ class ReplayTests(TestCase):
                     self.assertEqual(run.states[72], base[arm].states[72])
         with self.assertRaises(ValueError):
             replace(self.case, experiment="unknown").run(self.tape)
+
+    def test_no_applications_and_zero_investment_have_distinct_meanings(self):
+        run = self.case.run(self.tape)["F"]
+        states, rows = list(run.states), list(run.rows)
+        # A synthetic reporting fixture postpones all plans without releasing any.
+        for i in range(72,80):
+            queue = tuple(a+b for a,b in zip(states[i-1].backlog, states[i].proposed))
+            states[i] = replace(states[i], backlog=queue, deferred=states[i].proposed,
+                                denied=model.ZERO, released=model.ZERO, investment=model.ZERO)
+            rows[i] = replace(rows[i], investment=0)
+        stats = replay.development(replace(run, states=tuple(states), rows=tuple(rows)), self.supply)
+        self.assertEqual(stats["I_2015"], -100.)
+        self.assertIsNone(stats["I_2016"])
+        self.assertIsNone(stats["extraction_2017"])
+        self.assertEqual(stats["denial_frequency"], 0.)
+        self.assertIsNone(stats["denial_pct"])
+        # A single release is an application even with no new plans.
+        self.assertEqual(replay.denial_rate(0, -1, 1), 100.)
+        self.assertIsNone(replay.denial_rate(10, 10, 0))
+        with self.assertRaises(ValueError):
+            replay.denial_rate(10, 10, 1)
