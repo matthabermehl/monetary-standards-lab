@@ -1,0 +1,1476 @@
+{
+  "through": "2013Q4",
+  "training": {
+    "C_mean": 0.7489311698954313,
+    "C_sd": 0.4630589689105346,
+    "Y_mean": 0.6358010958695922,
+    "Y_sd": 0.6385910658531868,
+    "C_minus_Y_mean": 0.11313007402583912,
+    "C_minus_Y_sd": 0.6309273960488003,
+    "inflation_4q_mean": 1.9401852102314079,
+    "inflation_4q_sd": 0.9189924577878932,
+    "opposite_sign_frequency": 0.07462686567164178,
+    "C_Y_correlation": 0.37901377392347074
+  },
+  "levels_sha256": {
+    "workforce": "66fb8d4623719ce67280ec5ac2d2dcfbc810d48ec656c7cbb9a77e86db95abc5",
+    "productivity": "7f764b2afca7b0bace4aeb0509a60e06f33e99b9ae2f96f3d3c181fe46ab96f4",
+    "mfp": "1c201d6cdfea35c1a66bbf7850321e2a4d0aa5adeaddcc145d51833bf43f9a58",
+    "wages": "7748a84c182aa02c36ae45803c2a2fdb8d363a16ee1b5e69292a1c31fb2d2233",
+    "capital": "a3e120a01fc130dec4cdc7a819448688d706978ebc2ee8dbee9f57e704e3cb69",
+    "sectors": "0b86895d2f2617d104d4b677b1697913bfac8b0761ce2ad2e776d9132c935fc6",
+    "oil": "a3cc1d785e27bf2420df0735d832bfd6eee0ace700fed64f51402df2623f06df",
+    "history": "e8a45cb399502584f161081e75540ff10eb0d48426b09369848e69cfec35029c",
+    "suppliers": "0cd8349dcd58baa0b6ea76ca919c7c2cf20d48bb4a4431f8d6ae75c2df8df296"
+  },
+  "policy": {
+    "weights": [
+      182723356,
+      18710571,
+      108349567,
+      67658962,
+      622557544
+    ],
+    "sensitivity": [
+      3.6089626940260477,
+      1.229550428496951,
+      1.4789099459317419,
+      2.8778402968711663,
+      0.631888243120022
+    ],
+    "matrix": [
+      [
+        0,
+        643447,
+        86807,
+        0,
+        142070
+      ],
+      [
+        0,
+        12895,
+        73383,
+        0,
+        3071
+      ],
+      [
+        0,
+        87434,
+        256544,
+        0,
+        139483
+      ],
+      [
+        0,
+        158723,
+        136797,
+        0,
+        19178
+      ],
+      [
+        0,
+        1409400,
+        910313,
+        0,
+        613241
+      ]
+    ],
+    "slope": 0.5574248243542316,
+    "suppliers": true,
+    "delay": true,
+    "credit": true
+  },
+  "order": [
+    "extraction",
+    "construction",
+    "manufacturing",
+    "transportation",
+    "other"
+  ],
+  "response": {
+    "first_change": 1998,
+    "last_change": 2013,
+    "n": 16,
+    "slope": 0.5574248243542316,
+    "intercept": -0.029390065943483534,
+    "share": 0.18272335573268328,
+    "exposure": 0.10185453447470676,
+    "omit_year": {
+      "1998": 0.5568432448423692,
+      "1999": 0.5759181994177821,
+      "2000": 0.5022869276554492,
+      "2001": 0.5531541269718864,
+      "2002": 0.5538036410276054,
+      "2003": 0.5498541113010398,
+      "2004": 0.5561249687778446,
+      "2005": 0.5661969705180551,
+      "2006": 0.5972976310550653,
+      "2007": 0.549566214328343,
+      "2008": 0.618607232771087,
+      "2009": 0.40866352949888746,
+      "2010": 0.6293098231697828,
+      "2011": 0.5486545477523233,
+      "2012": 0.5571828562793398,
+      "2013": 0.5754493315086925
+    }
+  },
+  "draws": {
+    "search": [
+      101001,
+      101002,
+      101003,
+      101004,
+      101005,
+      101006,
+      101007,
+      101008,
+      101009,
+      101010,
+      101011,
+      101012,
+      101013,
+      101014,
+      101015,
+      101016,
+      101017,
+      101018,
+      101019,
+      101020,
+      101021,
+      101022,
+      101023,
+      101024,
+      101025,
+      101026,
+      101027,
+      101028,
+      101029,
+      101030,
+      101031,
+      101032
+    ],
+    "replay": [
+      101033,
+      101034,
+      101035,
+      101036,
+      101037,
+      101038,
+      101039,
+      101040,
+      101041,
+      101042,
+      101043,
+      101044,
+      101045,
+      101046,
+      101047,
+      101048,
+      101049,
+      101050,
+      101051,
+      101052,
+      101053,
+      101054,
+      101055,
+      101056,
+      101057,
+      101058,
+      101059,
+      101060,
+      101061,
+      101062,
+      101063,
+      101064
+    ]
+  },
+  "design": {
+    "starts": 3,
+    "search_steps": [
+      0.25,
+      0.125,
+      0.0625
+    ],
+    "profile_steps": [
+      0.25
+    ],
+    "profile_grid": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "jacobian_steps": [
+      0.04,
+      0.02,
+      0.01
+    ],
+    "minimum_singular_value": 0.05,
+    "maximum_profile_width": 0.25,
+    "jacobian_mcse_multiplier": 2.0
+  },
+  "bounds": [
+    {
+      "name": "drift",
+      "lower": -0.002,
+      "upper": 0.006
+    },
+    {
+      "name": "technology_sd",
+      "lower": 0.0,
+      "upper": 0.012
+    },
+    {
+      "name": "demand_sd",
+      "lower": 0.0,
+      "upper": 0.006
+    },
+    {
+      "name": "cost_sd",
+      "lower": 0.0,
+      "upper": 0.012
+    }
+  ],
+  "adaptive": {
+    "external": {
+      "export_share": 0.3590480234052285,
+      "export_growth": 0.023749807368405068
+    },
+    "levels_sha256": {
+      "finance/levels.json": "83e65ea248e7fc2647855a9a0c50547afe1121daf44257e180ff55ca62339df4",
+      "trade/levels.json": "8d49256fd0f9535d97c8382b546d4a4a0d1edec62cd8725384053666840a75fb",
+      "trade/fx_old.json": "b32bbcfd095702653da5edf55df3d976b304ddc06502e6aba2ff8178f8a82ebb",
+      "trade/fx_new.json": "1ea6811df66ab82e0485ae6006e97608b5032b0d1cdbd361804ac60c284770c4",
+      "insolvency/source-slice.json": "20df9bb0abdb7fd6f3f3d672c481e2ce3791e64086d8955f42fb3b40e78083ae"
+    },
+    "profiles": [
+      {
+        "cash": 0.4214576171112402,
+        "debt": 1.9248007908092535,
+        "margin": 0.14705411142708374,
+        "coverage": 3.3596745276513587
+      },
+      {
+        "cash": 0.3406630701821037,
+        "debt": 0.8739480331844054,
+        "margin": 0.05658406360629099,
+        "coverage": 5.55041402825134
+      },
+      {
+        "cash": 0.20131927083771733,
+        "debt": 0.6292289776074228,
+        "margin": 0.06428497070177415,
+        "coverage": 3.8864639733444397
+      },
+      {
+        "cash": 0.2636249319979666,
+        "debt": 1.8070704241133957,
+        "margin": 0.08554389987864529,
+        "coverage": 2.48215785054576
+      },
+      {
+        "cash": 0.2771467343840273,
+        "debt": 0.9908694031640828,
+        "margin": 0.06615090848721558,
+        "coverage": 3.4947193807022394
+      }
+    ]
+  },
+  "renewal": {
+    "measurement": {
+      "first_quarter": "1997-Q1",
+      "last_quarter": "2013-Q4",
+      "growth_quarters": 67,
+      "consumption_share_opening": 0.5534618458662404,
+      "consumption_share_closing": 0.5425044922599715,
+      "consumption_share_mean": 0.5404471232400857,
+      "volume_ratio_growth": 0.07887166265368944,
+      "deflator_ratio_growth": -0.09145620768845274,
+      "conversion_growth": 0.003119895954135865,
+      "vintage": "2014-11-28",
+      "legacy_conversion_growth": 0.00305,
+      "investment_scope": {
+        "opening_quarter": "1997-Q1",
+        "total_fixed_investment_share_gdp": 0.19858031130196832,
+        "total_fixed_investment_share_domestic_basket": 0.20812096258962165,
+        "model_opening_investment_share": 0.2081,
+        "nonresidential_source_table": "36-10-0098-01",
+        "nonresidential_units": "millions of constant 2017 CAD",
+        "nonresidential_annual_opening": 202281.0,
+        "nonresidential_annual_ending": 360543.0,
+        "nonresidential_real_growth": 0.7823868776602845,
+        "comparable_nominal_nonresidential_share": null
+      },
+      "sources": {
+        "nominal_sha256": {
+          "cube": "78f2b396dda3f3cb13ea53538056136778fefdd272ebee47f8f3d4f443a17319",
+          "vectors": "d8949a3ff6a0148813b6d07d14333593d7afe0681f3c5cae4ae947f673c9d728",
+          "levels": "d6035512364bdbf4512c011fac824bda9f8923685f0b5f8acc85a07c131f502f"
+        },
+        "real_sha256": {
+          "cubes": "bc2ac95b3e9e29a1e5df689444b10fccda7eca78d4f8b477a1aa4d32ce5ece53",
+          "vectors": "59e5ce6ebcf6ec142c9e522f3b2607193052240bfebf3913bd70f04fa143815b",
+          "v9": "d6a153450be67a9874ef8608075032b8ed42bd37c556bc8bb7a36888701cc0da"
+        }
+      }
+    },
+    "household": {
+      "total_currency_and_deposits_to_quarterly_expenditure": {
+        "min": 3.2354907792181637,
+        "median": 3.5162600003181037,
+        "max": 4.339702010910936
+      },
+      "canadian_currency_and_deposits_to_quarterly_expenditure": {
+        "min": 3.1560047530495376,
+        "median": 3.408393912639379,
+        "max": 4.142214856635372
+      },
+      "foreign_currency_and_deposits_to_quarterly_expenditure": {
+        "min": 0.04353766499408738,
+        "median": 0.11766861194060003,
+        "max": 0.19748715427556457
+      },
+      "chequable_deposits_to_quarterly_expenditure": {
+        "min": 0.515828246348557,
+        "median": 0.6238191976772921,
+        "max": 0.8612266761177139
+      }
+    },
+    "sample": {
+      "first": "1997-Q1",
+      "last": "2013-Q4",
+      "quarters": 68
+    },
+    "household_sha256": {
+      "monthly.json": "dfadeb9c1f8c4ab2dca6b1d9f822ab70441d43caff5955770081e3495747a2b9",
+      "quarterly.json": "2081bcbd8b688a0ed5412a21d8af897b9cf554775b25ea7d9ff3be908978d4d5",
+      "vectors.json": "3efa317bb973548109ec00882ed0f0855972b4c6601719de50bf9697e3cd763b",
+      "cubes.json": "48f00c73143611b0914b773b0a89f8ce813669062739966dba9e6187d66d1244"
+    }
+  },
+  "fits": {
+    "uniform": {
+      "renewal": {
+        "exposure": 0.5574248243542316,
+        "paths": 17344,
+        "failures": 0,
+        "searched": 259,
+        "recheck_status": "no_admissible_fit",
+        "recheck_limits": [],
+        "selected_passes_search": false,
+        "selected_passes_recheck": false,
+        "diagnostic_only": true,
+        "admissible": 0,
+        "parameters": {
+          "drift": -0.002,
+          "technology_sd": 0.0,
+          "demand_sd": 0.0,
+          "cost_sd": 0.00075
+        },
+        "search_loss": 12.04650230569332,
+        "recheck_loss": 12.045761967633757,
+        "diagnostics": [
+          {
+            "structure": "uniform",
+            "weighting": "domain_equal",
+            "profile_anchor": {
+              "drift": -0.0015,
+              "technology_sd": 0.00075,
+              "demand_sd": 0.0011250000000000001,
+              "cost_sd": 0.00075
+            },
+            "profiles": [
+              {
+                "parameter": "drift",
+                "points": [
+                  {
+                    "value": -0.002,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.00075
+                    },
+                    "search_loss": 12.04650230569332,
+                    "replay_loss": 12.045761967633757,
+                    "permissible": false
+                  },
+                  {
+                    "value": -0.0015,
+                    "parameters": {
+                      "drift": -0.0015,
+                      "technology_sd": 0.00075,
+                      "demand_sd": 0.0011250000000000001,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 12.150171938494807,
+                    "replay_loss": 11.953240886237712,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.002,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 12.269060567644198,
+                    "replay_loss": 12.269060567644198,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.006,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.00075
+                    },
+                    "search_loss": 22.616522620673365,
+                    "replay_loss": 22.5686156056054,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "technology_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.00075
+                    },
+                    "search_loss": 12.04650230569332,
+                    "replay_loss": 12.045761967633757,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.00075,
+                    "parameters": {
+                      "drift": -0.0015,
+                      "technology_sd": 0.00075,
+                      "demand_sd": 0.0011250000000000001,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 12.150171938494807,
+                    "replay_loss": 11.953240886237712,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.006,
+                      "demand_sd": 0.0011250000000000001,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 15.273214844475936,
+                    "replay_loss": 13.92167030636387,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.012,
+                    "parameters": {
+                      "drift": -0.0015,
+                      "technology_sd": 0.012,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 28.722019789635244,
+                    "replay_loss": 23.525175446311064,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "demand_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.00075
+                    },
+                    "search_loss": 12.04650230569332,
+                    "replay_loss": 12.045761967633757,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.0011250000000000001,
+                    "parameters": {
+                      "drift": -0.0015,
+                      "technology_sd": 0.00075,
+                      "demand_sd": 0.0011250000000000001,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 12.150171938494807,
+                    "replay_loss": 11.953240886237712,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.003,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.003,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 12.629837625118153,
+                    "replay_loss": 12.171679409461477,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.00075,
+                      "demand_sd": 0.006,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 14.085304915594868,
+                    "replay_loss": 12.998877714207188,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "cost_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": -0.0015,
+                      "technology_sd": 0.00075,
+                      "demand_sd": 0.0011250000000000001,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 12.150171938494807,
+                    "replay_loss": 11.953240886237712,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.00075,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.00075
+                    },
+                    "search_loss": 12.04650230569332,
+                    "replay_loss": 12.045761967633757,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.006
+                    },
+                    "search_loss": 19.310881538783217,
+                    "replay_loss": 18.537137850298617,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.012,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.012
+                    },
+                    "search_loss": 38.085982790618566,
+                    "replay_loss": 35.78425302444652,
+                    "permissible": false
+                  }
+                ]
+              }
+            ],
+            "jacobian_anchor": {
+              "drift": -0.0015,
+              "technology_sd": 0.00075,
+              "demand_sd": 0.0011250000000000001,
+              "cost_sd": 0.00075
+            },
+            "jacobian_anchor_kind": "search_loss",
+            "jacobian": [
+              {
+                "step": 0.04,
+                "singular_values": [
+                  6.668984556154269,
+                  3.451832950240336,
+                  1.2417831251994318,
+                  0.6517400154216997
+                ],
+                "derivative_mcse_norm": 2.327371782478232,
+                "rank_threshold": 4.654743564956464,
+                "rank": 1
+              },
+              {
+                "step": 0.02,
+                "singular_values": [
+                  6.951144815576576,
+                  3.40077573840782,
+                  1.534070467023444,
+                  0.5905752485837673
+                ],
+                "derivative_mcse_norm": 2.7545209063474054,
+                "rank_threshold": 5.509041812694811,
+                "rank": 1
+              },
+              {
+                "step": 0.01,
+                "singular_values": [
+                  9.506448443375154,
+                  3.5665471233845425,
+                  2.123779809490232,
+                  0.5941049900611998
+                ],
+                "derivative_mcse_norm": 4.0855959545806755,
+                "rank_threshold": 8.171191909161351,
+                "rank": 1
+              }
+            ]
+          },
+          {
+            "structure": "uniform",
+            "weighting": "alternate",
+            "profile_anchor": {
+              "drift": -0.0015,
+              "technology_sd": 0.00075,
+              "demand_sd": 0.0011250000000000001,
+              "cost_sd": 0.00075
+            },
+            "profiles": [
+              {
+                "parameter": "drift",
+                "points": [
+                  {
+                    "value": -0.002,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.00075
+                    },
+                    "search_loss": 10.181416340031552,
+                    "replay_loss": 10.180088674151543,
+                    "permissible": false
+                  },
+                  {
+                    "value": -0.0015,
+                    "parameters": {
+                      "drift": -0.0015,
+                      "technology_sd": 0.00075,
+                      "demand_sd": 0.0011250000000000001,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 10.201288568533084,
+                    "replay_loss": 10.049986399618291,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.002,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 10.034731153306963,
+                    "replay_loss": 10.034731153306963,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.006,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.00075
+                    },
+                    "search_loss": 18.561123645437544,
+                    "replay_loss": 18.5220867745711,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "technology_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 10.034731153306963,
+                    "replay_loss": 10.034731153306963,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.00075,
+                    "parameters": {
+                      "drift": -0.0015,
+                      "technology_sd": 0.00075,
+                      "demand_sd": 0.0011250000000000001,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 10.201288568533084,
+                    "replay_loss": 10.049986399618291,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.006,
+                      "demand_sd": 0.0011250000000000001,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 12.861921714842476,
+                    "replay_loss": 11.783651595778364,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.012,
+                    "parameters": {
+                      "drift": -0.0015,
+                      "technology_sd": 0.012,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 23.81186849835493,
+                    "replay_loss": 19.633000461166176,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "demand_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 10.034731153306963,
+                    "replay_loss": 10.034731153306963,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.0011250000000000001,
+                    "parameters": {
+                      "drift": -0.0015,
+                      "technology_sd": 0.00075,
+                      "demand_sd": 0.0011250000000000001,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 10.201288568533084,
+                    "replay_loss": 10.049986399618291,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.003,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.003,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 10.730628725286929,
+                    "replay_loss": 10.372355378892703,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": -0.0015,
+                      "technology_sd": 0.00075,
+                      "demand_sd": 0.006,
+                      "cost_sd": 0.00075
+                    },
+                    "search_loss": 12.198182503213758,
+                    "replay_loss": 11.59553947994612,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "cost_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 10.034731153306963,
+                    "replay_loss": 10.034731153306963,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.00075,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.00075
+                    },
+                    "search_loss": 10.181416340031552,
+                    "replay_loss": 10.180088674151543,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.006
+                    },
+                    "search_loss": 16.020372754950017,
+                    "replay_loss": 15.399593037244594,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.012,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.012
+                    },
+                    "search_loss": 31.10148923362253,
+                    "replay_loss": 29.23920438322928,
+                    "permissible": false
+                  }
+                ]
+              }
+            ],
+            "jacobian_anchor": {
+              "drift": -0.0015,
+              "technology_sd": 0.00075,
+              "demand_sd": 0.0011250000000000001,
+              "cost_sd": 0.00075
+            },
+            "jacobian_anchor_kind": "search_loss",
+            "jacobian": [
+              {
+                "step": 0.04,
+                "singular_values": [
+                  6.668984556154269,
+                  3.451832950240336,
+                  1.2417831251994318,
+                  0.6517400154216997
+                ],
+                "derivative_mcse_norm": 2.327371782478232,
+                "rank_threshold": 4.654743564956464,
+                "rank": 1
+              },
+              {
+                "step": 0.02,
+                "singular_values": [
+                  6.951144815576576,
+                  3.40077573840782,
+                  1.534070467023444,
+                  0.5905752485837673
+                ],
+                "derivative_mcse_norm": 2.7545209063474054,
+                "rank_threshold": 5.509041812694811,
+                "rank": 1
+              },
+              {
+                "step": 0.01,
+                "singular_values": [
+                  9.506448443375154,
+                  3.5665471233845425,
+                  2.123779809490232,
+                  0.5941049900611998
+                ],
+                "derivative_mcse_norm": 4.0855959545806755,
+                "rank_threshold": 8.171191909161351,
+                "rank": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "downturn": {
+      "renewal": {
+        "exposure": 0.5574248243542316,
+        "paths": 16832,
+        "failures": 0,
+        "searched": 251,
+        "recheck_status": "no_admissible_fit",
+        "recheck_limits": [],
+        "selected_passes_search": false,
+        "selected_passes_recheck": false,
+        "diagnostic_only": true,
+        "admissible": 0,
+        "parameters": {
+          "drift": -0.001,
+          "technology_sd": 0.0015,
+          "demand_sd": 0.0022500000000000003,
+          "cost_sd": 0.0
+        },
+        "search_loss": 11.91502206902959,
+        "recheck_loss": 12.336557971025577,
+        "diagnostics": [
+          {
+            "structure": "downturn",
+            "weighting": "domain_equal",
+            "profile_anchor": {
+              "drift": -0.0005,
+              "technology_sd": 0.00075,
+              "demand_sd": 0.00075,
+              "cost_sd": 0.00075
+            },
+            "profiles": [
+              {
+                "parameter": "drift",
+                "points": [
+                  {
+                    "value": -0.002,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 12.014519267342836,
+                    "replay_loss": 12.156804221240408,
+                    "permissible": false
+                  },
+                  {
+                    "value": -0.0005,
+                    "parameters": {
+                      "drift": -0.0005,
+                      "technology_sd": 0.00075,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 12.060564954660174,
+                    "replay_loss": 12.408798432352924,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.002,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.00075
+                    },
+                    "search_loss": 12.985609014414685,
+                    "replay_loss": 13.14152563824428,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.006,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 21.8148597385351,
+                    "replay_loss": 22.182521577213535,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "technology_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 12.014519267342836,
+                    "replay_loss": 12.156804221240408,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.00075,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.00075,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 12.044384293257066,
+                    "replay_loss": 12.108252758501601,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.006,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 15.04637461586154,
+                    "replay_loss": 15.044755884808886,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.012,
+                    "parameters": {
+                      "drift": 0.0015,
+                      "technology_sd": 0.012,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 27.541368194003223,
+                    "replay_loss": 30.90731261682763,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "demand_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": -0.001,
+                      "technology_sd": 0.0015,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 12.016801017553156,
+                    "replay_loss": 12.367900119479907,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.00075,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 12.014519267342836,
+                    "replay_loss": 12.156804221240408,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.003,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.00075,
+                      "demand_sd": 0.003,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 12.137578939874805,
+                    "replay_loss": 12.494266151513871,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.00075,
+                      "demand_sd": 0.006,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 13.25340818739869,
+                    "replay_loss": 13.808264356466587,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "cost_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": -0.001,
+                      "technology_sd": 0.0015,
+                      "demand_sd": 0.0022500000000000003,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 11.91502206902959,
+                    "replay_loss": 12.336557971025577,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.00075,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.00075
+                    },
+                    "search_loss": 12.04650230569332,
+                    "replay_loss": 12.045761967633757,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.006
+                    },
+                    "search_loss": 19.15523420153667,
+                    "replay_loss": 18.25456773042639,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.012,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.012
+                    },
+                    "search_loss": 37.97025065625808,
+                    "replay_loss": 35.84845036681631,
+                    "permissible": false
+                  }
+                ]
+              }
+            ],
+            "jacobian_anchor": {
+              "drift": -0.0005,
+              "technology_sd": 0.00075,
+              "demand_sd": 0.00075,
+              "cost_sd": 0.00075
+            },
+            "jacobian_anchor_kind": "search_loss",
+            "jacobian": [
+              {
+                "step": 0.04,
+                "singular_values": [
+                  8.025078596787145,
+                  2.7254644539032533,
+                  1.2979933609563055,
+                  0.43728531285305416
+                ],
+                "derivative_mcse_norm": 2.3353507770107633,
+                "rank_threshold": 4.670701554021527,
+                "rank": 1
+              },
+              {
+                "step": 0.02,
+                "singular_values": [
+                  9.106318102358879,
+                  2.744188018937825,
+                  1.6572563530687914,
+                  0.3537976978487971
+                ],
+                "derivative_mcse_norm": 3.4742135607376716,
+                "rank_threshold": 6.948427121475343,
+                "rank": 1
+              },
+              {
+                "step": 0.01,
+                "singular_values": [
+                  8.819596719067743,
+                  4.915085996505773,
+                  1.278098238029469,
+                  0.46014308228486805
+                ],
+                "derivative_mcse_norm": 6.4864577163634625,
+                "rank_threshold": 12.972915432726925,
+                "rank": 0
+              }
+            ]
+          },
+          {
+            "structure": "downturn",
+            "weighting": "alternate",
+            "profile_anchor": {
+              "drift": -0.0005,
+              "technology_sd": 0.00075,
+              "demand_sd": 0.00075,
+              "cost_sd": 0.00075
+            },
+            "profiles": [
+              {
+                "parameter": "drift",
+                "points": [
+                  {
+                    "value": -0.002,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 10.160833822860535,
+                    "replay_loss": 10.274909626483856,
+                    "permissible": false
+                  },
+                  {
+                    "value": -0.0005,
+                    "parameters": {
+                      "drift": -0.0005,
+                      "technology_sd": 0.00075,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 9.997033051550801,
+                    "replay_loss": 10.273494374005647,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.002,
+                    "parameters": {
+                      "drift": 0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.00075
+                    },
+                    "search_loss": 10.617836869133352,
+                    "replay_loss": 10.74161878512531,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": 0.006,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 17.9289471270884,
+                    "replay_loss": 18.220122400567515,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "technology_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": -0.001,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 10.129289498978988,
+                    "replay_loss": 10.198996344719538,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.00075,
+                    "parameters": {
+                      "drift": -0.0005,
+                      "technology_sd": 0.00075,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 9.997033051550801,
+                    "replay_loss": 10.273494374005647,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": -0.0005,
+                      "technology_sd": 0.006,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 12.628014009133894,
+                    "replay_loss": 12.99163794051197,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.012,
+                    "parameters": {
+                      "drift": 0.0015,
+                      "technology_sd": 0.012,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 22.54668519533269,
+                    "replay_loss": 25.1843145577789,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "demand_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": -0.0005,
+                      "technology_sd": 0.00075,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 9.997033051550801,
+                    "replay_loss": 10.273494374005647,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.00075,
+                    "parameters": {
+                      "drift": -0.001,
+                      "technology_sd": 0.0015,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 10.086355831822816,
+                    "replay_loss": 10.174002014847234,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.003,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.00075,
+                      "demand_sd": 0.003,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 10.353212628484409,
+                    "replay_loss": 10.63707896652498,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.00075,
+                      "demand_sd": 0.006,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 11.594351052206125,
+                    "replay_loss": 12.031853101884465,
+                    "permissible": false
+                  }
+                ]
+              },
+              {
+                "parameter": "cost_sd",
+                "points": [
+                  {
+                    "value": 0.0,
+                    "parameters": {
+                      "drift": -0.0005,
+                      "technology_sd": 0.00075,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.0
+                    },
+                    "search_loss": 9.997033051550801,
+                    "replay_loss": 10.273494374005647,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.00075,
+                    "parameters": {
+                      "drift": -0.0005,
+                      "technology_sd": 0.00075,
+                      "demand_sd": 0.0,
+                      "cost_sd": 0.00075
+                    },
+                    "search_loss": 10.045385869936025,
+                    "replay_loss": 9.981553066527805,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.006,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.006
+                    },
+                    "search_loss": 15.90028131011406,
+                    "replay_loss": 15.172975819747412,
+                    "permissible": false
+                  },
+                  {
+                    "value": 0.012,
+                    "parameters": {
+                      "drift": -0.002,
+                      "technology_sd": 0.0,
+                      "demand_sd": 0.00075,
+                      "cost_sd": 0.012
+                    },
+                    "search_loss": 31.012713359602813,
+                    "replay_loss": 29.297040081198695,
+                    "permissible": false
+                  }
+                ]
+              }
+            ],
+            "jacobian_anchor": {
+              "drift": -0.0005,
+              "technology_sd": 0.00075,
+              "demand_sd": 0.00075,
+              "cost_sd": 0.00075
+            },
+            "jacobian_anchor_kind": "search_loss",
+            "jacobian": [
+              {
+                "step": 0.04,
+                "singular_values": [
+                  8.025078596787145,
+                  2.7254644539032533,
+                  1.2979933609563055,
+                  0.43728531285305416
+                ],
+                "derivative_mcse_norm": 2.3353507770107633,
+                "rank_threshold": 4.670701554021527,
+                "rank": 1
+              },
+              {
+                "step": 0.02,
+                "singular_values": [
+                  9.106318102358879,
+                  2.744188018937825,
+                  1.6572563530687914,
+                  0.3537976978487971
+                ],
+                "derivative_mcse_norm": 3.4742135607376716,
+                "rank_threshold": 6.948427121475343,
+                "rank": 1
+              },
+              {
+                "step": 0.01,
+                "singular_values": [
+                  8.819596719067743,
+                  4.915085996505773,
+                  1.278098238029469,
+                  0.46014308228486805
+                ],
+                "derivative_mcse_norm": 6.4864577163634625,
+                "rank_threshold": 12.972915432726925,
+                "rank": 0
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
