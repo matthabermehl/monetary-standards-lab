@@ -17,7 +17,8 @@ class Balance:
     coverage: float
 
     def __post_init__(self):
-        if any(not isfinite(x) or x <= 0 for x in (self.cash, self.debt, self.margin, self.coverage)):
+        if any(x is None or not isfinite(x) or x <= 0
+               for x in (self.cash, self.debt, self.margin, self.coverage)):
             raise ValueError("unsupported training ratios")
 
 
@@ -52,6 +53,9 @@ def profiles(panel):
         if (record["first"], record["last"], record["years"]) != ("1999", "2013", 15):
             raise ValueError("unexpected financial window")
         m = record["median"]
+        for field in ("cash_to_revenue", "borrowings_to_revenue", "operating_margin", "interest_coverage"):
+            if m.get(field) is None:
+                raise ValueError(f"missing training ratio {field} for {name}")
         result.append(Balance(4*m["cash_to_revenue"], 4*m["borrowings_to_revenue"],
                               m["operating_margin"], m["interest_coverage"]))
     return tuple(result)

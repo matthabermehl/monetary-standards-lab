@@ -26,6 +26,18 @@ class Inputs(TestCase):
         with self.assertRaises(ValueError):
             conditions.profiles(dict(training_summary=summary))
 
+    def test_missing_ratios_raise_before_initialization_or_rescaling(self):
+        med = dict(cash_to_revenue=.05, borrowings_to_revenue=.25,
+                   operating_margin=.07, interest_coverage=4.)
+        for field in med:
+            with self.subTest(field=field):
+                missing = {**med, field: None}
+                row = dict(first="1999", last="2013", years=15, median=missing)
+                with self.assertRaisesRegex(ValueError, f"training ratio {field} for extraction"):
+                    conditions.profiles(dict(training_summary={"extraction": row}))
+                with self.assertRaisesRegex(ValueError, "training ratio"):
+                    conditions.Balance(*missing.values())
+
     def test_dated_external_conditions(self):
         policy = Policy((1,)*5, (1.,)*5, ((1,)*5,)*5, .5)
         prices = {quarter(i): 1. for i in range(-8, 90)}
