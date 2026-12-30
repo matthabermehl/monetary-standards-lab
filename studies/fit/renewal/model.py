@@ -61,8 +61,8 @@ def opening(p, policy):
     return row, state
 
 
-def validate(old, prior, row, state, policy):
-    legacy.validate(old, prior, row, state)
+def validate(old, prior, row, state, policy, *, trade_net=ZERO):
+    legacy.validate(old, prior, row, state, trade_net=trade_net)
     if state.pressure != old.book.loan / (4 * old.book.reserves) - 1:
         raise ArithmeticError("undated reserve signal")
     if policy.projects:
