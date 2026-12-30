@@ -99,7 +99,7 @@ def opening(p, policy):
     return replace(row, book=book, inflation_signal=p.expectation_anchor), initial
 
 
-def validate(old, prior, row, state, *, trade_net=ZERO):
+def validate(old, prior, row, state, *, trade_net=ZERO, household_payment=0):
     """Reconstruct physical stocks, intentions and payments for each establishment."""
     if len(trade_net) != len(I) or sum(trade_net) != 0:
         raise ArithmeticError("unbalanced trade settlement")
@@ -108,8 +108,8 @@ def validate(old, prior, row, state, *, trade_net=ZERO):
     if (len(state.decisions) != len(I) or state.defaults != fund.defaults
             or state.losses != fund.losses or sum(state.wear) != row.wear
             or row.tax_low + row.tax_high != row.public * row.quote
-            or book.low != fund.book.low + row.payroll_low - row.tax_low - row.low * row.quote
-            or book.high != fund.book.high + row.payroll_high + row.dividend - row.tax_high - row.high * row.quote
+            or book.low != fund.book.low + row.payroll_low - row.tax_low - row.low * row.quote - household_payment
+            or book.high != fund.book.high + row.payroll_high + row.dividend - row.tax_high - row.high * row.quote + household_payment
             or sum(state.capital) != row.capital or sum(state.inventory) != row.inventory
             or sum(state.produced) != row.produced or sum(state.investment) != row.investment
             or sum(state.final) != row.public + row.purchases
