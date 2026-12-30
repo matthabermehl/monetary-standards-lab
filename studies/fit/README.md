@@ -1,6 +1,8 @@
 # Canadian training and development
 
-**[Project renewal and working capital](renewal/README.md)** · The new fiat model tracks average Canadian growth closely under uniform shocks. GDP swings too sharply, inflation runs high and investment per worker rises 2.27% as Canada’s nonresidential measure falls 18.58%. [Trace the opening contraction and the fixed-stock investment shutdown](renewal/diagnosis.md).
+**[Continuing credit and production timing](continuity/README.md)** · Established customer credit reduces the opening contraction. Smoother planning improves the quarterly GDP path, but average growth is too high. Broad Canadian investment per worker falls 10.84% while the revised uniform fiat run rises 9.48%. [Trace the payroll rebound and investment decisions](continuity/diagnosis.md).
+
+**[Project renewal and working capital](renewal/README.md)** · The renewal model tracks average Canadian growth closely under uniform shocks. GDP swings too sharply, inflation runs high and investment per worker rises 2.27% as Canada’s nonresidential measure falls 18.58%. [Trace the opening contraction and the fixed-stock investment shutdown](renewal/diagnosis.md).
 
 **[Adaptive expectations and corporate finance](adaptive/README.md)** · The ten-firm model brings average growth closer to Canada but misses inflation and the investment decline. All ten businesses can stop investing together. See [why the averages mislead](adaptive/diagnosis.md).
 
