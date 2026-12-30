@@ -1,5 +1,7 @@
 # Canadian training and development
 
+**[Adaptive expectations and corporate finance](adaptive/README.md)** · The ten-firm model brings average growth closer to Canada but misses inflation and the investment decline. All ten businesses can stop investing together. See [why the averages mislead](adaptive/diagnosis.md).
+
 **[Project cancellations, supplier payments and bank losses](firms/README.md)** · Canada’s investment per worker fell 18.58% in 2014–16. The recalibrated fiat model predicts a 2.98% increase under uniform shocks. A lost order can trigger a default in a stress test, but no firm fails in the main historical replay.
 
 **[Industry investment and supplier orders](network/README.md)** · Canada’s investment per worker fell 18.58% over two years. Five simulated industries produce a 3.56% increase under uniform fiat shocks. Trace the missed contraction through supplier orders, postponed projects and credit decisions.
