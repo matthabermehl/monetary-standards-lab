@@ -23,7 +23,8 @@ ARMS = legacy.ARMS
 HORIZON = legacy.HORIZON
 TRAINING_WORLDS = range(122001, 122129)
 DEVELOPMENT_WORLDS = range(123001, 123129)
-TRAINING_CASES = ("formation", "continuity", "continuity_same_parameters")
+TRAINING_CASES = ("formation", "continuity", "continuity_same_parameters",
+                  "payroll_cash", "inherited_cash")
 SHOCKS = ("technology_sd", "demand_sd", "cost_sd")
 
 

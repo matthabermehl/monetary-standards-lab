@@ -83,6 +83,9 @@ class ReplayTests(TestCase):
         self.assertEqual(restored, replace(full, p=replace(full.p, technology_sd=.007, demand_sd=.002, cost_sd=.004)))
 
     def test_training_and_development_use_distinct_studies(self):
+        self.assertEqual(set(replay.TRAINING_CASES),
+                         {"formation", "continuity", "continuity_same_parameters",
+                          "payroll_cash", "inherited_cash"})
         self.assertEqual(replay.TRAINING_WORLDS, range(122001, 122129))
         self.assertEqual(replay.DEVELOPMENT_WORLDS, range(123001, 123129))
         target = measures(self.legacy.run(self.tape[:67])["F"].rows, detail=False)

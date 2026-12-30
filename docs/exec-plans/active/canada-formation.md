@@ -18,3 +18,7 @@ Compare the new model with continuity at both settings on 128 fresh training tap
 ## Before the search
 
 At continuity's uniform settings the first training pilot closed both construction firms in the second unscored transition. Keep cash divided by external revenue as the primary scale because the corporate survey measures both quantities in the same population. Add two development controls before fitting, one with historical cash divided by broader payroll and one retaining the previous opening allocation. Neither control may replace the primary selection. With the pilot inputs both controls retained all firms. Record failures and report their impact on interpretation.
+
+## Supplemental training comparison
+
+The initial shortfall analysis showed both failures followed a customer cash constraint. Before development replay, extend the fresh training comparison to both alternative cash allocations to distinguish short-run volatility from lasting effects. This addition follows the uniform search and cannot change either selection. It adds 1,536 scheduled histories to the three planned training comparisons.
