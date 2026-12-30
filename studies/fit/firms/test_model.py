@@ -1,0 +1,77 @@
+from dataclasses import replace
+from unittest import TestCase
+
+from studies.fit.growing.model import Parameters, Shock, innovations
+from studies.fit.labour.supply import path
+from studies.fit.labour.test_supply import fixture
+from studies.fit.network.test_model import example
+from .model import compare, simulate, validate
+
+
+class FirmTests(TestCase):
+    def test_supplier_income_and_previous_information(self):
+        p = Parameters()
+        labour = path(fixture(), p)
+        policy, oil = example()
+        args = ("F", (Shock(),) * 90, p, labour, policy)
+        flat = simulate(*args, example(fall=False)[1])
+        shock = simulate(*args, oil)
+        self.assertIsNone(shock.failure)
+        self.assertEqual(shock.states[:5], flat.states[:5])
+        self.assertLess(shock.states[5].receipts[1], flat.states[5].receipts[1])
+        self.assertLess(shock.rows[5].book.cash[1], flat.rows[5].book.cash[1])
+        self.assertLess(shock.states[6].payroll[1], flat.states[6].payroll[1])
+        for t in range(1, 91):
+            row, before = shock.rows[t], shock.rows[t-1]
+            self.assertEqual(row.book.equity, before.book.equity + row.funding.retained
+                             - sum(row.funding.losses))
+            self.assertEqual(row.produced + before.inventory,
+                             row.inventory + row.investment + row.public + row.purchases)
+
+    def test_same_book_for_both_labels_and_cash_tampering(self):
+        policy, oil = example()
+        p = Parameters()
+        args = (innovations(1, 90), p, path(fixture(), p), policy, oil)
+        for common in (True, False):
+            runs = compare(*args, common=common)
+            self.assertEqual(runs["B"], runs["K"])
+            self.assertNotEqual(runs["F"], runs["B"])
+            for run in runs.values():
+                self.assertIsNone(run.failure)
+                old, row = run.rows[:2]
+                opening, current = run.states[:2]
+                cash = list(row.book.cash)
+                cash[1] += 1
+                cash[0] -= 1
+                bad = replace(row, book=replace(row.book, cash=tuple(cash)))
+                with self.assertRaisesRegex(ArithmeticError, "firm"):
+                    validate(old, opening, bad, current)
+                with self.assertRaisesRegex(ArithmeticError, "firm"):
+                    validate(old, opening, row, replace(current, inventory=current.inventory[::-1]))
+
+    def test_reject_misposted_invoices_households_and_inactive_firms(self):
+        policy, oil = example()
+        p = Parameters()
+        run = simulate("F", (Shock(),)*90, p, path(fixture(), p), policy, oil)
+        old, row = run.rows[:2]
+        prior, current = run.states[:2]
+        b = row.book
+        for bad in (replace(current, payments=tuple(r[::-1] for r in current.payments)),
+                    replace(current, active=(False,)*5), replace(current, defaults=(True,)*5),
+                    replace(current, decisions=())):
+            with self.assertRaises(ArithmeticError):
+                validate(old, prior, row, bad)
+        for bad in (replace(row, book=replace(b, low=b.low-1, high=b.high+1)),
+                    replace(row, wear=row.wear+1)):
+            with self.assertRaises(ArithmeticError):
+                validate(old, prior, bad, current)
+
+    def test_refuse_calendar_and_double_oil(self):
+        policy, oil = example()
+        p = Parameters()
+        labour = path(fixture(), p)
+        with self.assertRaises(ValueError):
+            simulate("F", (Shock(),)*90, p, labour, policy, oil[:-1])
+        with self.assertRaises(ValueError):
+            simulate("K", (Shock(),)*90, p, labour[:-1] + (replace(labour[-1], investment_factor=.9),),
+                     policy, oil)

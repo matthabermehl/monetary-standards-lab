@@ -16,3 +16,11 @@ Can a failed investment plan propagate through actual payments, payroll and a co
 ## Verification and next action
 
 Opening checks passed for the graph, oracle and 24 tests. Add failing examples and accounting violations, exercise a small simulation before historical fitting, then verify the full suite, historical gate, archived replay and independent reviews. Keep the handoff and source captures private.
+
+## Training pilot before the search
+
+A single trial using the prior macro settings and training world 81001 gave all five firms zero investment at transition 20. With one expected return per firm, a common rise in required returns could suspend even replacement. Under fiat this trial gave 2.111 points of quarterly GDP growth dispersion. Keep a separate queue for projects replacing current wear, with an illustrative extra four percentage points of expected annual return for avoided downtime. Preserve each project's type and age. The same pilot then gave 1.109 points of dispersion. Neither the premium nor the common-return pilot is an empirical estimate. Use the two queues in every arm, freeze the rule before the search and test sensitivity to this judgement.
+
+## Controls and audit
+
+Before examining development results, add two matched variations at the selected settings. Remove the replacement premium and merge the queues, or let surviving firms keep waiting through expiry and through the cancellation threshold. Neither variation affects the fitted primary specification. Compare like expectations for the network controls. Round the annual project margin difference to twelve decimal places for strict threshold decisions. Separate actual loan shortfalls from project limits and available purchasing cash.
