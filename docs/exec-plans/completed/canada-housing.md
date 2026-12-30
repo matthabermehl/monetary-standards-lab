@@ -16,3 +16,9 @@ Independent builders own production, regional markets, mortgages, investor choic
 ## Verification
 
 Use the prior search and all eight .20 percentage point and .10 simulation precision criteria in both batches. Only fiat is fitted. Use training draws 141001–32 and 141033–64 for 67 quarterly and 64 annual changes. Use fresh training draws 142001–128 and development draws 143001–128 per law. Check source repeatability, synthetic violations, exact label equivalence, historical reproduction, independent reviews and clean repeat results. Keep raw sources and path logs private. Record failures and limitations. Reverting the study branch withdraws this change. No new acceptance or evaluation access.
+
+## Outcome
+
+The [housing study](../../../studies/fit/housing/README.md) implements all five extensions. The search ran 43,040 fiat histories. Multiple settings passed under each shock law. Both selected settings passed the eight checks on fresh training histories but overpredicted growth in 2015–19. G01 remains open. Neither the investor response nor housing leverage is empirically identified.
+
+The final comparison schedules 19,968 histories. Controls added during implementation distinguish shared beliefs, the property holding preference, high external funding and new investor receipts. After seeing selected drift, a separate 1,536-history check removed the trend after training. Following repeated reversals in investor orders, a further 3,840 histories explored slower trading. Neither extra test changed selection. The [failure traces](../../../studies/fit/housing/investors.md) and [review record](../../REVIEWS.md) preserve the limitations and evidence. The previous study's report and replay paths reproduced byte for byte. No acceptance receipt changed.
