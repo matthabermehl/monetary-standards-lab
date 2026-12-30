@@ -17,7 +17,7 @@ def main():
     args = vars(parser.parse_args())
     archive = args.pop("archive")
     outside_repository(archive)
-    with archive.open("x", opener=lambda path, flags: os.open(path, flags, 0o600)) as stream:
+    with open(archive, "x", opener=lambda path, flags: os.open(path, flags, 0o600)) as stream:
         report = run(**args, archive=stream)
     print(json.dumps(report, indent=2, allow_nan=False))
 
