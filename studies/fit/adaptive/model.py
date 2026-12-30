@@ -99,25 +99,32 @@ def opening(p, policy):
     return replace(row, book=book, inflation_signal=p.expectation_anchor), initial
 
 
-def validate(old, prior, row, state, *, trade_net=ZERO, household_payment=0):
+def validate(old, prior, row, state, *, trade_net=ZERO, household_payment=0, posting=None):
     """Reconstruct physical stocks, intentions and payments for each establishment."""
     if len(trade_net) != len(I) or sum(trade_net) != 0:
         raise ArithmeticError("unbalanced trade settlement")
     book, fund = row.book, row.funding
+    # Optional net cash beyond the private market and mortgage postings.
+    # The issuer's corresponding reserve change must be fully funded.
+    low = high = reserves = 0
+    if posting is not None:
+        low, high, reserves = posting.low, posting.high, posting.reserves
+        if any(type(v) is not int for v in (low, high, reserves)):
+            raise ArithmeticError("noninteger public settlement")
     net = fund.retained + min(0, fund.interest - fund.repo_interest)
     if (len(state.decisions) != len(I) or state.defaults != fund.defaults
             or state.losses != fund.losses or sum(state.wear) != row.wear
-            or row.tax_low + row.tax_high != row.public * row.quote
-            or book.low != fund.book.low + row.payroll_low - row.tax_low - row.low * row.quote - household_payment
-            or book.high != fund.book.high + row.payroll_high + row.dividend - row.tax_high - row.high * row.quote + household_payment
+            or row.tax_low + row.tax_high + reserves != row.public * row.quote + low + high
+            or book.low != fund.book.low + low + row.payroll_low - row.tax_low - row.low * row.quote - household_payment
+            or book.high != fund.book.high + high + row.payroll_high + row.dividend - row.tax_high - row.high * row.quote + household_payment
             or sum(state.capital) != row.capital or sum(state.inventory) != row.inventory
             or sum(state.produced) != row.produced or sum(state.investment) != row.investment
             or sum(state.final) != row.public + row.purchases
             or sum(state.payroll) != row.payroll_low + row.payroll_high
             or sum(state.dividends) != row.dividend
             or book.equity != old.book.equity + net - sum(state.losses)
-            or book.deposits != old.book.deposits + fund.draw - sum(state.repaid) - net
-            or book.reserves - book.advance != old.book.reserves - old.book.advance
+            or book.deposits != old.book.deposits + reserves + fund.draw - sum(state.repaid) - net
+            or book.reserves - book.advance != old.book.reserves - old.book.advance + reserves
             or state.spread != bank.spread(book)):
         raise ArithmeticError("national balance failed")
     sold = receipt_totals(state.shipments)

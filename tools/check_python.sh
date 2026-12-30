@@ -35,3 +35,4 @@ python3 -B -m unittest discover -s studies/fit/continuity -t . -v
 python3 -B -m unittest discover -s studies/fit/formation -t . -v
 python3 -B -m unittest discover -s studies/fit/transition -t . -v
 python3 -B -m unittest discover -s studies/fit/housing -t . -v
+python3 -B -m unittest discover -s studies/fit/public -t . -v

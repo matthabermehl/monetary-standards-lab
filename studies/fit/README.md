@@ -1,5 +1,9 @@
 # Canadian training and development
 
+**[Public investment, financing and trade](public/README.md)** · The fiat-only study separates public payroll, benefits, procurement and capital, and follows government bonds through maturity. Mean growth moves closer to Canadian history. Public investment collapses and inflation timing deteriorates. Both training fits fail.
+
+**[Housing, population and monetary savings](housing/README.md)** · PR #17 is the last matched monetary comparison. Its fitted fiat model passes training and overstates later growth.
+
 **[Working capital and business recovery](transition/README.md)** · The revised opening keeps all ten firms operating. Uniform fiat inflation moves closer to Canada, while consumption and GDP grow too quickly. [Why the model still fails](transition/search.md) and [what happens when suppliers close](transition/recovery.md).
 
 **[Opening balances and investment decisions](formation/README.md)** · Reconstructing eight quarters of transactions brings the first GDP change closer to Canada. Two modeled construction firms fail, leaving 45.53% of funded equipment orders unfilled in the uniform fiat comparison. [Changing suppliers](formation/routing.md) improves inflation and worsens investment. All 604 settings miss the historical criteria.

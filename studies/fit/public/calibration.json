@@ -1,0 +1,1183 @@
+{
+  "training": {
+    "C_mean": 0.7489311698954313,
+    "C_sd": 0.4630589689105346,
+    "Y_mean": 0.6358010958695922,
+    "Y_sd": 0.6385910658531868,
+    "C_minus_Y_mean": 0.11313007402583912,
+    "C_minus_Y_sd": 0.6309273960488003,
+    "inflation_4q_mean": 1.9401852102314079,
+    "inflation_4q_sd": 0.9189924577878932,
+    "productivity_mean": 1.3149938084482946,
+    "real_wage_mean": 0.9832205464118605
+  },
+  "training_sha256": "8bcff8f503842abaf91b17ff911307a1f0e00797566b45e1cb6325561018d7a6",
+  "grid": [
+    {
+      "drift": 0.0,
+      "wage_response": 0.5,
+      "repricing": 0.35,
+      "technology_sd": 0.00075,
+      "demand_sd": 0.0,
+      "cost_sd": 0.002
+    },
+    {
+      "drift": 0.0,
+      "wage_response": 0.5,
+      "repricing": 0.35,
+      "technology_sd": 0.003,
+      "demand_sd": 0.002,
+      "cost_sd": 0.005
+    },
+    {
+      "drift": 0.0,
+      "wage_response": 0.5,
+      "repricing": 0.65,
+      "technology_sd": 0.00075,
+      "demand_sd": 0.0,
+      "cost_sd": 0.002
+    },
+    {
+      "drift": 0.0,
+      "wage_response": 0.5,
+      "repricing": 0.65,
+      "technology_sd": 0.003,
+      "demand_sd": 0.002,
+      "cost_sd": 0.005
+    },
+    {
+      "drift": 0.0,
+      "wage_response": 1.0,
+      "repricing": 0.35,
+      "technology_sd": 0.00075,
+      "demand_sd": 0.0,
+      "cost_sd": 0.002
+    },
+    {
+      "drift": 0.0,
+      "wage_response": 1.0,
+      "repricing": 0.35,
+      "technology_sd": 0.003,
+      "demand_sd": 0.002,
+      "cost_sd": 0.005
+    },
+    {
+      "drift": 0.0,
+      "wage_response": 1.0,
+      "repricing": 0.65,
+      "technology_sd": 0.00075,
+      "demand_sd": 0.0,
+      "cost_sd": 0.002
+    },
+    {
+      "drift": 0.0,
+      "wage_response": 1.0,
+      "repricing": 0.65,
+      "technology_sd": 0.003,
+      "demand_sd": 0.002,
+      "cost_sd": 0.005
+    },
+    {
+      "drift": 0.0,
+      "wage_response": 1.5,
+      "repricing": 0.35,
+      "technology_sd": 0.00075,
+      "demand_sd": 0.0,
+      "cost_sd": 0.002
+    },
+    {
+      "drift": 0.0,
+      "wage_response": 1.5,
+      "repricing": 0.35,
+      "technology_sd": 0.003,
+      "demand_sd": 0.002,
+      "cost_sd": 0.005
+    },
+    {
+      "drift": 0.0,
+      "wage_response": 1.5,
+      "repricing": 0.65,
+      "technology_sd": 0.00075,
+      "demand_sd": 0.0,
+      "cost_sd": 0.002
+    },
+    {
+      "drift": 0.0,
+      "wage_response": 1.5,
+      "repricing": 0.65,
+      "technology_sd": 0.003,
+      "demand_sd": 0.002,
+      "cost_sd": 0.005
+    },
+    {
+      "drift": 0.002,
+      "wage_response": 0.5,
+      "repricing": 0.35,
+      "technology_sd": 0.00075,
+      "demand_sd": 0.0,
+      "cost_sd": 0.002
+    },
+    {
+      "drift": 0.002,
+      "wage_response": 0.5,
+      "repricing": 0.35,
+      "technology_sd": 0.003,
+      "demand_sd": 0.002,
+      "cost_sd": 0.005
+    },
+    {
+      "drift": 0.002,
+      "wage_response": 0.5,
+      "repricing": 0.65,
+      "technology_sd": 0.00075,
+      "demand_sd": 0.0,
+      "cost_sd": 0.002
+    },
+    {
+      "drift": 0.002,
+      "wage_response": 0.5,
+      "repricing": 0.65,
+      "technology_sd": 0.003,
+      "demand_sd": 0.002,
+      "cost_sd": 0.005
+    },
+    {
+      "drift": 0.002,
+      "wage_response": 1.0,
+      "repricing": 0.35,
+      "technology_sd": 0.00075,
+      "demand_sd": 0.0,
+      "cost_sd": 0.002
+    },
+    {
+      "drift": 0.002,
+      "wage_response": 1.0,
+      "repricing": 0.35,
+      "technology_sd": 0.003,
+      "demand_sd": 0.002,
+      "cost_sd": 0.005
+    },
+    {
+      "drift": 0.002,
+      "wage_response": 1.0,
+      "repricing": 0.65,
+      "technology_sd": 0.00075,
+      "demand_sd": 0.0,
+      "cost_sd": 0.002
+    },
+    {
+      "drift": 0.002,
+      "wage_response": 1.0,
+      "repricing": 0.65,
+      "technology_sd": 0.003,
+      "demand_sd": 0.002,
+      "cost_sd": 0.005
+    },
+    {
+      "drift": 0.002,
+      "wage_response": 1.5,
+      "repricing": 0.35,
+      "technology_sd": 0.00075,
+      "demand_sd": 0.0,
+      "cost_sd": 0.002
+    },
+    {
+      "drift": 0.002,
+      "wage_response": 1.5,
+      "repricing": 0.35,
+      "technology_sd": 0.003,
+      "demand_sd": 0.002,
+      "cost_sd": 0.005
+    },
+    {
+      "drift": 0.002,
+      "wage_response": 1.5,
+      "repricing": 0.65,
+      "technology_sd": 0.00075,
+      "demand_sd": 0.0,
+      "cost_sd": 0.002
+    },
+    {
+      "drift": 0.002,
+      "wage_response": 1.5,
+      "repricing": 0.65,
+      "technology_sd": 0.003,
+      "demand_sd": 0.002,
+      "cost_sd": 0.005
+    },
+    {
+      "drift": 0.004,
+      "wage_response": 0.5,
+      "repricing": 0.35,
+      "technology_sd": 0.00075,
+      "demand_sd": 0.0,
+      "cost_sd": 0.002
+    },
+    {
+      "drift": 0.004,
+      "wage_response": 0.5,
+      "repricing": 0.35,
+      "technology_sd": 0.003,
+      "demand_sd": 0.002,
+      "cost_sd": 0.005
+    },
+    {
+      "drift": 0.004,
+      "wage_response": 0.5,
+      "repricing": 0.65,
+      "technology_sd": 0.00075,
+      "demand_sd": 0.0,
+      "cost_sd": 0.002
+    },
+    {
+      "drift": 0.004,
+      "wage_response": 0.5,
+      "repricing": 0.65,
+      "technology_sd": 0.003,
+      "demand_sd": 0.002,
+      "cost_sd": 0.005
+    },
+    {
+      "drift": 0.004,
+      "wage_response": 1.0,
+      "repricing": 0.35,
+      "technology_sd": 0.00075,
+      "demand_sd": 0.0,
+      "cost_sd": 0.002
+    },
+    {
+      "drift": 0.004,
+      "wage_response": 1.0,
+      "repricing": 0.35,
+      "technology_sd": 0.003,
+      "demand_sd": 0.002,
+      "cost_sd": 0.005
+    },
+    {
+      "drift": 0.004,
+      "wage_response": 1.0,
+      "repricing": 0.65,
+      "technology_sd": 0.00075,
+      "demand_sd": 0.0,
+      "cost_sd": 0.002
+    },
+    {
+      "drift": 0.004,
+      "wage_response": 1.0,
+      "repricing": 0.65,
+      "technology_sd": 0.003,
+      "demand_sd": 0.002,
+      "cost_sd": 0.005
+    },
+    {
+      "drift": 0.004,
+      "wage_response": 1.5,
+      "repricing": 0.35,
+      "technology_sd": 0.00075,
+      "demand_sd": 0.0,
+      "cost_sd": 0.002
+    },
+    {
+      "drift": 0.004,
+      "wage_response": 1.5,
+      "repricing": 0.35,
+      "technology_sd": 0.003,
+      "demand_sd": 0.002,
+      "cost_sd": 0.005
+    },
+    {
+      "drift": 0.004,
+      "wage_response": 1.5,
+      "repricing": 0.65,
+      "technology_sd": 0.00075,
+      "demand_sd": 0.0,
+      "cost_sd": 0.002
+    },
+    {
+      "drift": 0.004,
+      "wage_response": 1.5,
+      "repricing": 0.65,
+      "technology_sd": 0.003,
+      "demand_sd": 0.002,
+      "cost_sd": 0.005
+    },
+    {
+      "drift": 0.006,
+      "wage_response": 0.5,
+      "repricing": 0.35,
+      "technology_sd": 0.00075,
+      "demand_sd": 0.0,
+      "cost_sd": 0.002
+    },
+    {
+      "drift": 0.006,
+      "wage_response": 0.5,
+      "repricing": 0.35,
+      "technology_sd": 0.003,
+      "demand_sd": 0.002,
+      "cost_sd": 0.005
+    },
+    {
+      "drift": 0.006,
+      "wage_response": 0.5,
+      "repricing": 0.65,
+      "technology_sd": 0.00075,
+      "demand_sd": 0.0,
+      "cost_sd": 0.002
+    },
+    {
+      "drift": 0.006,
+      "wage_response": 0.5,
+      "repricing": 0.65,
+      "technology_sd": 0.003,
+      "demand_sd": 0.002,
+      "cost_sd": 0.005
+    },
+    {
+      "drift": 0.006,
+      "wage_response": 1.0,
+      "repricing": 0.35,
+      "technology_sd": 0.00075,
+      "demand_sd": 0.0,
+      "cost_sd": 0.002
+    },
+    {
+      "drift": 0.006,
+      "wage_response": 1.0,
+      "repricing": 0.35,
+      "technology_sd": 0.003,
+      "demand_sd": 0.002,
+      "cost_sd": 0.005
+    },
+    {
+      "drift": 0.006,
+      "wage_response": 1.0,
+      "repricing": 0.65,
+      "technology_sd": 0.00075,
+      "demand_sd": 0.0,
+      "cost_sd": 0.002
+    },
+    {
+      "drift": 0.006,
+      "wage_response": 1.0,
+      "repricing": 0.65,
+      "technology_sd": 0.003,
+      "demand_sd": 0.002,
+      "cost_sd": 0.005
+    },
+    {
+      "drift": 0.006,
+      "wage_response": 1.5,
+      "repricing": 0.35,
+      "technology_sd": 0.00075,
+      "demand_sd": 0.0,
+      "cost_sd": 0.002
+    },
+    {
+      "drift": 0.006,
+      "wage_response": 1.5,
+      "repricing": 0.35,
+      "technology_sd": 0.003,
+      "demand_sd": 0.002,
+      "cost_sd": 0.005
+    },
+    {
+      "drift": 0.006,
+      "wage_response": 1.5,
+      "repricing": 0.65,
+      "technology_sd": 0.00075,
+      "demand_sd": 0.0,
+      "cost_sd": 0.002
+    },
+    {
+      "drift": 0.006,
+      "wage_response": 1.5,
+      "repricing": 0.65,
+      "technology_sd": 0.003,
+      "demand_sd": 0.002,
+      "cost_sd": 0.005
+    }
+  ],
+  "fits": {
+    "uniform": {
+      "parameters": {
+        "drift": 0.004,
+        "wage_response": 0.5,
+        "repricing": 0.35,
+        "technology_sd": 0.00075,
+        "demand_sd": 0.0,
+        "cost_sd": 0.002
+      },
+      "selected_index": 24,
+      "search": {
+        "passes": false,
+        "estimates": {
+          "C_mean": {
+            "mean": 0.31072011756098583,
+            "n": 32,
+            "mcse": 0.00122290195034378
+          },
+          "C_sd": {
+            "mean": 0.6903316225347833,
+            "n": 32,
+            "mcse": 0.0026426677787096905
+          },
+          "Y_mean": {
+            "mean": 0.17165979780312027,
+            "n": 32,
+            "mcse": 0.0012214144237180336
+          },
+          "Y_sd": {
+            "mean": 0.6585196282324968,
+            "n": 32,
+            "mcse": 0.0023050990897547727
+          },
+          "C_minus_Y_mean": {
+            "mean": 0.13906031975786556,
+            "n": 32,
+            "mcse": 0.0007050969919785038
+          },
+          "C_minus_Y_sd": {
+            "mean": 0.6507003534490914,
+            "n": 32,
+            "mcse": 0.0017265211884921292
+          },
+          "inflation_4q_mean": {
+            "mean": 1.6263910594802857,
+            "n": 32,
+            "mcse": 0.013663280045955692
+          },
+          "inflation_4q_sd": {
+            "mean": 1.4762407948031462,
+            "n": 32,
+            "mcse": 0.006695578311326974
+          },
+          "productivity_mean": {
+            "mean": 0.7869068975351484,
+            "n": 32,
+            "mcse": 0.010067507090603271
+          },
+          "real_wage_mean": {
+            "mean": 1.1575608691624484,
+            "n": 32,
+            "mcse": 0.010391328851340819
+          }
+        },
+        "checks": {
+          "C_mean": {
+            "residual": -0.43821105233444546,
+            "passes": false
+          },
+          "C_sd": {
+            "residual": 0.2272726536242487,
+            "passes": false
+          },
+          "Y_mean": {
+            "residual": -0.464141298066472,
+            "passes": false
+          },
+          "Y_sd": {
+            "residual": 0.019928562379309955,
+            "passes": true
+          },
+          "C_minus_Y_mean": {
+            "residual": 0.025930245732026444,
+            "passes": true
+          },
+          "C_minus_Y_sd": {
+            "residual": 0.019772957400291058,
+            "passes": true
+          },
+          "inflation_4q_mean": {
+            "residual": -0.31379415075112216,
+            "passes": false
+          },
+          "inflation_4q_sd": {
+            "residual": 0.557248337015253,
+            "passes": false
+          }
+        },
+        "score": 12.106605125492841
+      },
+      "passes": false,
+      "confirmation": {
+        "passes": false,
+        "estimates": {
+          "C_mean": {
+            "mean": 0.30803485642540757,
+            "n": 32,
+            "mcse": 0.0017609888055480475
+          },
+          "C_sd": {
+            "mean": 0.6881768551246569,
+            "n": 32,
+            "mcse": 0.0018687886698143044
+          },
+          "Y_mean": {
+            "mean": 0.16952432907201143,
+            "n": 32,
+            "mcse": 0.001614148282580537
+          },
+          "Y_sd": {
+            "mean": 0.6583108694695301,
+            "n": 32,
+            "mcse": 0.0018138284662745372
+          },
+          "C_minus_Y_mean": {
+            "mean": 0.13851052735339614,
+            "n": 32,
+            "mcse": 0.0007316622700977544
+          },
+          "C_minus_Y_sd": {
+            "mean": 0.6513214737921514,
+            "n": 32,
+            "mcse": 0.001893333844023442
+          },
+          "inflation_4q_mean": {
+            "mean": 1.6560548336011154,
+            "n": 32,
+            "mcse": 0.013444895808619593
+          },
+          "inflation_4q_sd": {
+            "mean": 1.4801341431945665,
+            "n": 32,
+            "mcse": 0.006534600704791323
+          },
+          "productivity_mean": {
+            "mean": 0.770950659098886,
+            "n": 32,
+            "mcse": 0.013948213866186828
+          },
+          "real_wage_mean": {
+            "mean": 1.1422855394318547,
+            "n": 32,
+            "mcse": 0.014027395141487193
+          }
+        },
+        "checks": {
+          "C_mean": {
+            "residual": -0.4408963134700237,
+            "passes": false
+          },
+          "C_sd": {
+            "residual": 0.22511788621412226,
+            "passes": false
+          },
+          "Y_mean": {
+            "residual": -0.4662767667975808,
+            "passes": false
+          },
+          "Y_sd": {
+            "residual": 0.01971980361634329,
+            "passes": true
+          },
+          "C_minus_Y_mean": {
+            "residual": 0.02538045332755702,
+            "passes": true
+          },
+          "C_minus_Y_sd": {
+            "residual": 0.020394077743351113,
+            "passes": true
+          },
+          "inflation_4q_mean": {
+            "residual": -0.2841303766302925,
+            "passes": false
+          },
+          "inflation_4q_sd": {
+            "residual": 0.5611416854066733,
+            "passes": false
+          }
+        },
+        "score": 12.0293967774098
+      },
+      "candidates": [
+        {
+          "passes": false,
+          "score": 49.359238718514376
+        },
+        {
+          "passes": false,
+          "score": 49.98578744444174
+        },
+        {
+          "passes": false,
+          "score": 47.27654796409269
+        },
+        {
+          "passes": false,
+          "score": 48.28222328880523
+        },
+        {
+          "passes": false,
+          "score": 49.49866086688075
+        },
+        {
+          "passes": false,
+          "score": 50.11916848374796
+        },
+        {
+          "passes": false,
+          "score": 50.49432144731723
+        },
+        {
+          "passes": false,
+          "score": 51.62955369042943
+        },
+        {
+          "passes": false,
+          "score": 55.562353447605204
+        },
+        {
+          "passes": false,
+          "score": 56.355658043880695
+        },
+        {
+          "passes": false,
+          "score": 66.10178152855279
+        },
+        {
+          "passes": false,
+          "score": 67.63945973477493
+        },
+        {
+          "passes": false,
+          "score": 20.368187830682622
+        },
+        {
+          "passes": false,
+          "score": 22.186780147765425
+        },
+        {
+          "passes": false,
+          "score": 23.085848299981187
+        },
+        {
+          "passes": false,
+          "score": 24.913049656021855
+        },
+        {
+          "passes": false,
+          "score": 24.29009962923454
+        },
+        {
+          "passes": false,
+          "score": 25.970711954345997
+        },
+        {
+          "passes": false,
+          "score": 26.217428847967327
+        },
+        {
+          "passes": false,
+          "score": 28.097357630134844
+        },
+        {
+          "passes": false,
+          "score": 36.02999120498169
+        },
+        {
+          "passes": false,
+          "score": 37.515293204514506
+        },
+        {
+          "passes": false,
+          "score": 45.87412543262657
+        },
+        {
+          "passes": false,
+          "score": 47.522567828999556
+        },
+        {
+          "passes": false,
+          "score": 12.106605125492841
+        },
+        {
+          "passes": false,
+          "score": 12.669595879166629
+        },
+        {
+          "passes": false,
+          "score": 21.69864087849384
+        },
+        {
+          "passes": false,
+          "score": 22.38551415343672
+        },
+        {
+          "passes": false,
+          "score": 15.630335847578646
+        },
+        {
+          "passes": false,
+          "score": 16.209359155148555
+        },
+        {
+          "passes": false,
+          "score": 18.49879782178983
+        },
+        {
+          "passes": false,
+          "score": 19.35216561383572
+        },
+        {
+          "passes": false,
+          "score": 37.175423502624014
+        },
+        {
+          "passes": false,
+          "score": 37.74169150318139
+        },
+        {
+          "passes": false,
+          "score": 50.01015944678195
+        },
+        {
+          "passes": false,
+          "score": 51.1691204108074
+        },
+        {
+          "passes": false,
+          "score": 16.865586753988673
+        },
+        {
+          "passes": false,
+          "score": 16.943199811065046
+        },
+        {
+          "passes": false,
+          "score": 33.95027642653745
+        },
+        {
+          "passes": false,
+          "score": 34.3771962996836
+        },
+        {
+          "passes": false,
+          "score": 16.714724021707184
+        },
+        {
+          "passes": false,
+          "score": 16.85828139854074
+        },
+        {
+          "passes": false,
+          "score": 19.31025313479673
+        },
+        {
+          "passes": false,
+          "score": 19.896807398079893
+        },
+        {
+          "passes": false,
+          "score": 54.03683466985855
+        },
+        {
+          "passes": false,
+          "score": 54.40217222658362
+        },
+        {
+          "passes": false,
+          "score": 75.34943006331373
+        },
+        {
+          "passes": false,
+          "score": 76.28790644498973
+        }
+      ]
+    },
+    "downturn": {
+      "parameters": {
+        "drift": 0.004,
+        "wage_response": 0.5,
+        "repricing": 0.35,
+        "technology_sd": 0.00075,
+        "demand_sd": 0.0,
+        "cost_sd": 0.002
+      },
+      "selected_index": 24,
+      "search": {
+        "passes": false,
+        "estimates": {
+          "C_mean": {
+            "mean": 0.313511880518194,
+            "n": 32,
+            "mcse": 0.0013032331359236872
+          },
+          "C_sd": {
+            "mean": 0.6974303243533876,
+            "n": 32,
+            "mcse": 0.002772047650669582
+          },
+          "Y_mean": {
+            "mean": 0.1747530941352884,
+            "n": 32,
+            "mcse": 0.0010316196086322298
+          },
+          "Y_sd": {
+            "mean": 0.6601480748958064,
+            "n": 32,
+            "mcse": 0.0021911775777089873
+          },
+          "C_minus_Y_mean": {
+            "mean": 0.1387587863829056,
+            "n": 32,
+            "mcse": 0.0008510540064711218
+          },
+          "C_minus_Y_sd": {
+            "mean": 0.6498828313544781,
+            "n": 32,
+            "mcse": 0.0016759027732266
+          },
+          "inflation_4q_mean": {
+            "mean": 1.599260488428599,
+            "n": 32,
+            "mcse": 0.012763187345310852
+          },
+          "inflation_4q_sd": {
+            "mean": 1.4875532766466792,
+            "n": 32,
+            "mcse": 0.006252457300031744
+          },
+          "productivity_mean": {
+            "mean": 0.8250110591868309,
+            "n": 32,
+            "mcse": 0.012190068129734201
+          },
+          "real_wage_mean": {
+            "mean": 1.19641681873728,
+            "n": 32,
+            "mcse": 0.012515856069292583
+          }
+        },
+        "checks": {
+          "C_mean": {
+            "residual": -0.4354192893772373,
+            "passes": false
+          },
+          "C_sd": {
+            "residual": 0.23437135544285298,
+            "passes": false
+          },
+          "Y_mean": {
+            "residual": -0.4610480017343038,
+            "passes": false
+          },
+          "Y_sd": {
+            "residual": 0.02155700904261959,
+            "passes": true
+          },
+          "C_minus_Y_mean": {
+            "residual": 0.02562871235706647,
+            "passes": true
+          },
+          "C_minus_Y_sd": {
+            "residual": 0.01895543530567778,
+            "passes": true
+          },
+          "inflation_4q_mean": {
+            "residual": -0.34092472180280886,
+            "passes": false
+          },
+          "inflation_4q_sd": {
+            "residual": 0.5685608188587861,
+            "passes": false
+          }
+        },
+        "score": 12.367856286158625
+      },
+      "passes": false,
+      "confirmation": {
+        "passes": false,
+        "estimates": {
+          "C_mean": {
+            "mean": 0.3102606661346735,
+            "n": 32,
+            "mcse": 0.0012919706640846828
+          },
+          "C_sd": {
+            "mean": 0.6919557938990831,
+            "n": 32,
+            "mcse": 0.00203820941536481
+          },
+          "Y_mean": {
+            "mean": 0.17109951542761515,
+            "n": 32,
+            "mcse": 0.0012487842882321556
+          },
+          "Y_sd": {
+            "mean": 0.6585609884679101,
+            "n": 32,
+            "mcse": 0.0018605201944270062
+          },
+          "C_minus_Y_mean": {
+            "mean": 0.13916115070705837,
+            "n": 32,
+            "mcse": 0.0006963265897729893
+          },
+          "C_minus_Y_sd": {
+            "mean": 0.6480262410213469,
+            "n": 32,
+            "mcse": 0.0016601109758760412
+          },
+          "inflation_4q_mean": {
+            "mean": 1.639722325058134,
+            "n": 32,
+            "mcse": 0.01177669968641155
+          },
+          "inflation_4q_sd": {
+            "mean": 1.4858088256853557,
+            "n": 32,
+            "mcse": 0.00755046265509082
+          },
+          "productivity_mean": {
+            "mean": 0.7964070650355778,
+            "n": 32,
+            "mcse": 0.011110572461803948
+          },
+          "real_wage_mean": {
+            "mean": 1.16798933000628,
+            "n": 32,
+            "mcse": 0.01118853242570199
+          }
+        },
+        "checks": {
+          "C_mean": {
+            "residual": -0.4386705037607578,
+            "passes": false
+          },
+          "C_sd": {
+            "residual": 0.22889682498854852,
+            "passes": false
+          },
+          "Y_mean": {
+            "residual": -0.46470158044197707,
+            "passes": false
+          },
+          "Y_sd": {
+            "residual": 0.0199699226147233,
+            "passes": true
+          },
+          "C_minus_Y_mean": {
+            "residual": 0.026031076681219248,
+            "passes": true
+          },
+          "C_minus_Y_sd": {
+            "residual": 0.017098844972546545,
+            "passes": true
+          },
+          "inflation_4q_mean": {
+            "residual": -0.3004628851732738,
+            "passes": false
+          },
+          "inflation_4q_sd": {
+            "residual": 0.5668163678974625,
+            "passes": false
+          }
+        },
+        "score": 12.133545002459508
+      },
+      "candidates": [
+        {
+          "passes": false,
+          "score": 47.6766445081314
+        },
+        {
+          "passes": false,
+          "score": 42.76380101822346
+        },
+        {
+          "passes": false,
+          "score": 45.84459214874545
+        },
+        {
+          "passes": false,
+          "score": 41.95294200426592
+        },
+        {
+          "passes": false,
+          "score": 47.98982512888317
+        },
+        {
+          "passes": false,
+          "score": 43.534121262575766
+        },
+        {
+          "passes": false,
+          "score": 49.26155337097903
+        },
+        {
+          "passes": false,
+          "score": 46.24880600647309
+        },
+        {
+          "passes": false,
+          "score": 54.21952074920948
+        },
+        {
+          "passes": false,
+          "score": 50.49933116999968
+        },
+        {
+          "passes": false,
+          "score": 65.1868708633728
+        },
+        {
+          "passes": false,
+          "score": 63.50160496129737
+        },
+        {
+          "passes": false,
+          "score": 19.483475789109537
+        },
+        {
+          "passes": false,
+          "score": 18.544693214279786
+        },
+        {
+          "passes": false,
+          "score": 22.745607955050552
+        },
+        {
+          "passes": false,
+          "score": 23.040715255302636
+        },
+        {
+          "passes": false,
+          "score": 23.320425098524602
+        },
+        {
+          "passes": false,
+          "score": 21.982178644601902
+        },
+        {
+          "passes": false,
+          "score": 25.59398469291191
+        },
+        {
+          "passes": false,
+          "score": 25.29008652886542
+        },
+        {
+          "passes": false,
+          "score": 34.953326587823646
+        },
+        {
+          "passes": false,
+          "score": 33.43074884228928
+        },
+        {
+          "passes": false,
+          "score": 45.045340623635965
+        },
+        {
+          "passes": false,
+          "score": 44.05590796415888
+        },
+        {
+          "passes": false,
+          "score": 12.367856286158625
+        },
+        {
+          "passes": false,
+          "score": 13.335472853567818
+        },
+        {
+          "passes": false,
+          "score": 22.48463592793136
+        },
+        {
+          "passes": false,
+          "score": 24.90393342546616
+        },
+        {
+          "passes": false,
+          "score": 15.417086857882506
+        },
+        {
+          "passes": false,
+          "score": 15.347613720262471
+        },
+        {
+          "passes": false,
+          "score": 18.529563850311913
+        },
+        {
+          "passes": false,
+          "score": 19.25349360385764
+        },
+        {
+          "passes": false,
+          "score": 36.58936953098266
+        },
+        {
+          "passes": false,
+          "score": 35.41858167193671
+        },
+        {
+          "passes": false,
+          "score": 49.172999422572346
+        },
+        {
+          "passes": false,
+          "score": 47.9776290903949
+        },
+        {
+          "passes": false,
+          "score": 17.578959625725574
+        },
+        {
+          "passes": false,
+          "score": 19.760460029596985
+        },
+        {
+          "passes": false,
+          "score": 35.14713128573439
+        },
+        {
+          "passes": false,
+          "score": 39.1437870982912
+        },
+        {
+          "passes": false,
+          "score": 16.85693415847966
+        },
+        {
+          "passes": false,
+          "score": 17.532677447914192
+        },
+        {
+          "passes": false,
+          "score": 19.552879105699994
+        },
+        {
+          "passes": false,
+          "score": 20.970483326234646
+        },
+        {
+          "passes": false,
+          "score": 53.56999542148957
+        },
+        {
+          "passes": false,
+          "score": 52.670277414392146
+        },
+        {
+          "passes": false,
+          "score": 74.52096443667294
+        },
+        {
+          "passes": false,
+          "score": 73.32285934375697
+        }
+      ]
+    }
+  },
+  "search": [
+    151001,
+    151032
+  ],
+  "confirmation": [
+    151033,
+    151064
+  ]
+}

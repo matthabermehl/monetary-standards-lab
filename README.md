@@ -10,6 +10,8 @@ This is a **research prototype**. It includes worked financial examples, a sourc
 
 **Research priority from PR #17 onward** · Improve the Canadian fiat backtest first. The [saved Bitcoin experiments](PLAN.md#bitcoin-experiments-at-pr-17) remain exploratory. Bitcoin may lag behind new fiat work until we bring both models back to the same level of detail and rerun them together.
 
+**[Public investment, financing and trade](studies/fit/public/README.md)** · The new fiat rules put public projects and business investment on separate budgets. The headline investment decline is close to Canada's, but the reference simulation stops delivering public capital. Neither calibration passes. [Test budget priority and bond purchases](studies/fit/public/README.md#why-public-projects-stopped).
+
 **[Housing, population and monetary savings](studies/fit/housing/README.md)** · Both fiat calibrations pass all eight training checks but overstate later growth. Investment now falls in 2014–16, with the wrong mix of housing and business assets. Explore [foreign demand for property](studies/fit/housing/investors.md), [mortgage debt and wealth](studies/fit/housing/wealth.md) and [the extra growth assumption](studies/fit/housing/persistence.md).
 
 **[Working capital and business recovery](studies/fit/transition/README.md)** · The revised opening keeps all ten firms operating. Uniform fiat inflation moves closer to Canada, while consumption and GDP grow too quickly. [Why the model still fails](studies/fit/transition/search.md) and [what happens when suppliers close](studies/fit/transition/recovery.md).
