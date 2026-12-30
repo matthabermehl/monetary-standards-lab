@@ -10,7 +10,7 @@ Opening exposure is available as `buyer_exposure(initial)` in firm order. It use
 
 The caller can also supply one positive, dated asset-demand multiplier per firm. It scales the positive part of the fresh normal expansion term, which carries the 25% adjustment weight. The previous plan keeps its original 75% weight. Asset demand therefore changes current starts and their subsequent ordinary carryover without repeatedly multiplying the entire inherited plan. The two project switches can be controlled independently. When disabled together with asset demand omitted, the investment call returns the original renewal result exactly.
 
-The half-start bound and the use of linear supplier sales weights are structural assumptions shared across monetary arms. Their effects on Canadian investment and the rest of the economy require a separate calibration and replay.
+The half-start bound and the use of linear supplier sales weights are structural assumptions shared across monetary arms. The [matched investment comparison](investment.md) reports their effects at the selected diagnostic settings.
 
 ```sh
 python3 -B -m unittest studies.fit.formation.test_projects studies.fit.renewal.test_projects studies.fit.renewal.test_model studies.fit.continuity.test_model -v

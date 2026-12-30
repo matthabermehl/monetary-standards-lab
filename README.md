@@ -8,6 +8,8 @@ This is a **research prototype**. It includes worked financial examples, a sourc
 
 [Read the full plan](PLAN.md) · [Inspect the scientific protocol](docs/RESEARCH.md) · [Start an implementation task](AGENTS.md)
 
+**[Opening balances and investment decisions](studies/fit/formation/README.md)** · Reconstructing eight quarters of transactions brings the first GDP change closer to Canada. Two modeled construction firms fail, leaving 45.53% of funded equipment orders unfilled in the uniform fiat comparison. [Changing suppliers](studies/fit/formation/routing.md) improves inflation and worsens investment. All 604 settings miss the historical criteria.
+
 **[Continuing credit and production timing](studies/fit/continuity/README.md)** · Established customer credit reduces the opening contraction. Smoother planning improves the quarterly GDP path, but average growth is too high. Broad Canadian investment per worker falls 10.84% while the revised uniform fiat run rises 9.48%. [Trace the payroll rebound and investment decisions](studies/fit/continuity/diagnosis.md).
 
 **[Project renewal and working capital](studies/fit/renewal/README.md)** · The renewal model tracks average Canadian growth closely under uniform shocks. GDP swings too sharply, inflation runs high and investment per worker rises 2.27% as Canada’s nonresidential measure falls 18.58%. [Trace the opening contraction and the fixed-stock investment shutdown](studies/fit/renewal/diagnosis.md).
