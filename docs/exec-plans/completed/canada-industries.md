@@ -1,6 +1,6 @@
 # Canadian investment by industry
 
-In progress, 30 December 2026 UTC. Integration owns the shared transition, calibration and delivery. The starting point is the unmerged investment study at 77941ad on top of main fb2579a. No merge is part of this work. Revert this extension to remove it, keeping the aggregate investment replay intact.
+Completed study, 30 December 2026 UTC. Integration owns the shared transition, calibration and delivery. The starting point is the unmerged investment study at 77941ad on top of main fb2579a. No merge is part of this work. Revert this extension to remove it, keeping the aggregate investment replay intact.
 
 ## Objective and limits
 
@@ -20,3 +20,9 @@ The graph checked 35 reviewed tasks, with G01 ready. Opening oracle and 24 tests
 ## Follow-up after inspecting the first replay
 
 The primary uniform fiat run resubmitted about 13,104 lots while deferring only 308 during 2015–16. It predicted a 3.56% increase in national investment per worker. With the same parameters, common worlds and identical histories through 2014 Q4, test three temporary changes separately. Suspend resubmission in 2015–16, exclude deliveries of resubmitted lots in these two years from the following quarter’s persistent plan, or remove project limits and collateral discounts only during these two years. For the second test give resubmissions first priority within each industry. Retain every original case. Do not use the episode to choose new coefficients.
+
+## Outcome
+
+Code revision `9618089` ran on Python 3.12. Fresh source captures matched earlier observation bytes and each offline summary matched acquisition. A clean checkout passed 597 tests via `sh tools/check_python.sh`. Repeating the [documented commands](../../../studies/fit/network/README.md#reproduction) reproduced all four candidate archives, calibration summary, full report and private per-world archive byte for byte. The earlier investment study also reproduced its complete report and per-world records. See the [reviews](../../REVIEWS.md).
+
+None of 1,419 candidate records cleared both calibration batches. The industry model underestimated cuts in extraction and predicted growth elsewhere. Suspending resubmission or excluding returning projects from the next plan reduced the simulated expansion without reversing it. Keep G01 open. Direct evidence of permanent cancellations and domestic supplier transactions would discriminate among the remaining mechanisms.
