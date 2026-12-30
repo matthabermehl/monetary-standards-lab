@@ -57,7 +57,7 @@ def contribution(data, year, method):
 
 
 def path(data, p, method="mfp", timing="lagged", *, horizon=90):
-    if horizon not in (70, 90):
+    if horizon not in (67, 70, 90) or (method == "centred" and horizon < 70):
         raise ValueError("expected training or development horizon")
     if timing not in ("lagged", "current_hours", "smooth_hours"):
         raise ValueError("unknown hours convention")

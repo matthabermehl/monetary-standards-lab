@@ -16,3 +16,7 @@ The prior aggregate model severely underestimated the known 2015–16 investment
 ## Verification
 
 The graph checked 35 reviewed tasks, with G01 ready. Opening oracle and 24 tests passed. Verify cases with deliberate violations, fresh retrieval and offline replay, prior study results unchanged, full Python and G01 checks and independent reviews on the implementation. Record discrepancies before interpreting the outcomes.
+
+## Follow-up after inspecting the first replay
+
+The primary uniform fiat run resubmitted about 13,104 lots while deferring only 308 during 2015–16. It predicted a 3.56% increase in national investment per worker. With the same parameters, common worlds and identical histories through 2014 Q4, test three temporary changes separately. Suspend resubmission in 2015–16, exclude deliveries of resubmitted lots in these two years from the following quarter’s persistent plan, or remove project limits and collateral discounts only during these two years. For the second test give resubmissions first priority within each industry. Retain every original case. Do not use the episode to choose new coefficients.

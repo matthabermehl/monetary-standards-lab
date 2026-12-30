@@ -83,8 +83,12 @@ def fit(job):
     report = calibrate((Structure(law, BOUNDS),), targets(outcomes), simulate_candidate, DRAWS,
                        alternate_domain_weights={d: 2 if d == "C" else 1 for d in DOMAINS},
                        config=DESIGN)
+    return summarize(report, exposure, run.cache_info().misses, failures)
+
+
+def summarize(report, exposure, paths, failures):
     chosen = select(report.candidates)
-    summary = dict(exposure=exposure, paths=run.cache_info().misses, failures=len(failures),
+    summary = dict(exposure=exposure, paths=paths, failures=len(failures),
                    searched=len(report.candidates), recheck_status=report.status,
                    recheck_limits=report.identification_limits,
                    selected_passes_search=chosen.search.admissible,
