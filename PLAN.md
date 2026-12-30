@@ -23,6 +23,14 @@ The project has three possible early papers and one synthesis.
 
 **No promise of identification.** Historical data constrain a subset of mechanisms. A large number of worlds reduces simulation noise around the chosen model. It does not make untested behaviour during a permanent change of regime any more likely to be correct. The project should be able to end with a narrower paper without abandoning scientific standards.
 
+## Bitcoin experiments at PR #17
+
+[PR #17](https://github.com/matthabermehl/monetary-standards-lab/pull/17) preserves the [last matched versions of fiat, Bitcoin and the fixed-base control](https://github.com/matthabermehl/monetary-standards-lab/tree/081fc4cb828360592f22f0425e992b7b4879cbe5/studies/fit/housing). Both fiat calibrations passed the training checks, yet [growth was too fast in 2015–19 and residential investment moved in the wrong direction in 2014–16](studies/fit/housing/README.md). Canadian historical validation (G01) remains open. Treat the Bitcoin results as exploratory, including the experiments on [property demand](studies/fit/housing/investors.md) and [mortgage debt](studies/fit/housing/wealth.md).
+
+From PR #17 onward, prioritize the Canadian fiat backtest. Pause new Bitcoin experiments while improving fiat. Record any changes to shared economic mechanisms, data or measurement that Bitcoin and the control still need. Do not compare a revised fiat run with saved Bitcoin results.
+
+Before resuming comparisons, review the Canadian backtest, bring the shared parts of all three models to the same level of detail and rerun them on matched inputs and draws. Retain failures and check that Bitcoin and its identical fixed-base control still agree. A successful fiat backtest alone cannot validate a Bitcoin counterfactual.
+
 ## Prerequisites and order
 
 See [the protocol](docs/RESEARCH.md) for the contrasts, [the machine-readable study](protocol/study.json) for proposed H1 decisions, and [the work register](protocol/work.json) for the exact prerequisites. Lettered stages group tasks by subject. Follow task dependencies for parallel work. Completion of one isolated test never licenses a broader empirical claim.
