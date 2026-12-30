@@ -69,7 +69,13 @@ def validate(old, prior, row, state, policy, *, trade_net=ZERO, household_paymen
     if policy.projects:
         for i, d in enumerate(state.decisions):
             need = prior.maintenance_gap[i] + state.wear[i] if state.active[i] else 0
-            if (state.replacement[i] != min(state.investment[i], d.replacement.requested)
+            limit = min(state.investment[i], d.replacement.requested)
+            invalid = state.replacement[i] != limit
+            if getattr(policy, "independent_admission", False) or getattr(policy, "protect_residential", False):
+                # Separate asset envelopes can fund housing before all commercial repairs.
+                invalid = not (0 <= state.replacement[i] <= limit
+                               and 0 <= state.expansion[i] <= d.expansion.requested)
+            if (invalid
                     or state.expansion[i] + state.replacement[i] != state.investment[i]
                     or state.maintenance_gap[i] + state.replacement[i] != need
                     or state.maintenance_gap[i] < d.replacement.backlog

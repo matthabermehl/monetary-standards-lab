@@ -184,7 +184,8 @@ def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflat
         paid, losses = maturity.paid, maturity.losses
         settled = replace(old, book=maturity.book)
     security = prior if sectors is None else sectors.security(prior)
-    quote = underwriting.provisional(arm, p, policy, settled, security, price, oil, rate)
+    bank_oil = replace(oil, collateral=1.) if getattr(policy, "neutral_bank_oil", False) else oil
+    quote = underwriting.provisional(arm, p, policy, settled, security, price, bank_oil, rate)
     defaults, spread = quote.funding.defaults, quote.spread
     active = tuple(prior.active[i] and not defaults[i] for i in I)
     producer_gap = (1 + rate) / (1 + lot_inflation) ** 4 - 1 - .01 + spread - .015
@@ -196,7 +197,7 @@ def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflat
     if operations is not None:
         policy, prior = operations.route(policy, prior, active, approved)
     funded, bridge, cuts, buffers, credit = finance.underwrite(
-        arm, p, policy, settled, prior, planned, price, unit_pay, oil, approved, rate,
+        arm, p, policy, settled, prior, planned, price, unit_pay, bank_oil, approved, rate,
         quote=quote, facility=prior.facility, trade_credit=policy.trade_credit)
     if funded.defaults != defaults:
         raise ArithmeticError("new lending changed earlier service decisions")
@@ -341,8 +342,12 @@ def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflat
     realized = row.price / old.price - 1
     belief = (survey.update_belief(prior.belief, prediction, realized, policy.gain)
               if policy.surveyed else beliefs.update(prior.belief, prediction, realized))
-    installs = tuple(projects.execute(decisions[i], trade.investment[i],
-                                      maintenance_gap=prior.maintenance_gap[i]) for i in I)
+    execute = getattr(operations, "execute_projects", None)
+    if execute is not None:
+        installs = execute(decisions, trade.investment, prior)
+    else:
+        installs = tuple(projects.execute(decisions[i], trade.investment[i],
+                                          maintenance_gap=prior.maintenance_gap[i]) for i in I)
     maintenance = tuple(x.maintenance_gap for x in installs)
     repairs = tuple(x.replacement for x in installs)
     expansion = tuple(x.expansion for x in installs)

@@ -155,7 +155,7 @@ def settle(state: State, *, revenue: int, requested: int, domestic_cash: int,
            foreign_cash: int, rate: float | Fraction, mandatory: int = 0,
            domestic_bid: Bid | None = None, foreign_bid: Bid | None = None,
            primary_bps: int = 0, primary_limit: int = 0, maturity: int = 20,
-           remittance_bps: int = BASIS) -> Settlement:
+           remittance_bps: int = BASIS, issuer: str = "federal") -> Settlement:
     """Issue federal debt, service due claims, then allocate the financed spending limit.
 
     Cash ceilings are unlocked CAD deposits after revenue collection and before
@@ -200,9 +200,9 @@ def settle(state: State, *, revenue: int, requested: int, domestic_cash: int,
 
     available = cash_before_auction + issue
     if available < service:
-        raise FundingError("federal debt service cannot be settled from auction and cash")
+        raise FundingError(f"{issuer} debt service cannot be settled from auction and cash")
     if available < service + mandatory:
-        raise FundingError("mandatory spending cannot be settled after debt service")
+        raise FundingError(f"{issuer} mandatory spending cannot be settled after debt service")
     spending = min(requested, available - service)
 
     for holder, principal in zip(HOLDERS, (issued_domestic, issued_foreign, central), strict=True):

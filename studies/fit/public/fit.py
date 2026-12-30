@@ -33,6 +33,7 @@ def fingerprint(obj):
 
 @dataclass(frozen=True)
 class Case:
+    engine = model
     policy: model.Design
     signals: tuple
     labour: tuple
@@ -45,7 +46,7 @@ class Case:
         if remove_drift:
             supply = supply[:END+1] + self.labour[END+1:]
         plan = replace(self.policy, wage_response=values["wage_response"])
-        return model.run(shocks, p, supply, plan, self.signals)
+        return self.engine.run(shocks, p, supply, plan, self.signals)
 
 
 def staffing(data, government, horizon):
@@ -144,7 +145,7 @@ def select(results):
     return min(complete, key=lambda i: (not results[i]["passes"], results[i]["score"]), default=None)
 
 
-def search(pool, case, observed, archive, law):
+def search(pool, case, observed, archive, law, *, search_draws=SEARCH, confirm_draws=CONFIRM):
     def evaluate(candidates, worlds, name):
         jobs = [(case, law, values, worlds[i:i+4]) for values in candidates
                 for i in range(0, len(worlds), 4)]
@@ -160,12 +161,12 @@ def search(pool, case, observed, archive, law):
         return results
 
     candidates = grid()
-    results = evaluate(candidates, SEARCH, "search")
+    results = evaluate(candidates, search_draws, "search")
     best = select(results)
     if best is None:
         return dict(passes=False, failures=[x["failures"] for x in results])
     # Confirm only the selected candidate. Never optimize on confirmation.
-    confirmation, = evaluate([candidates[best]], CONFIRM, "confirmation")
+    confirmation, = evaluate([candidates[best]], confirm_draws, "confirmation")
     return dict(parameters=candidates[best], selected_index=best, search=results[best],
                 passes=results[best]["passes"] and confirmation["passes"], confirmation=confirmation,
                 candidates=[{k: v for k, v in item.items() if k in ("passes", "score", "failures")}
