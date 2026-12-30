@@ -1,11 +1,12 @@
 from dataclasses import replace
 from unittest import TestCase
+from unittest.mock import patch
 
 from studies.fit.growing.model import Parameters, Shock, innovations
 from studies.fit.labour.supply import path
 from studies.fit.labour.test_supply import fixture
 from studies.fit.network.test_model import example
-from .model import compare, simulate, validate
+from .model import compare, opening, simulate, validate
 
 
 class FirmTests(TestCase):
@@ -81,6 +82,24 @@ class FirmTests(TestCase):
             self.assertEqual(wait[arm].states[:72], base.states[:72])
             self.assertTrue(all(not sum(s.expired) for s in wait[arm].states[72:80]))
         self.assertNotEqual(first["B"].rows[5], reference["B"].rows[5])
+
+    def test_zero_reserves_stop_before_either_rate_rule(self):
+        p = Parameters()
+        policy, oil = example()
+        row, state = opening(p, policy)
+        empty = replace(row, book=replace(row.book, reserves=0))
+        with patch("studies.fit.firms.model.opening", return_value=(empty, state)):
+            for arm in ("F", "B", "K"):
+                with self.subTest(arm=arm):
+                    run = simulate(arm, (Shock(),)*90, p, path(fixture(), p), policy, oil)
+                    self.assertEqual(run.failure, "quarter 1: zero reserves for scarcity signal")
+                    self.assertEqual(run.rows, (empty,))
+
+    def test_zero_initial_plant_cannot_normalize_capacity(self):
+        policy, _ = example()
+        tiny = replace(policy, weights=(10**9, 1, 10**9, 10**9, 10**9))
+        with self.assertRaisesRegex(ValueError, "opening capital"):
+            opening(Parameters(), tiny)
 
     def test_refuse_calendar_and_double_oil(self):
         policy, oil = example()

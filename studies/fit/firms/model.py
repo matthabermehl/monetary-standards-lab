@@ -59,7 +59,10 @@ def opening(p, policy):
         raise ValueError("opening calibration needs positive sector sales")
     b = row.book
     book = bank.Book(split(b.firm, sales), b.low, b.high, split(b.loan, sales), b.reserves)
-    initial = State(split(row.capital, w), split(row.inventory, sales), bought,
+    capital = split(row.capital, w)
+    if not all(capital):
+        raise ValueError("positive opening capital required to normalize each plant")
+    initial = State(capital, split(row.inventory, sales), bought,
                     matrix, sales, bank.spread(book), final=final, produced=sales)
     return replace(row, book=book, inflation_signal=p.expectation_anchor), initial
 
@@ -131,6 +134,8 @@ def _investment(old, prior, initial, p, policy, oil, capacity, normal, gap, acti
 
 
 def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflation, experiment=None):
+    if not old.book.reserves:
+        raise FundingError("zero reserves for scarcity signal")
     rate = round(_rates(arm, old, inflation), 12)
     factor = (1 + current.growth) * (current.hours / previous.hours)
     impulse = .60 * old.productivity_shock + p.technology_sd * s.technology
