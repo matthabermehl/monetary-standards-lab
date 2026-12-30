@@ -62,6 +62,14 @@ Use the same selection for fiat, Bitcoin and the neutral label. Simulate 128 fre
 
 Require every scheduled world to finish before reporting the corresponding arm or a contrast involving it. Keep failed paths. A complete path can still have an undefined ratio. The count on each estimate is the number of defined observations. Differences pair the same shock world. Simulation errors condition on the selected parameter vector and omit uncertainty about sources, fit and model design. The prior engine uses its own accounts, so its comparison combines behavioral and measurement changes.
 
+## Extra efficiency check after selecting the settings
+
+Both laws select positive efficiency drift. The [additional comparison](persistence.py) repeats the full case and stops applying the fitted drift from 2014 Q1. It retains every training close, all later measured hours and productivity inputs, stochastic innovations, capital positions, behaviour and policy rules. The alternate path is allowed to feed back through decisions after the cutoff. It is a sensitivity to extrapolation, not a new fit. It was specified after observing both calibration results. It does not change the original 22 cases or the acceptance rule.
+
+## Sources and vintage
+
+Adapted from Statistics Canada, [quarterly population estimates, migration, natural increase, postsecondary enrolments and tuition](demography.md), [new housing price and consumer price indices](observed.md), and [household economic accounts, Survey of Financial Security and Survey of Household Spending](distribution.md). Housing starts and vacancy data are from Canada Mortgage and Housing Corporation via Statistics Canada. Reference periods run from the 1995/96 school year and October 1996 vacancy survey through 2019 Q3 where available. Retrieved 30 December 2026. The study aligns dates, aggregates series, calculates growth rates and shares and uses explicit proxies. This does not constitute an endorsement by Statistics Canada of this product. [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/terms-conditions/open-licence) · [Inherited sources and conventions](../transition/methods.md).
+
 ## Reproduction
 
 Prepare the eleven inherited input folders using the [transition commands](../transition/methods.md#commands). Use fresh folders outside the repository. A second capture may reorder the distribution metadata. Each replay verifies raw response bytes against its own manifest. The report hashes those metadata rows sorted by vector ID using compact, key-sorted JSON. The other fourteen fingerprints refer to original bytes.
@@ -80,6 +88,8 @@ python3 -B -m studies.fit.housing.fit "$@" "$scratch/housing-search" --jobs 8 \
   > "$scratch/housing-calibration.json"
 python3 -B -m studies.fit.housing "$@" "$scratch/housing-worlds.jsonl" --jobs 5 \
   --calibration "$scratch/housing-calibration.json" > "$scratch/housing-report.json"
+python3 -B -m studies.fit.housing.persistence "$@" "$scratch/housing-persistence.jsonl" --jobs 2 \
+  --calibration "$scratch/housing-calibration.json" > "$scratch/housing-persistence.json"
 ```
 
 Omit the fit command and `--calibration` to run the published selection. Keep raw captures, search records and per-world logs outside Git.

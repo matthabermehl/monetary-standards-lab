@@ -10,7 +10,7 @@ from studies.fit.growing.model import innovations
 from studies.fit.labour import metrics
 from studies.fit.labour.supply import quarter
 from studies.fit.transition import entry, test_entry, test_model
-from . import demography, diagnostics, fit, market, model, portfolio, replay, volume
+from . import demography, diagnostics, fit, market, model, persistence, portfolio, replay, volume
 
 
 def fixture(n=16):
@@ -200,6 +200,20 @@ class ReportTests(TestCase):
         paired, asymmetric = replay.contrasts(dict.fromkeys(keys, records), 2)
         self.assertIsNone(paired["no_foreign_bids"]["B"])
         self.assertIsNone(asymmetric["global_money"])
+
+    def test_drift_sensitivity_preserves_every_training_close(self):
+        shifted = replace(self.case, labour=fit.adjusted(self.case.labour, .005))
+        restored = persistence.stop_drift(shifted, self.case.labour)
+        self.assertEqual(restored.labour[:68], shifted.labour[:68])
+        self.assertNotEqual(restored.labour[68], shifted.labour[68])
+        self.assertEqual(restored.labour[68:], self.case.labour[68:])
+        a, b = shifted.run(self.tape[:69]), restored.run(self.tape[:69])
+        for arm in a:
+            self.assertEqual(a[arm].rows[:68], b[arm].rows[:68])
+            self.assertEqual(a[arm].details[:68], b[arm].details[:68])
+            self.assertNotEqual(a[arm].rows[68].efficiency, b[arm].rows[68].efficiency)
+        with self.assertRaises(ValueError):
+            persistence.stop_drift(shifted, self.case.labour[:-1])
 
     def test_training_only_draws_and_score(self):
         self.assertEqual(fit.DRAWS.search, tuple(range(141001, 141033)))
