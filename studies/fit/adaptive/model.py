@@ -99,8 +99,10 @@ def opening(p, policy):
     return replace(row, book=book, inflation_signal=p.expectation_anchor), initial
 
 
-def validate(old, prior, row, state):
+def validate(old, prior, row, state, *, trade_net=ZERO):
     """Reconstruct physical stocks, intentions and payments for each establishment."""
+    if len(trade_net) != len(I) or sum(trade_net) != 0:
+        raise ArithmeticError("unbalanced trade settlement")
     book, fund = row.book, row.funding
     net = fund.retained + min(0, fund.interest - fund.repo_interest)
     if (len(state.decisions) != len(I) or state.defaults != fund.defaults
@@ -141,7 +143,7 @@ def validate(old, prior, row, state):
                 or d.requested != state.investment[i] + state.unfilled[i] + state.denied[i] + state.limited[i]
                 or book.debt[i] != old.book.debt[i] + fund.changes[i] - state.losses[i] - state.repaid[i]
                 or book.cash[i] != old.book.cash[i] + fund.changes[i] - fund.paid[i] - state.repaid[i]
-                - state.payroll[i] - state.dividends[i] + revenue - paid
+                - state.payroll[i] - state.dividends[i] + revenue - paid + trade_net[i]
                 or state.receipts[i] + state.final[i] * row.quote != revenue
                 or sum(state.payments[i]) != paid):
             raise ArithmeticError(f"firm balance failed for {KEYS[i//2]} {i%2}")
