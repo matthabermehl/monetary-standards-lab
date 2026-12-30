@@ -146,9 +146,19 @@ def _ration(wanted: tuple[int, ...], prices: tuple[int, ...], budget: int) -> tu
     return tuple(filled)
 
 
+def adjust(held, desired, quarters):
+    """Move at most the specified fraction of the gap, in whole lots."""
+    if type(quarters) is not int or quarters < 1:
+        raise ValueError("invalid portfolio adjustment horizon")
+    if quarters == 1:
+        return desired
+    return tuple(n + (1 if goal > n else -1)*(abs(goal-n)//quarters)
+                 for n, goal in zip(held, desired, strict=True))
+
+
 def step(prior: Portfolio, *, prices: Lots, rents: Lots, stocks: Lots,
          available: int, liquid: int, expected: float, foreign_expected: float,
-         rate: float, mode: str) -> Trade:
+         rate: float, mode: str, adjustment_quarters: int = 1) -> Trade:
     """Clear sellbacks against unlocked household cash and bids against existing titles."""
     prices, rents, stocks = _regional(prices, 1), _regional(rents, 0), _regional(stocks, 0)
     if any(type(amount) is not int or amount < 0 for amount in (available, liquid)):
@@ -176,6 +186,8 @@ def step(prior: Portfolio, *, prices: Lots, rents: Lots, stocks: Lots,
         targets = (_target(prior.domestic, prices, DOMESTIC_WEIGHTS, domestic_shares),
                    _target(prior.foreign, prices, FOREIGN_WEIGHTS, foreign_shares))
 
+    targets = tuple(adjust(account.titles, desired, adjustment_quarters)
+                    for account, desired in zip(accounts, targets, strict=True))
     sale_requests = tuple(max(0, held - target) for account, desired in zip(accounts, targets)
                           for held, target in zip(account.titles, desired))
     sales = _ration(sale_requests, prices * 2, liquid)

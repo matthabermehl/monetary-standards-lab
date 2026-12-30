@@ -80,6 +80,23 @@ class LedgerTests(TestCase):
         self.assertLess(no_premium.details[1].investors.foreign.owned,
                         shared.details[1].investors.foreign.owned)
 
+    def test_partial_rebalancing_changes_orders_before_cash_and_title_checks(self):
+        start = (20, 7, 0)
+        target = (1, 6, 29)
+        self.assertEqual(portfolio.adjust(start, target, 4), (16, 7, 7))
+        self.assertEqual(portfolio.adjust(start, target, 1), target)
+        with self.assertRaises(ValueError):
+            portfolio.adjust(start, target, 0)
+        partial = replace(self.case, policy=replace(self.case.policy, adjustment_quarters=4))
+        runs = partial.run(self.draw)
+        self.assertEqual(runs["B"], runs["K"])
+        for arm, run in runs.items():
+            self.assertIsNone(run.failure)
+            self.assertEqual(self.runs[arm].details[0], run.details[0])
+            old = self.runs[arm].details[1].transaction.foreign_lots
+            self.assertEqual(tuple(n//4 for n in old), run.details[1].transaction.foreign_lots)
+            self.assertNotEqual(run.details[1].investors, self.runs[arm].details[1].investors)
+
     def test_pooled_title_mark_has_no_overlap_at_regional_premiums(self):
         homes = market.opening(100, 100, vacancy=(0, 0, 0), land_ratio=.5)
         inv = portfolio.Portfolio(portfolio.Account(0), portfolio.Account(0, (7, 17, 26)))

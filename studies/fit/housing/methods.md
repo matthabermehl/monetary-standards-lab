@@ -90,6 +90,8 @@ python3 -B -m studies.fit.housing "$@" "$scratch/housing-worlds.jsonl" --jobs 5 
   --calibration "$scratch/housing-calibration.json" > "$scratch/housing-report.json"
 python3 -B -m studies.fit.housing.persistence "$@" "$scratch/housing-persistence.jsonl" --jobs 2 \
   --calibration "$scratch/housing-calibration.json" > "$scratch/housing-persistence.json"
+python3 -B -m studies.fit.housing.trading "$@" "$scratch/housing-trading.jsonl" --jobs 3 \
+  --calibration "$scratch/housing-calibration.json" > "$scratch/housing-trading.json"
 ```
 
 Omit the fit command and `--calibration` to run the published selection. Keep raw captures, search records and per-world logs outside Git.

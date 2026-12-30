@@ -30,6 +30,7 @@ class Design(prior.Design):
     students: bool = True
     geography: bool = True
     external_share: float = .0025
+    adjustment_quarters: int = 1
 
     def __post_init__(self):
         super(Design, self).__post_init__()
@@ -187,7 +188,8 @@ class Operations(prior.Operations):
             owners, prices=tuple(r.price for r in homes.regions), rents=rents,
             stocks=_stocks(homes), available=self.loan.available-self.loan.foreclosed,
             liquid=available+payment-investor_rent, expected=expected,
-            foreign_expected=expected if p.global_money else .02, rate=rate, mode=p.mode)
+            foreign_expected=expected if p.global_money else .02, rate=rate, mode=p.mode,
+            adjustment_quarters=p.adjustment_quarters)
         # Deduct interest and actual rent from current disposable income.
         # All other title and loan flows affect cash only.
         return payment, self.loan.payment-self.loan.interest

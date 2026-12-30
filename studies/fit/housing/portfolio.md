@@ -29,6 +29,10 @@ The rent term applies an expected 60% realization to four quarters of rent. High
 
 Unspent deposits stay in money. A zero target enables a funded sellback when a prior holding exists. Over a run starting from cash, `off` eliminates all speculative transactions. The formulas depend on prices, rents and monetary expectations. The direction can vary with relative appreciation, inflation, rates and the size of the holding preference.
 
+## Speed of rebalancing
+
+The main rule requests the full distance from opening title to desired ownership each quarter. This can induce repeated reversals because the investor extrapolates the last price change and earlier funded bids are still moving quotes. A supplementary experiment moves one quarter of each regional title gap toward the same target. Round the magnitude down to whole lots before checking funding, the resident seller's ability to buy back and available title. Gaps below four lots can persist. The change applies to purchases and sales by both classes of investor in all monetary arms. It changes neither the return assumptions nor how much cash exists. It is an illustrative friction introduced after observing the first results.
+
 ## Settlement
 
 1. `attrition` apportions a net stock decline across domestic investors, overseas investors and other holders according to opening shares in the affected region. It apportions indivisible lots by largest remainder. A retired lot yields no cash. This approximation only sees net stock changes, so simultaneous construction and physical retirement can offset within a quarter.
