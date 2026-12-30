@@ -209,7 +209,7 @@ def history(p, policy, *, opening_cash=None):
     return _prefix(seed, _policy(before), opening_cash)
 
 
-def simulate(arm, shocks, p, labour, policy, oil, *, extension=None):
+def simulate(arm, shocks, p, labour, policy, oil, *, extension=None, split=None):
     if arm not in ("F", "B", "K"):
         raise ValueError("unknown monetary arm")
     if len(oil) != len(labour)-1 or any(q.investment_factor != 1 for q in labour):
@@ -240,6 +240,8 @@ def simulate(arm, shocks, p, labour, policy, oil, *, extension=None):
     if extension is not None:
         try:
             details[0] = extension.opening(row, state, details[0], context)
+            if split is not None:
+                rows[start], states[start], details[0] = split(row, state, details[0], context)
         except FundingError as error:
             return Run((row,), f"opening: {error}", (state,), prefix, tuple(allocations), tuple(details))
         step = partial(extension.step, opening=details[0])

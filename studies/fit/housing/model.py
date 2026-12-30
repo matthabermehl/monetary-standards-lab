@@ -226,6 +226,9 @@ class Operations(prior.Operations):
             raise ArithmeticError("unfunded education trade")
         return self.before.protected, self.owners.cash+self.cash
 
+    def external_receipts(self, quote):
+        return (self.imports-self.exports)*quote
+
     def close(self, row, state, sale, policy, intent):
         result = super().close(row, state, sale, policy, intent)
         homes = market.step(
@@ -245,7 +248,7 @@ class Operations(prior.Operations):
                 raise FundingError('residential stock exhausted')
             loan = replace(loan, owned=owned)
         opening_external = self.before.investors.foreign.cash+self.before.education_cash
-        net_exports = (self.exports-self.imports)*row.quote
+        net_exports = -self.external_receipts(row.quote)
         if (owners.foreign.cash+self.cash != opening_external-net_exports+self.foreign_rent
                 - self.trade.foreign_flow):
             raise ArithmeticError("outside cash does not match trade, rents and title payments")

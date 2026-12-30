@@ -78,7 +78,7 @@ def opening(p, policy, *, firm_cash=None):
                         low_savings=low, high_savings=high)
 
 
-def validate(old, prior, row, state, policy, *, term=None, household_payment=0, protected=(0, 0)):
+def validate(old, prior, row, state, policy, *, term=None, household_payment=0, protected=(0, 0), posting=None):
     delta = ZERO
     if policy.trade_credit:
         for i, face in enumerate(prior.claims):
@@ -124,11 +124,12 @@ def validate(old, prior, row, state, policy, *, term=None, household_payment=0, 
             if (after.due != before.due[1:] + (addition,) or balance - dividend < locked
                     or after.locked > balance):
                 raise ArithmeticError("invalid savings settlement")
-    renewal.validate(old, prior, row, state, policy, trade_net=delta, household_payment=household_payment)
+    renewal.validate(old, prior, row, state, policy, trade_net=delta, household_payment=household_payment,
+                     posting=posting)
 
 
 def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflation, equipment_history,
-          *, investment=None, term=None, wage_factor=None, demand_shift=0., operations=None, sectors=None):
+          *, investment=None, term=None, wage_factor=None, demand_shift=0., operations=None, sectors=None, fiscal=None):
     if not old.book.reserves:
         raise FundingError("zero reserves for scarcity signal")
     rate = round(_rates(arm, old, inflation), 12)
@@ -163,6 +164,8 @@ def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflat
             1 + lot_inflation + current.growth + .60 * impulse))
     if wage_factor is not None:
         wage = round(old.wage * wage_factor)
+    if fiscal is not None:
+        wage = fiscal.wage(wage, old.wage, expected, current.growth)
     cost = wage / (WAGE_SHARE * productivity)
     price = round(old.quote * (1 + lot_inflation) * (1 - p.repricing)
                   + p.repricing * cost * (1 + p.cost_sd * s.costs))
@@ -217,12 +220,6 @@ def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflat
     pay = sum(payroll)
     low_pay = round(.4 * pay)
     available = sum(trade.remaining)
-    public = min(available, (TAX_PER_MILLE * pay) // (1000 * price))
-    tax = public * price
-    tax_low = (2 * tax + 2) // 5
-    tax_high = tax - tax_low
-    low_cash = b.low + low_pay - tax_low
-    high_cash = b.high + pay - low_pay - tax_high
     real_gap = (1 + rate) / (1 + expected) ** 4 - 1 - .01
 
     spending_factor = factor if sectors is None else sectors.spending_factor(factor)
@@ -238,40 +235,58 @@ def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflat
     if policy.liquidity is not None:
         buffer = .58 * policy.liquidity
         low_buffer, high_buffer = .4 * buffer, .6 * buffer
-    low_available, high_available = low_cash, high_cash
-    if policy.restricted:
-        poor = savings.prepare(old.book.low, prior.low_savings, b.low-old.book.low+low_pay, tax_low)
-        rich = savings.prepare(old.book.high, prior.high_savings, b.high-old.book.high+pay-low_pay, tax_high)
-        low_available, high_available = poor.liquid, rich.liquid
-    household_payment = principal_paid = 0
-    if operations is not None and policy.mortgage:
-        if not policy.restricted:
-            raise ValueError("mortgage settlement needs liquid deposit accounts")
-        if sectors is None:
-            household_payment = operations.payment(poor.liquid, policy)
-            principal_paid = operations.service.principal_paid
-        else:
-            household_payment, principal_paid = sectors.settle(
-                poor, rich, low_pay-tax_low, rate, prediction, price)
-        low_cash -= household_payment
-        high_cash += household_payment
-        low_available -= household_payment
-        high_available += household_payment
-        poor = replace(poor, liquid=low_available, income=poor.income-household_payment)
-        rich = replace(rich, liquid=high_available, income=rich.income+household_payment)
-    # Renewal classifies net cash saved. Consumption treats a principal
-    # transfer as a change in liquid balances, with only interest as income.
-    low = order(old.low, low_cash - old.book.low + principal_paid, low_available, .18, low_buffer, .16)
-    last_high = old.high
-    if sectors is not None:
-        high_available, last_high = sectors.domestic(high_available, last_high)
-    high_income = high_cash - old.book.high + old.dividend - principal_paid
-    if sectors is not None:
-        high_income -= sectors.investor_rent
-    high = order(last_high, high_income, high_available, .40, high_buffer, .12)
-    if sectors is not None:
-        high = sectors.education(high, price)
-    delivered = _fill(available - public, low, high)
+    if fiscal is not None:
+        if arm != "F" or not policy.restricted or sectors is not fiscal:
+            raise ValueError("public accounts require the integrated fiat settlement")
+        result = fiscal.clear(old, prior, b, pay, low_pay, available, price, wage, potential,
+                              rate, prediction, order, low_buffer, high_buffer)
+        public, tax_low, tax_high = result.public, result.tax_low, result.tax_high
+        household_payment, delivered = result.payment, result.delivered
+        low_cash, high_cash = result.balances
+        low, high = result.requests
+        poor, rich = result.funds
+        b = replace(b, reserves=b.reserves + result.posting.reserves)
+    else:
+        public = min(available, (TAX_PER_MILLE * pay) // (1000 * price))
+        tax = public * price
+        tax_low = (2 * tax + 2) // 5
+        tax_high = tax - tax_low
+        low_cash = b.low + low_pay - tax_low
+        high_cash = b.high + pay - low_pay - tax_high
+        low_available, high_available = low_cash, high_cash
+        if policy.restricted:
+            poor = savings.prepare(old.book.low, prior.low_savings, b.low-old.book.low+low_pay, tax_low)
+            rich = savings.prepare(old.book.high, prior.high_savings, b.high-old.book.high+pay-low_pay, tax_high)
+            low_available, high_available = poor.liquid, rich.liquid
+        household_payment = principal_paid = 0
+        if operations is not None and policy.mortgage:
+            if not policy.restricted:
+                raise ValueError("mortgage settlement needs liquid deposit accounts")
+            if sectors is None:
+                household_payment = operations.payment(poor.liquid, policy)
+                principal_paid = operations.service.principal_paid
+            else:
+                household_payment, principal_paid = sectors.settle(
+                    poor, rich, low_pay-tax_low, rate, prediction, price)
+            low_cash -= household_payment
+            high_cash += household_payment
+            low_available -= household_payment
+            high_available += household_payment
+            poor = replace(poor, liquid=low_available, income=poor.income-household_payment)
+            rich = replace(rich, liquid=high_available, income=rich.income+household_payment)
+        # Renewal classifies net cash saved. Consumption treats a principal
+        # transfer as a change in liquid balances, with only interest as income.
+        low = order(old.low, low_cash - old.book.low + principal_paid, low_available, .18, low_buffer, .16)
+        last_high = old.high
+        if sectors is not None:
+            high_available, last_high = sectors.domestic(high_available, last_high)
+        high_income = high_cash - old.book.high + old.dividend - principal_paid
+        if sectors is not None:
+            high_income -= sectors.investor_rent
+        high = order(last_high, high_income, high_available, .40, high_buffer, .12)
+        if sectors is not None:
+            high = sectors.education(high, price)
+        delivered = _fill(available - public, low, high)
     if not sum(delivered):
         raise FundingError("no transaction price")
     final = market.final(sum(delivered) + public, policy.weights, trade.remaining)
@@ -284,7 +299,9 @@ def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflat
     closing, repaid = sweep(arm, b, balances, bridge, low_cash - price * delivered[0],
                             high_cash - price * delivered[1] + dividend)
     protected = (0, 0)
-    if sectors is not None:
+    if fiscal is not None:
+        protected = result.protected
+    elif sectors is not None:
         protected = sectors.deliver(delivered[1], price)
         rich = replace(rich, liquid=rich.liquid-protected[1],
                        income=rich.income+protected[0]-protected[1])
@@ -292,9 +309,10 @@ def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflat
     released = 0
     if policy.restricted:
         close = savings.close_savings if term is None else term.close_savings
-        low_savings = close(poor, price*delivered[0], 0,
+        spending = result.spending if fiscal is not None else tuple(price*x for x in delivered)
+        low_savings = close(poor, spending[0], 0,
                                             round(.18*price*potential), policy.savings_rule)
-        high_savings = close(rich, price*delivered[1], dividend,
+        high_savings = close(rich, spending[1], dividend,
                                              round(.40*price*potential), policy.savings_rule)
         released = poor.released + rich.released
     facility = (finance.facility(final, trade.shipments, price, claims or None)
@@ -336,7 +354,7 @@ def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflat
                   maintenance, repairs, expansion, plans, credit, pressure,
                   claims, paid, losses, facility, low_savings, high_savings, planned, released)
     validate(old, prior, row, state, policy, term=term, household_payment=household_payment,
-             protected=protected)
+             protected=protected, posting=result.posting if fiscal is not None else None)
     return row, state
 
 
