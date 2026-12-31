@@ -132,7 +132,8 @@ def _step(arm, p, s, old, prior, initial, previous, current, policy, oil, inflat
           *, investment=None, term=None, wage_factor=None, demand_shift=0., operations=None, sectors=None, fiscal=None):
     if not old.book.reserves:
         raise FundingError("zero reserves for scarcity signal")
-    rate = round(_rates(arm, old, inflation), 12)
+    decision = getattr(fiscal, "policy_rate", None) if arm == "F" else None
+    rate = round(_rates(arm, old, inflation) if decision is None else decision(old, inflation), 12)
     factor = (1 + current.growth) * (current.hours / previous.hours)
     impulse = .60 * old.productivity_shock + p.technology_sd * s.technology
     efficiency = old.efficiency * (1 + current.growth + impulse)

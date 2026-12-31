@@ -1,0 +1,1253 @@
+{
+  "empirical": {
+    "units": "quarter-on-quarter percentages, regressions in year-on-year log percentage points",
+    "revised_income": {
+      "2014Q2_to_2016Q2": {
+        "gdp_index": 1.3684210526315743,
+        "gdi_index": -1.7561983471074405,
+        "gni_index": -1.3457556935817738,
+        "terms": -8.987701040681173,
+        "investment_ca": -21.260414827346906,
+        "imports_ca": 0.3753649584396612
+      },
+      "2015Q1": {
+        "gdp_index": -0.5175983436852993,
+        "gdi_index": -1.441812564366629,
+        "gni_index": -1.4462809917355268,
+        "terms": -2.851524090462154,
+        "gdi_less_gdp": -0.9242142206813297,
+        "gni_less_gdi": -0.004468427368897743,
+        "terms_contribution": -0.921
+      },
+      "2015Q2": {
+        "gdp_index": -0.3121748178980255,
+        "gdi_index": -0.2089864158829724,
+        "gni_index": -0.3144654088050425,
+        "terms": 0.2024291497975783,
+        "gdi_less_gdp": 0.10318840201505308,
+        "gni_less_gdi": -0.10547899292207008,
+        "terms_contribution": 0.064
+      },
+      "2015Q1_to_2019Q3_mean": {
+        "gdp_index": 0.4462701378336843,
+        "gdi_index": 0.4060169603126244,
+        "gni_index": 0.42759635245614586,
+        "terms": -0.09021803037287829,
+        "gdi_less_gdp": -0.04025317752105988,
+        "gni_less_gdi": 0.02157939214352139,
+        "terms_contribution": -0.037578947368421066
+      }
+    },
+    "export_regressions": {
+      "gdp": {
+        "n": 19,
+        "rmse": 2.076994712799274,
+        "bias": -0.6389511189963161,
+        "intercept": -0.029040093625220153,
+        "coefficients": {
+          "GDPC1": 2.0056583410104567,
+          "cad_per_usd": -0.06426201919521944
+        }
+      },
+      "imports": {
+        "n": 19,
+        "rmse": 2.0449615312139504,
+        "bias": -0.495102379202363,
+        "intercept": -0.032405845009918034,
+        "coefficients": {
+          "GDPC1": 2.370647761638095,
+          "IMPGSC1": -0.1104077109565835,
+          "cad_per_usd": -0.06670641212342573
+        }
+      },
+      "components": {
+        "n": 19,
+        "rmse": 1.964117483036317,
+        "bias": -0.4664457133961795,
+        "intercept": -0.02860128553624578,
+        "coefficients": {
+          "GDPC1": 2.1713202888387855,
+          "IMPGSC1": -0.2225772478836303,
+          "Y033RA3Q086SBEA": 0.1314473535957982,
+          "cad_per_usd": -0.040782976914007715
+        }
+      }
+    },
+    "investment_regressions": {
+      "gdp": {
+        "n": 19,
+        "rmse": 9.965319750233741,
+        "bias": 6.954675162962213,
+        "intercept": -0.0017013498322318082,
+        "coefficients": {
+          "gdp_index": 1.7409386716989674
+        }
+      },
+      "gdp_plus_terms": {
+        "n": 19,
+        "rmse": 7.7814357213311816,
+        "bias": 5.5211784768989896,
+        "intercept": 0.016106489925820706,
+        "coefficients": {
+          "gdp_index": 0.6174960363905477,
+          "terms": 0.8546661146090972
+        }
+      },
+      "gni": {
+        "n": 19,
+        "rmse": 8.589526430371512,
+        "bias": 5.959137404169307,
+        "intercept": 0.001169387605826525,
+        "coefficients": {
+          "gni_index": 1.3757571039679344
+        }
+      }
+    }
+  },
+  "training_sha256": "5fcdd9a6fb76b6fad8629790775475e1ff4ca4e1768012926ecdc5814594ae77",
+  "sample": {
+    "training": [
+      162001,
+      162002,
+      162003,
+      162004,
+      162005,
+      162006,
+      162007,
+      162008,
+      162009,
+      162010,
+      162011,
+      162012,
+      162013,
+      162014,
+      162015,
+      162016,
+      162017,
+      162018,
+      162019,
+      162020,
+      162021,
+      162022,
+      162023,
+      162024,
+      162025,
+      162026,
+      162027,
+      162028,
+      162029,
+      162030,
+      162031,
+      162032
+    ],
+    "development": [
+      163001,
+      163002,
+      163003,
+      163004,
+      163005,
+      163006,
+      163007,
+      163008,
+      163009,
+      163010,
+      163011,
+      163012,
+      163013,
+      163014,
+      163015,
+      163016,
+      163017,
+      163018,
+      163019,
+      163020,
+      163021,
+      163022,
+      163023,
+      163024,
+      163025,
+      163026,
+      163027,
+      163028,
+      163029,
+      163030,
+      163031,
+      163032
+    ]
+  },
+  "results": {
+    "development": {
+      "uniform": {
+        "reference": {
+          "attempts": 32,
+          "failures": 0,
+          "macro": {
+            "C": {
+              "bias": 0.0006254295502641008,
+              "rmse": 0.5432611417037675
+            },
+            "Y": {
+              "bias": 0.26416421294419157,
+              "rmse": 0.692931726394351
+            },
+            "C_minus_Y": {
+              "bias": -0.2635387833939275,
+              "rmse": 0.916125823094311
+            },
+            "inflation_4q": {
+              "bias": -0.712932247244022,
+              "rmse": 1.239396348604049
+            }
+          },
+          "trade": {
+            "exports": {
+              "mean": 0.4912379425952369,
+              "rmse": 2.123094941164232
+            },
+            "imports": {
+              "mean": 0.2774467248125313,
+              "rmse": 1.3816912735636409
+            },
+            "terms_of_trade": {
+              "mean": -0.30535827415890276,
+              "rmse": 1.9366470135663933
+            },
+            "income_gain_proxy": {
+              "mean": -0.10785196039019988
+            },
+            "inventory_contribution": {
+              "mean": 0.16337575965142018
+            }
+          },
+          "investment_per_worker": {
+            "I_2015": -9.080816505119172,
+            "I_2016": 4.443935733264509,
+            "I_2017": 4.845242126199933,
+            "I_2018": -1.4101603658790571,
+            "I_2014_16": -5.050394362268883,
+            "asset_residential_2015": -13.258098272127308,
+            "asset_residential_2016": 7.758354770352599,
+            "asset_residential_2017": -8.125581774460356,
+            "asset_residential_2018": 1.3360229278678346,
+            "asset_residential_2014_16": -6.63289939997992,
+            "asset_business_structures_equipment_2015": -6.825273509468742,
+            "asset_business_structures_equipment_2016": 1.146918827703524,
+            "asset_business_structures_equipment_2017": 11.094978004494415,
+            "asset_business_structures_equipment_2018": -0.4257601836672099,
+            "asset_business_structures_equipment_2014_16": -5.7642099967004885,
+            "asset_business_ip_2015": -14.726621083284796,
+            "asset_business_ip_2016": 5.365035317050587,
+            "asset_business_ip_2017": 8.44316227097913,
+            "asset_business_ip_2018": -9.772427372324701,
+            "asset_business_ip_2014_16": -10.176780730254398,
+            "asset_government_2015": 0.05855852965069991,
+            "asset_government_2016": 20.20013476170968,
+            "asset_government_2017": 4.145423882975758,
+            "asset_government_2018": -9.096580735210427,
+            "asset_government_2014_16": 20.269639510701605,
+            "asset_npish_2015": -5.121329990842995,
+            "asset_npish_2016": 0.10253510324809527,
+            "asset_npish_2017": 4.517428450780693,
+            "asset_npish_2018": 6.909532230602628,
+            "asset_npish_2014_16": -5.030162577482362
+          }
+        },
+        "fitted_us_gdp": {
+          "attempts": 32,
+          "failures": 0,
+          "macro": {
+            "C": {
+              "bias": 0.0006254295502641008,
+              "rmse": 0.5432611417037675
+            },
+            "Y": {
+              "bias": 0.26416421294419157,
+              "rmse": 0.692931726394351
+            },
+            "C_minus_Y": {
+              "bias": -0.2635387833939275,
+              "rmse": 0.916125823094311
+            },
+            "inflation_4q": {
+              "bias": -0.712932247244022,
+              "rmse": 1.239396348604049
+            }
+          },
+          "trade": {
+            "exports": {
+              "mean": 0.4912379425952369,
+              "rmse": 2.123094941164232
+            },
+            "imports": {
+              "mean": 0.2774467248125313,
+              "rmse": 1.3816912735636409
+            },
+            "terms_of_trade": {
+              "mean": -0.30535827415890276,
+              "rmse": 1.9366470135663933
+            },
+            "income_gain_proxy": {
+              "mean": -0.10785196039019988
+            },
+            "inventory_contribution": {
+              "mean": 0.16337575965142018
+            }
+          },
+          "investment_per_worker": {
+            "I_2015": -9.080816505119172,
+            "I_2016": 4.443935733264509,
+            "I_2017": 4.845242126199933,
+            "I_2018": -1.4101603658790571,
+            "I_2014_16": -5.050394362268883,
+            "asset_residential_2015": -13.258098272127308,
+            "asset_residential_2016": 7.758354770352599,
+            "asset_residential_2017": -8.125581774460356,
+            "asset_residential_2018": 1.3360229278678346,
+            "asset_residential_2014_16": -6.63289939997992,
+            "asset_business_structures_equipment_2015": -6.825273509468742,
+            "asset_business_structures_equipment_2016": 1.146918827703524,
+            "asset_business_structures_equipment_2017": 11.094978004494415,
+            "asset_business_structures_equipment_2018": -0.4257601836672099,
+            "asset_business_structures_equipment_2014_16": -5.7642099967004885,
+            "asset_business_ip_2015": -14.726621083284796,
+            "asset_business_ip_2016": 5.365035317050587,
+            "asset_business_ip_2017": 8.44316227097913,
+            "asset_business_ip_2018": -9.772427372324701,
+            "asset_business_ip_2014_16": -10.176780730254398,
+            "asset_government_2015": 0.05855852965069991,
+            "asset_government_2016": 20.20013476170968,
+            "asset_government_2017": 4.145423882975758,
+            "asset_government_2018": -9.096580735210427,
+            "asset_government_2014_16": 20.269639510701605,
+            "asset_npish_2015": -5.121329990842995,
+            "asset_npish_2016": 0.10253510324809527,
+            "asset_npish_2017": 4.517428450780693,
+            "asset_npish_2018": 6.909532230602628,
+            "asset_npish_2014_16": -5.030162577482362
+          }
+        },
+        "us_components": {
+          "attempts": 32,
+          "failures": 0,
+          "macro": {
+            "C": {
+              "bias": 0.0006254295502641008,
+              "rmse": 0.5432611417037675
+            },
+            "Y": {
+              "bias": 0.26416421294419157,
+              "rmse": 0.692931726394351
+            },
+            "C_minus_Y": {
+              "bias": -0.2635387833939275,
+              "rmse": 0.916125823094311
+            },
+            "inflation_4q": {
+              "bias": -0.712932247244022,
+              "rmse": 1.239396348604049
+            }
+          },
+          "trade": {
+            "exports": {
+              "mean": 0.4912379425952369,
+              "rmse": 2.123094941164232
+            },
+            "imports": {
+              "mean": 0.2774467248125313,
+              "rmse": 1.3816912735636409
+            },
+            "terms_of_trade": {
+              "mean": -0.30535827415890276,
+              "rmse": 1.9366470135663933
+            },
+            "income_gain_proxy": {
+              "mean": -0.10785196039019988
+            },
+            "inventory_contribution": {
+              "mean": 0.16337575965142018
+            }
+          },
+          "investment_per_worker": {
+            "I_2015": -9.080816505119172,
+            "I_2016": 4.443935733264509,
+            "I_2017": 4.845242126199933,
+            "I_2018": -1.4101603658790571,
+            "I_2014_16": -5.050394362268883,
+            "asset_residential_2015": -13.258098272127308,
+            "asset_residential_2016": 7.758354770352599,
+            "asset_residential_2017": -8.125581774460356,
+            "asset_residential_2018": 1.3360229278678346,
+            "asset_residential_2014_16": -6.63289939997992,
+            "asset_business_structures_equipment_2015": -6.825273509468742,
+            "asset_business_structures_equipment_2016": 1.146918827703524,
+            "asset_business_structures_equipment_2017": 11.094978004494415,
+            "asset_business_structures_equipment_2018": -0.4257601836672099,
+            "asset_business_structures_equipment_2014_16": -5.7642099967004885,
+            "asset_business_ip_2015": -14.726621083284796,
+            "asset_business_ip_2016": 5.365035317050587,
+            "asset_business_ip_2017": 8.44316227097913,
+            "asset_business_ip_2018": -9.772427372324701,
+            "asset_business_ip_2014_16": -10.176780730254398,
+            "asset_government_2015": 0.05855852965069991,
+            "asset_government_2016": 20.20013476170968,
+            "asset_government_2017": 4.145423882975758,
+            "asset_government_2018": -9.096580735210427,
+            "asset_government_2014_16": 20.269639510701605,
+            "asset_npish_2015": -5.121329990842995,
+            "asset_npish_2016": 0.10253510324809527,
+            "asset_npish_2017": 4.517428450780693,
+            "asset_npish_2018": 6.909532230602628,
+            "asset_npish_2014_16": -5.030162577482362
+          }
+        },
+        "import_prices": {
+          "attempts": 32,
+          "failures": 0,
+          "macro": {
+            "C": {
+              "bias": 0.1081059594996088,
+              "rmse": 0.624154312792839
+            },
+            "Y": {
+              "bias": 0.2539417572324409,
+              "rmse": 0.7496484466873243
+            },
+            "C_minus_Y": {
+              "bias": -0.14583579773283212,
+              "rmse": 0.9786254981174322
+            },
+            "inflation_4q": {
+              "bias": -1.407678938915378,
+              "rmse": 1.5282142921679058
+            }
+          },
+          "trade": {
+            "exports": {
+              "mean": 0.5292735698540894,
+              "rmse": 2.1295785036259653
+            },
+            "imports": {
+              "mean": 0.5069431054825625,
+              "rmse": 1.518705422330943
+            },
+            "terms_of_trade": {
+              "mean": -0.1131925698917635,
+              "rmse": 2.084084624072711
+            },
+            "income_gain_proxy": {
+              "mean": -0.03994432058233043
+            },
+            "inventory_contribution": {
+              "mean": 0.15034286868278166
+            }
+          },
+          "investment_per_worker": {
+            "I_2015": -10.33651058771037,
+            "I_2016": 5.089302905263272,
+            "I_2017": 3.1775659553575712,
+            "I_2018": 0.5781319417155633,
+            "I_2014_16": -5.785369416059275,
+            "asset_residential_2015": -13.816424114380192,
+            "asset_residential_2016": 6.898849769104954,
+            "asset_residential_2017": -7.765310068465611,
+            "asset_residential_2018": 1.2503276083395025,
+            "asset_residential_2014_16": -7.940326601582418,
+            "asset_business_structures_equipment_2015": -8.661356436845667,
+            "asset_business_structures_equipment_2016": 3.2213521857753147,
+            "asset_business_structures_equipment_2017": 7.901313446400611,
+            "asset_business_structures_equipment_2018": 1.4002863856629477,
+            "asset_business_structures_equipment_2014_16": -5.733230941218523,
+            "asset_business_ip_2015": -15.165850211885811,
+            "asset_business_ip_2016": 4.732797389012474,
+            "asset_business_ip_2017": 5.826951341825596,
+            "asset_business_ip_2018": -3.0233904320804195,
+            "asset_business_ip_2014_16": -11.178244174062351,
+            "asset_government_2015": -0.9031421321062855,
+            "asset_government_2016": 15.8139247383113,
+            "asset_government_2017": 7.270126078717943,
+            "asset_government_2018": -4.816889119114134,
+            "asset_government_2014_16": 14.759935165439439,
+            "asset_npish_2015": -4.9190913847276185,
+            "asset_npish_2016": 2.6651098928133186,
+            "asset_npish_2017": 0.29284575098951005,
+            "asset_npish_2018": 7.445551404167313,
+            "asset_npish_2014_16": -2.395270866230113
+          }
+        },
+        "investment_income": {
+          "attempts": 32,
+          "failures": 0,
+          "macro": {
+            "C": {
+              "bias": 0.0005773959608834381,
+              "rmse": 0.5440196826504305
+            },
+            "Y": {
+              "bias": 0.26506230077591236,
+              "rmse": 0.6934307916195924
+            },
+            "C_minus_Y": {
+              "bias": -0.26448490481502895,
+              "rmse": 0.9169555908804106
+            },
+            "inflation_4q": {
+              "bias": -0.7132108075327044,
+              "rmse": 1.24075480352555
+            }
+          },
+          "trade": {
+            "exports": {
+              "mean": 0.4911576254294027,
+              "rmse": 2.122230426981152
+            },
+            "imports": {
+              "mean": 0.2773732298238614,
+              "rmse": 1.3819333088774246
+            },
+            "terms_of_trade": {
+              "mean": -0.30531972303143484,
+              "rmse": 1.9365996946148214
+            },
+            "income_gain_proxy": {
+              "mean": -0.10784564106050408
+            },
+            "inventory_contribution": {
+              "mean": 0.16351548392893214
+            }
+          },
+          "investment_per_worker": {
+            "I_2015": -9.123281372053658,
+            "I_2016": 4.418624165016947,
+            "I_2017": 4.9440998158507155,
+            "I_2018": -1.294172398848022,
+            "I_2014_16": -5.117553284090108,
+            "asset_residential_2015": -13.257798126188764,
+            "asset_residential_2016": 8.118802120819858,
+            "asset_residential_2017": -8.417260308140548,
+            "asset_residential_2018": 1.3363751865854743,
+            "asset_residential_2014_16": -6.3185314406607445,
+            "asset_business_structures_equipment_2015": -6.893273491444177,
+            "asset_business_structures_equipment_2016": 0.9551878587232977,
+            "asset_business_structures_equipment_2017": 11.415303051523178,
+            "asset_business_structures_equipment_2018": -0.2485465203398464,
+            "asset_business_structures_equipment_2014_16": -6.011825598838579,
+            "asset_business_ip_2015": -14.780662730705428,
+            "asset_business_ip_2016": 5.144556492839002,
+            "asset_business_ip_2017": 8.768811616532776,
+            "asset_business_ip_2018": -9.674990865968164,
+            "asset_business_ip_2014_16": -10.421518173350496,
+            "asset_government_2015": 0.06265342246624846,
+            "asset_government_2016": 20.198368836411618,
+            "asset_government_2017": 4.200707871047888,
+            "asset_government_2018": -9.006053317694505,
+            "asset_government_2014_16": 20.272632965817106,
+            "asset_npish_2015": -5.0420355910912695,
+            "asset_npish_2016": 0.29586295670587065,
+            "asset_npish_2017": 4.402614474173346,
+            "asset_npish_2018": 6.67508968426904,
+            "asset_npish_2014_16": -4.766560921854073
+          }
+        },
+        "combined": {
+          "attempts": 32,
+          "failures": 0,
+          "macro": {
+            "C": {
+              "bias": 0.10925517785733102,
+              "rmse": 0.6240166750440506
+            },
+            "Y": {
+              "bias": 0.2547115330428971,
+              "rmse": 0.7502943624757207
+            },
+            "C_minus_Y": {
+              "bias": -0.14545635518556616,
+              "rmse": 0.9771041686018589
+            },
+            "inflation_4q": {
+              "bias": -1.407511711824672,
+              "rmse": 1.5283529868517058
+            }
+          },
+          "trade": {
+            "exports": {
+              "mean": 0.5305456784696432,
+              "rmse": 2.1303193429720855
+            },
+            "imports": {
+              "mean": 0.508199590687543,
+              "rmse": 1.5205402947627955
+            },
+            "terms_of_trade": {
+              "mean": -0.11315200344903352,
+              "rmse": 2.0840599115553897
+            },
+            "income_gain_proxy": {
+              "mean": -0.039932722310471624
+            },
+            "inventory_contribution": {
+              "mean": 0.14977237131360904
+            }
+          },
+          "investment_per_worker": {
+            "I_2015": -10.36844685231762,
+            "I_2016": 5.014119494429238,
+            "I_2017": 3.323097244782757,
+            "I_2018": 0.6589919213311778,
+            "I_2014_16": -5.886606040555093,
+            "asset_residential_2015": -13.79921684225977,
+            "asset_residential_2016": 7.125210088492422,
+            "asset_residential_2017": -7.969407789407774,
+            "asset_residential_2018": 1.2783676942059028,
+            "asset_residential_2014_16": -7.7282022159612636,
+            "asset_business_structures_equipment_2015": -8.715613683607986,
+            "asset_business_structures_equipment_2016": 2.996940068958034,
+            "asset_business_structures_equipment_2017": 8.262985058835294,
+            "asset_business_structures_equipment_2018": 1.5107847449810197,
+            "asset_business_structures_equipment_2014_16": -5.994737439786431,
+            "asset_business_ip_2015": -15.237230032689286,
+            "asset_business_ip_2016": 4.566798888687475,
+            "asset_business_ip_2017": 6.061471615011167,
+            "asset_business_ip_2018": -2.946492059217467,
+            "asset_business_ip_2014_16": -11.392668216173645,
+            "asset_government_2015": -0.9060798745222889,
+            "asset_government_2016": 15.825359330604504,
+            "asset_government_2017": 7.312247637869657,
+            "asset_government_2018": -4.737964785593474,
+            "asset_government_2014_16": 14.767497481330459,
+            "asset_npish_2015": -4.802799783586645,
+            "asset_npish_2016": 2.843153617910942,
+            "asset_npish_2017": 0.13002265711948674,
+            "asset_npish_2018": 7.162676135305622,
+            "asset_npish_2014_16": -2.106138571391532
+          }
+        }
+      },
+      "downturn": {
+        "reference": {
+          "attempts": 32,
+          "failures": 0,
+          "macro": {
+            "C": {
+              "bias": 0.0004320331712057263,
+              "rmse": 0.5489962371631577
+            },
+            "Y": {
+              "bias": 0.2635993735780612,
+              "rmse": 0.6910813758013413
+            },
+            "C_minus_Y": {
+              "bias": -0.2631673404068554,
+              "rmse": 0.9221620240276799
+            },
+            "inflation_4q": {
+              "bias": -0.712962797816594,
+              "rmse": 1.2383198231718373
+            }
+          },
+          "trade": {
+            "exports": {
+              "mean": 0.49093686787835084,
+              "rmse": 2.1191034292059157
+            },
+            "imports": {
+              "mean": 0.2772257538704926,
+              "rmse": 1.3778336292458762
+            },
+            "terms_of_trade": {
+              "mean": -0.3053630073117357,
+              "rmse": 1.9367413893829775
+            },
+            "income_gain_proxy": {
+              "mean": -0.10786016185299138
+            },
+            "inventory_contribution": {
+              "mean": 0.16417537335305363
+            }
+          },
+          "investment_per_worker": {
+            "I_2015": -9.073602009845251,
+            "I_2016": 4.348899119913543,
+            "I_2017": 4.995988834641424,
+            "I_2018": -1.5033339290534513,
+            "I_2014_16": -5.125969993987105,
+            "asset_residential_2015": -13.127000045478718,
+            "asset_residential_2016": 7.235755649008246,
+            "asset_residential_2017": -7.787372742557396,
+            "asset_residential_2018": 1.182577616431944,
+            "asset_residential_2014_16": -6.936617432301934,
+            "asset_business_structures_equipment_2015": -6.797418554007237,
+            "asset_business_structures_equipment_2016": 1.1888082778143885,
+            "asset_business_structures_equipment_2017": 11.168658538296457,
+            "asset_business_structures_equipment_2018": -0.533616400225748,
+            "asset_business_structures_equipment_2014_16": -5.699315684016273,
+            "asset_business_ip_2015": -15.178710259522363,
+            "asset_business_ip_2016": 5.58942356181086,
+            "asset_business_ip_2017": 8.539843513637123,
+            "asset_business_ip_2018": -9.722719998541267,
+            "asset_business_ip_2014_16": -10.479310157124761,
+            "asset_government_2015": 0.09095331095564235,
+            "asset_government_2016": 20.392144612062385,
+            "asset_government_2017": 4.077032644494209,
+            "asset_government_2018": -9.029318323336998,
+            "asset_government_2014_16": 20.50362160375401,
+            "asset_npish_2015": -5.056013522651735,
+            "asset_npish_2016": 0.10669219600944538,
+            "asset_npish_2017": 4.576424929560109,
+            "asset_npish_2018": 6.77256724268992,
+            "asset_npish_2014_16": -4.957057558302443
+          }
+        },
+        "fitted_us_gdp": {
+          "attempts": 32,
+          "failures": 0,
+          "macro": {
+            "C": {
+              "bias": 0.0004320331712057263,
+              "rmse": 0.5489962371631577
+            },
+            "Y": {
+              "bias": 0.2635993735780612,
+              "rmse": 0.6910813758013413
+            },
+            "C_minus_Y": {
+              "bias": -0.2631673404068554,
+              "rmse": 0.9221620240276799
+            },
+            "inflation_4q": {
+              "bias": -0.712962797816594,
+              "rmse": 1.2383198231718373
+            }
+          },
+          "trade": {
+            "exports": {
+              "mean": 0.49093686787835084,
+              "rmse": 2.1191034292059157
+            },
+            "imports": {
+              "mean": 0.2772257538704926,
+              "rmse": 1.3778336292458762
+            },
+            "terms_of_trade": {
+              "mean": -0.3053630073117357,
+              "rmse": 1.9367413893829775
+            },
+            "income_gain_proxy": {
+              "mean": -0.10786016185299138
+            },
+            "inventory_contribution": {
+              "mean": 0.16417537335305363
+            }
+          },
+          "investment_per_worker": {
+            "I_2015": -9.073602009845251,
+            "I_2016": 4.348899119913543,
+            "I_2017": 4.995988834641424,
+            "I_2018": -1.5033339290534513,
+            "I_2014_16": -5.125969993987105,
+            "asset_residential_2015": -13.127000045478718,
+            "asset_residential_2016": 7.235755649008246,
+            "asset_residential_2017": -7.787372742557396,
+            "asset_residential_2018": 1.182577616431944,
+            "asset_residential_2014_16": -6.936617432301934,
+            "asset_business_structures_equipment_2015": -6.797418554007237,
+            "asset_business_structures_equipment_2016": 1.1888082778143885,
+            "asset_business_structures_equipment_2017": 11.168658538296457,
+            "asset_business_structures_equipment_2018": -0.533616400225748,
+            "asset_business_structures_equipment_2014_16": -5.699315684016273,
+            "asset_business_ip_2015": -15.178710259522363,
+            "asset_business_ip_2016": 5.58942356181086,
+            "asset_business_ip_2017": 8.539843513637123,
+            "asset_business_ip_2018": -9.722719998541267,
+            "asset_business_ip_2014_16": -10.479310157124761,
+            "asset_government_2015": 0.09095331095564235,
+            "asset_government_2016": 20.392144612062385,
+            "asset_government_2017": 4.077032644494209,
+            "asset_government_2018": -9.029318323336998,
+            "asset_government_2014_16": 20.50362160375401,
+            "asset_npish_2015": -5.056013522651735,
+            "asset_npish_2016": 0.10669219600944538,
+            "asset_npish_2017": 4.576424929560109,
+            "asset_npish_2018": 6.77256724268992,
+            "asset_npish_2014_16": -4.957057558302443
+          }
+        },
+        "us_components": {
+          "attempts": 32,
+          "failures": 0,
+          "macro": {
+            "C": {
+              "bias": 0.0004320331712057263,
+              "rmse": 0.5489962371631577
+            },
+            "Y": {
+              "bias": 0.2635993735780612,
+              "rmse": 0.6910813758013413
+            },
+            "C_minus_Y": {
+              "bias": -0.2631673404068554,
+              "rmse": 0.9221620240276799
+            },
+            "inflation_4q": {
+              "bias": -0.712962797816594,
+              "rmse": 1.2383198231718373
+            }
+          },
+          "trade": {
+            "exports": {
+              "mean": 0.49093686787835084,
+              "rmse": 2.1191034292059157
+            },
+            "imports": {
+              "mean": 0.2772257538704926,
+              "rmse": 1.3778336292458762
+            },
+            "terms_of_trade": {
+              "mean": -0.3053630073117357,
+              "rmse": 1.9367413893829775
+            },
+            "income_gain_proxy": {
+              "mean": -0.10786016185299138
+            },
+            "inventory_contribution": {
+              "mean": 0.16417537335305363
+            }
+          },
+          "investment_per_worker": {
+            "I_2015": -9.073602009845251,
+            "I_2016": 4.348899119913543,
+            "I_2017": 4.995988834641424,
+            "I_2018": -1.5033339290534513,
+            "I_2014_16": -5.125969993987105,
+            "asset_residential_2015": -13.127000045478718,
+            "asset_residential_2016": 7.235755649008246,
+            "asset_residential_2017": -7.787372742557396,
+            "asset_residential_2018": 1.182577616431944,
+            "asset_residential_2014_16": -6.936617432301934,
+            "asset_business_structures_equipment_2015": -6.797418554007237,
+            "asset_business_structures_equipment_2016": 1.1888082778143885,
+            "asset_business_structures_equipment_2017": 11.168658538296457,
+            "asset_business_structures_equipment_2018": -0.533616400225748,
+            "asset_business_structures_equipment_2014_16": -5.699315684016273,
+            "asset_business_ip_2015": -15.178710259522363,
+            "asset_business_ip_2016": 5.58942356181086,
+            "asset_business_ip_2017": 8.539843513637123,
+            "asset_business_ip_2018": -9.722719998541267,
+            "asset_business_ip_2014_16": -10.479310157124761,
+            "asset_government_2015": 0.09095331095564235,
+            "asset_government_2016": 20.392144612062385,
+            "asset_government_2017": 4.077032644494209,
+            "asset_government_2018": -9.029318323336998,
+            "asset_government_2014_16": 20.50362160375401,
+            "asset_npish_2015": -5.056013522651735,
+            "asset_npish_2016": 0.10669219600944538,
+            "asset_npish_2017": 4.576424929560109,
+            "asset_npish_2018": 6.77256724268992,
+            "asset_npish_2014_16": -4.957057558302443
+          }
+        },
+        "import_prices": {
+          "attempts": 32,
+          "failures": 0,
+          "macro": {
+            "C": {
+              "bias": 0.11046669806429088,
+              "rmse": 0.6290175930739718
+            },
+            "Y": {
+              "bias": 0.2546833202448761,
+              "rmse": 0.748660699055231
+            },
+            "C_minus_Y": {
+              "bias": -0.14421662218058526,
+              "rmse": 0.9786609083371243
+            },
+            "inflation_4q": {
+              "bias": -1.4077788016021557,
+              "rmse": 1.5275294532742982
+            }
+          },
+          "trade": {
+            "exports": {
+              "mean": 0.5318403250041737,
+              "rmse": 2.128367440019375
+            },
+            "imports": {
+              "mean": 0.5094968106704042,
+              "rmse": 1.5162563664212323
+            },
+            "terms_of_trade": {
+              "mean": -0.11321749963009588,
+              "rmse": 2.0841646225330823
+            },
+            "income_gain_proxy": {
+              "mean": -0.0399487555346246
+            },
+            "inventory_contribution": {
+              "mean": 0.14686953293496458
+            }
+          },
+          "investment_per_worker": {
+            "I_2015": -10.268025506818725,
+            "I_2016": 5.009971138561977,
+            "I_2017": 3.268793888753175,
+            "I_2018": 0.6951716390772769,
+            "I_2014_16": -5.7821473389919165,
+            "asset_residential_2015": -13.512768122961685,
+            "asset_residential_2016": 7.127812255660072,
+            "asset_residential_2017": -7.803738048963364,
+            "asset_residential_2018": 1.3847393556001353,
+            "asset_residential_2014_16": -7.4098859258894665,
+            "asset_business_structures_equipment_2015": -8.650278465294546,
+            "asset_business_structures_equipment_2016": 2.9378818725224765,
+            "asset_business_structures_equipment_2017": 8.145831564544867,
+            "asset_business_structures_equipment_2018": 1.4540730981054504,
+            "asset_business_structures_equipment_2014_16": -5.985937791527522,
+            "asset_business_ip_2015": -15.387141918726986,
+            "asset_business_ip_2016": 5.066605081182862,
+            "asset_business_ip_2017": 5.618855127224983,
+            "asset_business_ip_2018": -2.682459870889274,
+            "asset_business_ip_2014_16": -11.126826270936547,
+            "asset_government_2015": -1.0167252440463916,
+            "asset_government_2016": 15.77244537715563,
+            "asset_government_2017": 7.365560094980803,
+            "asset_government_2018": -4.51808978081572,
+            "asset_government_2014_16": 14.585635939303423,
+            "asset_npish_2015": -5.030311218926975,
+            "asset_npish_2016": 2.520545293818778,
+            "asset_npish_2017": 0.38663128355491094,
+            "asset_npish_2018": 7.441298655320155,
+            "asset_npish_2014_16": -2.647415119231774
+          }
+        },
+        "investment_income": {
+          "attempts": 32,
+          "failures": 0,
+          "macro": {
+            "C": {
+              "bias": 0.0015404937842810986,
+              "rmse": 0.5489027824366407
+            },
+            "Y": {
+              "bias": 0.2643972229580191,
+              "rmse": 0.6915623500535057
+            },
+            "C_minus_Y": {
+              "bias": -0.2628567291737379,
+              "rmse": 0.9207603870727323
+            },
+            "inflation_4q": {
+              "bias": -0.7129837163410055,
+              "rmse": 1.2392417602547907
+            }
+          },
+          "trade": {
+            "exports": {
+              "mean": 0.49210010339699994,
+              "rmse": 2.1197641161900305
+            },
+            "imports": {
+              "mean": 0.2784300047020409,
+              "rmse": 1.3806809295844598
+            },
+            "terms_of_trade": {
+              "mean": -0.30532039032821584,
+              "rmse": 1.9367052696614584
+            },
+            "income_gain_proxy": {
+              "mean": -0.1078534861024973
+            },
+            "inventory_contribution": {
+              "mean": 0.16396597672506083
+            }
+          },
+          "investment_per_worker": {
+            "I_2015": -9.111432474184113,
+            "I_2016": 4.347857277884597,
+            "I_2017": 5.066992545879086,
+            "I_2018": -1.4039291863078003,
+            "I_2014_16": -5.166423588325924,
+            "asset_residential_2015": -13.096534769954442,
+            "asset_residential_2016": 7.552378842867624,
+            "asset_residential_2017": -8.01952121636998,
+            "asset_residential_2018": 0.9632218161469308,
+            "asset_residential_2014_16": -6.631746613695339,
+            "asset_business_structures_equipment_2015": -6.872993588191182,
+            "asset_business_structures_equipment_2016": 1.0452380667460994,
+            "asset_business_structures_equipment_2017": 11.424617653102269,
+            "asset_business_structures_equipment_2018": -0.3016975715107683,
+            "asset_business_structures_equipment_2014_16": -5.909706434332694,
+            "asset_business_ip_2015": -15.23249992514042,
+            "asset_business_ip_2016": 5.452620877409669,
+            "asset_business_ip_2017": 8.757280603363938,
+            "asset_business_ip_2018": -9.567520718320855,
+            "asset_business_ip_2014_16": -10.651566209414487,
+            "asset_government_2015": 0.09049413097700978,
+            "asset_government_2016": 20.4245563884839,
+            "asset_government_2017": 4.10480279517367,
+            "asset_government_2018": -8.950320602725679,
+            "asset_government_2014_16": 20.535614045664467,
+            "asset_npish_2015": -4.9318774436731925,
+            "asset_npish_2016": 0.21603498511415797,
+            "asset_npish_2017": 4.51638483447896,
+            "asset_npish_2018": 6.570615510488084,
+            "asset_npish_2014_16": -4.729374619387592
+          }
+        },
+        "combined": {
+          "attempts": 32,
+          "failures": 0,
+          "macro": {
+            "C": {
+              "bias": 0.11090531577280645,
+              "rmse": 0.6268066214333937
+            },
+            "Y": {
+              "bias": 0.25492778334705707,
+              "rmse": 0.7489675704170955
+            },
+            "C_minus_Y": {
+              "bias": -0.1440224675742506,
+              "rmse": 0.9767833626389777
+            },
+            "inflation_4q": {
+              "bias": -1.4076869211673124,
+              "rmse": 1.5277456795419304
+            }
+          },
+          "trade": {
+            "exports": {
+              "mean": 0.5323271299433783,
+              "rmse": 2.129335931367457
+            },
+            "imports": {
+              "mean": 0.5099836876502652,
+              "rmse": 1.5181912796029187
+            },
+            "terms_of_trade": {
+              "mean": -0.11317620945054897,
+              "rmse": 2.084144939301374
+            },
+            "income_gain_proxy": {
+              "mean": -0.039938400348572864
+            },
+            "inventory_contribution": {
+              "mean": 0.14722966613019084
+            }
+          },
+          "investment_per_worker": {
+            "I_2015": -10.334856492392694,
+            "I_2016": 4.964268124033907,
+            "I_2017": 3.377048973609236,
+            "I_2018": 0.7664398263524701,
+            "I_2014_16": -5.893765808621332,
+            "asset_residential_2015": -13.561134859861614,
+            "asset_residential_2016": 7.310113327285518,
+            "asset_residential_2017": -8.077406481786184,
+            "asset_residential_2018": 1.3222453783031285,
+            "asset_residential_2014_16": -7.305858718823564,
+            "asset_business_structures_equipment_2015": -8.739612516428394,
+            "asset_business_structures_equipment_2016": 2.779899500327536,
+            "asset_business_structures_equipment_2017": 8.476474830944666,
+            "asset_business_structures_equipment_2018": 1.5895948948182737,
+            "asset_business_structures_equipment_2014_16": -6.2220568049320875,
+            "asset_business_ip_2015": -15.43426403526453,
+            "asset_business_ip_2016": 4.926279046247778,
+            "asset_business_ip_2017": 5.845624120410675,
+            "asset_business_ip_2018": -2.604816207372077,
+            "asset_business_ip_2014_16": -11.294594647843239,
+            "asset_government_2015": -0.9981230883501505,
+            "asset_government_2016": 15.796654148601103,
+            "asset_government_2017": 7.35578502568763,
+            "asset_government_2018": -4.456787048648615,
+            "asset_government_2014_16": 14.631226330810243,
+            "asset_npish_2015": -4.904583379211774,
+            "asset_npish_2016": 2.663187730528601,
+            "asset_npish_2017": 0.35727342425428343,
+            "asset_npish_2018": 7.16646297984302,
+            "asset_npish_2014_16": -2.3818274516544546
+          }
+        }
+      }
+    },
+    "training": {
+      "uniform": {
+        "reference": {
+          "attempts": 32,
+          "failures": 0,
+          "checks": {
+            "C_mean": false,
+            "C_sd": false,
+            "Y_mean": false,
+            "Y_sd": false,
+            "C_minus_Y_mean": true,
+            "C_minus_Y_sd": false,
+            "inflation_4q_mean": true,
+            "inflation_4q_sd": false
+          }
+        },
+        "fitted_us_gdp": {
+          "attempts": 32,
+          "failures": 0,
+          "checks": {
+            "C_mean": false,
+            "C_sd": false,
+            "Y_mean": false,
+            "Y_sd": false,
+            "C_minus_Y_mean": true,
+            "C_minus_Y_sd": false,
+            "inflation_4q_mean": true,
+            "inflation_4q_sd": false
+          }
+        },
+        "us_components": {
+          "attempts": 32,
+          "failures": 0,
+          "checks": {
+            "C_mean": false,
+            "C_sd": false,
+            "Y_mean": false,
+            "Y_sd": false,
+            "C_minus_Y_mean": true,
+            "C_minus_Y_sd": false,
+            "inflation_4q_mean": true,
+            "inflation_4q_sd": false
+          }
+        },
+        "import_prices": {
+          "attempts": 32,
+          "failures": 0,
+          "checks": {
+            "C_mean": false,
+            "C_sd": false,
+            "Y_mean": false,
+            "Y_sd": false,
+            "C_minus_Y_mean": true,
+            "C_minus_Y_sd": false,
+            "inflation_4q_mean": true,
+            "inflation_4q_sd": false
+          }
+        },
+        "investment_income": {
+          "attempts": 32,
+          "failures": 0,
+          "checks": {
+            "C_mean": false,
+            "C_sd": false,
+            "Y_mean": false,
+            "Y_sd": false,
+            "C_minus_Y_mean": true,
+            "C_minus_Y_sd": false,
+            "inflation_4q_mean": true,
+            "inflation_4q_sd": false
+          }
+        },
+        "combined": {
+          "attempts": 32,
+          "failures": 0,
+          "checks": {
+            "C_mean": false,
+            "C_sd": false,
+            "Y_mean": false,
+            "Y_sd": false,
+            "C_minus_Y_mean": true,
+            "C_minus_Y_sd": false,
+            "inflation_4q_mean": true,
+            "inflation_4q_sd": false
+          }
+        }
+      },
+      "downturn": {
+        "reference": {
+          "attempts": 32,
+          "failures": 0,
+          "checks": {
+            "C_mean": false,
+            "C_sd": false,
+            "Y_mean": false,
+            "Y_sd": false,
+            "C_minus_Y_mean": true,
+            "C_minus_Y_sd": false,
+            "inflation_4q_mean": true,
+            "inflation_4q_sd": false
+          }
+        },
+        "fitted_us_gdp": {
+          "attempts": 32,
+          "failures": 0,
+          "checks": {
+            "C_mean": false,
+            "C_sd": false,
+            "Y_mean": false,
+            "Y_sd": false,
+            "C_minus_Y_mean": true,
+            "C_minus_Y_sd": false,
+            "inflation_4q_mean": true,
+            "inflation_4q_sd": false
+          }
+        },
+        "us_components": {
+          "attempts": 32,
+          "failures": 0,
+          "checks": {
+            "C_mean": false,
+            "C_sd": false,
+            "Y_mean": false,
+            "Y_sd": false,
+            "C_minus_Y_mean": true,
+            "C_minus_Y_sd": false,
+            "inflation_4q_mean": true,
+            "inflation_4q_sd": false
+          }
+        },
+        "import_prices": {
+          "attempts": 32,
+          "failures": 0,
+          "checks": {
+            "C_mean": false,
+            "C_sd": false,
+            "Y_mean": false,
+            "Y_sd": false,
+            "C_minus_Y_mean": true,
+            "C_minus_Y_sd": false,
+            "inflation_4q_mean": true,
+            "inflation_4q_sd": false
+          }
+        },
+        "investment_income": {
+          "attempts": 32,
+          "failures": 0,
+          "checks": {
+            "C_mean": false,
+            "C_sd": false,
+            "Y_mean": false,
+            "Y_sd": false,
+            "C_minus_Y_mean": true,
+            "C_minus_Y_sd": false,
+            "inflation_4q_mean": true,
+            "inflation_4q_sd": false
+          }
+        },
+        "combined": {
+          "attempts": 32,
+          "failures": 0,
+          "checks": {
+            "C_mean": false,
+            "C_sd": false,
+            "Y_mean": false,
+            "Y_sd": false,
+            "C_minus_Y_mean": true,
+            "C_minus_Y_sd": false,
+            "inflation_4q_mean": true,
+            "inflation_4q_sd": false
+          }
+        }
+      }
+    }
+  },
+  "trade_actual": {
+    "exports": 0.5812340462375489,
+    "imports": 0.3847637747165958,
+    "terms_of_trade": -0.09021803037287829
+  }
+}

@@ -34,6 +34,7 @@ def fingerprint(obj):
 @dataclass(frozen=True)
 class Case:
     engine = model
+    measure = staticmethod(volume.measure)
     policy: model.Design
     signals: tuple
     labour: tuple
@@ -120,7 +121,7 @@ def batch(job):
         if run.failure:
             rows.append(dict(world=world, failure=run.failure))
             continue
-        series = volume.measure(run.rows, run.details)
+        series = case.measure(run.rows, run.details)
         sample = measures(series, detail=False) | statistics.labour(run, series, case.policy)
         rows.append(dict(world=world, sample=sample))
     return rows

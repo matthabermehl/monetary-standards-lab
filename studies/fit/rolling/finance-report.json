@@ -1,0 +1,1879 @@
+{
+  "units": "percent of window GDP except closing stocks as percent of annualized GDP",
+  "coverage": {
+    "first": "1997-Q1",
+    "last": "2019-Q3",
+    "gross_through": "2017-Q4"
+  },
+  "controls": {
+    "pr19": [],
+    "interest": [
+      "interest"
+    ],
+    "maturity": [
+      "maturity"
+    ],
+    "assets": [
+      "assets"
+    ],
+    "liquidity": [
+      "liquidity"
+    ],
+    "joint": [
+      "assets",
+      "interest",
+      "liquidity",
+      "maturity"
+    ]
+  },
+  "training_signature": "5fcdd9a6fb76b6fad8629790775475e1ff4ca4e1768012926ecdc5814594ae77",
+  "observations_signature": "7ab1d8130740f54715d073a220b8ae89df43473ec988b17578a8aabbf682ec92",
+  "fitted_rules": {
+    "federal": {
+      "maturity": 27.0,
+      "asset_rate": 0.010711245251845192,
+      "issue_rate": 0.04421140519146168,
+      "coverage_multiplier": 1.964711276807442
+    },
+    "provincial": {
+      "maturity": 42.0,
+      "asset_rate": 0.012844530283750707,
+      "issue_rate": 0.037956521651384106,
+      "coverage_multiplier": 1.596319032200036
+    }
+  },
+  "history": {
+    "windows": {
+      "payoff_comparison": {
+        "issuers": {
+          "federal": {
+            "primary_net_lending": 4.039336589916209,
+            "gross_interest": 3.2141626023417627,
+            "net_lending": 0.825173987574446,
+            "asset_purchases_net": 0.8297762920844622,
+            "deposit_purchases_net": -0.043216558139426105,
+            "liability_issuance_net": 0.011443116476809772,
+            "bond_transactions": -0.4394657885480798,
+            "bond_stock_change": -0.4551854565841061,
+            "bond_other_changes": -0.01571966803602627,
+            "asset_stock_change": 0.48352596330367953,
+            "asset_other_changes": -0.3462503287807827,
+            "liabilities_stock_change": -0.32325551151022996,
+            "liabilities_other_changes": -0.3346986279870397,
+            "borrowing_discrepancy": 0.00684081196679358,
+            "gross_bond_issues": 3.729670823302161,
+            "bond_retirements": 4.164726418054799,
+            "reported_net_bond_issues": -0.43503888947310965
+          },
+          "provincial": {
+            "primary_net_lending": 2.1220549531863777,
+            "gross_interest": 2.297034403604398,
+            "net_lending": -0.17497945041802038,
+            "asset_purchases_net": 1.6234775330277993,
+            "deposit_purchases_net": 0.06830788799076666,
+            "liability_issuance_net": 1.816557153814613,
+            "bond_transactions": 0.8540240053196292,
+            "bond_stock_change": 0.7631806952453349,
+            "bond_other_changes": -0.09084331007429422,
+            "asset_stock_change": 1.957725118467578,
+            "asset_other_changes": 0.3342475854397786,
+            "liabilities_stock_change": 1.8162898693421619,
+            "liabilities_other_changes": -0.00026728447245103116,
+            "borrowing_discrepancy": 0.01810017036879327,
+            "gross_bond_issues": 3.533993531548714,
+            "bond_retirements": 2.882988788335171,
+            "reported_net_bond_issues": 0.6509629800147224
+          }
+        },
+        "separate_pensions": {
+          "cpp": {
+            "contributions": 1.9488796729574016,
+            "investment_income": 0.303685276542956,
+            "benefits": 1.764795845196518,
+            "other_expenditure": 0.05181142445667958,
+            "balance": 0.43595767984716005
+          },
+          "qpp": {
+            "contributions": 0.5647386797299725,
+            "investment_income": 0.06866705150062273,
+            "benefits": 0.5594765166785929,
+            "other_expenditure": 0.006030605909676391,
+            "balance": 0.06789860864232601
+          }
+        },
+        "government_operations": {
+          "federal": {
+            "revenue": 16.735641373731934,
+            "expenditure": 15.939935499245214,
+            "investment_income": 0.5787544092541235,
+            "capital_acquisition": 0.49739134531207674,
+            "taxes_production": 3.499513834602531,
+            "transfers_received": 0.06884245693566872
+          },
+          "provincial": {
+            "revenue": 20.60384908016137,
+            "expenditure": 20.503567287153647,
+            "investment_income": 2.251829917201117,
+            "capital_acquisition": 1.51842638271478,
+            "taxes_production": 6.172275032715202,
+            "transfers_received": 3.162601757078006
+          },
+          "local": {
+            "revenue": 7.3852537318968015,
+            "expenditure": 7.238389266924724,
+            "investment_income": 0.24236854803473662,
+            "capital_acquisition": 1.0594154171187184,
+            "taxes_production": 3.020364654535237,
+            "transfers_received": 2.9912974681561875
+          }
+        },
+        "pooled_pension_transactions": {
+          "asset_transactions": 0.5321299740909468,
+          "deposits_transactions": 0.0,
+          "liability_transactions": 0.02827368560146064,
+          "financial_account_net_lending": 0.503856288489486
+        }
+      },
+      "training": {
+        "issuers": {
+          "federal": {
+            "primary_net_lending": 2.3576252303644165,
+            "gross_interest": 2.443652845700056,
+            "net_lending": -0.08602761533563949,
+            "asset_purchases_net": 1.1643247142029687,
+            "deposit_purchases_net": 0.11053841895512333,
+            "liability_issuance_net": 1.2561839908672958,
+            "bond_transactions": 0.6817611056965697,
+            "bond_stock_change": 0.7085638286155377,
+            "bond_other_changes": 0.02680272291896805,
+            "asset_stock_change": 0.9565749625897229,
+            "asset_other_changes": -0.2077497516132459,
+            "liabilities_stock_change": 1.2140933173617683,
+            "liabilities_other_changes": -0.0420906735055275,
+            "borrowing_discrepancy": 0.005831661328687584,
+            "gross_bond_issues": 4.407352324318126,
+            "bond_retirements": 3.750123243716035,
+            "reported_net_bond_issues": 0.6572503020770858
+          },
+          "provincial": {
+            "primary_net_lending": 1.1314017178953781,
+            "gross_interest": 2.0267654580088763,
+            "net_lending": -0.8953637401134984,
+            "asset_purchases_net": 1.3588152882391986,
+            "deposit_purchases_net": 0.05268443382314337,
+            "liability_issuance_net": 2.2404911769807776,
+            "bond_transactions": 1.4178916303309035,
+            "bond_stock_change": 1.3783348009398058,
+            "bond_other_changes": -0.03955682939109773,
+            "asset_stock_change": 1.4768109335076438,
+            "asset_other_changes": 0.11799564526844508,
+            "liabilities_stock_change": 2.271881982793713,
+            "liabilities_other_changes": 0.0313908058129355,
+            "borrowing_discrepancy": -0.01368785137191955,
+            "gross_bond_issues": 3.8059484558384713,
+            "bond_retirements": 2.4639448200904894,
+            "reported_net_bond_issues": 1.3419824142729868
+          }
+        },
+        "separate_pensions": {
+          "cpp": {
+            "contributions": 2.0829429466162335,
+            "investment_income": 0.28495772194087027,
+            "benefits": 1.7980870877553405,
+            "other_expenditure": 0.08422803425604448,
+            "balance": 0.48558554654571895
+          },
+          "qpp": {
+            "contributions": 0.5940357723613122,
+            "investment_income": 0.07087972648404851,
+            "benefits": 0.5758744340603995,
+            "other_expenditure": 0.005801951263694271,
+            "balance": 0.08323911352126703
+          }
+        },
+        "government_operations": {
+          "federal": {
+            "revenue": 15.475612089942214,
+            "expenditure": 15.573154477610261,
+            "investment_income": 0.5528491336905813,
+            "capital_acquisition": 0.49335685068897006,
+            "taxes_production": 3.1218063006474375,
+            "transfers_received": 0.06821430922464837
+          },
+          "provincial": {
+            "revenue": 20.734611915883676,
+            "expenditure": 21.236724747155677,
+            "investment_income": 2.0749848934930246,
+            "capital_acquisition": 1.8048058067388284,
+            "taxes_production": 5.9401539974531685,
+            "transfers_received": 3.521754706997429
+          },
+          "local": {
+            "revenue": 7.671469836283536,
+            "expenditure": 7.346123403131755,
+            "investment_income": 0.1999742031749958,
+            "capital_acquisition": 1.300621759507295,
+            "taxes_production": 3.113699697199262,
+            "transfers_received": 2.981226761689075
+          }
+        },
+        "pooled_pension_transactions": {
+          "asset_transactions": 0.7341272173947847,
+          "deposits_transactions": 0.0,
+          "liability_transactions": 0.16530255732779867,
+          "financial_account_net_lending": 0.5688246600669861
+        }
+      },
+      "bridge": {
+        "issuers": {
+          "federal": {
+            "primary_net_lending": 1.6217370512176563,
+            "gross_interest": 1.2387600769563156,
+            "net_lending": 0.3829769742613407,
+            "asset_purchases_net": -1.1600091834269222,
+            "deposit_purchases_net": 0.11674782369825425,
+            "liability_issuance_net": -1.5450414006129636,
+            "bond_transactions": 0.08000409043469892,
+            "bond_stock_change": 0.1371498693166267,
+            "bond_other_changes": 0.057145778881927796,
+            "asset_stock_change": -0.45125114166238073,
+            "asset_other_changes": 0.7087580417645414,
+            "liabilities_stock_change": -1.075844479266609,
+            "liabilities_other_changes": 0.46919692134635455,
+            "borrowing_discrepancy": -0.002055242924700912,
+            "gross_bond_issues": 5.146428539203508,
+            "bond_retirements": 4.9898791817927535,
+            "reported_net_bond_issues": 0.15654935741075485
+          },
+          "provincial": {
+            "primary_net_lending": 0.9756388547183866,
+            "gross_interest": 1.701691013776143,
+            "net_lending": -0.7260521590577563,
+            "asset_purchases_net": 1.3873391020493278,
+            "deposit_purchases_net": 0.15203784855165528,
+            "liability_issuance_net": 2.1023631283403965,
+            "bond_transactions": 1.7657043116991444,
+            "bond_stock_change": 1.7830986847447838,
+            "bond_other_changes": 0.017394373045639427,
+            "asset_stock_change": 1.652816334469231,
+            "asset_other_changes": 0.2654772324199032,
+            "liabilities_stock_change": 2.4762168291311135,
+            "liabilities_other_changes": 0.3738537007907171,
+            "borrowing_discrepancy": -0.01102813276668782,
+            "gross_bond_issues": 3.7690648845204118,
+            "bond_retirements": 2.3850843501773022,
+            "reported_net_bond_issues": 1.3840306622193215
+          }
+        },
+        "separate_pensions": {
+          "cpp": {
+            "contributions": 2.2146996989319754,
+            "investment_income": 0.3042260807319472,
+            "benefits": 1.8909738743534756,
+            "other_expenditure": 0.15203784855165528,
+            "balance": 0.47591405675879167
+          },
+          "qpp": {
+            "contributions": 0.6365739000189483,
+            "investment_income": 0.07268542050771518,
+            "benefits": 0.6139160999710261,
+            "other_expenditure": 0.005363682754707258,
+            "balance": 0.08997953780093017
+          }
+        },
+        "government_operations": {
+          "federal": {
+            "revenue": 13.796645242012374,
+            "expenditure": 13.739750102511508,
+            "investment_income": 0.3800194295648199,
+            "capital_acquisition": 0.12196112282432485,
+            "taxes_production": 2.6030403559480235,
+            "transfers_received": 0.045616367353117804
+          },
+          "provincial": {
+            "revenue": 20.66326198131433,
+            "expenditure": 21.305400075592836,
+            "investment_income": 1.9030546925206202,
+            "capital_acquisition": 1.760491012573074,
+            "taxes_production": 5.650815229650839,
+            "transfers_received": 3.7360306140965602
+          },
+          "local": {
+            "revenue": 7.736235135831506,
+            "expenditure": 7.405641792211933,
+            "investment_income": 0.15800306582090914,
+            "capital_acquisition": 1.3978659560538935,
+            "taxes_production": 3.2332480156880203,
+            "transfers_received": 2.760893038140296
+          }
+        },
+        "pooled_pension_transactions": {
+          "asset_transactions": 1.2397125066043477,
+          "deposits_transactions": 0.0,
+          "liability_transactions": 0.6738189120446259,
+          "financial_account_net_lending": 0.5658935945597219
+        }
+      },
+      "development_gross_observed": {
+        "issuers": {
+          "federal": {
+            "primary_net_lending": 1.1257643605246193,
+            "gross_interest": 1.0838744719705644,
+            "net_lending": 0.04188988855405493,
+            "asset_purchases_net": 1.1918720946909642,
+            "deposit_purchases_net": 0.11686612956433703,
+            "liability_issuance_net": 1.1813793191942912,
+            "bond_transactions": 1.5503319436632164,
+            "bond_stock_change": 1.5749558564386903,
+            "bond_other_changes": 0.024623912775473933,
+            "asset_stock_change": 1.072813202445434,
+            "asset_other_changes": -0.11905889224553029,
+            "liabilities_stock_change": 2.135685880736125,
+            "liabilities_other_changes": 0.9543065615418338,
+            "borrowing_discrepancy": 0.031397113057382,
+            "gross_bond_issues": 6.006740390055123,
+            "bond_retirements": 4.535867668883739,
+            "reported_net_bond_issues": 1.4708402357983288
+          },
+          "provincial": {
+            "primary_net_lending": 1.0043177933595675,
+            "gross_interest": 1.7175828868354164,
+            "net_lending": -0.7132650934758489,
+            "asset_purchases_net": 1.22539699968343,
+            "deposit_purchases_net": 0.13999571517929407,
+            "liability_issuance_net": 1.9458251179178436,
+            "bond_transactions": 1.6216860655778977,
+            "bond_stock_change": 1.6366618225561214,
+            "bond_other_changes": 0.014975756978223592,
+            "asset_stock_change": 1.2378551402499132,
+            "asset_other_changes": 0.012458140566483185,
+            "liabilities_stock_change": 1.8565228273904322,
+            "liabilities_other_changes": -0.0893022905274114,
+            "borrowing_discrepancy": 0.0071630247585646465,
+            "gross_bond_issues": 4.065918019587706,
+            "bond_retirements": 2.3145828301484404,
+            "reported_net_bond_issues": 1.751335189439265
+          }
+        },
+        "separate_pensions": {
+          "cpp": {
+            "contributions": 2.3058280221101946,
+            "investment_income": 0.3829863056285619,
+            "benefits": 2.020460262511051,
+            "other_expenditure": 0.20425178308152026,
+            "balance": 0.46410228214618515
+          },
+          "qpp": {
+            "contributions": 0.6708554389529184,
+            "investment_income": 0.09295689499606684,
+            "benefits": 0.6533458228764271,
+            "other_expenditure": 0.004937776704316672,
+            "balance": 0.10552873436824152
+          }
+        },
+        "government_operations": {
+          "federal": {
+            "revenue": 14.50419930296135,
+            "expenditure": 14.511281114287279,
+            "investment_income": 0.4191425258384597,
+            "capital_acquisition": 0.42040945538759356,
+            "taxes_production": 2.7546459362341364,
+            "transfers_received": 0.045788133320620726
+          },
+          "provincial": {
+            "revenue": 21.323886153710713,
+            "expenditure": 22.003723798313263,
+            "investment_income": 1.4278296018738863,
+            "capital_acquisition": 1.7625264004566144,
+            "taxes_production": 6.0913647868626555,
+            "transfers_received": 3.8845846671962865
+          },
+          "local": {
+            "revenue": 8.092122670616021,
+            "expenditure": 7.7321847371697805,
+            "investment_income": 0.15450043424822432,
+            "capital_acquisition": 1.530061070877074,
+            "taxes_production": 3.4061725782194996,
+            "transfers_received": 2.843363490046563
+          }
+        },
+        "pooled_pension_transactions": {
+          "asset_transactions": 0.9866944784773846,
+          "deposits_transactions": 8.121343263678738e-05,
+          "liability_transactions": 0.4170634619629579,
+          "financial_account_net_lending": 0.5696310165144267
+        }
+      },
+      "development": {
+        "issuers": {
+          "federal": {
+            "primary_net_lending": 1.1034847818938915,
+            "gross_interest": 1.0809810216311837,
+            "net_lending": 0.02250376026270793,
+            "asset_purchases_net": 0.6384169528722635,
+            "deposit_purchases_net": 0.04964268238892487,
+            "liability_issuance_net": 0.6248573748834909,
+            "bond_transactions": 0.9884556796990486,
+            "bond_stock_change": 1.0291245305910306,
+            "bond_other_changes": 0.04066885089198205,
+            "asset_stock_change": 0.8369679162792913,
+            "asset_other_changes": 0.1985509634070278,
+            "liabilities_stock_change": 1.413378460768494,
+            "liabilities_other_changes": 0.7885210858850031,
+            "borrowing_discrepancy": 0.008944182273935298,
+            "gross_bond_issues": null,
+            "bond_retirements": null,
+            "reported_net_bond_issues": null
+          },
+          "provincial": {
+            "primary_net_lending": 1.029776813497196,
+            "gross_interest": 1.722689038257282,
+            "net_lending": -0.6929122247600858,
+            "asset_purchases_net": 1.4164125645895969,
+            "deposit_purchases_net": 0.11187640148171003,
+            "liability_issuance_net": 2.1413163009747973,
+            "bond_transactions": 1.536640163885092,
+            "bond_stock_change": 1.5753916983559209,
+            "bond_other_changes": 0.03875153447082907,
+            "asset_stock_change": 1.2104888277280323,
+            "asset_other_changes": -0.2059237368615645,
+            "liabilities_stock_change": 2.066788037408227,
+            "liabilities_other_changes": -0.07452826356657026,
+            "borrowing_discrepancy": 0.03199151162511443,
+            "gross_bond_issues": null,
+            "bond_retirements": null,
+            "reported_net_bond_issues": null
+          }
+        },
+        "separate_pensions": {
+          "cpp": {
+            "contributions": 2.3499183509813744,
+            "investment_income": 0.4175598906892446,
+            "benefits": 2.027838841450681,
+            "other_expenditure": 0.21451212845940956,
+            "balance": 0.5251272717605283
+          },
+          "qpp": {
+            "contributions": 0.6848871683993837,
+            "investment_income": 0.09036094865258612,
+            "benefits": 0.6524311522804848,
+            "other_expenditure": 0.004783407978546613,
+            "balance": 0.11803355679293842
+          }
+        },
+        "government_operations": {
+          "federal": {
+            "revenue": 14.691802750835144,
+            "expenditure": 14.677798434501259,
+            "investment_income": 0.4736858698424806,
+            "capital_acquisition": 0.45754680945205367,
+            "taxes_production": 2.7626454183203935,
+            "transfers_received": 0.04704343383859892
+          },
+          "provincial": {
+            "revenue": 21.43417442578597,
+            "expenditure": 22.0644477254055,
+            "investment_income": 1.4626554694069929,
+            "capital_acquisition": 1.7612033789440509,
+            "taxes_production": 6.098005111328385,
+            "transfers_received": 3.909507013474287
+          },
+          "local": {
+            "revenue": 8.12219709834914,
+            "expenditure": 7.6913543557525275,
+            "investment_income": 0.1661245965111364,
+            "capital_acquisition": 1.4589888488283962,
+            "taxes_production": 3.3697923239940586,
+            "transfers_received": 2.8691454273634065
+          }
+        },
+        "pooled_pension_transactions": {
+          "asset_transactions": 1.2732167005376096,
+          "deposits_transactions": 0.0,
+          "liability_transactions": 0.6300558719841428,
+          "financial_account_net_lending": 0.6431608285534668
+        }
+      }
+    },
+    "stocks": {
+      "1997-Q1": {
+        "federal": {
+          "assets_to_annual_gdp": 8.680927795744987,
+          "deposits_to_annual_gdp": 1.0451383126174658,
+          "liabilities_to_annual_gdp": 73.51594845180477,
+          "net_debt_to_annual_gdp": 64.83502065605978,
+          "bond_stock_to_annual_gdp": 37.418194377783855
+        },
+        "provincial": {
+          "assets_to_annual_gdp": 25.29604776237233,
+          "deposits_to_annual_gdp": 0.5445484598787999,
+          "liabilities_to_annual_gdp": 47.76562436921642,
+          "net_debt_to_annual_gdp": 22.469576606844086,
+          "bond_stock_to_annual_gdp": 29.92235474595962
+        },
+        "social_security": {
+          "assets_to_annual_gdp": 5.668978231518321,
+          "deposits_to_annual_gdp": 0.0,
+          "liabilities_to_annual_gdp": 0.0,
+          "net_debt_to_annual_gdp": -5.668978231518321,
+          "bond_stock_to_annual_gdp": null
+        }
+      },
+      "2007-Q1": {
+        "federal": {
+          "assets_to_annual_gdp": 8.744464465292554,
+          "deposits_to_annual_gdp": 0.26743774219984023,
+          "liabilities_to_annual_gdp": 39.86851731688464,
+          "net_debt_to_annual_gdp": 31.12405285159209,
+          "bond_stock_to_annual_gdp": 18.043322587566795
+        },
+        "provincial": {
+          "assets_to_annual_gdp": 29.727146288057206,
+          "deposits_to_annual_gdp": 0.8438055007639231,
+          "liabilities_to_annual_gdp": 41.58275575915351,
+          "net_debt_to_annual_gdp": 11.855609471096301,
+          "bond_stock_to_annual_gdp": 23.15049157357834
+        },
+        "social_security": {
+          "assets_to_annual_gdp": 9.27210142211215,
+          "deposits_to_annual_gdp": 0.0,
+          "liabilities_to_annual_gdp": 0.22432972527202646,
+          "net_debt_to_annual_gdp": -9.047771696840124,
+          "bond_stock_to_annual_gdp": null
+        }
+      },
+      "2013-Q4": {
+        "federal": {
+          "assets_to_annual_gdp": 15.663299405521839,
+          "deposits_to_annual_gdp": 1.8280772469846736,
+          "liabilities_to_annual_gdp": 48.710274146924874,
+          "net_debt_to_annual_gdp": 33.046974741403034,
+          "bond_stock_to_annual_gdp": 25.896993674487515
+        },
+        "provincial": {
+          "assets_to_annual_gdp": 29.66850548645612,
+          "deposits_to_annual_gdp": 1.0432336466776058,
+          "liabilities_to_annual_gdp": 49.72407357210401,
+          "net_debt_to_annual_gdp": 20.055568085647895,
+          "bond_stock_to_annual_gdp": 30.60238246485999
+        },
+        "social_security": {
+          "assets_to_annual_gdp": 13.06832877766765,
+          "deposits_to_annual_gdp": 0.0,
+          "liabilities_to_annual_gdp": 2.0191669028991415,
+          "net_debt_to_annual_gdp": -11.04916187476851,
+          "bond_stock_to_annual_gdp": null
+        }
+      },
+      "2019-Q3": {
+        "federal": {
+          "assets_to_annual_gdp": 16.296228680081086,
+          "deposits_to_annual_gdp": 1.8380383693954212,
+          "liabilities_to_annual_gdp": 45.77778198784401,
+          "net_debt_to_annual_gdp": 29.481553307762923,
+          "bond_stock_to_annual_gdp": 26.156868790032707
+        },
+        "provincial": {
+          "assets_to_annual_gdp": 31.388139210049964,
+          "deposits_to_annual_gdp": 1.55540896870409,
+          "liabilities_to_annual_gdp": 52.51938017874028,
+          "net_debt_to_annual_gdp": 21.13124096869031,
+          "bond_stock_to_annual_gdp": 33.867131457978466
+        },
+        "social_security": {
+          "assets_to_annual_gdp": 18.39347317259683,
+          "deposits_to_annual_gdp": 0.0,
+          "liabilities_to_annual_gdp": 5.044314774404558,
+          "net_debt_to_annual_gdp": -13.349158398192275,
+          "bond_stock_to_annual_gdp": null
+        }
+      }
+    },
+    "mean_refinancing_quarters": {
+      "federal": 26.57834937435489,
+      "provincial": 42.45526423222877
+    },
+    "standalone_pension_flow_quarters": 182,
+    "verified_financing_quarters": 180
+  },
+  "laws": {
+    "uniform": {
+      "pr19": {
+        "worlds": 16,
+        "complete": 16,
+        "failures": [],
+        "first_zero_federal": {
+          "2007-Q1": 16
+        },
+        "windows": {
+          "payoff_comparison": {
+            "federal": {
+              "gross_interest": 0.8016839562159653,
+              "gross_issue": 1.4874337691543942,
+              "redemptions": 4.4163368157468375,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 4.087681476034,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 3.607989334743749,
+              "closing_bonds": 0.0
+            },
+            "provincial": {
+              "gross_interest": 1.5936722895665276,
+              "gross_issue": 7.997224129658556,
+              "redemptions": 5.758689697415612,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": -0.6448608692696436,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 1.1165133166243658e-05,
+              "closing_bonds": 40.163945643894586
+            }
+          },
+          "training": {
+            "federal": {
+              "gross_interest": 0.46974949929554244,
+              "gross_issue": 0.8715703194021869,
+              "redemptions": 2.587781533676687,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 2.2439231559569435,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 1.4156819448756286,
+              "closing_bonds": 0.0
+            },
+            "provincial": {
+              "gross_interest": 1.5479589360578394,
+              "gross_issue": 8.507296056090798,
+              "redemptions": 7.041958742628412,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.08262259857066026,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 1.538228955450541e-05,
+              "closing_bonds": 44.70882536653705
+            }
+          },
+          "bridge": {
+            "federal": {
+              "gross_interest": 0.0,
+              "gross_issue": 0.0,
+              "redemptions": 0.0,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.0530022438554465,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 1.4612050657216686,
+              "closing_bonds": 0.0
+            },
+            "provincial": {
+              "gross_interest": 1.2465091623096145,
+              "gross_issue": 9.961268921132763,
+              "redemptions": 9.52647089583217,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.8117102934560807,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 1.4461257302093188e-05,
+              "closing_bonds": 44.90928884855717
+            }
+          },
+          "development": {
+            "federal": {
+              "gross_interest": 0.0,
+              "gross_issue": 0.0,
+              "redemptions": 0.0,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.2950382366868617,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 2.5270928662080565,
+              "closing_bonds": 0.0
+            },
+            "provincial": {
+              "gross_interest": 1.1860316268131237,
+              "gross_issue": 9.207351132892423,
+              "redemptions": 8.291688569369057,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.2703692957722773,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 1.3313404586339259e-05,
+              "closing_bonds": 42.19202160664681
+            }
+          }
+        }
+      },
+      "interest": {
+        "worlds": 16,
+        "complete": 16,
+        "failures": [],
+        "first_zero_federal": {
+          "never": 16
+        },
+        "windows": {
+          "payoff_comparison": {
+            "federal": {
+              "gross_interest": 1.424848836078126,
+              "gross_issue": 2.209057476266279,
+              "redemptions": 4.941263853006911,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 4.087681476034,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 0.19588030215468655,
+              "closing_bonds": 1.7246689700873576
+            },
+            "provincial": {
+              "gross_interest": 1.9014921120844355,
+              "gross_issue": 8.461322445794702,
+              "redemptions": 5.989472929963732,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": -0.570357403746534,
+              "reduced_operating_payments": 0.0745034655231096,
+              "closing_cash": 0.0,
+              "closing_bonds": 42.20967743610821
+            }
+          },
+          "training": {
+            "federal": {
+              "gross_interest": 0.8456842235780834,
+              "gross_issue": 1.3445078811263436,
+              "redemptions": 3.0213794526235613,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 2.46769308261138,
+              "reduced_operating_payments": 0.22376992665443673,
+              "closing_cash": 0.0,
+              "closing_bonds": 0.619777324598547
+            },
+            "provincial": {
+              "gross_interest": 1.7590533271376487,
+              "gross_issue": 8.978576250035628,
+              "redemptions": 7.377679364486745,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.15815644158876624,
+              "reduced_operating_payments": 0.07553384301810598,
+              "closing_cash": 0.0,
+              "closing_bonds": 46.84458398810915
+            }
+          },
+          "bridge": {
+            "federal": {
+              "gross_interest": 0.014620067779239396,
+              "gross_issue": 0.430330484068454,
+              "redemptions": 0.47188878489084346,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.05454471868382218,
+              "reduced_operating_payments": 0.0015424748283756771,
+              "closing_cash": 0.0,
+              "closing_bonds": 0.5750737664999517
+            },
+            "provincial": {
+              "gross_interest": 1.3056591899254355,
+              "gross_issue": 10.4667715463119,
+              "redemptions": 10.031978386646756,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.8708660302602911,
+              "reduced_operating_payments": 0.05915573680421031,
+              "closing_cash": 0.0,
+              "closing_bonds": 47.0339088125484
+            }
+          },
+          "development": {
+            "federal": {
+              "gross_interest": 0.010194789866785712,
+              "gross_issue": 0.0005100990469688762,
+              "redemptions": 0.09815190232432872,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.2954748777510151,
+              "reduced_operating_payments": 0.0004366410641534447,
+              "closing_cash": 0.8256974985935096,
+              "closing_bonds": 0.06432596102677038
+            },
+            "provincial": {
+              "gross_interest": 1.2392949858891873,
+              "gross_issue": 9.600812161784907,
+              "redemptions": 8.685150995777658,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.32363381988193873,
+              "reduced_operating_payments": 0.05326452410966146,
+              "closing_cash": 0.0,
+              "closing_bonds": 43.999563496241606
+            }
+          }
+        }
+      },
+      "maturity": {
+        "worlds": 16,
+        "complete": 16,
+        "failures": [],
+        "first_zero_federal": {
+          "2010-Q3": 10,
+          "2010-Q2": 6
+        },
+        "windows": {
+          "payoff_comparison": {
+            "federal": {
+              "gross_interest": 0.8922547495286458,
+              "gross_issue": 0.8301159416655198,
+              "redemptions": 3.5297265113812437,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 4.087681476034,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 4.8267147543221744,
+              "closing_bonds": 2.0104628190476053
+            },
+            "provincial": {
+              "gross_interest": 1.7458185187114508,
+              "gross_issue": 4.537475303601054,
+              "redemptions": 2.2306356429315546,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": -0.5610211419580489,
+              "reduced_operating_payments": 0.08383972731159477,
+              "closing_cash": 0.0,
+              "closing_bonds": 40.762873806654596
+            }
+          },
+          "training": {
+            "federal": {
+              "gross_interest": 0.529197833015143,
+              "gross_issue": 0.4864105561729724,
+              "redemptions": 2.202621770447472,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 2.2439231559569435,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 0.49354847492323306,
+              "closing_bonds": 0.0
+            },
+            "provincial": {
+              "gross_interest": 1.7381001128336913,
+              "gross_issue": 4.579006897720705,
+              "redemptions": 3.073644654802752,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.2327378699157382,
+              "reduced_operating_payments": 0.15011527134507793,
+              "closing_cash": 0.0,
+              "closing_bonds": 45.339497239021064
+            }
+          },
+          "bridge": {
+            "federal": {
+              "gross_interest": 0.0,
+              "gross_issue": 0.0,
+              "redemptions": 0.0,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.0530022438554465,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 0.5439125846850448,
+              "closing_bonds": 0.0
+            },
+            "provincial": {
+              "gross_interest": 1.4153815715800282,
+              "gross_issue": 5.24104894364912,
+              "redemptions": 4.8062509183485265,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.9805835462794344,
+              "reduced_operating_payments": 0.16887325282335366,
+              "closing_cash": 0.0,
+              "closing_bonds": 45.53664042993608
+            }
+          },
+          "development": {
+            "federal": {
+              "gross_interest": 0.0,
+              "gross_issue": 0.0,
+              "redemptions": 0.0,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.2950382366868617,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 1.7466936583863193,
+              "closing_bonds": 0.0
+            },
+            "provincial": {
+              "gross_interest": 1.2651041202627908,
+              "gross_issue": 4.263780343900149,
+              "redemptions": 3.3481177803767843,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.3494415567394261,
+              "reduced_operating_payments": 0.07907226096714882,
+              "closing_cash": 0.0,
+              "closing_bonds": 42.72575955247646
+            }
+          }
+        }
+      },
+      "assets": {
+        "worlds": 16,
+        "complete": 16,
+        "failures": [],
+        "first_zero_federal": {
+          "never": 16
+        },
+        "windows": {
+          "payoff_comparison": {
+            "federal": {
+              "gross_interest": 0.9574336964545944,
+              "gross_issue": 2.7784966790439407,
+              "redemptions": 4.916543775523104,
+              "asset_purchase": 1.0615443579217985,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 4.087681476034,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 0.0,
+              "closing_bonds": 6.934389228165488
+            },
+            "provincial": {
+              "gross_interest": 1.7161821647751505,
+              "gross_issue": 8.749797673837062,
+              "redemptions": 6.129178610697998,
+              "asset_purchase": 0.33731386072877234,
+              "missed_gross_goal": 0.0,
+              "primary_balance": -0.5671230376351404,
+              "reduced_operating_payments": 0.07773783163450326,
+              "closing_cash": 0.0,
+              "closing_bonds": 43.51413710099113
+            }
+          },
+          "training": {
+            "federal": {
+              "gross_interest": 0.6482077418651602,
+              "gross_issue": 2.2421823618285512,
+              "redemptions": 3.471037719106431,
+              "asset_purchase": 0.6697406570525554,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 2.49711507830086,
+              "reduced_operating_payments": 0.25319192234391663,
+              "closing_cash": 0.0,
+              "closing_bonds": 7.678308883164229
+            },
+            "provincial": {
+              "gross_interest": 1.6695811795595257,
+              "gross_issue": 9.26292879721526,
+              "redemptions": 7.576910593056443,
+              "asset_purchase": 0.1976537547577851,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.18121673015849327,
+              "reduced_operating_payments": 0.098594131587833,
+              "closing_cash": 0.0,
+              "closing_bonds": 48.18588960945292
+            }
+          },
+          "bridge": {
+            "federal": {
+              "gross_interest": 0.17514085440802893,
+              "gross_issue": 1.7042409285430735,
+              "redemptions": 1.4718113220450226,
+              "asset_purchase": 0.13595605977664738,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.053332243758372304,
+              "reduced_operating_payments": 0.0003299999029258007,
+              "closing_cash": 0.0,
+              "closing_bonds": 7.869950775127127
+            },
+            "provincial": {
+              "gross_interest": 1.3423588322135516,
+              "gross_issue": 10.660752419137697,
+              "redemptions": 10.228864337518626,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.9104707505944788,
+              "reduced_operating_payments": 0.0987604571383981,
+              "closing_cash": 0.0,
+              "closing_bonds": 48.36520619455187
+            }
+          },
+          "development": {
+            "federal": {
+              "gross_interest": 0.16422089606140022,
+              "gross_issue": 1.4174003808234332,
+              "redemptions": 1.4493470686786547,
+              "asset_purchase": 0.1434344784490109,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.3107720011962436,
+              "reduced_operating_payments": 0.015733764509381923,
+              "closing_cash": 0.0,
+              "closing_bonds": 6.556461104110193
+            },
+            "provincial": {
+              "gross_interest": 1.2729006683638349,
+              "gross_issue": 9.85473981853655,
+              "redemptions": 8.944454405097416,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.3626152549247007,
+              "reduced_operating_payments": 0.09224595915242344,
+              "closing_cash": 0.0,
+              "closing_bonds": 45.108811496934614
+            }
+          }
+        }
+      },
+      "liquidity": {
+        "worlds": 16,
+        "complete": 16,
+        "failures": [],
+        "first_zero_federal": {
+          "never": 16
+        },
+        "windows": {
+          "payoff_comparison": {
+            "federal": {
+              "gross_interest": 1.0616973531951461,
+              "gross_issue": 3.988892991646733,
+              "redemptions": 4.835512364719933,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.39270472489581565,
+              "primary_balance": 4.087681476034,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 19.798598688073312,
+              "closing_bonds": 18.25774665838358
+            },
+            "provincial": {
+              "gross_interest": 1.5704206782782528,
+              "gross_issue": 7.825907830109829,
+              "redemptions": 5.758689697415612,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": -0.49226425556853937,
+              "reduced_operating_payments": 0.15259661370110425,
+              "closing_cash": 0.03975536929356748,
+              "closing_bonds": 38.661856410190225
+            }
+          },
+          "training": {
+            "federal": {
+              "gross_interest": 0.8528176458360054,
+              "gross_issue": 4.024870519032151,
+              "redemptions": 4.478581458210122,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.3768085007888396,
+              "primary_balance": 2.2439231559569435,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 15.86893575604792,
+              "closing_bonds": 19.890672880665296
+            },
+            "provincial": {
+              "gross_interest": 1.5114294399463257,
+              "gross_issue": 8.248025516207965,
+              "redemptions": 6.884121228808975,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.17203663944900593,
+              "reduced_operating_payments": 0.08941404087834566,
+              "closing_cash": 0.38616712022402866,
+              "closing_bonds": 43.11077146027274
+            }
+          },
+          "bridge": {
+            "federal": {
+              "gross_interest": 0.4543592702266698,
+              "gross_issue": 4.284288998375737,
+              "redemptions": 3.707755367778607,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.1310783327983058,
+              "primary_balance": 0.0530022438554465,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 16.026066622266114,
+              "closing_bonds": 20.361700330084375
+            },
+            "provincial": {
+              "gross_interest": 1.2024349383653483,
+              "gross_issue": 9.55182591379017,
+              "redemptions": 9.117449410074695,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.8117102934560807,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 0.4276657994907971,
+              "closing_bonds": 43.319132909882256
+            }
+          },
+          "development": {
+            "federal": {
+              "gross_interest": 0.42409507884796976,
+              "gross_issue": 3.6880009872556077,
+              "redemptions": 3.771088641624527,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.6952349438766486,
+              "primary_balance": 0.2950382366868617,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 13.036531047953144,
+              "closing_bonds": 16.96140865225618
+            },
+            "provincial": {
+              "gross_interest": 1.1461482749367393,
+              "gross_issue": 8.908938866500778,
+              "redemptions": 7.9976210944644555,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.2703692957722773,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 0.5184954535900849,
+              "closing_bonds": 40.82027962468273
+            }
+          }
+        }
+      },
+      "joint": {
+        "worlds": 16,
+        "complete": 16,
+        "failures": [],
+        "first_zero_federal": {
+          "never": 16
+        },
+        "windows": {
+          "payoff_comparison": {
+            "federal": {
+              "gross_interest": 2.063628686609177,
+              "gross_issue": 4.3316165638768656,
+              "redemptions": 4.314070835982444,
+              "asset_purchase": 1.0615443579217985,
+              "missed_gross_goal": 0.2509423174302267,
+              "primary_balance": 4.087681476034,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 9.789079372856811,
+              "closing_bonds": 25.834881156313813
+            },
+            "provincial": {
+              "gross_interest": 2.326607702709697,
+              "gross_issue": 4.836612448679991,
+              "redemptions": 2.2306356429315546,
+              "asset_purchase": 0.05988445310034475,
+              "missed_gross_goal": 0.18664571004985034,
+              "primary_balance": -0.21948464993839453,
+              "reduced_operating_payments": 0.42537621933124903,
+              "closing_cash": 0.0,
+              "closing_bonds": 43.385755851143
+            }
+          },
+          "training": {
+            "federal": {
+              "gross_interest": 1.5542105487006521,
+              "gross_issue": 4.319022522358081,
+              "redemptions": 4.2543492657333974,
+              "asset_purchase": 0.9273746325169456,
+              "missed_gross_goal": 0.25546849826893364,
+              "primary_balance": 2.301689185309886,
+              "reduced_operating_payments": 0.05776602935294271,
+              "closing_cash": 0.0,
+              "closing_bonds": 28.058107804253577
+            },
+            "provincial": {
+              "gross_interest": 2.1215705379048053,
+              "gross_issue": 4.95300949827716,
+              "redemptions": 3.273764823529535,
+              "asset_purchase": 0.03508795888261642,
+              "missed_gross_goal": 0.1762604322382858,
+              "primary_balance": 0.4774138220397972,
+              "reduced_operating_payments": 0.3947912234691369,
+              "closing_cash": 0.0,
+              "closing_bonds": 48.0791151109663
+            }
+          },
+          "bridge": {
+            "federal": {
+              "gross_interest": 0.6686638380370535,
+              "gross_issue": 4.187104058392028,
+              "redemptions": 3.7199205663900328,
+              "asset_purchase": 0.008026635250354696,
+              "missed_gross_goal": 0.22826327278201486,
+              "primary_balance": 0.12163120806916461,
+              "reduced_operating_payments": 0.06862896421371811,
+              "closing_cash": 0.0,
+              "closing_bonds": 28.377533047061046
+            },
+            "provincial": {
+              "gross_interest": 1.4956447123320864,
+              "gross_issue": 5.095196704893153,
+              "redemptions": 4.663908153584283,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 1.0643561610232168,
+              "reduced_operating_payments": 0.2526458675671361,
+              "closing_cash": 0.0,
+              "closing_bonds": 48.25839672517184
+            }
+          },
+          "development": {
+            "federal": {
+              "gross_interest": 0.6066529711607405,
+              "gross_issue": 4.003173630979297,
+              "redemptions": 3.8992782374470925,
+              "asset_purchase": 0.05266890571740928,
+              "missed_gross_goal": 0.3806232293447966,
+              "primary_balance": 0.4559125464778886,
+              "reduced_operating_payments": 0.16087430979102693,
+              "closing_cash": 0.0,
+              "closing_bonds": 24.59479553942875
+            },
+            "provincial": {
+              "gross_interest": 1.3416844648707644,
+              "gross_issue": 4.458067171456933,
+              "redemptions": 3.5489967079293208,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.12928924047486923,
+              "primary_balance": 0.4326140013431522,
+              "reduced_operating_payments": 0.16224470557087495,
+              "closing_cash": 0.0,
+              "closing_bonds": 45.01262878899037
+            }
+          }
+        }
+      }
+    },
+    "downturn": {
+      "pr19": {
+        "worlds": 16,
+        "complete": 16,
+        "failures": [],
+        "first_zero_federal": {
+          "2007-Q1": 16
+        },
+        "windows": {
+          "payoff_comparison": {
+            "federal": {
+              "gross_interest": 0.8020548842175327,
+              "gross_issue": 1.4878183493340458,
+              "redemptions": 4.416904584090933,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 4.088300052171262,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 3.609912681394334,
+              "closing_bonds": 0.0
+            },
+            "provincial": {
+              "gross_interest": 1.5946736043272496,
+              "gross_issue": 8.001574902315815,
+              "redemptions": 5.759801195035294,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": -0.6470988295668849,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 1.1166718395757981e-05,
+              "closing_bonds": 40.20500495649639
+            }
+          },
+          "training": {
+            "federal": {
+              "gross_interest": 0.47002702310291244,
+              "gross_issue": 0.8719061076970485,
+              "redemptions": 2.5884462702456648,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 2.243855853605145,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 1.4054241375914176,
+              "closing_bonds": 0.0
+            },
+            "provincial": {
+              "gross_interest": 1.5499816716715233,
+              "gross_issue": 8.51318489379995,
+              "redemptions": 7.0455910429578195,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.08238843699846017,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 9.699493878169452e-06,
+              "closing_bonds": 44.74710579884602
+            }
+          },
+          "bridge": {
+            "federal": {
+              "gross_interest": 0.0,
+              "gross_issue": 0.0,
+              "redemptions": 0.0,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.053095018926231335,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 1.4513145006063723,
+              "closing_bonds": 0.0
+            },
+            "provincial": {
+              "gross_interest": 1.2512567056916024,
+              "gross_issue": 9.967195483030764,
+              "redemptions": 9.530603756253333,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.8146689363417148,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 1.3592554601926347e-05,
+              "closing_bonds": 44.95800262017694
+            }
+          },
+          "development": {
+            "federal": {
+              "gross_interest": 0.0,
+              "gross_issue": 0.0,
+              "redemptions": 0.0,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.29238704466474114,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 2.506900524661801,
+              "closing_bonds": 0.0
+            },
+            "provincial": {
+              "gross_interest": 1.191947638160803,
+              "gross_issue": 9.219609537224766,
+              "redemptions": 8.297678986944403,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.2700172407374474,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 1.2214184797444005e-05,
+              "closing_bonds": 42.24710769902541
+            }
+          }
+        }
+      },
+      "interest": {
+        "worlds": 16,
+        "complete": 16,
+        "failures": [],
+        "first_zero_federal": {
+          "never": 16
+        },
+        "windows": {
+          "payoff_comparison": {
+            "federal": {
+              "gross_interest": 1.4253546993202175,
+              "gross_issue": 2.209382552500609,
+              "redemptions": 4.9419244677272784,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 4.088300052171262,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 0.19438182076270497,
+              "closing_bonds": 1.72377748129092
+            },
+            "provincial": {
+              "gross_interest": 1.902628479416736,
+              "gross_issue": 8.466074011534364,
+              "redemptions": 5.990782492927792,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": -0.5726630391898349,
+              "reduced_operating_payments": 0.07443579037705012,
+              "closing_cash": 0.0,
+              "closing_bonds": 42.25310165360076
+            }
+          },
+          "training": {
+            "federal": {
+              "gross_interest": 0.8460640960015758,
+              "gross_issue": 1.3445052262092019,
+              "redemptions": 3.0218520580889794,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 2.468516001715928,
+              "reduced_operating_payments": 0.22466014811078316,
+              "closing_cash": 0.0,
+              "closing_bonds": 0.6174208896082359
+            },
+            "provincial": {
+              "gross_interest": 1.761246913057941,
+              "gross_issue": 8.984899065880434,
+              "redemptions": 7.381614576676543,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.15796242385404902,
+              "reduced_operating_payments": 0.07557398685558885,
+              "closing_cash": 0.0,
+              "closing_bonds": 46.884857514773
+            }
+          },
+          "bridge": {
+            "federal": {
+              "gross_interest": 0.014601440166086473,
+              "gross_issue": 0.4288192726610678,
+              "redemptions": 0.4713119317636932,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.0554677968882206,
+              "reduced_operating_payments": 0.0023727779619892642,
+              "closing_cash": 0.0,
+              "closing_bonds": 0.5718725468022448
+            },
+            "provincial": {
+              "gross_interest": 1.3106464949466705,
+              "gross_issue": 10.47379802923913,
+              "redemptions": 10.037213870442589,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.8740623361501281,
+              "reduced_operating_payments": 0.059393399808413266,
+              "closing_cash": 0.0,
+              "closing_bonds": 47.085021696083615
+            }
+          },
+          "development": {
+            "federal": {
+              "gross_interest": 0.01019949542271854,
+              "gross_issue": 0.0006466604202892125,
+              "redemptions": 0.09744044806294032,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.29276393177471394,
+              "reduced_operating_payments": 0.000376887109972797,
+              "closing_cash": 0.8176348121043083,
+              "closing_bonds": 0.06519851217148889
+            },
+            "provincial": {
+              "gross_interest": 1.24546339437294,
+              "gross_issue": 9.61327830323488,
+              "redemptions": 8.691348958787822,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.3235340499258824,
+              "reduced_operating_payments": 0.053516809188435044,
+              "closing_cash": 0.0,
+              "closing_bonds": 44.05604878301385
+            }
+          }
+        }
+      },
+      "maturity": {
+        "worlds": 16,
+        "complete": 16,
+        "failures": [],
+        "first_zero_federal": {
+          "2010-Q3": 11,
+          "2010-Q2": 5
+        },
+        "windows": {
+          "payoff_comparison": {
+            "federal": {
+              "gross_interest": 0.8925455148350666,
+              "gross_issue": 0.830233922080187,
+              "redemptions": 3.530023739423922,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 4.088300052171262,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 4.829585209332983,
+              "closing_bonds": 2.01100821209784
+            },
+            "provincial": {
+              "gross_interest": 1.7467408908184214,
+              "gross_issue": 4.540624668231897,
+              "redemptions": 2.2307751579794988,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": -0.5631086194339766,
+              "reduced_operating_payments": 0.08399021013290826,
+              "closing_cash": 0.0,
+              "closing_bonds": 40.80211533846991
+            }
+          },
+          "training": {
+            "federal": {
+              "gross_interest": 0.529431569848568,
+              "gross_issue": 0.48653915949030735,
+              "redemptions": 2.2030793220389233,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 2.243855853605145,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 0.48396493965768117,
+              "closing_bonds": 0.0
+            },
+            "provincial": {
+              "gross_interest": 1.73988005555989,
+              "gross_issue": 4.582067780419431,
+              "redemptions": 3.0745778048711228,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.23239008001158196,
+              "reduced_operating_payments": 0.1500016430131218,
+              "closing_cash": 0.0,
+              "closing_bonds": 45.37570607727706
+            }
+          },
+          "bridge": {
+            "federal": {
+              "gross_interest": 0.0,
+              "gross_issue": 0.0,
+              "redemptions": 0.0,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.053095018926231335,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 0.5344994299581838,
+              "closing_bonds": 0.0
+            },
+            "provincial": {
+              "gross_interest": 1.4191406659797947,
+              "gross_issue": 5.243952516746274,
+              "redemptions": 4.807360789968844,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.9825489392023643,
+              "reduced_operating_payments": 0.1678800028606495,
+              "closing_cash": 0.0,
+              "closing_bonds": 45.58343409683602
+            }
+          },
+          "development": {
+            "federal": {
+              "gross_interest": 0.0,
+              "gross_issue": 0.0,
+              "redemptions": 0.0,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.29238704466474114,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 1.7271839219406038,
+              "closing_bonds": 0.0
+            },
+            "provincial": {
+              "gross_interest": 1.2700436096009842,
+              "gross_issue": 4.274072700442965,
+              "redemptions": 3.352142150162602,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.34812503012802104,
+              "reduced_operating_payments": 0.07810778939057367,
+              "closing_cash": 5.191713866401434e-05,
+              "closing_bonds": 42.77899291224094
+            }
+          }
+        }
+      },
+      "assets": {
+        "worlds": 16,
+        "complete": 16,
+        "failures": [],
+        "first_zero_federal": {
+          "never": 16
+        },
+        "windows": {
+          "payoff_comparison": {
+            "federal": {
+              "gross_interest": 0.9579105309706047,
+              "gross_issue": 2.7789889719064442,
+              "redemptions": 4.917213591084577,
+              "asset_purchase": 1.0615542043903612,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 4.088300052171262,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 0.0,
+              "closing_bonds": 6.936383218998122
+            },
+            "provincial": {
+              "gross_interest": 1.717032364067021,
+              "gross_issue": 8.752233111384495,
+              "redemptions": 6.129331520752109,
+              "asset_purchase": 0.336362608513281,
+              "missed_gross_goal": 0.0,
+              "primary_balance": -0.5695066180520845,
+              "reduced_operating_payments": 0.07759221151480049,
+              "closing_cash": 0.0,
+              "closing_bonds": 43.54784920446716
+            }
+          },
+          "training": {
+            "federal": {
+              "gross_interest": 0.6486967555600317,
+              "gross_issue": 2.2425511196965346,
+              "redemptions": 3.4717532071664507,
+              "asset_purchase": 0.6698240402144776,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 2.4979884737683076,
+              "reduced_operating_payments": 0.25413262016316274,
+              "closing_cash": 0.0,
+              "closing_bonds": 7.677743005831463
+            },
+            "provincial": {
+              "gross_interest": 1.6714723673816716,
+              "gross_issue": 9.267246745282044,
+              "redemptions": 7.579509756717542,
+              "asset_purchase": 0.19712400831456886,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.180859387131738,
+              "reduced_operating_payments": 0.09847095013327781,
+              "closing_cash": 0.0,
+              "closing_bonds": 48.21552090773736
+            }
+          },
+          "bridge": {
+            "federal": {
+              "gross_interest": 0.1757651621565666,
+              "gross_issue": 1.7036443256483136,
+              "redemptions": 1.4712766466385172,
+              "asset_purchase": 0.13595283951367843,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.05392979176051414,
+              "reduced_operating_payments": 0.0008347728342828049,
+              "closing_cash": 0.0,
+              "closing_bonds": 7.870843047747221
+            },
+            "provincial": {
+              "gross_interest": 1.347159112652948,
+              "gross_issue": 10.667198928230379,
+              "redemptions": 10.233529324984017,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.9134895094065878,
+              "reduced_operating_payments": 0.098820573064873,
+              "closing_cash": 0.0,
+              "closing_bonds": 48.40605724453291
+            }
+          },
+          "development": {
+            "federal": {
+              "gross_interest": 0.1649550406479477,
+              "gross_issue": 1.4172679949428164,
+              "redemptions": 1.449000708481003,
+              "asset_purchase": 0.13946313501556287,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.30719497237520804,
+              "reduced_operating_payments": 0.014807927710466892,
+              "closing_cash": 0.0,
+              "closing_bonds": 6.555836857237939
+            },
+            "provincial": {
+              "gross_interest": 1.2789169039871027,
+              "gross_issue": 9.86523302831173,
+              "redemptions": 8.948742664842797,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.36242654051817036,
+              "reduced_operating_payments": 0.09240929978072299,
+              "closing_cash": 0.0,
+              "closing_bonds": 45.155791536468186
+            }
+          }
+        }
+      },
+      "liquidity": {
+        "worlds": 16,
+        "complete": 16,
+        "failures": [],
+        "first_zero_federal": {
+          "never": 16
+        },
+        "windows": {
+          "payoff_comparison": {
+            "federal": {
+              "gross_interest": 1.0621355181146521,
+              "gross_issue": 3.989621193664962,
+              "redemptions": 4.835936595914766,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.3920171648592266,
+              "primary_balance": 4.088300052171262,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 19.808866948188733,
+              "closing_bonds": 18.267235976245477
+            },
+            "provincial": {
+              "gross_interest": 1.57139623659075,
+              "gross_issue": 7.830017532325993,
+              "redemptions": 5.759801195035294,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": -0.4943464836933746,
+              "reduced_operating_payments": 0.15275234587351036,
+              "closing_cash": 0.03924599668909521,
+              "closing_bonds": 38.70037646031834
+            }
+          },
+          "training": {
+            "federal": {
+              "gross_interest": 0.853574481740328,
+              "gross_issue": 4.025868144354232,
+              "redemptions": 4.479725477275071,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.37581884843734975,
+              "primary_balance": 2.243855853605145,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 15.854180617879827,
+              "closing_bonds": 19.892868127867455
+            },
+            "provincial": {
+              "gross_interest": 1.5133728971171554,
+              "gross_issue": 8.253555958992353,
+              "redemptions": 6.887549413034931,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.1719053214930345,
+              "reduced_operating_payments": 0.08951688449457433,
+              "closing_cash": 0.38659269047036393,
+              "closing_bonds": 43.14666416856937
+            }
+          },
+          "bridge": {
+            "federal": {
+              "gross_interest": 0.4560568469032573,
+              "gross_issue": 4.285504329934317,
+              "redemptions": 3.7088059659136166,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.13007285948516945,
+              "primary_balance": 0.053095018926231335,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 16.013284456917265,
+              "closing_bonds": 20.36802721692156
+            },
+            "provincial": {
+              "gross_interest": 1.2069784954457778,
+              "gross_issue": 9.557440762313096,
+              "redemptions": 9.121268962803548,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.8146689363417148,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 0.42837726719869146,
+              "closing_bonds": 43.36516412151011
+            }
+          },
+          "development": {
+            "federal": {
+              "gross_interest": 0.4260768588903221,
+              "gross_issue": 3.687857474773295,
+              "redemptions": 3.7708706665825247,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.695303977702017,
+              "primary_balance": 0.29238704466474114,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 13.002799322473123,
+              "closing_bonds": 16.96104401190885
+            },
+            "provincial": {
+              "gross_interest": 1.1518479494976945,
+              "gross_issue": 8.92078149306213,
+              "redemptions": 8.003223350670797,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 0.2700172407374474,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 0.5197931208799729,
+              "closing_bonds": 40.87343251216314
+            }
+          }
+        }
+      },
+      "joint": {
+        "worlds": 16,
+        "complete": 16,
+        "failures": [],
+        "first_zero_federal": {
+          "never": 16
+        },
+        "windows": {
+          "payoff_comparison": {
+            "federal": {
+              "gross_interest": 2.0643337729779407,
+              "gross_issue": 4.332409733862222,
+              "redemptions": 4.314479596246034,
+              "asset_purchase": 1.0615542043903612,
+              "missed_gross_goal": 0.2503655752029218,
+              "primary_balance": 4.088300052171262,
+              "reduced_operating_payments": 0.0,
+              "closing_cash": 9.794983694985554,
+              "closing_bonds": 25.847217415852953
+            },
+            "provincial": {
+              "gross_interest": 2.3276675007042726,
+              "gross_issue": 4.839348704062004,
+              "redemptions": 2.2307751579794988,
+              "asset_purchase": 0.06032318988277959,
+              "missed_gross_goal": 0.18435360311225568,
+              "primary_balance": -0.22058285549545295,
+              "reduced_operating_payments": 0.42651597407143194,
+              "closing_cash": 0.0,
+              "closing_bonds": 43.422151922991695
+            }
+          },
+          "training": {
+            "federal": {
+              "gross_interest": 1.555293282875016,
+              "gross_issue": 4.320230409530265,
+              "redemptions": 4.255470886527553,
+              "asset_purchase": 0.9275807039182445,
+              "missed_gross_goal": 0.2544855899343534,
+              "primary_balance": 2.3027917941486473,
+              "reduced_operating_payments": 0.05893594054350246,
+              "closing_cash": 0.0,
+              "closing_bonds": 28.063655218576294
+            },
+            "provincial": {
+              "gross_interest": 2.123478633668715,
+              "gross_issue": 4.95569810904143,
+              "redemptions": 3.2745469718261986,
+              "asset_purchase": 0.03534822830065426,
+              "missed_gross_goal": 0.17482013302786745,
+              "primary_balance": 0.4776757247541376,
+              "reduced_operating_payments": 0.3952872877556774,
+              "closing_cash": 0.0,
+              "closing_bonds": 48.11168444580927
+            }
+          },
+          "bridge": {
+            "federal": {
+              "gross_interest": 0.6708548703772569,
+              "gross_issue": 4.189235102202147,
+              "redemptions": 3.7218049100894612,
+              "asset_purchase": 0.007848201383099813,
+              "missed_gross_goal": 0.22634208721733926,
+              "primary_balance": 0.12308431788665113,
+              "reduced_operating_payments": 0.06998929896041979,
+              "closing_cash": 0.0,
+              "closing_bonds": 28.38888648927604
+            },
+            "provincial": {
+              "gross_interest": 1.4995005910745969,
+              "gross_issue": 5.098243627386219,
+              "redemptions": 4.665179226015422,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.0,
+              "primary_balance": 1.0664361897038006,
+              "reduced_operating_payments": 0.2517672533620857,
+              "closing_cash": 0.0,
+              "closing_bonds": 48.302100433424656
+            }
+          },
+          "development": {
+            "federal": {
+              "gross_interest": 0.6092977501186038,
+              "gross_issue": 4.002639927447401,
+              "redemptions": 3.8986284281214085,
+              "asset_purchase": 0.053999950293110104,
+              "missed_gross_goal": 0.3810859074548747,
+              "primary_balance": 0.4593277135278711,
+              "reduced_operating_payments": 0.16694066886312994,
+              "closing_cash": 0.0,
+              "closing_bonds": 24.596366544801032
+            },
+            "provincial": {
+              "gross_interest": 1.346681620149221,
+              "gross_issue": 4.4686165213609055,
+              "redemptions": 3.553356217168334,
+              "asset_purchase": 0.0,
+              "missed_gross_goal": 0.12704119441194195,
+              "primary_balance": 0.4314213159566497,
+              "reduced_operating_payments": 0.1614040752192023,
+              "closing_cash": 0.0,
+              "closing_bonds": 45.06204348412368
+            }
+          }
+        }
+      }
+    }
+  }
+}
