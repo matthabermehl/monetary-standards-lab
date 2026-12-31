@@ -17,6 +17,8 @@ class ForecastTest(unittest.TestCase):
             score.history(panel, 11, {"A": "a"})
 
     def test_no_silent_unpaired_errors(self):
+        with self.assertRaisesRegex(ValueError, "nowcast"):
+            score.signatures([dict(steps=1, staff_panel={}, observed=dict(B=-1, H=1, M=-1, K=-1))])
         self.assertEqual(score.loss([3, -4]), dict(n=2, bias=-.5, mae=3.5, rmse=12.5**.5))
         with self.assertRaises(ValueError):
             score.loss([1, float("nan")])

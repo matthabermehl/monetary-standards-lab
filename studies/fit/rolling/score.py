@@ -150,6 +150,9 @@ def summarize(rows):
 def signatures(rows):
     """Count directional matches in the first releases, without compounding vintages."""
     near = [r for r in rows if r["steps"] == 1]
+    if any(not {"ar1", "staff"} <= r["staff_panel"].keys() for r in near):
+        raise ValueError("missing paired staff nowcast or AR(1) benchmark")
+
     def counts(group):
         nested = {}
         for key_set in (("B", "H"), ("B", "H", "M"), ("B", "H", "M", "K")):

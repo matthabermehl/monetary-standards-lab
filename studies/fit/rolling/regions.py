@@ -200,10 +200,14 @@ def forecast(panel, prices, basis, *, pooled=False, pipeline=False, frozen_hazar
     if rank != fields.shape[1]:
         raise ValueError("regional design is not identified in training")
     rates = {}
-    for place in places:
-        for month in (1, 4, 7, 10):
-            rows = [row for row in training if row[1] == place and int(row[0][5:7]) == month]
-            rates[place, month] = min(1., sum(row[8] for row in rows) / sum(row[3] for row in rows))
+    if frozen_hazard:
+        for place in places:
+            for month in (1, 4, 7, 10):
+                rows = [row for row in training if row[1] == place and int(row[0][5:7]) == month]
+                exposure = sum(row[3] for row in rows)
+                if not exposure:
+                    raise ValueError(f"unidentified completion rate for {place} in month {month}")
+                rates[place, month] = min(1., sum(row[8] for row in rows) / exposure)
 
     predictions = {}
     for day, place, base, stock, base_completions, lag_stock, features, starts, completed, closing in samples:

@@ -80,6 +80,14 @@ class RegionalTests(unittest.TestCase):
         self.assertEqual({k: row[0] for k, row in before.items()}, {k: row[0] for k, row in after.items()})
         self.assertNotEqual(before[final][1], after[final][1])
 
+        # No observed exposure to completion risk for one training season.
+        for day in dates:
+            if day <= regions.TRAIN_END and day[5:7] == "10":
+                panel["stock", "Alberta"][day] = 0
+        self.assertEqual(regions.forecast(panel, prices, basis, pipeline=True)[0]["quarters"], 19)
+        with self.assertRaisesRegex(ValueError, "completion rate.*Alberta"):
+            regions.forecast(panel, prices, basis, pipeline=True, frozen_hazard=True)
+
     def test_housing_data_keeps_quarter_convention(self):
         spec = regions_data.SPECS[0]
         point = {"refPer": "2019-07-01", "refPerRaw": "2019-09-01", "frequencyCode": 9, "scalarFactorCode": 0,
