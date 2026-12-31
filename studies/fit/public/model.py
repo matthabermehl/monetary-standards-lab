@@ -186,7 +186,8 @@ class Operations(housing.Operations):
         staff = p.staff[t]
         pop = p.census[t-1].total/p.census[max(0, t-2)].total
         slack = old.produced/old.potential-1
-        plan = services.plan(d.services.state, total_labour_hours=staff.market_hours+staff.public_hours,
+        planner = getattr(p, "service_planner", services.plan)
+        plan = planner(d.services.state, total_labour_hours=staff.market_hours+staff.public_hours,
                              market_labour_hours=staff.market_hours, market_labour_jobs=staff.market_jobs,
                              total_labour_jobs=staff.market_jobs+staff.public_jobs,
                              population_bps=round(10000*(pop-1)),
@@ -213,6 +214,12 @@ class Operations(housing.Operations):
                 + result.spending_ticks - revenue != auction.reserve_delta):
             raise ArithmeticError("public budget and reserve posting differ")
         return plan
+
+    def external_funds(self, d, issue):
+        return d.trade.state.cash+issue.foreign_delta, self.policy.cash_buffer_bps
+
+    def trade_close(self, offer, filled):
+        return trade.close(offer, filled)
 
     def clear(self, old, prior, book, pay, low_pay, available, price, wage, potential,
               rate, prediction, order, low_buffer, high_buffer):
@@ -246,16 +253,17 @@ class Operations(housing.Operations):
         high = order(d.orders[1], income_high, rich.liquid, .40, high_buffer, .12)
         student = p.census[self.t-1]
         self.orders = round(p.education_scale*student.students*student.tuition/1.02**((self.t-1)/4)) if p.students else 0
-        rest = replace(d.trade.state, cash=d.trade.state.cash+issue.foreign_delta)
+        spendable, buffer = self.external_funds(d, issue)
+        rest = replace(d.trade.state, cash=spendable)
         offer = trade.prepare(p.border, rest, p.signals[self.t-1], budgets=(low*price, high*price),
                               quote=price, scale=round(potential/self.start.market_share), students=self.orders,
                               reference_quote=d.opening_quote, pass_through=p.pass_through,
-                              cash_buffer_bps=p.cash_buffer_bps, fixed_fx=p.fixed_fx,
+                              cash_buffer_bps=buffer, fixed_fx=p.fixed_fx,
                               fixed_commodity=p.fixed_commodity)
         public = g.procurement_lots + g.capital_lots
         requests = offer.domestic + offer.exports
         filled = split(min(sum(requests), available-public), requests)
-        self.cross = trade.close(offer, filled[2:])
+        self.cross = self.trade_close(offer, filled[2:])
         self.exports = sum(self.cross.exports)
         self.imports = sum(self.cross.imports)
         self.cash = self.cross.state.cash
@@ -297,9 +305,10 @@ class Operations(housing.Operations):
         return out
 
 
-def step(arm, p, shock, rows, states, detail, previous, current, policy, signal, *, t, projection, opening):
+def step(arm, p, shock, rows, states, detail, previous, current, policy, signal, *,
+         t, projection, opening, operations_type=Operations):
     old, state = rows[-1], states[-1]
-    ops = Operations(old, state, detail, policy, t, projection, opening)
+    ops = operations_type(old, state, detail, policy, t, projection, opening)
     start, operators, sale = entry.opening(
         old, state, states[0], detail.age, detail.losses, enabled=policy.entry,
         months=policy.buffer_months, protected=detail.protected, plant=ops.security(state).capital,
@@ -330,11 +339,11 @@ def step(arm, p, shock, rows, states, detail, previous, current, policy, signal,
     return row, replace(updated, belief=belief), end
 
 
-def run(shocks, p, labour, policy, oil):
+def run(shocks, p, labour, policy, oil, *, extension=None, split_opening=transfer):
     from . import model
     if len(shocks) != len(oil) or len(oil) != len(policy.signals):
         raise ValueError("inconsistent public calendar")
-    run = engine.simulate("F", shocks, p, labour, policy, oil, extension=model, split=transfer)
+    run = engine.simulate("F", shocks, p, labour, policy, oil, extension=extension or model, split=split_opening)
     allocations = []
     for i, values in enumerate(run.allocations):
         if not i:

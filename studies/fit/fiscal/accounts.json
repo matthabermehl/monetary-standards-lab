@@ -1,0 +1,401 @@
+{
+  "calibration_sha256": "ebcac92888d03bcfcd809bce66777dcdc6018a74db766bd0a6ea3ff6533a5581",
+  "observations_sha256": "ecff700c11fe19939ba64b8289725df33478671b5c28fd4d2765df4b92dd1eae",
+  "annual": {
+    "2014": {
+      "grant": 3.717082276888342,
+      "federal_capital": 0.14386700472906383,
+      "provincial_territorial_capital": 1.7526209360077558,
+      "nonfederal_capital": 3.5057431507776338,
+      "federal_operations": 3.4155631014718546,
+      "provincial_territorial_operations": 13.219472875304902,
+      "nonfederal_operations": 16.850986867498992
+    },
+    "2015": {
+      "grant": 3.820861809016193,
+      "federal_capital": 0.31354860556027536,
+      "provincial_territorial_capital": 1.8012088778315962,
+      "nonfederal_capital": 3.5219833192744723,
+      "federal_operations": 3.3742271185129327,
+      "provincial_territorial_operations": 13.705806904098138,
+      "nonfederal_operations": 17.503608496810504
+    },
+    "2016": {
+      "grant": 3.901240906723409,
+      "federal_capital": 0.4757755358460851,
+      "provincial_territorial_capital": 1.7491675038940329,
+      "nonfederal_capital": 3.318481290128287,
+      "federal_operations": 3.418553616698798,
+      "provincial_territorial_operations": 13.776508428637372,
+      "nonfederal_operations": 17.629465795456507
+    },
+    "2017": {
+      "grant": 3.878557871217079,
+      "federal_capital": 0.4831263159025731,
+      "provincial_territorial_capital": 1.7413942833011233,
+      "nonfederal_capital": 3.3976738743208226,
+      "federal_operations": 3.5389399717187517,
+      "provincial_territorial_operations": 13.387064902522189,
+      "nonfederal_operations": 17.164391413599947
+    },
+    "2018": {
+      "grant": 3.8056962662283205,
+      "federal_capital": 0.6101960258087602,
+      "provincial_territorial_capital": 1.7919867601507375,
+      "nonfederal_capital": 3.287195142406656,
+      "federal_operations": 3.496393706598678,
+      "provincial_territorial_operations": 13.397967056929115,
+      "nonfederal_operations": 17.185011238216646
+    }
+  },
+  "import_bps": {
+    "household": 1565,
+    "equipment": 1509,
+    "intermediate": 4300,
+    "residual": 2626
+  },
+  "laws": {
+    "uniform": {
+      "worlds": 128,
+      "failures": [],
+      "estimates": {
+        "2014_grant": {
+          "mean": 4.122206992254091,
+          "n": 128,
+          "mcse": 0.001665834167548227
+        },
+        "2014_federal_operations": {
+          "mean": 4.302444855904954,
+          "n": 128,
+          "mcse": 0.0010592866491709928
+        },
+        "2014_federal_capital": {
+          "mean": 0.7819532743270575,
+          "n": 128,
+          "mcse": 0.00031600053622690596
+        },
+        "2014_nonfederal_operations": {
+          "mean": 15.208436894277725,
+          "n": 128,
+          "mcse": 0.004653316604071733
+        },
+        "2014_nonfederal_capital": {
+          "mean": 0.20550320205188172,
+          "n": 128,
+          "mcse": 0.002949799685740012
+        },
+        "2015_grant": {
+          "mean": 4.105641531300734,
+          "n": 128,
+          "mcse": 0.0013960496964825176
+        },
+        "2015_federal_operations": {
+          "mean": 4.314405354730588,
+          "n": 128,
+          "mcse": 0.0015030092976475685
+        },
+        "2015_federal_capital": {
+          "mean": 0.7798410394931244,
+          "n": 128,
+          "mcse": 0.00026518191266697376
+        },
+        "2015_nonfederal_operations": {
+          "mean": 15.21336847923618,
+          "n": 128,
+          "mcse": 0.004224499362596005
+        },
+        "2015_nonfederal_capital": {
+          "mean": 0.20297461134795733,
+          "n": 128,
+          "mcse": 0.003307862952493043
+        },
+        "2016_grant": {
+          "mean": 4.083512194399889,
+          "n": 128,
+          "mcse": 0.0015443319146764766
+        },
+        "2016_federal_operations": {
+          "mean": 4.348335933642474,
+          "n": 128,
+          "mcse": 0.0015404073742318126
+        },
+        "2016_federal_capital": {
+          "mean": 0.7760498281587904,
+          "n": 128,
+          "mcse": 0.00029347998120570477
+        },
+        "2016_nonfederal_operations": {
+          "mean": 15.675550153199273,
+          "n": 128,
+          "mcse": 0.004063324814027417
+        },
+        "2016_nonfederal_capital": {
+          "mean": 0.39288559820015223,
+          "n": 128,
+          "mcse": 0.0034774646210299245
+        },
+        "2017_grant": {
+          "mean": 4.014737237422342,
+          "n": 128,
+          "mcse": 0.0017323235331026363
+        },
+        "2017_federal_operations": {
+          "mean": 4.292782909388981,
+          "n": 128,
+          "mcse": 0.001211360634684626
+        },
+        "2017_federal_capital": {
+          "mean": 0.7578990116397691,
+          "n": 128,
+          "mcse": 0.00032700270139439657
+        },
+        "2017_nonfederal_operations": {
+          "mean": 15.560864734324944,
+          "n": 128,
+          "mcse": 0.003943761663486328
+        },
+        "2017_nonfederal_capital": {
+          "mean": 0.4543206057751303,
+          "n": 128,
+          "mcse": 0.003015800419440005
+        },
+        "2018_grant": {
+          "mean": 3.9640948766656563,
+          "n": 128,
+          "mcse": 0.001823178135247287
+        },
+        "2018_federal_operations": {
+          "mean": 4.2478799541874865,
+          "n": 128,
+          "mcse": 0.0013237376704558637
+        },
+        "2018_federal_capital": {
+          "mean": 0.7484926782251409,
+          "n": 128,
+          "mcse": 0.00034427255305588463
+        },
+        "2018_nonfederal_operations": {
+          "mean": 15.190209640101418,
+          "n": 128,
+          "mcse": 0.003826091241854914
+        },
+        "2018_nonfederal_capital": {
+          "mean": 0.3478114092240167,
+          "n": 128,
+          "mcse": 0.0031679117183966263
+        },
+        "pooled_household": {
+          "mean": 35.050149272673394,
+          "n": 128,
+          "mcse": 0.004381877355572227
+        },
+        "pooled_equipment": {
+          "mean": 0.0,
+          "n": 128,
+          "mcse": 0.0
+        },
+        "pooled_intermediate": {
+          "mean": 0.0,
+          "n": 128,
+          "mcse": 0.0
+        },
+        "pooled_residual": {
+          "mean": 0.0,
+          "n": 128,
+          "mcse": 0.0
+        },
+        "allocated_household": {
+          "mean": 5.48534836117374,
+          "n": 128,
+          "mcse": 0.000685763806093859
+        },
+        "allocated_equipment": {
+          "mean": 5.2890675252460495,
+          "n": 128,
+          "mcse": 0.0006612252930181937
+        },
+        "allocated_intermediate": {
+          "mean": 15.071564187249605,
+          "n": 128,
+          "mcse": 0.001884207262865264
+        },
+        "allocated_residual": {
+          "mean": 9.204169199004001,
+          "n": 128,
+          "mcse": 0.0011506809935949124
+        }
+      }
+    },
+    "downturn": {
+      "worlds": 128,
+      "failures": [],
+      "estimates": {
+        "2014_grant": {
+          "mean": 4.120822454778495,
+          "n": 128,
+          "mcse": 0.00145026641565295
+        },
+        "2014_federal_operations": {
+          "mean": 4.3020834421714875,
+          "n": 128,
+          "mcse": 0.001118327400605874
+        },
+        "2014_federal_capital": {
+          "mean": 0.7816906447569851,
+          "n": 128,
+          "mcse": 0.0002751051634197832
+        },
+        "2014_nonfederal_operations": {
+          "mean": 15.201366029525252,
+          "n": 128,
+          "mcse": 0.005315411508116861
+        },
+        "2014_nonfederal_capital": {
+          "mean": 0.200983788156994,
+          "n": 128,
+          "mcse": 0.002515740568199356
+        },
+        "2015_grant": {
+          "mean": 4.104979763513079,
+          "n": 128,
+          "mcse": 0.0014081438603351115
+        },
+        "2015_federal_operations": {
+          "mean": 4.314957131925517,
+          "n": 128,
+          "mcse": 0.0013359648866728654
+        },
+        "2015_federal_capital": {
+          "mean": 0.7797153542584861,
+          "n": 128,
+          "mcse": 0.00026748295153830517
+        },
+        "2015_nonfederal_operations": {
+          "mean": 15.211172784109504,
+          "n": 128,
+          "mcse": 0.004377520789566357
+        },
+        "2015_nonfederal_capital": {
+          "mean": 0.1993602741679785,
+          "n": 128,
+          "mcse": 0.0027989385171979905
+        },
+        "2016_grant": {
+          "mean": 4.0827253180175225,
+          "n": 128,
+          "mcse": 0.0015075420023092484
+        },
+        "2016_federal_operations": {
+          "mean": 4.348847686599498,
+          "n": 128,
+          "mcse": 0.001478152139763509
+        },
+        "2016_federal_capital": {
+          "mean": 0.7759002920255741,
+          "n": 128,
+          "mcse": 0.0002864944092836175
+        },
+        "2016_nonfederal_operations": {
+          "mean": 15.678081890198278,
+          "n": 128,
+          "mcse": 0.003974144685863332
+        },
+        "2016_nonfederal_capital": {
+          "mean": 0.3920573615815241,
+          "n": 128,
+          "mcse": 0.003317483644352189
+        },
+        "2017_grant": {
+          "mean": 4.013143863618864,
+          "n": 128,
+          "mcse": 0.0015665957133815733
+        },
+        "2017_federal_operations": {
+          "mean": 4.292730551339611,
+          "n": 128,
+          "mcse": 0.0012298302474112331
+        },
+        "2017_federal_capital": {
+          "mean": 0.7575982258782064,
+          "n": 128,
+          "mcse": 0.0002957245115451939
+        },
+        "2017_nonfederal_operations": {
+          "mean": 15.562423552151785,
+          "n": 128,
+          "mcse": 0.0038262622016257786
+        },
+        "2017_nonfederal_capital": {
+          "mean": 0.4537963514413666,
+          "n": 128,
+          "mcse": 0.002908529314532124
+        },
+        "2018_grant": {
+          "mean": 3.9624441249057574,
+          "n": 128,
+          "mcse": 0.0017751127015268075
+        },
+        "2018_federal_operations": {
+          "mean": 4.2474131642422455,
+          "n": 128,
+          "mcse": 0.0012586334489450395
+        },
+        "2018_federal_capital": {
+          "mean": 0.7481809742267757,
+          "n": 128,
+          "mcse": 0.0003351901569930511
+        },
+        "2018_nonfederal_operations": {
+          "mean": 15.189488458627082,
+          "n": 128,
+          "mcse": 0.003781839561502648
+        },
+        "2018_nonfederal_capital": {
+          "mean": 0.3471133785654552,
+          "n": 128,
+          "mcse": 0.0029614839142886123
+        },
+        "pooled_household": {
+          "mean": 35.05371594670425,
+          "n": 128,
+          "mcse": 0.004245455640848005
+        },
+        "pooled_equipment": {
+          "mean": 0.0,
+          "n": 128,
+          "mcse": 0.0
+        },
+        "pooled_intermediate": {
+          "mean": 0.0,
+          "n": 128,
+          "mcse": 0.0
+        },
+        "pooled_residual": {
+          "mean": 0.0,
+          "n": 128,
+          "mcse": 0.0
+        },
+        "allocated_household": {
+          "mean": 5.485906545659387,
+          "n": 128,
+          "mcse": 0.0006644138078099473
+        },
+        "allocated_equipment": {
+          "mean": 5.289605736357729,
+          "n": 128,
+          "mcse": 0.0006406392562133043
+        },
+        "allocated_intermediate": {
+          "mean": 15.073097857082239,
+          "n": 128,
+          "mcse": 0.0018255459255490905
+        },
+        "allocated_residual": {
+          "mean": 9.205105807604896,
+          "n": 128,
+          "mcse": 0.0011148566512756291
+        }
+      }
+    }
+  }
+}
