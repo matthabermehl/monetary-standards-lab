@@ -23,8 +23,8 @@ class RuleTest(unittest.TestCase):
     def test_decisions_use_new_target_with_inherited_rate(self):
         prev = SimpleNamespace(annual_rate=.03, period=20, produced=5, potential=5)
         self.assertAlmostEqual(_rates("F", prev, .02), .03)
-        rule = r.Schedule(((1, 300),)).rule(1)
-        self.assertAlmostEqual(_rates("F", prev, .02, rule=rule), .02875)
+        self.assertAlmostEqual(r.Schedule().decision(21, prev, .02), _rates("F", prev, .02))
+        self.assertAlmostEqual(r.Schedule(((1, 300),)).decision(21, prev, .02), .02875)
 
     def test_experience_can_raise_or_lower_trust(self):
         start = replace(initial(.02), learned=.04, credibility=.5)

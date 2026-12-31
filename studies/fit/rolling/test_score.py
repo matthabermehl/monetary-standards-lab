@@ -55,3 +55,12 @@ class ForecastTest(unittest.TestCase):
             self.assertAlmostEqual(now["M"], 2.0*lag["business_proxy"] + .25*lag["X"])
         with self.assertRaisesRegex(ValueError, "unidentified"):
             score.linked(rows[:3], 1)
+
+    def test_revisions_change_targets_only(self):
+        old = {"business_proxy": 1., "H": 3., "M": 2.}
+        error = {"business_proxy": .2, "H": -.3, "M": .25}
+        rows = [{"lead": 2, "target": "2015Q1", "errors": {"staff": error.copy()}}]
+        for revised, count in ((old, 1), (old | {"M": 2.4}, 0)):
+            result = score.revision_check(rows, {72: old}, {72: revised})
+            self.assertEqual(result[2]["2015"]["above_tenth"], count)
+            self.assertEqual(rows[0]["errors"]["staff"], error)

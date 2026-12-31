@@ -1,0 +1,816 @@
+{
+  "designs": {
+    "seasonal_naive": {
+      "quarters": 19,
+      "training_samples": 63,
+      "coefficients": null,
+      "national": {
+        "starts": {
+          "mae_units": 3501.842105263158,
+          "rmse_units": 4299.994877597928,
+          "bias_units": -1257.1052631578948,
+          "wape_pct": 6.778840765758882
+        },
+        "completions": {
+          "mae_units": 2968.7368421052633,
+          "rmse_units": 5032.455893079389,
+          "bias_units": -693.2631578947369,
+          "wape_pct": 6.162461925717457
+        },
+        "under_construction": {
+          "mae_units": 5371.105263157895,
+          "rmse_units": 6695.871512789763,
+          "bias_units": 160.57894736842104,
+          "wape_pct": 2.3151872526880184
+        }
+      },
+      "regions": {
+        "Canada": {
+          "starts_mae_units": 3501.842105263158,
+          "completions_mae_units": 2968.7368421052633,
+          "under_construction_mae_units": 5371.105263157895
+        }
+      }
+    },
+    "pooled": {
+      "quarters": 19,
+      "training_samples": 63,
+      "coefficients": [
+        -0.0011885013046865017,
+        0.6659286225275172,
+        0.09088741213138168
+      ],
+      "national": {
+        "starts": {
+          "mae_units": 3767.4736842105262,
+          "rmse_units": 4366.566699003018,
+          "bias_units": -738.7368421052631,
+          "wape_pct": 7.293048466138909
+        },
+        "completions": {
+          "mae_units": 2968.7368421052633,
+          "rmse_units": 5032.455893079389,
+          "bias_units": -693.2631578947369,
+          "wape_pct": 6.162461925717457
+        },
+        "under_construction": {
+          "mae_units": 5374.105263157895,
+          "rmse_units": 6742.851286635663,
+          "bias_units": 678.9473684210526,
+          "wape_pct": 2.3164803872325423
+        }
+      },
+      "regions": {
+        "Canada": {
+          "starts_mae_units": 3767.4736842105262,
+          "completions_mae_units": 2968.7368421052633,
+          "under_construction_mae_units": 5374.105263157895
+        }
+      }
+    },
+    "pooled_pipeline": {
+      "quarters": 19,
+      "training_samples": 63,
+      "coefficients": [
+        0.015795818688344846,
+        0.7364407046216487,
+        0.5385805530342226,
+        -0.2679112045788408
+      ],
+      "national": {
+        "starts": {
+          "mae_units": 3730.4210526315787,
+          "rmse_units": 4326.931427576287,
+          "bias_units": -500.94736842105266,
+          "wape_pct": 7.221322248372406
+        },
+        "completions": {
+          "mae_units": 3403.7894736842104,
+          "rmse_units": 4973.241683460122,
+          "bias_units": 1344.0,
+          "wape_pct": 7.065538021841637
+        },
+        "under_construction": {
+          "mae_units": 4783.263157894737,
+          "rmse_units": 6138.02493521028,
+          "bias_units": -1120.5263157894738,
+          "wape_pct": 2.0618009416741874
+        }
+      },
+      "regions": {
+        "Canada": {
+          "starts_mae_units": 3730.4210526315787,
+          "completions_mae_units": 3403.7894736842104,
+          "under_construction_mae_units": 4783.263157894737
+        }
+      }
+    },
+    "regional_direct": {
+      "quarters": 19,
+      "training_samples": 630,
+      "coefficients": [
+        -0.0031550085940749745,
+        0.5820681810074162,
+        -0.6617698908636221
+      ],
+      "national": {
+        "starts": {
+          "mae_units": 3665.6315789473683,
+          "rmse_units": 4217.257982947787,
+          "bias_units": -316.36842105263156,
+          "wape_pct": 7.095903251113081
+        },
+        "completions": {
+          "mae_units": 2968.7368421052633,
+          "rmse_units": 5032.455893079389,
+          "bias_units": -693.2631578947369,
+          "wape_pct": 6.162461925717457
+        },
+        "under_construction": {
+          "mae_units": 5296.578947368421,
+          "rmse_units": 6612.233777349057,
+          "bias_units": 1101.3157894736842,
+          "wape_pct": 2.283063068213528
+        }
+      },
+      "regions": {
+        "Newfoundland and Labrador": {
+          "starts_mae_units": 83.94736842105263,
+          "completions_mae_units": 84.73684210526316,
+          "under_construction_mae_units": 97.26315789473684
+        },
+        "Prince Edward Island": {
+          "starts_mae_units": 91.89473684210526,
+          "completions_mae_units": 60.94736842105263,
+          "under_construction_mae_units": 115.21052631578948
+        },
+        "Nova Scotia": {
+          "starts_mae_units": 298.05263157894734,
+          "completions_mae_units": 166.8421052631579,
+          "under_construction_mae_units": 329.8421052631579
+        },
+        "New Brunswick": {
+          "starts_mae_units": 121.78947368421052,
+          "completions_mae_units": 193.89473684210526,
+          "under_construction_mae_units": 241.8421052631579
+        },
+        "Quebec": {
+          "starts_mae_units": 1907.1052631578948,
+          "completions_mae_units": 1190.3684210526317,
+          "under_construction_mae_units": 2220.7894736842104
+        },
+        "Ontario": {
+          "starts_mae_units": 2567.7368421052633,
+          "completions_mae_units": 3201.5789473684213,
+          "under_construction_mae_units": 4098.9473684210525
+        },
+        "Manitoba": {
+          "starts_mae_units": 470.0,
+          "completions_mae_units": 280.36842105263156,
+          "under_construction_mae_units": 577.7368421052631
+        },
+        "Saskatchewan": {
+          "starts_mae_units": 245.73684210526315,
+          "completions_mae_units": 329.10526315789474,
+          "under_construction_mae_units": 277.1578947368421
+        },
+        "Alberta": {
+          "starts_mae_units": 1196.1052631578948,
+          "completions_mae_units": 1088.3157894736842,
+          "under_construction_mae_units": 1670.842105263158
+        },
+        "British Columbia": {
+          "starts_mae_units": 1408.5263157894738,
+          "completions_mae_units": 1165.9473684210527,
+          "under_construction_mae_units": 1469.2631578947369
+        }
+      }
+    },
+    "regional_pipeline": {
+      "quarters": 19,
+      "training_samples": 630,
+      "coefficients": [
+        0.0025459978706975257,
+        0.6063519593956157,
+        -0.6222772222300923,
+        -0.0725270793322391
+      ],
+      "national": {
+        "starts": {
+          "mae_units": 3678.8947368421054,
+          "rmse_units": 4215.540703285004,
+          "bias_units": -193.73684210526315,
+          "wape_pct": 7.121577976790863
+        },
+        "completions": {
+          "mae_units": 3126.9473684210525,
+          "rmse_units": 4817.529821282622,
+          "bias_units": 1051.157894736842,
+          "wape_pct": 6.490873097378392
+        },
+        "under_construction": {
+          "mae_units": 4692.684210526316,
+          "rmse_units": 5907.09233397492,
+          "bias_units": -520.4736842105264,
+          "wape_pct": 2.0227573530579455
+        }
+      },
+      "regions": {
+        "Newfoundland and Labrador": {
+          "starts_mae_units": 86.57894736842105,
+          "completions_mae_units": 40.421052631578945,
+          "under_construction_mae_units": 95.89473684210526
+        },
+        "Prince Edward Island": {
+          "starts_mae_units": 92.73684210526316,
+          "completions_mae_units": 47.1578947368421,
+          "under_construction_mae_units": 109.42105263157895
+        },
+        "Nova Scotia": {
+          "starts_mae_units": 299.42105263157896,
+          "completions_mae_units": 221.89473684210526,
+          "under_construction_mae_units": 311.8421052631579
+        },
+        "New Brunswick": {
+          "starts_mae_units": 123.10526315789474,
+          "completions_mae_units": 160.68421052631578,
+          "under_construction_mae_units": 209.52631578947367
+        },
+        "Quebec": {
+          "starts_mae_units": 1910.421052631579,
+          "completions_mae_units": 1011.9473684210526,
+          "under_construction_mae_units": 1941.4736842105262
+        },
+        "Ontario": {
+          "starts_mae_units": 2531.7368421052633,
+          "completions_mae_units": 3202.1052631578946,
+          "under_construction_mae_units": 3824.0
+        },
+        "Manitoba": {
+          "starts_mae_units": 473.0,
+          "completions_mae_units": 307.05263157894734,
+          "under_construction_mae_units": 524.2631578947369
+        },
+        "Saskatchewan": {
+          "starts_mae_units": 252.26315789473685,
+          "completions_mae_units": 215.47368421052633,
+          "under_construction_mae_units": 275.3157894736842
+        },
+        "Alberta": {
+          "starts_mae_units": 1186.578947368421,
+          "completions_mae_units": 887.2631578947369,
+          "under_construction_mae_units": 1584.578947368421
+        },
+        "British Columbia": {
+          "starts_mae_units": 1420.7368421052631,
+          "completions_mae_units": 1188.0,
+          "under_construction_mae_units": 1471.1052631578948
+        }
+      }
+    },
+    "regional_trade": {
+      "quarters": 19,
+      "training_samples": 630,
+      "coefficients": [
+        -0.0032901634684794315,
+        0.5832176090511396,
+        -0.6381071658286266
+      ],
+      "national": {
+        "starts": {
+          "mae_units": 3669.5263157894738,
+          "rmse_units": 4218.006170293209,
+          "bias_units": -340.2631578947368,
+          "wape_pct": 7.103442654685128
+        },
+        "completions": {
+          "mae_units": 2968.7368421052633,
+          "rmse_units": 5032.455893079389,
+          "bias_units": -693.2631578947369,
+          "wape_pct": 6.162461925717457
+        },
+        "under_construction": {
+          "mae_units": 5295.210526315789,
+          "rmse_units": 6611.532933960331,
+          "bias_units": 1077.421052631579,
+          "wape_pct": 2.2824732173686573
+        }
+      },
+      "regions": {
+        "Newfoundland and Labrador": {
+          "starts_mae_units": 82.42105263157895,
+          "completions_mae_units": 84.73684210526316,
+          "under_construction_mae_units": 98.05263157894737
+        },
+        "Prince Edward Island": {
+          "starts_mae_units": 91.94736842105263,
+          "completions_mae_units": 60.94736842105263,
+          "under_construction_mae_units": 115.26315789473684
+        },
+        "Nova Scotia": {
+          "starts_mae_units": 298.42105263157896,
+          "completions_mae_units": 166.8421052631579,
+          "under_construction_mae_units": 330.2105263157895
+        },
+        "New Brunswick": {
+          "starts_mae_units": 121.63157894736842,
+          "completions_mae_units": 193.89473684210526,
+          "under_construction_mae_units": 241.3684210526316
+        },
+        "Quebec": {
+          "starts_mae_units": 1908.7368421052631,
+          "completions_mae_units": 1190.3684210526317,
+          "under_construction_mae_units": 2222.0
+        },
+        "Ontario": {
+          "starts_mae_units": 2557.4210526315787,
+          "completions_mae_units": 3201.5789473684213,
+          "under_construction_mae_units": 4092.9473684210525
+        },
+        "Manitoba": {
+          "starts_mae_units": 470.05263157894734,
+          "completions_mae_units": 280.36842105263156,
+          "under_construction_mae_units": 578.2105263157895
+        },
+        "Saskatchewan": {
+          "starts_mae_units": 241.68421052631578,
+          "completions_mae_units": 329.10526315789474,
+          "under_construction_mae_units": 278.1578947368421
+        },
+        "Alberta": {
+          "starts_mae_units": 1157.0,
+          "completions_mae_units": 1088.3157894736842,
+          "under_construction_mae_units": 1644.2631578947369
+        },
+        "British Columbia": {
+          "starts_mae_units": 1403.2631578947369,
+          "completions_mae_units": 1165.9473684210527,
+          "under_construction_mae_units": 1464.6315789473683
+        }
+      }
+    },
+    "regional_grants": {
+      "quarters": 19,
+      "training_samples": 630,
+      "coefficients": [
+        -0.0031158137714092874,
+        0.5825388603430695,
+        -0.6866317939955632
+      ],
+      "national": {
+        "starts": {
+          "mae_units": 3667.684210526316,
+          "rmse_units": 4216.213903991415,
+          "bias_units": -313.1578947368421,
+          "wape_pct": 7.099876720563214
+        },
+        "completions": {
+          "mae_units": 2968.7368421052633,
+          "rmse_units": 5032.455893079389,
+          "bias_units": -693.2631578947369,
+          "wape_pct": 6.162461925717457
+        },
+        "under_construction": {
+          "mae_units": 5293.263157894737,
+          "rmse_units": 6610.971709769179,
+          "bias_units": 1104.5263157894738,
+          "wape_pct": 2.2816338142432646
+        }
+      },
+      "regions": {
+        "Newfoundland and Labrador": {
+          "starts_mae_units": 83.78947368421052,
+          "completions_mae_units": 84.73684210526316,
+          "under_construction_mae_units": 97.3157894736842
+        },
+        "Prince Edward Island": {
+          "starts_mae_units": 92.0,
+          "completions_mae_units": 60.94736842105263,
+          "under_construction_mae_units": 115.21052631578948
+        },
+        "Nova Scotia": {
+          "starts_mae_units": 298.42105263157896,
+          "completions_mae_units": 166.8421052631579,
+          "under_construction_mae_units": 330.2105263157895
+        },
+        "New Brunswick": {
+          "starts_mae_units": 121.57894736842105,
+          "completions_mae_units": 193.89473684210526,
+          "under_construction_mae_units": 241.42105263157896
+        },
+        "Quebec": {
+          "starts_mae_units": 1907.6842105263158,
+          "completions_mae_units": 1190.3684210526317,
+          "under_construction_mae_units": 2221.157894736842
+        },
+        "Ontario": {
+          "starts_mae_units": 2563.842105263158,
+          "completions_mae_units": 3201.5789473684213,
+          "under_construction_mae_units": 4096.9473684210525
+        },
+        "Manitoba": {
+          "starts_mae_units": 470.0,
+          "completions_mae_units": 280.36842105263156,
+          "under_construction_mae_units": 577.9473684210526
+        },
+        "Saskatchewan": {
+          "starts_mae_units": 244.52631578947367,
+          "completions_mae_units": 329.10526315789474,
+          "under_construction_mae_units": 277.42105263157896
+        },
+        "Alberta": {
+          "starts_mae_units": 1187.3684210526317,
+          "completions_mae_units": 1088.3157894736842,
+          "under_construction_mae_units": 1664.1052631578948
+        },
+        "British Columbia": {
+          "starts_mae_units": 1407.3157894736842,
+          "completions_mae_units": 1165.9473684210527,
+          "under_construction_mae_units": 1468.578947368421
+        }
+      }
+    },
+    "regional_network": {
+      "quarters": 19,
+      "training_samples": 630,
+      "coefficients": [
+        -0.003368620455766846,
+        0.5831797297875646,
+        -0.6074494965575745
+      ],
+      "national": {
+        "starts": {
+          "mae_units": 3669.8947368421054,
+          "rmse_units": 4218.990350658243,
+          "bias_units": -355.89473684210526,
+          "wape_pct": 7.1041558415095105
+        },
+        "completions": {
+          "mae_units": 2968.7368421052633,
+          "rmse_units": 5032.455893079389,
+          "bias_units": -693.2631578947369,
+          "wape_pct": 6.162461925717457
+        },
+        "under_construction": {
+          "mae_units": 5297.368421052632,
+          "rmse_units": 6612.559302291042,
+          "bias_units": 1061.7894736842106,
+          "wape_pct": 2.2834033667778764
+        }
+      },
+      "regions": {
+        "Newfoundland and Labrador": {
+          "starts_mae_units": 81.84210526315789,
+          "completions_mae_units": 84.73684210526316,
+          "under_construction_mae_units": 98.21052631578948
+        },
+        "Prince Edward Island": {
+          "starts_mae_units": 92.0,
+          "completions_mae_units": 60.94736842105263,
+          "under_construction_mae_units": 115.21052631578948
+        },
+        "Nova Scotia": {
+          "starts_mae_units": 298.7368421052632,
+          "completions_mae_units": 166.8421052631579,
+          "under_construction_mae_units": 330.42105263157896
+        },
+        "New Brunswick": {
+          "starts_mae_units": 121.57894736842105,
+          "completions_mae_units": 193.89473684210526,
+          "under_construction_mae_units": 241.0
+        },
+        "Quebec": {
+          "starts_mae_units": 1908.7368421052631,
+          "completions_mae_units": 1190.3684210526317,
+          "under_construction_mae_units": 2221.5789473684213
+        },
+        "Ontario": {
+          "starts_mae_units": 2554.5263157894738,
+          "completions_mae_units": 3201.5789473684213,
+          "under_construction_mae_units": 4091.2105263157896
+        },
+        "Manitoba": {
+          "starts_mae_units": 470.0,
+          "completions_mae_units": 280.36842105263156,
+          "under_construction_mae_units": 578.3684210526316
+        },
+        "Saskatchewan": {
+          "starts_mae_units": 239.0,
+          "completions_mae_units": 329.10526315789474,
+          "under_construction_mae_units": 278.7368421052632
+        },
+        "Alberta": {
+          "starts_mae_units": 1138.578947368421,
+          "completions_mae_units": 1088.3157894736842,
+          "under_construction_mae_units": 1632.4736842105262
+        },
+        "British Columbia": {
+          "starts_mae_units": 1402.2631578947369,
+          "completions_mae_units": 1165.9473684210527,
+          "under_construction_mae_units": 1463.421052631579
+        }
+      }
+    },
+    "regional_network_frozen_hazard": {
+      "quarters": 19,
+      "training_samples": 630,
+      "coefficients": [
+        0.0024794079497820515,
+        0.6079395041543616,
+        -0.5464083080339442,
+        -0.07485266145324287
+      ],
+      "national": {
+        "starts": {
+          "mae_units": 3682.8947368421054,
+          "rmse_units": 4215.837751546947,
+          "bias_units": -235.52631578947367,
+          "wape_pct": 7.12932114802702
+        },
+        "completions": {
+          "mae_units": 23717.105263157893,
+          "rmse_units": 24864.994278577346,
+          "bias_units": 23717.105263157893,
+          "wape_pct": 49.23163148027567
+        },
+        "under_construction": {
+          "mae_units": 23228.21052631579,
+          "rmse_units": 24796.364181701698,
+          "bias_units": -23228.21052631579,
+          "wape_pct": 10.012400479684857
+        }
+      },
+      "regions": {
+        "Newfoundland and Labrador": {
+          "starts_mae_units": 84.6842105263158,
+          "completions_mae_units": 125.84210526315789,
+          "under_construction_mae_units": 101.84210526315789
+        },
+        "Prince Edward Island": {
+          "starts_mae_units": 92.78947368421052,
+          "completions_mae_units": 127.0,
+          "under_construction_mae_units": 149.94736842105263
+        },
+        "Nova Scotia": {
+          "starts_mae_units": 299.6842105263158,
+          "completions_mae_units": 879.0,
+          "under_construction_mae_units": 897.421052631579
+        },
+        "New Brunswick": {
+          "starts_mae_units": 123.05263157894737,
+          "completions_mae_units": 330.5263157894737,
+          "under_construction_mae_units": 358.1578947368421
+        },
+        "Quebec": {
+          "starts_mae_units": 1911.842105263158,
+          "completions_mae_units": 6151.263157894737,
+          "under_construction_mae_units": 6366.9473684210525
+        },
+        "Ontario": {
+          "starts_mae_units": 2518.7894736842104,
+          "completions_mae_units": 9990.052631578947,
+          "under_construction_mae_units": 9967.736842105263
+        },
+        "Manitoba": {
+          "starts_mae_units": 472.89473684210526,
+          "completions_mae_units": 1209.4736842105262,
+          "under_construction_mae_units": 1167.0
+        },
+        "Saskatchewan": {
+          "starts_mae_units": 245.26315789473685,
+          "completions_mae_units": 259.5263157894737,
+          "under_construction_mae_units": 228.26315789473685
+        },
+        "Alberta": {
+          "starts_mae_units": 1128.6315789473683,
+          "completions_mae_units": 1528.6315789473683,
+          "under_construction_mae_units": 1529.6842105263158
+        },
+        "British Columbia": {
+          "starts_mae_units": 1415.4736842105262,
+          "completions_mae_units": 3589.8947368421054,
+          "under_construction_mae_units": 3831.9473684210525
+        }
+      }
+    },
+    "regional_network_pipeline": {
+      "quarters": 19,
+      "training_samples": 630,
+      "coefficients": [
+        0.0024794079497820515,
+        0.6079395041543616,
+        -0.5464083080339442,
+        -0.07485266145324287
+      ],
+      "national": {
+        "starts": {
+          "mae_units": 3682.8947368421054,
+          "rmse_units": 4215.837751546947,
+          "bias_units": -235.52631578947367,
+          "wape_pct": 7.12932114802702
+        },
+        "completions": {
+          "mae_units": 3126.9473684210525,
+          "rmse_units": 4817.529821282622,
+          "bias_units": 1051.157894736842,
+          "wape_pct": 6.490873097378392
+        },
+        "under_construction": {
+          "mae_units": 4700.1578947368425,
+          "rmse_units": 5907.4364241406065,
+          "bias_units": -562.2631578947369,
+          "wape_pct": 2.025978846133777
+        }
+      },
+      "regions": {
+        "Newfoundland and Labrador": {
+          "starts_mae_units": 84.6842105263158,
+          "completions_mae_units": 40.421052631578945,
+          "under_construction_mae_units": 94.42105263157895
+        },
+        "Prince Edward Island": {
+          "starts_mae_units": 92.78947368421052,
+          "completions_mae_units": 47.1578947368421,
+          "under_construction_mae_units": 109.47368421052632
+        },
+        "Nova Scotia": {
+          "starts_mae_units": 299.6842105263158,
+          "completions_mae_units": 221.89473684210526,
+          "under_construction_mae_units": 311.89473684210526
+        },
+        "New Brunswick": {
+          "starts_mae_units": 123.05263157894737,
+          "completions_mae_units": 160.68421052631578,
+          "under_construction_mae_units": 208.94736842105263
+        },
+        "Quebec": {
+          "starts_mae_units": 1911.842105263158,
+          "completions_mae_units": 1011.9473684210526,
+          "under_construction_mae_units": 1942.3684210526317
+        },
+        "Ontario": {
+          "starts_mae_units": 2518.7894736842104,
+          "completions_mae_units": 3202.1052631578946,
+          "under_construction_mae_units": 3825.7894736842104
+        },
+        "Manitoba": {
+          "starts_mae_units": 472.89473684210526,
+          "completions_mae_units": 307.05263157894734,
+          "under_construction_mae_units": 524.4736842105264
+        },
+        "Saskatchewan": {
+          "starts_mae_units": 245.26315789473685,
+          "completions_mae_units": 215.47368421052633,
+          "under_construction_mae_units": 268.42105263157896
+        },
+        "Alberta": {
+          "starts_mae_units": 1128.6315789473683,
+          "completions_mae_units": 887.2631578947369,
+          "under_construction_mae_units": 1517.3684210526317
+        },
+        "British Columbia": {
+          "starts_mae_units": 1415.4736842105262,
+          "completions_mae_units": 1188.0,
+          "under_construction_mae_units": 1469.2105263157894
+        }
+      }
+    }
+  },
+  "diagnostics": {
+    "observed_stock_adjustments": {
+      "nonzero": 181,
+      "records": 190,
+      "maximum_abs_units": 928
+    },
+    "2014_to_2016_pct": {
+      "Newfoundland and Labrador": {
+        "starts": -34.02548371873525,
+        "completions": -28.393072895690697,
+        "business": 13.549983132801069,
+        "residential": -17.29541497388276
+      },
+      "Prince Edward Island": {
+        "starts": 8.80626223091976,
+        "completions": 3.8528896672504365,
+        "business": -4.19753086419753,
+        "residential": 15.088757396449704
+      },
+      "Nova Scotia": {
+        "starts": 23.265706806282726,
+        "completions": 3.902136884484353,
+        "business": 5.781865965834432,
+        "residential": 11.180124223602483
+      },
+      "New Brunswick": {
+        "starts": -19.244288224956062,
+        "completions": 2.4331870761866714,
+        "business": -9.152256431885275,
+        "residential": 1.1587485515643037
+      },
+      "Quebec": {
+        "starts": 0.32208193764493576,
+        "completions": -4.259552109371012,
+        "business": -6.800520542851829,
+        "residential": 3.491717862975352
+      },
+      "Ontario": {
+        "starts": 26.749416579294483,
+        "completions": 15.503617919652402,
+        "business": 0.005799566965669634,
+        "residential": 16.08260223169795
+      },
+      "Manitoba": {
+        "starts": -14.501607717041798,
+        "completions": 3.913793103448282,
+        "business": -5.5728356661482685,
+        "residential": -4.650047938638546
+      },
+      "Saskatchewan": {
+        "starts": -42.170279762625654,
+        "completions": -31.321903902549064,
+        "business": -34.456928838951306,
+        "residential": -20.380078636959375
+      },
+      "Alberta": {
+        "starts": -39.5590046809559,
+        "completions": -3.302974082194865,
+        "business": -44.15166697593864,
+        "residential": -15.31040079347189
+      },
+      "British Columbia": {
+        "starts": 47.56312596981238,
+        "completions": 12.322420065096695,
+        "business": -14.342250466151684,
+        "residential": 26.05744758211126
+      }
+    },
+    "2015_starts": {
+      "Newfoundland and Labrador": {
+        "actual": 1697,
+        "projection": 1995
+      },
+      "Prince Edward Island": {
+        "actual": 558,
+        "projection": 643
+      },
+      "Nova Scotia": {
+        "actual": 3825,
+        "projection": 4041
+      },
+      "New Brunswick": {
+        "actual": 1995,
+        "projection": 2033
+      },
+      "Quebec": {
+        "actual": 37926,
+        "projection": 38265
+      },
+      "Ontario": {
+        "actual": 70156,
+        "projection": 63857
+      },
+      "Manitoba": {
+        "actual": 5501,
+        "projection": 6100
+      },
+      "Saskatchewan": {
+        "actual": 5149,
+        "projection": 7072
+      },
+      "Alberta": {
+        "actual": 37282,
+        "projection": 41028
+      },
+      "British Columbia": {
+        "actual": 31446,
+        "projection": 29725
+      }
+    },
+    "half_price_gross_receipts_exposure_pct_of_gdp": {
+      "direct": {
+        "Newfoundland and Labrador": -7.935661608227638,
+        "Prince Edward Island": 0.0,
+        "Nova Scotia": 0.0,
+        "New Brunswick": 0.0,
+        "Quebec": 0.0,
+        "Ontario": 0.0,
+        "Manitoba": 0.0,
+        "Saskatchewan": -7.82836850066617,
+        "Alberta": -9.676497353590506,
+        "British Columbia": 0.0
+      },
+      "with_trade_and_grants": {
+        "Newfoundland and Labrador": -5.706312055903361,
+        "Prince Edward Island": -0.9044254553713377,
+        "Nova Scotia": -0.9075291071310555,
+        "New Brunswick": -1.102233490017368,
+        "Quebec": -0.636829059555986,
+        "Ontario": -0.7886919550177872,
+        "Manitoba": -1.2758401759796416,
+        "Saskatchewan": -6.219315807435061,
+        "Alberta": -6.6365010981477175,
+        "British Columbia": -1.0331825886577204
+      }
+    }
+  }
+}

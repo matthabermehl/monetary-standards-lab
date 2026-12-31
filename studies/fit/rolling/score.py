@@ -234,17 +234,37 @@ def lead_study(staff, actual):
     return result, rows
 
 
+def revision_check(rows, actual, last_snapshot):
+    """Keep projections frozen. Change only the target release for the three signs."""
+    index = {quarter(t): t for t in DEVELOPMENT}
+    result = {}
+    for lead in (0, 1, 2, 4, 8):
+        group = [r for r in rows if r["lead"] == lead]
+        result[lead] = {}
+        for name, subset in (("2015", group[:4]), ("later", group[4:])):
+            errors = []
+            for r in subset:
+                t = index[r["target"]]
+                errors.append({k: r["errors"]["staff"][k] + actual[t][k] - last_snapshot[t][k]
+                               for k in ("business_proxy", "H", "M")})
+            result[lead][name] = dict(n=len(errors), with_imports=sum(map(triple, errors)),
+                                      above_tenth=sum(triple(e, .1) for e in errors))
+    return result
+
+
 def run(bank_folder, releases, cpi, forecasts, archive):
     outside_repository(archive)
     data = json.loads(forecasts.read_text())
     grid = simulation(data)
     accounts = targets.load(releases)
     staff = bank.load(bank_folder)
-    rows = list(records(staff, accounts, targets.actuals(accounts, cpi), grid))
+    actual = targets.actuals(accounts, cpi)
+    rows = list(records(staff, accounts, actual, grid))
     result = dict(scores=summarize(rows), signs=signatures(rows), draws=len(data["metadata"]["worlds"]),
                   groups=len(grid), failed_entries=sum(r["worlds"]-r["completed"] for r in grid.values()),
                   missing_groups=sum(r["means"] is None for r in grid.values()))
-    result["leads"], fixed = lead_study(staff, targets.actuals(accounts, cpi))
+    result["leads"], fixed = lead_study(staff, actual)
+    result["staff_rescored_2019Q3"] = revision_check(fixed, actual, accounts[90])
     with archive.open("x") as stream:
         json.dump(dict(origins=rows, common_targets=fixed), stream, allow_nan=False, indent=2)
     return result

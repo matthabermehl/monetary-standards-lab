@@ -9,7 +9,8 @@ from math import isfinite
 from pathlib import Path
 from statistics import fmean, stdev
 
-from lab.policy import RateRule
+from lab.policy import RateRule, Release
+from lab.state import Period, Stamp
 from studies.fit.fiscal import fit, model, replay
 from studies.fit.labour.wds import outside_repository
 from studies.fit.public import fit as prior, volume
@@ -36,6 +37,17 @@ class Schedule:
             raise ValueError("announcement precedes simulation")
         value = next(bps for date, bps in reversed(self.changes) if date <= t)
         return RateRule(inflation_target=Fraction(value, 10000))
+
+    def decision(self, transition, previous, inflation):
+        # Match the archived rate rule's release times and precision.
+        t = Period(previous.period)
+        gap = previous.produced / previous.potential - 1
+        releases = tuple(Release(name, t, Stamp(t, 1, 0), Fraction(round(value * 10**9), 10**9))
+                         for name, value in (("inflation", inflation), ("output_gap", gap)))
+        rate = Fraction(round(previous.annual_rate * 10**9), 10**9)
+        now = t.quarter + 1
+        # Release stamps include the prehistory. Announcements use study transitions.
+        return float(self.rule(transition).decide(Stamp(Period(now), 0, 0), rate, releases).annual_rate)
 
     def before(self, t, belief):
         return replace(belief, anchor=float(self.rule(t).inflation_target))
@@ -65,7 +77,7 @@ class Extension:
 
         def operations(*args):
             ops = model.Operations(*args)
-            ops.rate_rule = self.schedule.rule(t)
+            ops.policy_rate = lambda old, inflation: self.schedule.decision(t, old, inflation)
             return ops
 
         row, state, end = model.public.step(
