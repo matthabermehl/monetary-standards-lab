@@ -39,8 +39,16 @@ opening = public.opening
 
 
 def transfer(row, state, detail, policy):
-    row, state, item = public.transfer(row, state, detail, policy)
+    return fund_opening(*public.transfer(row, state, detail, policy), policy)
+
+
+def fund_opening(row, state, item, policy, *, opening_input_lots=0):
+    """Issue inherited bonds after separating market output from public services."""
     gdp = volume.measure((row,), (item,))[0].nominal.output
+    if opening_input_lots:
+        gdp -= opening_input_lots * item.trade.import_quote
+        if opening_input_lots < 0 or gdp <= 0:
+            raise ValueError("invalid opening imported input cost")
     treasury = budgets.opening(policy.basis, gdp, policy.inherited)
     # Attribute part of the already outstanding reserve stock to opening assets.
     if treasury.reserve_counterpart > row.book.reserves:
@@ -90,12 +98,15 @@ class Operations(public.Operations):
         self.portfolio = external.prepare(
             d.foreign, rate=federal, outside_rate=.02, mode=p.portfolio_mode,
             expected_fx_change=.25*(p.border.fx/d.trade.state.fx-1))
+        cap_date = getattr(p, "primary_as_of", t)
+        if type(cap_date) is not int or not 0 <= cap_date <= t:
+            raise ValueError("primary purchase limit uses information beyond its decision")
         issue = self.auction = issuers.settle(
             d.treasury, federal_revenue=a.federal.tax_ticks, provincial_revenue=a.provincial.tax_ticks,
             federal_requested=a.federal.spending_ticks, provincial_requested=a.provincial.spending_ticks,
             grant=a.grant, domestic_cash=liquid-plan.nonlabour_tax_ticks if p.borrowing else 0,
             foreign_bid=self.portfolio.bid,
-            rate=rate, inflation=expected, year=1997+t//4, quarter=1+t%4,
+            rate=rate, inflation=expected, year=1997+cap_date//4, quarter=1+cap_date%4,
             primary=p.primary and p.borrowing, foreign_bids=p.foreign_bids and p.borrowing,
             rollover_bps=p.rollover_bps if p.borrowing else 0)
         self.services, self.treasury, self.paid = budgets.close(plan, a, issue, joint=p.joint_appropriation)
@@ -105,12 +116,15 @@ class Operations(public.Operations):
             raise ArithmeticError("public budgets and reserves disagree")
         return plan
 
+    def prior_import_receipts(self, detail):
+        return sum(detail.trade.import_cost)
+
     def external_funds(self, d, issue):
         self.after_auction = external.settle(
             self.portfolio.state, issued=issue.issued_foreign, bid=self.portfolio.bid,
             debt_service=issue.interest_foreign+issue.matured_foreign, mode=self.policy.portfolio_mode)
         if self.policy.portfolio_mode == "stock":
-            self.after_auction = external.replenish(self.after_auction, sum(d.trade.import_cost))
+            self.after_auction = external.replenish(self.after_auction, self.prior_import_receipts(d))
         if self.after_auction.cash != d.trade.state.cash+issue.foreign_delta:
             raise ArithmeticError("unfunded foreign allotment")
         return external.trade_controls(self.after_auction, mode=self.policy.portfolio_mode)

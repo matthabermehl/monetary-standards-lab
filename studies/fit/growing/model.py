@@ -137,13 +137,13 @@ def _open(p):
                    0., .03, .02, 0, 0)
 
 
-def _rates(regime, previous, inflation):
+def _rates(regime, previous, inflation, *, rule=RULE):
     gap = previous.produced / previous.potential - 1
     if regime == "F":
         t = Period(previous.period)
         releases = tuple(Release(name, t, Stamp(t, 1, 0), Fraction(round(value * 10**9), 10**9))
                          for name, value in (("inflation", inflation), ("output_gap", gap)))
-        decision = RULE.decide(Stamp(Period(t.quarter + 1), 0, 0),
+        decision = rule.decide(Stamp(Period(t.quarter + 1), 0, 0),
                                Fraction(round(previous.annual_rate * 10**9), 10**9), releases)
         return float(decision.annual_rate)
     # Private funding premium responds to scarcity of the fixed reserve stock.
