@@ -1,0 +1,2926 @@
+{
+  "study": "PR19 Canadian fiat fixed-parameter experiments",
+  "period": [
+    "2015Q1",
+    "2019Q3"
+  ],
+  "observed_inventory_revised": {
+    "training": {
+      "quarters": 67,
+      "mean_pp": {
+        "inventory": 0.02473134328358209,
+        "business_inventory": 0.024492537313432833,
+        "gdp_growth": 0.6417910447761194
+      },
+      "sd_pp": {
+        "inventory": 0.5180516479204761,
+        "business_inventory": 0.5158720590297481,
+        "gdp_growth": 0.6590697319416171
+      }
+    },
+    "development": {
+      "quarters": 19,
+      "mean_pp": {
+        "inventory": 0.0015263157894736877,
+        "business_inventory": 0.0018947368421052611,
+        "gdp_growth": 0.4473684210526316
+      },
+      "sd_pp": {
+        "inventory": 0.4326429630977552,
+        "business_inventory": 0.44853831553013945,
+        "gdp_growth": 0.5451879647401499
+      }
+    }
+  },
+  "observed_first_release": {
+    "C": 0.540053543494153,
+    "Y": 0.42248298265493717,
+    "C_minus_Y": 0.11757056083921585,
+    "inflation_4q": 1.6516294360368768
+  },
+  "worlds_per_law": 32,
+  "controls": {
+    "pr19": {},
+    "faster_finished_inventory": {
+      "faster_finished_adjustment": true
+    },
+    "funded_business_imports": {
+      "business_imports": true
+    },
+    "no_input_price_feedback": {
+      "business_imports": true,
+      "input_costs": false
+    },
+    "faster_both_inventories": {
+      "business_imports": true,
+      "faster_finished_adjustment": true,
+      "inventory_adjustment_bps": 5000
+    },
+    "lower_input_intensity": {
+      "business_imports": true,
+      "input_intensity_bps": 700
+    }
+  },
+  "fixed_fit": {
+    "uniform": {
+      "pr19": {
+        "estimates": {
+          "C": {
+            "mean": 0.540678973044417,
+            "n": 32,
+            "mcse": 0.0030380384307356328
+          },
+          "Y": {
+            "mean": 0.6866471955991287,
+            "n": 32,
+            "mcse": 0.0022774195090433176
+          },
+          "C_minus_Y": {
+            "mean": -0.14596822255471165,
+            "n": 32,
+            "mcse": 0.0036676090936832184
+          },
+          "inflation_4q": {
+            "mean": 0.9386971887928509,
+            "n": 32,
+            "mcse": 0.010132658463245656
+          },
+          "I_2014_16": {
+            "mean": -5.050394362268883,
+            "n": 32,
+            "mcse": 0.13124144520295117
+          },
+          "asset_residential_2014_16": {
+            "mean": -6.63289939997992,
+            "n": 32,
+            "mcse": 0.47717340347659054
+          },
+          "asset_business_structures_equipment_2014_16": {
+            "mean": -5.7642099967004885,
+            "n": 32,
+            "mcse": 0.1492368597005704
+          },
+          "asset_business_ip_2014_16": {
+            "mean": -10.176780730254398,
+            "n": 32,
+            "mcse": 0.23216896040452442
+          },
+          "asset_government_2014_16": {
+            "mean": 20.269639510701605,
+            "n": 32,
+            "mcse": 0.49091094314237804
+          },
+          "asset_npish_2014_16": {
+            "mean": -5.030162577482362,
+            "n": 32,
+            "mcse": 0.218920657672847
+          },
+          "opening_qoq_gdp_pp": {
+            "mean": 0.5597142927720802,
+            "n": 32,
+            "mcse": 0.006382320195992918
+          },
+          "inventory_contribution_pp": {
+            "mean": 0.16337575965142018,
+            "n": 32,
+            "mcse": 0.005939039582164991
+          },
+          "inventory_contribution_sd_pp": {
+            "mean": 1.728407973589815,
+            "n": 32,
+            "mcse": 0.03829383200547796
+          },
+          "finished_stock_over_market_output": {
+            "mean": 3.1147638042185304,
+            "n": 32,
+            "mcse": 0.010283606981143419
+          },
+          "intermediate_stock_over_quarterly_use": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "all_imports_pct_gdp": {
+            "mean": 35.037880644861644,
+            "n": 32,
+            "mcse": 0.0080299137051318
+          },
+          "business_imports_pct_gdp": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "fixed_investment_pct_gdp": {
+            "mean": 17.14847321535204,
+            "n": 32,
+            "mcse": 0.020884815304376938
+          },
+          "equipment_imports_pct_gdp": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "equipment_import_approved_lots_not_delivered": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "imported_input_order_shortfalls": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          }
+        },
+        "errors": {
+          "C": {
+            "bias": 0.0006254295502641008,
+            "mae": 0.3839007024193513,
+            "rmse": 0.5432611417037675
+          },
+          "Y": {
+            "bias": 0.26416421294419157,
+            "mae": 0.5485298685913426,
+            "rmse": 0.692931726394351
+          },
+          "C_minus_Y": {
+            "bias": -0.2635387833939275,
+            "mae": 0.7113997489537031,
+            "rmse": 0.916125823094311
+          },
+          "inflation_4q": {
+            "bias": -0.7129322472440259,
+            "mae": 1.0169402392060167,
+            "rmse": 1.2393963486040522
+          }
+        },
+        "minus_pr19": {
+          "C": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "Y": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "C_minus_Y": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "inflation_4q": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "I_2014_16": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "asset_residential_2014_16": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "asset_business_structures_equipment_2014_16": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "asset_business_ip_2014_16": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "asset_government_2014_16": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "asset_npish_2014_16": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "opening_qoq_gdp_pp": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "inventory_contribution_pp": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "inventory_contribution_sd_pp": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "finished_stock_over_market_output": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "intermediate_stock_over_quarterly_use": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "all_imports_pct_gdp": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "business_imports_pct_gdp": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "fixed_investment_pct_gdp": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "equipment_imports_pct_gdp": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "equipment_import_approved_lots_not_delivered": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "imported_input_order_shortfalls": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          }
+        }
+      },
+      "faster_finished_inventory": {
+        "estimates": {
+          "C": {
+            "mean": 0.5715922615731255,
+            "n": 32,
+            "mcse": 0.0025798189928986108
+          },
+          "Y": {
+            "mean": 0.6416406041567517,
+            "n": 32,
+            "mcse": 0.0020818076004754404
+          },
+          "C_minus_Y": {
+            "mean": -0.07004834258362622,
+            "n": 32,
+            "mcse": 0.0024939463704539075
+          },
+          "inflation_4q": {
+            "mean": 2.100008187416111,
+            "n": 32,
+            "mcse": 0.00955301613263244
+          },
+          "I_2014_16": {
+            "mean": -7.407454324935222,
+            "n": 32,
+            "mcse": 0.12690543673661175
+          },
+          "asset_residential_2014_16": {
+            "mean": -11.133074937781103,
+            "n": 32,
+            "mcse": 0.302586014795439
+          },
+          "asset_business_structures_equipment_2014_16": {
+            "mean": -7.417190107006997,
+            "n": 32,
+            "mcse": 0.1281097411751952
+          },
+          "asset_business_ip_2014_16": {
+            "mean": -10.83969118501516,
+            "n": 32,
+            "mcse": 0.21296883513752132
+          },
+          "asset_government_2014_16": {
+            "mean": 18.61052694529131,
+            "n": 32,
+            "mcse": 0.3956070405238945
+          },
+          "asset_npish_2014_16": {
+            "mean": -0.7622163491083075,
+            "n": 32,
+            "mcse": 0.12285133574424653
+          },
+          "opening_qoq_gdp_pp": {
+            "mean": -0.7669164404342603,
+            "n": 32,
+            "mcse": 0.0066302156894329865
+          },
+          "inventory_contribution_pp": {
+            "mean": 0.09231632660821455,
+            "n": 32,
+            "mcse": 0.003901712870828459
+          },
+          "inventory_contribution_sd_pp": {
+            "mean": 1.6965397487749605,
+            "n": 32,
+            "mcse": 0.013211087343689195
+          },
+          "finished_stock_over_market_output": {
+            "mean": 1.7372649978113694,
+            "n": 32,
+            "mcse": 0.006557982573003584
+          },
+          "intermediate_stock_over_quarterly_use": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "all_imports_pct_gdp": {
+            "mean": 35.50746599866183,
+            "n": 32,
+            "mcse": 0.006620737241243292
+          },
+          "business_imports_pct_gdp": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "fixed_investment_pct_gdp": {
+            "mean": 17.278653646849456,
+            "n": 32,
+            "mcse": 0.020091929082182776
+          },
+          "equipment_imports_pct_gdp": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "equipment_import_approved_lots_not_delivered": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "imported_input_order_shortfalls": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          }
+        },
+        "errors": {
+          "C": {
+            "bias": 0.03153871807897249,
+            "mae": 0.45499419867360436,
+            "rmse": 0.616097254047149
+          },
+          "Y": {
+            "bias": 0.21915762150181456,
+            "mae": 0.541186956027759,
+            "rmse": 0.7178179750915161
+          },
+          "C_minus_Y": {
+            "bias": -0.18761890342284204,
+            "mae": 0.7178333946470629,
+            "rmse": 1.0250874287321563
+          },
+          "inflation_4q": {
+            "bias": 0.44837875137923433,
+            "mae": 0.9091487150191306,
+            "rmse": 1.0856196542515097
+          }
+        },
+        "minus_pr19": {
+          "C": {
+            "mean": 0.03091328852870841,
+            "n": 32,
+            "mcse": 0.0017130111127557168
+          },
+          "Y": {
+            "mean": -0.045006591442377036,
+            "n": 32,
+            "mcse": 0.0020075786109595597
+          },
+          "C_minus_Y": {
+            "mean": 0.07591987997108542,
+            "n": 32,
+            "mcse": 0.0029136925705397425
+          },
+          "inflation_4q": {
+            "mean": 1.1613109986232604,
+            "n": 32,
+            "mcse": 0.0023654932277763453
+          },
+          "I_2014_16": {
+            "mean": -2.3570599626663395,
+            "n": 32,
+            "mcse": 0.12308838268409222
+          },
+          "asset_residential_2014_16": {
+            "mean": -4.500175537801184,
+            "n": 32,
+            "mcse": 0.42320451124032465
+          },
+          "asset_business_structures_equipment_2014_16": {
+            "mean": -1.6529801103065085,
+            "n": 32,
+            "mcse": 0.13256577481941478
+          },
+          "asset_business_ip_2014_16": {
+            "mean": -0.6629104547607629,
+            "n": 32,
+            "mcse": 0.2446563966402777
+          },
+          "asset_government_2014_16": {
+            "mean": -1.6591125654102945,
+            "n": 32,
+            "mcse": 0.4519705849254681
+          },
+          "asset_npish_2014_16": {
+            "mean": 4.267946228374054,
+            "n": 32,
+            "mcse": 0.2699537296934917
+          },
+          "opening_qoq_gdp_pp": {
+            "mean": -1.3266307332063405,
+            "n": 32,
+            "mcse": 0.00024892892825238954
+          },
+          "inventory_contribution_pp": {
+            "mean": -0.07105943304320561,
+            "n": 32,
+            "mcse": 0.004181421188921916
+          },
+          "inventory_contribution_sd_pp": {
+            "mean": -0.031868224814854476,
+            "n": 32,
+            "mcse": 0.03509316671455194
+          },
+          "finished_stock_over_market_output": {
+            "mean": -1.377498806407161,
+            "n": 32,
+            "mcse": 0.004123705873558537
+          },
+          "intermediate_stock_over_quarterly_use": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "all_imports_pct_gdp": {
+            "mean": 0.46958535380018795,
+            "n": 32,
+            "mcse": 0.0038349071514477955
+          },
+          "business_imports_pct_gdp": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "fixed_investment_pct_gdp": {
+            "mean": 0.13018043149741676,
+            "n": 32,
+            "mcse": 0.0062842865685375365
+          },
+          "equipment_imports_pct_gdp": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "equipment_import_approved_lots_not_delivered": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "imported_input_order_shortfalls": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          }
+        }
+      },
+      "funded_business_imports": {
+        "estimates": {
+          "C": {
+            "mean": 0.5363196292169867,
+            "n": 32,
+            "mcse": 0.002845020624136843
+          },
+          "Y": {
+            "mean": 0.4930201592489182,
+            "n": 32,
+            "mcse": 0.002245017248558322
+          },
+          "C_minus_Y": {
+            "mean": 0.0432994699680686,
+            "n": 32,
+            "mcse": 0.0034148277506639768
+          },
+          "inflation_4q": {
+            "mean": 0.48639735908369996,
+            "n": 32,
+            "mcse": 0.023607640158229984
+          },
+          "I_2014_16": {
+            "mean": -4.263729898130177,
+            "n": 32,
+            "mcse": 0.21171745290073424
+          },
+          "asset_residential_2014_16": {
+            "mean": 25.14726281459413,
+            "n": 32,
+            "mcse": 0.3852583271142446
+          },
+          "asset_business_structures_equipment_2014_16": {
+            "mean": -22.387048426242572,
+            "n": 32,
+            "mcse": 0.17884495690275398
+          },
+          "asset_business_ip_2014_16": {
+            "mean": -22.346445251541052,
+            "n": 32,
+            "mcse": 0.1880045831953343
+          },
+          "asset_government_2014_16": {
+            "mean": 54.674914054669436,
+            "n": 32,
+            "mcse": 0.3449407289846235
+          },
+          "asset_npish_2014_16": {
+            "mean": -14.670106969925211,
+            "n": 32,
+            "mcse": 0.21228269932394545
+          },
+          "opening_qoq_gdp_pp": {
+            "mean": 0.5981140739522578,
+            "n": 32,
+            "mcse": 0.006219219036342466
+          },
+          "inventory_contribution_pp": {
+            "mean": -0.03291247530953124,
+            "n": 32,
+            "mcse": 0.003866014847695353
+          },
+          "inventory_contribution_sd_pp": {
+            "mean": 2.3347469599332085,
+            "n": 32,
+            "mcse": 0.015416327565032566
+          },
+          "finished_stock_over_market_output": {
+            "mean": 1.8030711732987437,
+            "n": 32,
+            "mcse": 0.002370028301754258
+          },
+          "intermediate_stock_over_quarterly_use": {
+            "mean": 1.5644576501446206,
+            "n": 32,
+            "mcse": 0.0028513706315971394
+          },
+          "all_imports_pct_gdp": {
+            "mean": 26.230311348361447,
+            "n": 32,
+            "mcse": 0.005432131074834636
+          },
+          "business_imports_pct_gdp": {
+            "mean": 10.601263799529136,
+            "n": 32,
+            "mcse": 0.0045019266228797684
+          },
+          "fixed_investment_pct_gdp": {
+            "mean": 12.666219734639188,
+            "n": 32,
+            "mcse": 0.008115479040838435
+          },
+          "equipment_imports_pct_gdp": {
+            "mean": 0.24030310437764804,
+            "n": 32,
+            "mcse": 0.0033855895672033616
+          },
+          "equipment_import_approved_lots_not_delivered": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "imported_input_order_shortfalls": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          }
+        },
+        "errors": {
+          "C": {
+            "bias": -0.003733914277166235,
+            "mae": 0.4061384454714964,
+            "rmse": 0.5319801390512215
+          },
+          "Y": {
+            "bias": 0.07053717659398102,
+            "mae": 0.9194456384500512,
+            "rmse": 1.342956103889532
+          },
+          "C_minus_Y": {
+            "bias": -0.07427109087114726,
+            "mae": 0.8978017656515928,
+            "rmse": 1.2205248779450777
+          },
+          "inflation_4q": {
+            "bias": -1.165232076953177,
+            "mae": 1.5770899099466025,
+            "rmse": 1.8407295224485964
+          }
+        },
+        "minus_pr19": {
+          "C": {
+            "mean": -0.004359343827430293,
+            "n": 32,
+            "mcse": 0.003477641279325231
+          },
+          "Y": {
+            "mean": -0.19362703635021059,
+            "n": 32,
+            "mcse": 0.002763116964918905
+          },
+          "C_minus_Y": {
+            "mean": 0.18926769252278022,
+            "n": 32,
+            "mcse": 0.0046873662715895955
+          },
+          "inflation_4q": {
+            "mean": -0.4522998297091509,
+            "n": 32,
+            "mcse": 0.02703347484449286
+          },
+          "I_2014_16": {
+            "mean": 0.7866644641387057,
+            "n": 32,
+            "mcse": 0.19863742587280347
+          },
+          "asset_residential_2014_16": {
+            "mean": 31.780162214574048,
+            "n": 32,
+            "mcse": 0.547858837319639
+          },
+          "asset_business_structures_equipment_2014_16": {
+            "mean": -16.622838429542085,
+            "n": 32,
+            "mcse": 0.19287143401003162
+          },
+          "asset_business_ip_2014_16": {
+            "mean": -12.169664521286654,
+            "n": 32,
+            "mcse": 0.34373167547444466
+          },
+          "asset_government_2014_16": {
+            "mean": 34.405274543967835,
+            "n": 32,
+            "mcse": 0.6491799457421779
+          },
+          "asset_npish_2014_16": {
+            "mean": -9.63994439244285,
+            "n": 32,
+            "mcse": 0.26690336456065433
+          },
+          "opening_qoq_gdp_pp": {
+            "mean": 0.03839978118017756,
+            "n": 32,
+            "mcse": 0.0001643836183094092
+          },
+          "inventory_contribution_pp": {
+            "mean": -0.1962882349609514,
+            "n": 32,
+            "mcse": 0.006125191580573227
+          },
+          "inventory_contribution_sd_pp": {
+            "mean": 0.6063389863433936,
+            "n": 32,
+            "mcse": 0.04045039478544415
+          },
+          "finished_stock_over_market_output": {
+            "mean": -1.3116926309197867,
+            "n": 32,
+            "mcse": 0.009014377166870119
+          },
+          "intermediate_stock_over_quarterly_use": {
+            "mean": 1.5644576501446206,
+            "n": 32,
+            "mcse": 0.0028513706315971394
+          },
+          "all_imports_pct_gdp": {
+            "mean": -8.807569296500198,
+            "n": 32,
+            "mcse": 0.006852300751430519
+          },
+          "business_imports_pct_gdp": {
+            "mean": 10.601263799529136,
+            "n": 32,
+            "mcse": 0.0045019266228797684
+          },
+          "fixed_investment_pct_gdp": {
+            "mean": -4.482253480712852,
+            "n": 32,
+            "mcse": 0.023433947960884414
+          },
+          "equipment_imports_pct_gdp": {
+            "mean": 0.24030310437764804,
+            "n": 32,
+            "mcse": 0.0033855895672033616
+          },
+          "equipment_import_approved_lots_not_delivered": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "imported_input_order_shortfalls": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          }
+        }
+      },
+      "no_input_price_feedback": {
+        "estimates": {
+          "C": {
+            "mean": 0.5954416705848716,
+            "n": 32,
+            "mcse": 0.002289414981202101
+          },
+          "Y": {
+            "mean": 0.46819173382038903,
+            "n": 32,
+            "mcse": 0.00451083736311793
+          },
+          "C_minus_Y": {
+            "mean": 0.1272499367644826,
+            "n": 32,
+            "mcse": 0.0037112735512272385
+          },
+          "inflation_4q": {
+            "mean": 2.058091054763431,
+            "n": 32,
+            "mcse": 0.024105763064109262
+          },
+          "I_2014_16": {
+            "mean": -6.7105728908468185,
+            "n": 32,
+            "mcse": 0.21430459788765083
+          },
+          "asset_residential_2014_16": {
+            "mean": 23.584061030986497,
+            "n": 32,
+            "mcse": 0.42080591656056004
+          },
+          "asset_business_structures_equipment_2014_16": {
+            "mean": -26.38357369765705,
+            "n": 32,
+            "mcse": 0.1667315815138164
+          },
+          "asset_business_ip_2014_16": {
+            "mean": -22.591429430816415,
+            "n": 32,
+            "mcse": 0.318884061906875
+          },
+          "asset_government_2014_16": {
+            "mean": 71.46009052043692,
+            "n": 32,
+            "mcse": 0.3382457264592394
+          },
+          "asset_npish_2014_16": {
+            "mean": -17.156627048816752,
+            "n": 32,
+            "mcse": 0.16312625041828518
+          },
+          "opening_qoq_gdp_pp": {
+            "mean": 0.5981140739522578,
+            "n": 32,
+            "mcse": 0.006219219036342466
+          },
+          "inventory_contribution_pp": {
+            "mean": -0.0587784741386851,
+            "n": 32,
+            "mcse": 0.0059491033243985105
+          },
+          "inventory_contribution_sd_pp": {
+            "mean": 2.483279679616528,
+            "n": 32,
+            "mcse": 0.014621481079699941
+          },
+          "finished_stock_over_market_output": {
+            "mean": 1.7776969263641254,
+            "n": 32,
+            "mcse": 0.003830278595008033
+          },
+          "intermediate_stock_over_quarterly_use": {
+            "mean": 1.5302318736101432,
+            "n": 32,
+            "mcse": 0.001972343503742532
+          },
+          "all_imports_pct_gdp": {
+            "mean": 26.107711516448944,
+            "n": 32,
+            "mcse": 0.005754210765215951
+          },
+          "business_imports_pct_gdp": {
+            "mean": 10.271407395141729,
+            "n": 32,
+            "mcse": 0.004428387635286258
+          },
+          "fixed_investment_pct_gdp": {
+            "mean": 13.163688522283019,
+            "n": 32,
+            "mcse": 0.009637890807913038
+          },
+          "equipment_imports_pct_gdp": {
+            "mean": 0.2354496931010439,
+            "n": 32,
+            "mcse": 0.0034942346045905826
+          },
+          "equipment_import_approved_lots_not_delivered": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "imported_input_order_shortfalls": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          }
+        },
+        "errors": {
+          "C": {
+            "bias": 0.05538812709071863,
+            "mae": 0.4518620072262081,
+            "rmse": 0.5960581906623726
+          },
+          "Y": {
+            "bias": 0.045708751165451915,
+            "mae": 0.8761546476061502,
+            "rmse": 1.3650542415987308
+          },
+          "C_minus_Y": {
+            "bias": 0.009679375925266775,
+            "mae": 0.917354709425233,
+            "rmse": 1.2745840344125587
+          },
+          "inflation_4q": {
+            "bias": 0.4064616187265542,
+            "mae": 1.2972953734660082,
+            "rmse": 1.5606111753787688
+          }
+        },
+        "minus_pr19": {
+          "C": {
+            "mean": 0.054762697540454555,
+            "n": 32,
+            "mcse": 0.003001273932766093
+          },
+          "Y": {
+            "mean": -0.2184554617787397,
+            "n": 32,
+            "mcse": 0.005721753235142756
+          },
+          "C_minus_Y": {
+            "mean": 0.27321815931919424,
+            "n": 32,
+            "mcse": 0.005601923494002688
+          },
+          "inflation_4q": {
+            "mean": 1.11939386597058,
+            "n": 32,
+            "mcse": 0.027059550261170705
+          },
+          "I_2014_16": {
+            "mean": -1.6601785285779354,
+            "n": 32,
+            "mcse": 0.20727004410032862
+          },
+          "asset_residential_2014_16": {
+            "mean": 30.216960430966417,
+            "n": 32,
+            "mcse": 0.6083122960645404
+          },
+          "asset_business_structures_equipment_2014_16": {
+            "mean": -20.61936370095656,
+            "n": 32,
+            "mcse": 0.185715506205494
+          },
+          "asset_business_ip_2014_16": {
+            "mean": -12.414648700562017,
+            "n": 32,
+            "mcse": 0.386196566220835
+          },
+          "asset_government_2014_16": {
+            "mean": 51.19045100973532,
+            "n": 32,
+            "mcse": 0.6415782248206865
+          },
+          "asset_npish_2014_16": {
+            "mean": -12.12646447133439,
+            "n": 32,
+            "mcse": 0.2767648193585418
+          },
+          "opening_qoq_gdp_pp": {
+            "mean": 0.03839978118017756,
+            "n": 32,
+            "mcse": 0.0001643836183094092
+          },
+          "inventory_contribution_pp": {
+            "mean": -0.22215423379010527,
+            "n": 32,
+            "mcse": 0.00916342821484245
+          },
+          "inventory_contribution_sd_pp": {
+            "mean": 0.7548717060267128,
+            "n": 32,
+            "mcse": 0.039907430199675416
+          },
+          "finished_stock_over_market_output": {
+            "mean": -1.337066877854405,
+            "n": 32,
+            "mcse": 0.008072624868777212
+          },
+          "intermediate_stock_over_quarterly_use": {
+            "mean": 1.5302318736101432,
+            "n": 32,
+            "mcse": 0.001972343503742532
+          },
+          "all_imports_pct_gdp": {
+            "mean": -8.930169128412698,
+            "n": 32,
+            "mcse": 0.00766579299539673
+          },
+          "business_imports_pct_gdp": {
+            "mean": 10.271407395141729,
+            "n": 32,
+            "mcse": 0.004428387635286258
+          },
+          "fixed_investment_pct_gdp": {
+            "mean": -3.984784693069021,
+            "n": 32,
+            "mcse": 0.01866785905696657
+          },
+          "equipment_imports_pct_gdp": {
+            "mean": 0.2354496931010439,
+            "n": 32,
+            "mcse": 0.0034942346045905826
+          },
+          "equipment_import_approved_lots_not_delivered": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "imported_input_order_shortfalls": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          }
+        }
+      },
+      "faster_both_inventories": {
+        "estimates": {
+          "C": {
+            "mean": 0.6938141446055555,
+            "n": 32,
+            "mcse": 0.002343033637324062
+          },
+          "Y": {
+            "mean": 0.566240563082477,
+            "n": 32,
+            "mcse": 0.0043449868679192
+          },
+          "C_minus_Y": {
+            "mean": 0.12757358152307835,
+            "n": 32,
+            "mcse": 0.0029944413912820164
+          },
+          "inflation_4q": {
+            "mean": 0.6311707068206739,
+            "n": 32,
+            "mcse": 0.011694309101743584
+          },
+          "I_2014_16": {
+            "mean": 16.70777685335353,
+            "n": 32,
+            "mcse": 0.4875475109434575
+          },
+          "asset_residential_2014_16": {
+            "mean": 61.132034128681255,
+            "n": 32,
+            "mcse": 0.6119883102508055
+          },
+          "asset_business_structures_equipment_2014_16": {
+            "mean": -6.056462540820092,
+            "n": 32,
+            "mcse": 0.5289232053375466
+          },
+          "asset_business_ip_2014_16": {
+            "mean": 1.2167177561519171,
+            "n": 32,
+            "mcse": 0.6924120082359471
+          },
+          "asset_government_2014_16": {
+            "mean": 78.63659815030577,
+            "n": 32,
+            "mcse": 0.9407711900277802
+          },
+          "asset_npish_2014_16": {
+            "mean": -4.239109568733368,
+            "n": 32,
+            "mcse": 0.28963152518996776
+          },
+          "opening_qoq_gdp_pp": {
+            "mean": -0.6939113118930064,
+            "n": 32,
+            "mcse": 0.0064601717872875076
+          },
+          "inventory_contribution_pp": {
+            "mean": -0.12641848542173847,
+            "n": 32,
+            "mcse": 0.004425094461205901
+          },
+          "inventory_contribution_sd_pp": {
+            "mean": 2.667817976976614,
+            "n": 32,
+            "mcse": 0.010302051417779456
+          },
+          "finished_stock_over_market_output": {
+            "mean": 1.0641930076236483,
+            "n": 32,
+            "mcse": 0.001129232103601393
+          },
+          "intermediate_stock_over_quarterly_use": {
+            "mean": 1.5302324384099861,
+            "n": 32,
+            "mcse": 0.0007193139876136998
+          },
+          "all_imports_pct_gdp": {
+            "mean": 26.06389578941427,
+            "n": 32,
+            "mcse": 0.005273578377393145
+          },
+          "business_imports_pct_gdp": {
+            "mean": 10.435094729506375,
+            "n": 32,
+            "mcse": 0.0032915254743475135
+          },
+          "fixed_investment_pct_gdp": {
+            "mean": 12.896222615035699,
+            "n": 32,
+            "mcse": 0.007526873275057322
+          },
+          "equipment_imports_pct_gdp": {
+            "mean": 0.29315789181538765,
+            "n": 32,
+            "mcse": 0.0018010545645136436
+          },
+          "equipment_import_approved_lots_not_delivered": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "imported_input_order_shortfalls": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          }
+        },
+        "errors": {
+          "C": {
+            "bias": 0.15376060111140244,
+            "mae": 0.5376498316709718,
+            "rmse": 0.7013037914264085
+          },
+          "Y": {
+            "bias": 0.14375758042753994,
+            "mae": 1.3930576735952318,
+            "rmse": 2.1719555177835086
+          },
+          "C_minus_Y": {
+            "bias": 0.010003020683862543,
+            "mae": 1.240021475983103,
+            "rmse": 1.9383155061016886
+          },
+          "inflation_4q": {
+            "bias": -1.020458729216203,
+            "mae": 2.20255698324393,
+            "rmse": 2.7835256654217724
+          }
+        },
+        "minus_pr19": {
+          "C": {
+            "mean": 0.15313517156113834,
+            "n": 32,
+            "mcse": 0.0031642330265477542
+          },
+          "Y": {
+            "mean": -0.12040663251665167,
+            "n": 32,
+            "mcse": 0.004523409917069663
+          },
+          "C_minus_Y": {
+            "mean": 0.27354180407779,
+            "n": 32,
+            "mcse": 0.004848382074717212
+          },
+          "inflation_4q": {
+            "mean": -0.307526481972177,
+            "n": 32,
+            "mcse": 0.016166366243951794
+          },
+          "I_2014_16": {
+            "mean": 21.75817121562241,
+            "n": 32,
+            "mcse": 0.452854598645691
+          },
+          "asset_residential_2014_16": {
+            "mean": 67.76493352866117,
+            "n": 32,
+            "mcse": 0.7612239504574668
+          },
+          "asset_business_structures_equipment_2014_16": {
+            "mean": -0.2922525441196028,
+            "n": 32,
+            "mcse": 0.5238513265367547
+          },
+          "asset_business_ip_2014_16": {
+            "mean": 11.393498486406315,
+            "n": 32,
+            "mcse": 0.6288455991755881
+          },
+          "asset_government_2014_16": {
+            "mean": 58.36695863960417,
+            "n": 32,
+            "mcse": 1.0828131400145364
+          },
+          "asset_npish_2014_16": {
+            "mean": 0.7910530087489934,
+            "n": 32,
+            "mcse": 0.2962399640750508
+          },
+          "opening_qoq_gdp_pp": {
+            "mean": -1.2536256046650867,
+            "n": 32,
+            "mcse": 8.371298458164568e-05
+          },
+          "inventory_contribution_pp": {
+            "mean": -0.28979424507315865,
+            "n": 32,
+            "mcse": 0.0071253921991568095
+          },
+          "inventory_contribution_sd_pp": {
+            "mean": 0.9394100033867994,
+            "n": 32,
+            "mcse": 0.03864073488958625
+          },
+          "finished_stock_over_market_output": {
+            "mean": -2.050570796594882,
+            "n": 32,
+            "mcse": 0.009742084212385208
+          },
+          "intermediate_stock_over_quarterly_use": {
+            "mean": 1.5302324384099861,
+            "n": 32,
+            "mcse": 0.0007193139876136998
+          },
+          "all_imports_pct_gdp": {
+            "mean": -8.973984855447375,
+            "n": 32,
+            "mcse": 0.009115274047699287
+          },
+          "business_imports_pct_gdp": {
+            "mean": 10.435094729506375,
+            "n": 32,
+            "mcse": 0.0032915254743475135
+          },
+          "fixed_investment_pct_gdp": {
+            "mean": -4.252250600316342,
+            "n": 32,
+            "mcse": 0.021322926595472705
+          },
+          "equipment_imports_pct_gdp": {
+            "mean": 0.29315789181538765,
+            "n": 32,
+            "mcse": 0.0018010545645136436
+          },
+          "equipment_import_approved_lots_not_delivered": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "imported_input_order_shortfalls": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          }
+        }
+      },
+      "lower_input_intensity": {
+        "estimates": {
+          "C": {
+            "mean": 0.6136628748680886,
+            "n": 32,
+            "mcse": 0.0018717421279375484
+          },
+          "Y": {
+            "mean": 0.5314173099992986,
+            "n": 32,
+            "mcse": 0.0028498605193364025
+          },
+          "C_minus_Y": {
+            "mean": 0.08224556486878994,
+            "n": 32,
+            "mcse": 0.003170121535418711
+          },
+          "inflation_4q": {
+            "mean": 1.4102590125588035,
+            "n": 32,
+            "mcse": 0.021122733741363243
+          },
+          "I_2014_16": {
+            "mean": 2.2201942589143653,
+            "n": 32,
+            "mcse": 0.2964613118471394
+          },
+          "asset_residential_2014_16": {
+            "mean": 23.677791884977147,
+            "n": 32,
+            "mcse": 0.483639651022621
+          },
+          "asset_business_structures_equipment_2014_16": {
+            "mean": -9.809836974743218,
+            "n": 32,
+            "mcse": 0.23623279002681546
+          },
+          "asset_business_ip_2014_16": {
+            "mean": -9.149108518398092,
+            "n": 32,
+            "mcse": 0.3190716728304529
+          },
+          "asset_government_2014_16": {
+            "mean": 57.52105309905557,
+            "n": 32,
+            "mcse": 0.6152657038178182
+          },
+          "asset_npish_2014_16": {
+            "mean": -6.481815605769159,
+            "n": 32,
+            "mcse": 0.19800048948244184
+          },
+          "opening_qoq_gdp_pp": {
+            "mean": 0.5946219798390523,
+            "n": 32,
+            "mcse": 0.006293543956910981
+          },
+          "inventory_contribution_pp": {
+            "mean": -0.05820072369759106,
+            "n": 32,
+            "mcse": 0.003324728127554114
+          },
+          "inventory_contribution_sd_pp": {
+            "mean": 1.8019567857953287,
+            "n": 32,
+            "mcse": 0.008751977265257574
+          },
+          "finished_stock_over_market_output": {
+            "mean": 1.7924119559456764,
+            "n": 32,
+            "mcse": 0.0027479523086429924
+          },
+          "intermediate_stock_over_quarterly_use": {
+            "mean": 1.5175770821167798,
+            "n": 32,
+            "mcse": 0.0005226101953998241
+          },
+          "all_imports_pct_gdp": {
+            "mean": 21.19482219763139,
+            "n": 32,
+            "mcse": 0.004220757478760062
+          },
+          "business_imports_pct_gdp": {
+            "mean": 5.983214043613732,
+            "n": 32,
+            "mcse": 0.0021063756418298564
+          },
+          "fixed_investment_pct_gdp": {
+            "mean": 17.0207716684807,
+            "n": 32,
+            "mcse": 0.008060056727596243
+          },
+          "equipment_imports_pct_gdp": {
+            "mean": 0.6129674486913826,
+            "n": 32,
+            "mcse": 0.0012994489751934034
+          },
+          "equipment_import_approved_lots_not_delivered": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "imported_input_order_shortfalls": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          }
+        },
+        "errors": {
+          "C": {
+            "bias": 0.07360933137393555,
+            "mae": 0.3727861066447466,
+            "rmse": 0.5110866221634537
+          },
+          "Y": {
+            "bias": 0.10893432734436148,
+            "mae": 0.6156669143929802,
+            "rmse": 0.9319735066506692
+          },
+          "C_minus_Y": {
+            "bias": -0.035324995970425876,
+            "mae": 0.6269353705933072,
+            "rmse": 0.917354316054312
+          },
+          "inflation_4q": {
+            "bias": -0.24137042347807344,
+            "mae": 1.072672947392805,
+            "rmse": 1.262805027814386
+          }
+        },
+        "minus_pr19": {
+          "C": {
+            "mean": 0.0729839018236715,
+            "n": 32,
+            "mcse": 0.003117329643105539
+          },
+          "Y": {
+            "mean": -0.15522988559983011,
+            "n": 32,
+            "mcse": 0.0034375234403807194
+          },
+          "C_minus_Y": {
+            "mean": 0.22821378742350157,
+            "n": 32,
+            "mcse": 0.005017763963148541
+          },
+          "inflation_4q": {
+            "mean": 0.4715618237659525,
+            "n": 32,
+            "mcse": 0.023855379952350157
+          },
+          "I_2014_16": {
+            "mean": 7.270588621183248,
+            "n": 32,
+            "mcse": 0.3359335641421204
+          },
+          "asset_residential_2014_16": {
+            "mean": 30.310691284957066,
+            "n": 32,
+            "mcse": 0.7222783369819478
+          },
+          "asset_business_structures_equipment_2014_16": {
+            "mean": -4.045626978042729,
+            "n": 32,
+            "mcse": 0.26911278569164265
+          },
+          "asset_business_ip_2014_16": {
+            "mean": 1.0276722118563062,
+            "n": 32,
+            "mcse": 0.3816085613690732
+          },
+          "asset_government_2014_16": {
+            "mean": 37.25141358835397,
+            "n": 32,
+            "mcse": 0.8809033232793136
+          },
+          "asset_npish_2014_16": {
+            "mean": -1.4516530282867972,
+            "n": 32,
+            "mcse": 0.23054127024685372
+          },
+          "opening_qoq_gdp_pp": {
+            "mean": 0.03490768706697206,
+            "n": 32,
+            "mcse": 9.094606953198231e-05
+          },
+          "inventory_contribution_pp": {
+            "mean": -0.22157648334901123,
+            "n": 32,
+            "mcse": 0.006727862748651052
+          },
+          "inventory_contribution_sd_pp": {
+            "mean": 0.07354881220551376,
+            "n": 32,
+            "mcse": 0.03794346063628001
+          },
+          "finished_stock_over_market_output": {
+            "mean": -1.322351848272854,
+            "n": 32,
+            "mcse": 0.010449012178943087
+          },
+          "intermediate_stock_over_quarterly_use": {
+            "mean": 1.5175770821167798,
+            "n": 32,
+            "mcse": 0.0005226101953998241
+          },
+          "all_imports_pct_gdp": {
+            "mean": -13.843058447230254,
+            "n": 32,
+            "mcse": 0.008320469267710176
+          },
+          "business_imports_pct_gdp": {
+            "mean": 5.983214043613732,
+            "n": 32,
+            "mcse": 0.0021063756418298564
+          },
+          "fixed_investment_pct_gdp": {
+            "mean": -0.1277015468713426,
+            "n": 32,
+            "mcse": 0.02540900423898832
+          },
+          "equipment_imports_pct_gdp": {
+            "mean": 0.6129674486913826,
+            "n": 32,
+            "mcse": 0.0012994489751934034
+          },
+          "equipment_import_approved_lots_not_delivered": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "imported_input_order_shortfalls": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          }
+        }
+      }
+    },
+    "downturn": {
+      "pr19": {
+        "estimates": {
+          "C": {
+            "mean": 0.5404855766653587,
+            "n": 32,
+            "mcse": 0.0024844216952387478
+          },
+          "Y": {
+            "mean": 0.6860823562329983,
+            "n": 32,
+            "mcse": 0.002286987210419087
+          },
+          "C_minus_Y": {
+            "mean": -0.1455967795676396,
+            "n": 32,
+            "mcse": 0.0035980542112354678
+          },
+          "inflation_4q": {
+            "mean": 0.9386666382202812,
+            "n": 32,
+            "mcse": 0.01322059384119077
+          },
+          "I_2014_16": {
+            "mean": -5.125969993987105,
+            "n": 32,
+            "mcse": 0.13461523975866807
+          },
+          "asset_residential_2014_16": {
+            "mean": -6.936617432301934,
+            "n": 32,
+            "mcse": 0.4574588979053292
+          },
+          "asset_business_structures_equipment_2014_16": {
+            "mean": -5.699315684016273,
+            "n": 32,
+            "mcse": 0.17727338356251926
+          },
+          "asset_business_ip_2014_16": {
+            "mean": -10.479310157124761,
+            "n": 32,
+            "mcse": 0.2856670818745734
+          },
+          "asset_government_2014_16": {
+            "mean": 20.50362160375401,
+            "n": 32,
+            "mcse": 0.5321755783649537
+          },
+          "asset_npish_2014_16": {
+            "mean": -4.957057558302443,
+            "n": 32,
+            "mcse": 0.22164874829262518
+          },
+          "opening_qoq_gdp_pp": {
+            "mean": 0.5512605441965288,
+            "n": 32,
+            "mcse": 0.009770266229991673
+          },
+          "inventory_contribution_pp": {
+            "mean": 0.16417537335305366,
+            "n": 32,
+            "mcse": 0.006286321606720784
+          },
+          "inventory_contribution_sd_pp": {
+            "mean": 1.7558587727632482,
+            "n": 32,
+            "mcse": 0.041113380023007316
+          },
+          "finished_stock_over_market_output": {
+            "mean": 3.115186749969137,
+            "n": 32,
+            "mcse": 0.011022591514381798
+          },
+          "intermediate_stock_over_quarterly_use": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "all_imports_pct_gdp": {
+            "mean": 35.042990637711945,
+            "n": 32,
+            "mcse": 0.009395255996884648
+          },
+          "business_imports_pct_gdp": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "fixed_investment_pct_gdp": {
+            "mean": 17.146355732097344,
+            "n": 32,
+            "mcse": 0.022282050126278215
+          },
+          "equipment_imports_pct_gdp": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "equipment_import_approved_lots_not_delivered": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "imported_input_order_shortfalls": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          }
+        },
+        "errors": {
+          "C": {
+            "bias": 0.0004320331712057263,
+            "mae": 0.39208664475831,
+            "rmse": 0.5489962371631577
+          },
+          "Y": {
+            "bias": 0.2635993735780612,
+            "mae": 0.5498814590327339,
+            "rmse": 0.6910813758013413
+          },
+          "C_minus_Y": {
+            "bias": -0.2631673404068554,
+            "mae": 0.7246469279569455,
+            "rmse": 0.9221620240276799
+          },
+          "inflation_4q": {
+            "bias": -0.7129627978165957,
+            "mae": 1.016011919198453,
+            "rmse": 1.2383198231718375
+          }
+        },
+        "minus_pr19": {
+          "C": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "Y": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "C_minus_Y": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "inflation_4q": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "I_2014_16": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "asset_residential_2014_16": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "asset_business_structures_equipment_2014_16": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "asset_business_ip_2014_16": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "asset_government_2014_16": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "asset_npish_2014_16": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "opening_qoq_gdp_pp": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "inventory_contribution_pp": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "inventory_contribution_sd_pp": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "finished_stock_over_market_output": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "intermediate_stock_over_quarterly_use": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "all_imports_pct_gdp": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "business_imports_pct_gdp": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "fixed_investment_pct_gdp": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "equipment_imports_pct_gdp": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "equipment_import_approved_lots_not_delivered": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "imported_input_order_shortfalls": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          }
+        }
+      },
+      "faster_finished_inventory": {
+        "estimates": {
+          "C": {
+            "mean": 0.5727161323444454,
+            "n": 32,
+            "mcse": 0.00204433807174257
+          },
+          "Y": {
+            "mean": 0.6427407610271212,
+            "n": 32,
+            "mcse": 0.0018370550116276767
+          },
+          "C_minus_Y": {
+            "mean": -0.0700246286826758,
+            "n": 32,
+            "mcse": 0.0023507785563045567
+          },
+          "inflation_4q": {
+            "mean": 2.1008079868374523,
+            "n": 32,
+            "mcse": 0.01223337784618348
+          },
+          "I_2014_16": {
+            "mean": -7.3116421035084045,
+            "n": 32,
+            "mcse": 0.10339498449408503
+          },
+          "asset_residential_2014_16": {
+            "mean": -10.706628469067873,
+            "n": 32,
+            "mcse": 0.3231180141355516
+          },
+          "asset_business_structures_equipment_2014_16": {
+            "mean": -7.418705181340234,
+            "n": 32,
+            "mcse": 0.13852160297682808
+          },
+          "asset_business_ip_2014_16": {
+            "mean": -11.147129175853742,
+            "n": 32,
+            "mcse": 0.25768510548684037
+          },
+          "asset_government_2014_16": {
+            "mean": 18.903129496965626,
+            "n": 32,
+            "mcse": 0.3667247678864432
+          },
+          "asset_npish_2014_16": {
+            "mean": -0.9054458476080197,
+            "n": 32,
+            "mcse": 0.13206533658905387
+          },
+          "opening_qoq_gdp_pp": {
+            "mean": -0.7757189149064911,
+            "n": 32,
+            "mcse": 0.010153970607338924
+          },
+          "inventory_contribution_pp": {
+            "mean": 0.09260333992695644,
+            "n": 32,
+            "mcse": 0.004538027557917716
+          },
+          "inventory_contribution_sd_pp": {
+            "mean": 1.6937197310164358,
+            "n": 32,
+            "mcse": 0.016554799744488796
+          },
+          "finished_stock_over_market_output": {
+            "mean": 1.7364320632056414,
+            "n": 32,
+            "mcse": 0.006821638868013687
+          },
+          "intermediate_stock_over_quarterly_use": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "all_imports_pct_gdp": {
+            "mean": 35.51179759749269,
+            "n": 32,
+            "mcse": 0.008720785527419317
+          },
+          "business_imports_pct_gdp": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "fixed_investment_pct_gdp": {
+            "mean": 17.27630965068171,
+            "n": 32,
+            "mcse": 0.02197826572430835
+          },
+          "equipment_imports_pct_gdp": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "equipment_import_approved_lots_not_delivered": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "imported_input_order_shortfalls": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          }
+        },
+        "errors": {
+          "C": {
+            "bias": 0.03266258885029244,
+            "mae": 0.451521726012084,
+            "rmse": 0.6143206049894127
+          },
+          "Y": {
+            "bias": 0.22025777837218408,
+            "mae": 0.5419273568054251,
+            "rmse": 0.7122330123723372
+          },
+          "C_minus_Y": {
+            "bias": -0.18759518952189166,
+            "mae": 0.7106221816636829,
+            "rmse": 1.0182367492460738
+          },
+          "inflation_4q": {
+            "bias": 0.4491785508005752,
+            "mae": 0.9082900153586417,
+            "rmse": 1.084866371976312
+          }
+        },
+        "minus_pr19": {
+          "C": {
+            "mean": 0.0322305556790867,
+            "n": 32,
+            "mcse": 0.0017191005753346283
+          },
+          "Y": {
+            "mean": -0.043341595205877104,
+            "n": 32,
+            "mcse": 0.0018749614868686473
+          },
+          "C_minus_Y": {
+            "mean": 0.0755721508849638,
+            "n": 32,
+            "mcse": 0.0030003311350042406
+          },
+          "inflation_4q": {
+            "mean": 1.162141348617171,
+            "n": 32,
+            "mcse": 0.0023078155880007292
+          },
+          "I_2014_16": {
+            "mean": -2.1856721095213,
+            "n": 32,
+            "mcse": 0.10429517425244485
+          },
+          "asset_residential_2014_16": {
+            "mean": -3.770011036765938,
+            "n": 32,
+            "mcse": 0.3959831256869546
+          },
+          "asset_business_structures_equipment_2014_16": {
+            "mean": -1.7193894973239598,
+            "n": 32,
+            "mcse": 0.13261137405723253
+          },
+          "asset_business_ip_2014_16": {
+            "mean": -0.667819018728981,
+            "n": 32,
+            "mcse": 0.27471750276258794
+          },
+          "asset_government_2014_16": {
+            "mean": -1.6004921067883813,
+            "n": 32,
+            "mcse": 0.36870236576721116
+          },
+          "asset_npish_2014_16": {
+            "mean": 4.051611710694424,
+            "n": 32,
+            "mcse": 0.27864084353112334
+          },
+          "opening_qoq_gdp_pp": {
+            "mean": -1.3269794591030197,
+            "n": 32,
+            "mcse": 0.0003841819785048971
+          },
+          "inventory_contribution_pp": {
+            "mean": -0.07157203342609722,
+            "n": 32,
+            "mcse": 0.004595706129120508
+          },
+          "inventory_contribution_sd_pp": {
+            "mean": -0.062139041746812396,
+            "n": 32,
+            "mcse": 0.03988600346038038
+          },
+          "finished_stock_over_market_output": {
+            "mean": -1.3787546867634959,
+            "n": 32,
+            "mcse": 0.004495042688588585
+          },
+          "intermediate_stock_over_quarterly_use": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "all_imports_pct_gdp": {
+            "mean": 0.4688069597807425,
+            "n": 32,
+            "mcse": 0.0034086882413207286
+          },
+          "business_imports_pct_gdp": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "fixed_investment_pct_gdp": {
+            "mean": 0.12995391858436656,
+            "n": 32,
+            "mcse": 0.005828301611269218
+          },
+          "equipment_imports_pct_gdp": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "equipment_import_approved_lots_not_delivered": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "imported_input_order_shortfalls": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          }
+        }
+      },
+      "funded_business_imports": {
+        "estimates": {
+          "C": {
+            "mean": 0.5352901524347331,
+            "n": 32,
+            "mcse": 0.002397334036440425
+          },
+          "Y": {
+            "mean": 0.49444626581182793,
+            "n": 32,
+            "mcse": 0.0022654562065812234
+          },
+          "C_minus_Y": {
+            "mean": 0.04084388662290521,
+            "n": 32,
+            "mcse": 0.0030648395984340386
+          },
+          "inflation_4q": {
+            "mean": 0.480329309511736,
+            "n": 32,
+            "mcse": 0.018696798479341064
+          },
+          "I_2014_16": {
+            "mean": -4.249054296153534,
+            "n": 32,
+            "mcse": 0.23929064646049525
+          },
+          "asset_residential_2014_16": {
+            "mean": 25.079929151036804,
+            "n": 32,
+            "mcse": 0.36216695436685586
+          },
+          "asset_business_structures_equipment_2014_16": {
+            "mean": -22.335879080773182,
+            "n": 32,
+            "mcse": 0.199287672455343
+          },
+          "asset_business_ip_2014_16": {
+            "mean": -22.52055707250073,
+            "n": 32,
+            "mcse": 0.36567335022049313
+          },
+          "asset_government_2014_16": {
+            "mean": 54.85187155322646,
+            "n": 32,
+            "mcse": 0.3238100953017272
+          },
+          "asset_npish_2014_16": {
+            "mean": -14.682772794560858,
+            "n": 32,
+            "mcse": 0.24541904919328397
+          },
+          "opening_qoq_gdp_pp": {
+            "mean": 0.5898799401735142,
+            "n": 32,
+            "mcse": 0.009515804930861734
+          },
+          "inventory_contribution_pp": {
+            "mean": -0.030397540263704982,
+            "n": 32,
+            "mcse": 0.004453836379597417
+          },
+          "inventory_contribution_sd_pp": {
+            "mean": 2.3196387475464006,
+            "n": 32,
+            "mcse": 0.013008499440370004
+          },
+          "finished_stock_over_market_output": {
+            "mean": 1.8022613087340267,
+            "n": 32,
+            "mcse": 0.003156221548731823
+          },
+          "intermediate_stock_over_quarterly_use": {
+            "mean": 1.5652593732977753,
+            "n": 32,
+            "mcse": 0.002205051504235151
+          },
+          "all_imports_pct_gdp": {
+            "mean": 26.23096368530213,
+            "n": 32,
+            "mcse": 0.00624047718511013
+          },
+          "business_imports_pct_gdp": {
+            "mean": 10.600717757463032,
+            "n": 32,
+            "mcse": 0.003648415816396352
+          },
+          "fixed_investment_pct_gdp": {
+            "mean": 12.672033433071379,
+            "n": 32,
+            "mcse": 0.008394711447035385
+          },
+          "equipment_imports_pct_gdp": {
+            "mean": 0.23885571100902162,
+            "n": 32,
+            "mcse": 0.003404028113218864
+          },
+          "equipment_import_approved_lots_not_delivered": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "imported_input_order_shortfalls": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          }
+        },
+        "errors": {
+          "C": {
+            "bias": -0.004763391059419843,
+            "mae": 0.40240938330452247,
+            "rmse": 0.5294759000410617
+          },
+          "Y": {
+            "bias": 0.07196328315689082,
+            "mae": 0.912837153954982,
+            "rmse": 1.3364889783032352
+          },
+          "C_minus_Y": {
+            "bias": -0.07672667421631063,
+            "mae": 0.8930353520807771,
+            "rmse": 1.215658796496955
+          },
+          "inflation_4q": {
+            "bias": -1.1713001265251408,
+            "mae": 1.5832411826814234,
+            "rmse": 1.844696754153129
+          }
+        },
+        "minus_pr19": {
+          "C": {
+            "mean": -0.005195424230625575,
+            "n": 32,
+            "mcse": 0.002901305569395992
+          },
+          "Y": {
+            "mean": -0.19163609042117039,
+            "n": 32,
+            "mcse": 0.0031696978756442437
+          },
+          "C_minus_Y": {
+            "mean": 0.1864406661905448,
+            "n": 32,
+            "mcse": 0.0036507922999201364
+          },
+          "inflation_4q": {
+            "mean": -0.45833732870854516,
+            "n": 32,
+            "mcse": 0.02337066215611926
+          },
+          "I_2014_16": {
+            "mean": 0.8769156978335712,
+            "n": 32,
+            "mcse": 0.22296545769593196
+          },
+          "asset_residential_2014_16": {
+            "mean": 32.01654658333874,
+            "n": 32,
+            "mcse": 0.45950006717214475
+          },
+          "asset_business_structures_equipment_2014_16": {
+            "mean": -16.63656339675691,
+            "n": 32,
+            "mcse": 0.24575251928476569
+          },
+          "asset_business_ip_2014_16": {
+            "mean": -12.041246915375968,
+            "n": 32,
+            "mcse": 0.5262942997634856
+          },
+          "asset_government_2014_16": {
+            "mean": 34.348249949472454,
+            "n": 32,
+            "mcse": 0.5765858939157171
+          },
+          "asset_npish_2014_16": {
+            "mean": -9.725715236258415,
+            "n": 32,
+            "mcse": 0.35926250124891457
+          },
+          "opening_qoq_gdp_pp": {
+            "mean": 0.03861939597698538,
+            "n": 32,
+            "mcse": 0.00025507586215510534
+          },
+          "inventory_contribution_pp": {
+            "mean": -0.19457291361675863,
+            "n": 32,
+            "mcse": 0.0059437158963569
+          },
+          "inventory_contribution_sd_pp": {
+            "mean": 0.5637799747831526,
+            "n": 32,
+            "mcse": 0.04568706059918735
+          },
+          "finished_stock_over_market_output": {
+            "mean": -1.3129254412351106,
+            "n": 32,
+            "mcse": 0.008779282203722637
+          },
+          "intermediate_stock_over_quarterly_use": {
+            "mean": 1.5652593732977753,
+            "n": 32,
+            "mcse": 0.002205051504235151
+          },
+          "all_imports_pct_gdp": {
+            "mean": -8.812026952409818,
+            "n": 32,
+            "mcse": 0.006301921627642802
+          },
+          "business_imports_pct_gdp": {
+            "mean": 10.600717757463032,
+            "n": 32,
+            "mcse": 0.003648415816396352
+          },
+          "fixed_investment_pct_gdp": {
+            "mean": -4.474322299025965,
+            "n": 32,
+            "mcse": 0.020715633716746857
+          },
+          "equipment_imports_pct_gdp": {
+            "mean": 0.23885571100902162,
+            "n": 32,
+            "mcse": 0.003404028113218864
+          },
+          "equipment_import_approved_lots_not_delivered": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "imported_input_order_shortfalls": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          }
+        }
+      },
+      "no_input_price_feedback": {
+        "estimates": {
+          "C": {
+            "mean": 0.5961926146531272,
+            "n": 32,
+            "mcse": 0.0025635223117208687
+          },
+          "Y": {
+            "mean": 0.4691925003083564,
+            "n": 32,
+            "mcse": 0.004461070135152694
+          },
+          "C_minus_Y": {
+            "mean": 0.12700011434477085,
+            "n": 32,
+            "mcse": 0.0034345446901981494
+          },
+          "inflation_4q": {
+            "mean": 2.0647437146324936,
+            "n": 32,
+            "mcse": 0.019933861253314464
+          },
+          "I_2014_16": {
+            "mean": -6.758183313736199,
+            "n": 32,
+            "mcse": 0.19796587299151144
+          },
+          "asset_residential_2014_16": {
+            "mean": 23.415533487320886,
+            "n": 32,
+            "mcse": 0.45190067825519314
+          },
+          "asset_business_structures_equipment_2014_16": {
+            "mean": -26.409179455953502,
+            "n": 32,
+            "mcse": 0.14655583269763103
+          },
+          "asset_business_ip_2014_16": {
+            "mean": -22.70783892601269,
+            "n": 32,
+            "mcse": 0.22082805244349255
+          },
+          "asset_government_2014_16": {
+            "mean": 71.62601857737056,
+            "n": 32,
+            "mcse": 0.3193438234514579
+          },
+          "asset_npish_2014_16": {
+            "mean": -17.23666234750727,
+            "n": 32,
+            "mcse": 0.1627646523963427
+          },
+          "opening_qoq_gdp_pp": {
+            "mean": 0.5898799401735142,
+            "n": 32,
+            "mcse": 0.009515804930861734
+          },
+          "inventory_contribution_pp": {
+            "mean": -0.05850290300469616,
+            "n": 32,
+            "mcse": 0.006170828176026873
+          },
+          "inventory_contribution_sd_pp": {
+            "mean": 2.468439845948509,
+            "n": 32,
+            "mcse": 0.018559178379712722
+          },
+          "finished_stock_over_market_output": {
+            "mean": 1.776146900208062,
+            "n": 32,
+            "mcse": 0.004488899064712651
+          },
+          "intermediate_stock_over_quarterly_use": {
+            "mean": 1.527535444984059,
+            "n": 32,
+            "mcse": 0.002432441361295677
+          },
+          "all_imports_pct_gdp": {
+            "mean": 26.10531142171938,
+            "n": 32,
+            "mcse": 0.006399408624076436
+          },
+          "business_imports_pct_gdp": {
+            "mean": 10.267480786195106,
+            "n": 32,
+            "mcse": 0.004530604366579835
+          },
+          "fixed_investment_pct_gdp": {
+            "mean": 13.168122700214816,
+            "n": 32,
+            "mcse": 0.012679704426504962
+          },
+          "equipment_imports_pct_gdp": {
+            "mean": 0.2333968400453612,
+            "n": 32,
+            "mcse": 0.003600490604986026
+          },
+          "equipment_import_approved_lots_not_delivered": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "imported_input_order_shortfalls": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          }
+        },
+        "errors": {
+          "C": {
+            "bias": 0.05613907115897424,
+            "mae": 0.4514203958128108,
+            "rmse": 0.5938566118672213
+          },
+          "Y": {
+            "bias": 0.04670951765341922,
+            "mae": 0.8691393890049213,
+            "rmse": 1.3584429992764784
+          },
+          "C_minus_Y": {
+            "bias": 0.00942955350555501,
+            "mae": 0.9081866767079534,
+            "rmse": 1.2682555295153637
+          },
+          "inflation_4q": {
+            "bias": 0.41311427859561684,
+            "mae": 1.2980093021609245,
+            "rmse": 1.5609234292254548
+          }
+        },
+        "minus_pr19": {
+          "C": {
+            "mean": 0.055707037987768535,
+            "n": 32,
+            "mcse": 0.002854899197988042
+          },
+          "Y": {
+            "mean": -0.2168898559246419,
+            "n": 32,
+            "mcse": 0.005286965442649968
+          },
+          "C_minus_Y": {
+            "mean": 0.27259689391241043,
+            "n": 32,
+            "mcse": 0.00524072637556011
+          },
+          "inflation_4q": {
+            "mean": 1.1260770764122126,
+            "n": 32,
+            "mcse": 0.024407683827806996
+          },
+          "I_2014_16": {
+            "mean": -1.6322133197490936,
+            "n": 32,
+            "mcse": 0.22285277001818654
+          },
+          "asset_residential_2014_16": {
+            "mean": 30.352150919622822,
+            "n": 32,
+            "mcse": 0.5385389772579866
+          },
+          "asset_business_structures_equipment_2014_16": {
+            "mean": -20.70986377193723,
+            "n": 32,
+            "mcse": 0.24064219507382553
+          },
+          "asset_business_ip_2014_16": {
+            "mean": -12.22852876888793,
+            "n": 32,
+            "mcse": 0.33600038106337193
+          },
+          "asset_government_2014_16": {
+            "mean": 51.12239697361655,
+            "n": 32,
+            "mcse": 0.6259235286562355
+          },
+          "asset_npish_2014_16": {
+            "mean": -12.279604789204829,
+            "n": 32,
+            "mcse": 0.2864027586538912
+          },
+          "opening_qoq_gdp_pp": {
+            "mean": 0.03861939597698538,
+            "n": 32,
+            "mcse": 0.00025507586215510534
+          },
+          "inventory_contribution_pp": {
+            "mean": -0.22267827635774984,
+            "n": 32,
+            "mcse": 0.008402736144420482
+          },
+          "inventory_contribution_sd_pp": {
+            "mean": 0.7125810731852609,
+            "n": 32,
+            "mcse": 0.04465943334722333
+          },
+          "finished_stock_over_market_output": {
+            "mean": -1.339039849761075,
+            "n": 32,
+            "mcse": 0.00813312462702529
+          },
+          "intermediate_stock_over_quarterly_use": {
+            "mean": 1.527535444984059,
+            "n": 32,
+            "mcse": 0.002432441361295677
+          },
+          "all_imports_pct_gdp": {
+            "mean": -8.937679215992564,
+            "n": 32,
+            "mcse": 0.008435610267382293
+          },
+          "business_imports_pct_gdp": {
+            "mean": 10.267480786195106,
+            "n": 32,
+            "mcse": 0.004530604366579835
+          },
+          "fixed_investment_pct_gdp": {
+            "mean": -3.978233031882527,
+            "n": 32,
+            "mcse": 0.01829058052012351
+          },
+          "equipment_imports_pct_gdp": {
+            "mean": 0.2333968400453612,
+            "n": 32,
+            "mcse": 0.003600490604986026
+          },
+          "equipment_import_approved_lots_not_delivered": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "imported_input_order_shortfalls": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          }
+        }
+      },
+      "faster_both_inventories": {
+        "estimates": {
+          "C": {
+            "mean": 0.692353718396376,
+            "n": 32,
+            "mcse": 0.002607068970076628
+          },
+          "Y": {
+            "mean": 0.5637226491368678,
+            "n": 32,
+            "mcse": 0.004539283096770125
+          },
+          "C_minus_Y": {
+            "mean": 0.1286310692595082,
+            "n": 32,
+            "mcse": 0.0027686861647354148
+          },
+          "inflation_4q": {
+            "mean": 0.6424379143503661,
+            "n": 32,
+            "mcse": 0.011207047246545329
+          },
+          "I_2014_16": {
+            "mean": 16.757051152254604,
+            "n": 32,
+            "mcse": 0.47730593212827177
+          },
+          "asset_residential_2014_16": {
+            "mean": 60.41955670407839,
+            "n": 32,
+            "mcse": 0.49505016938167046
+          },
+          "asset_business_structures_equipment_2014_16": {
+            "mean": -5.934123956260899,
+            "n": 32,
+            "mcse": 0.5337768461012713
+          },
+          "asset_business_ip_2014_16": {
+            "mean": 1.7367683142491672,
+            "n": 32,
+            "mcse": 0.6989414981996068
+          },
+          "asset_government_2014_16": {
+            "mean": 79.00996421151213,
+            "n": 32,
+            "mcse": 0.9922173551675005
+          },
+          "asset_npish_2014_16": {
+            "mean": -4.25644223890469,
+            "n": 32,
+            "mcse": 0.3676813985351475
+          },
+          "opening_qoq_gdp_pp": {
+            "mean": -0.7025083242792527,
+            "n": 32,
+            "mcse": 0.009884980098104025
+          },
+          "inventory_contribution_pp": {
+            "mean": -0.1274454337200611,
+            "n": 32,
+            "mcse": 0.004835196761021532
+          },
+          "inventory_contribution_sd_pp": {
+            "mean": 2.6685030091145743,
+            "n": 32,
+            "mcse": 0.011566801331953331
+          },
+          "finished_stock_over_market_output": {
+            "mean": 1.0641180160522072,
+            "n": 32,
+            "mcse": 0.0013183769537501396
+          },
+          "intermediate_stock_over_quarterly_use": {
+            "mean": 1.5305626999427315,
+            "n": 32,
+            "mcse": 0.0006869821220253743
+          },
+          "all_imports_pct_gdp": {
+            "mean": 26.064086411920897,
+            "n": 32,
+            "mcse": 0.005544088734971032
+          },
+          "business_imports_pct_gdp": {
+            "mean": 10.434309235474354,
+            "n": 32,
+            "mcse": 0.0030562229672306987
+          },
+          "fixed_investment_pct_gdp": {
+            "mean": 12.900810956487218,
+            "n": 32,
+            "mcse": 0.008265167480200215
+          },
+          "equipment_imports_pct_gdp": {
+            "mean": 0.29377595450205224,
+            "n": 32,
+            "mcse": 0.001963605715726634
+          },
+          "equipment_import_approved_lots_not_delivered": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "imported_input_order_shortfalls": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          }
+        },
+        "errors": {
+          "C": {
+            "bias": 0.152300174902223,
+            "mae": 0.5396911247248594,
+            "rmse": 0.7027294344127836
+          },
+          "Y": {
+            "bias": 0.14123966648193065,
+            "mae": 1.3899507512711093,
+            "rmse": 2.1671301649991377
+          },
+          "C_minus_Y": {
+            "bias": 0.01106050842029235,
+            "mae": 1.2399785299438728,
+            "rmse": 1.9351235443113437
+          },
+          "inflation_4q": {
+            "bias": -1.0091915216865108,
+            "mae": 2.2049121725023655,
+            "rmse": 2.7812053011479216
+          }
+        },
+        "minus_pr19": {
+          "C": {
+            "mean": 0.1518681417310173,
+            "n": 32,
+            "mcse": 0.002949519289057408
+          },
+          "Y": {
+            "mean": -0.1223597070961305,
+            "n": 32,
+            "mcse": 0.004997945263519151
+          },
+          "C_minus_Y": {
+            "mean": 0.2742278488271478,
+            "n": 32,
+            "mcse": 0.004318630810142394
+          },
+          "inflation_4q": {
+            "mean": -0.29622872386991506,
+            "n": 32,
+            "mcse": 0.016865685578750848
+          },
+          "I_2014_16": {
+            "mean": 21.88302114624171,
+            "n": 32,
+            "mcse": 0.44679415989037735
+          },
+          "asset_residential_2014_16": {
+            "mean": 67.35617413638033,
+            "n": 32,
+            "mcse": 0.654873520228924
+          },
+          "asset_business_structures_equipment_2014_16": {
+            "mean": -0.2348082722446257,
+            "n": 32,
+            "mcse": 0.5554552662176775
+          },
+          "asset_business_ip_2014_16": {
+            "mean": 12.216078471373928,
+            "n": 32,
+            "mcse": 0.6038739110802755
+          },
+          "asset_government_2014_16": {
+            "mean": 58.50634260775812,
+            "n": 32,
+            "mcse": 1.1202949741228805
+          },
+          "asset_npish_2014_16": {
+            "mean": 0.700615319397754,
+            "n": 32,
+            "mcse": 0.3936965226956598
+          },
+          "opening_qoq_gdp_pp": {
+            "mean": -1.2537688684757815,
+            "n": 32,
+            "mcse": 0.00011760862018751502
+          },
+          "inventory_contribution_pp": {
+            "mean": -0.2916208070731148,
+            "n": 32,
+            "mcse": 0.007190408251793068
+          },
+          "inventory_contribution_sd_pp": {
+            "mean": 0.9126442363513263,
+            "n": 32,
+            "mcse": 0.042833363481600155
+          },
+          "finished_stock_over_market_output": {
+            "mean": -2.0510687339169302,
+            "n": 32,
+            "mcse": 0.010199217507095355
+          },
+          "intermediate_stock_over_quarterly_use": {
+            "mean": 1.5305626999427315,
+            "n": 32,
+            "mcse": 0.0006869821220253743
+          },
+          "all_imports_pct_gdp": {
+            "mean": -8.97890422579105,
+            "n": 32,
+            "mcse": 0.00832349051225021
+          },
+          "business_imports_pct_gdp": {
+            "mean": 10.434309235474354,
+            "n": 32,
+            "mcse": 0.0030562229672306987
+          },
+          "fixed_investment_pct_gdp": {
+            "mean": -4.245544775610126,
+            "n": 32,
+            "mcse": 0.02149592575677249
+          },
+          "equipment_imports_pct_gdp": {
+            "mean": 0.29377595450205224,
+            "n": 32,
+            "mcse": 0.001963605715726634
+          },
+          "equipment_import_approved_lots_not_delivered": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "imported_input_order_shortfalls": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          }
+        }
+      },
+      "lower_input_intensity": {
+        "estimates": {
+          "C": {
+            "mean": 0.6173506863953436,
+            "n": 32,
+            "mcse": 0.0017718527271883588
+          },
+          "Y": {
+            "mean": 0.5290364202495611,
+            "n": 32,
+            "mcse": 0.0024080137789026625
+          },
+          "C_minus_Y": {
+            "mean": 0.0883142661457825,
+            "n": 32,
+            "mcse": 0.0023838661146993794
+          },
+          "inflation_4q": {
+            "mean": 1.4049024976008766,
+            "n": 32,
+            "mcse": 0.016705444809448487
+          },
+          "I_2014_16": {
+            "mean": 2.1330833445123405,
+            "n": 32,
+            "mcse": 0.23096082825009848
+          },
+          "asset_residential_2014_16": {
+            "mean": 23.434928825216144,
+            "n": 32,
+            "mcse": 0.3825399655990212
+          },
+          "asset_business_structures_equipment_2014_16": {
+            "mean": -9.835107091820182,
+            "n": 32,
+            "mcse": 0.1796715870554885
+          },
+          "asset_business_ip_2014_16": {
+            "mean": -9.192510076702737,
+            "n": 32,
+            "mcse": 0.2685116415970075
+          },
+          "asset_government_2014_16": {
+            "mean": 57.51708342640426,
+            "n": 32,
+            "mcse": 0.5495589031895309
+          },
+          "asset_npish_2014_16": {
+            "mean": -6.494475643827611,
+            "n": 32,
+            "mcse": 0.1604665836700564
+          },
+          "opening_qoq_gdp_pp": {
+            "mean": 0.5863540935044196,
+            "n": 32,
+            "mcse": 0.009642978387104784
+          },
+          "inventory_contribution_pp": {
+            "mean": -0.06163139547031136,
+            "n": 32,
+            "mcse": 0.0028060183900639464
+          },
+          "inventory_contribution_sd_pp": {
+            "mean": 1.8024906529321238,
+            "n": 32,
+            "mcse": 0.007017957617032196
+          },
+          "finished_stock_over_market_output": {
+            "mean": 1.7937027074633736,
+            "n": 32,
+            "mcse": 0.0021199497748781203
+          },
+          "intermediate_stock_over_quarterly_use": {
+            "mean": 1.518454070060979,
+            "n": 32,
+            "mcse": 0.0004916897223917103
+          },
+          "all_imports_pct_gdp": {
+            "mean": 21.196292672918315,
+            "n": 32,
+            "mcse": 0.00472972124285116
+          },
+          "business_imports_pct_gdp": {
+            "mean": 5.9852387591386425,
+            "n": 32,
+            "mcse": 0.002374569023490642
+          },
+          "fixed_investment_pct_gdp": {
+            "mean": 17.0217227834778,
+            "n": 32,
+            "mcse": 0.005853188839908191
+          },
+          "equipment_imports_pct_gdp": {
+            "mean": 0.6154920735107721,
+            "n": 32,
+            "mcse": 0.001395360267384014
+          },
+          "equipment_import_approved_lots_not_delivered": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "imported_input_order_shortfalls": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          }
+        },
+        "errors": {
+          "C": {
+            "bias": 0.07729714290119064,
+            "mae": 0.3795299051603875,
+            "rmse": 0.5252580680792043
+          },
+          "Y": {
+            "bias": 0.10655343759462396,
+            "mae": 0.6121697551224274,
+            "rmse": 0.9236662929795363
+          },
+          "C_minus_Y": {
+            "bias": -0.029256294693433316,
+            "mae": 0.6253752855399378,
+            "rmse": 0.9203834759139164
+          },
+          "inflation_4q": {
+            "bias": -0.24672693843600016,
+            "mae": 1.0603713322897235,
+            "rmse": 1.2510927019734677
+          }
+        },
+        "minus_pr19": {
+          "C": {
+            "mean": 0.0768651097299849,
+            "n": 32,
+            "mcse": 0.00288922067914512
+          },
+          "Y": {
+            "mean": -0.15704593598343722,
+            "n": 32,
+            "mcse": 0.003063419763509819
+          },
+          "C_minus_Y": {
+            "mean": 0.2339110457134221,
+            "n": 32,
+            "mcse": 0.00462900819084858
+          },
+          "inflation_4q": {
+            "mean": 0.46623585938059553,
+            "n": 32,
+            "mcse": 0.022739967861940536
+          },
+          "I_2014_16": {
+            "mean": 7.259053338499445,
+            "n": 32,
+            "mcse": 0.27581628580646983
+          },
+          "asset_residential_2014_16": {
+            "mean": 30.37154625751808,
+            "n": 32,
+            "mcse": 0.5849609065692319
+          },
+          "asset_business_structures_equipment_2014_16": {
+            "mean": -4.135791407803908,
+            "n": 32,
+            "mcse": 0.2509690119427388
+          },
+          "asset_business_ip_2014_16": {
+            "mean": 1.286800080422023,
+            "n": 32,
+            "mcse": 0.38359038833217013
+          },
+          "asset_government_2014_16": {
+            "mean": 37.01346182265026,
+            "n": 32,
+            "mcse": 0.8394400131544966
+          },
+          "asset_npish_2014_16": {
+            "mean": -1.5374180855251682,
+            "n": 32,
+            "mcse": 0.2877516239372024
+          },
+          "opening_qoq_gdp_pp": {
+            "mean": 0.03509354930789077,
+            "n": 32,
+            "mcse": 0.00012949899644673716
+          },
+          "inventory_contribution_pp": {
+            "mean": -0.225806768823365,
+            "n": 32,
+            "mcse": 0.006858898600718518
+          },
+          "inventory_contribution_sd_pp": {
+            "mean": 0.04663188016887569,
+            "n": 32,
+            "mcse": 0.04279454303700507
+          },
+          "finished_stock_over_market_output": {
+            "mean": -1.3214840425057637,
+            "n": 32,
+            "mcse": 0.010793740908763316
+          },
+          "intermediate_stock_over_quarterly_use": {
+            "mean": 1.518454070060979,
+            "n": 32,
+            "mcse": 0.0004916897223917103
+          },
+          "all_imports_pct_gdp": {
+            "mean": -13.846697964793632,
+            "n": 32,
+            "mcse": 0.008222905793026527
+          },
+          "business_imports_pct_gdp": {
+            "mean": 5.9852387591386425,
+            "n": 32,
+            "mcse": 0.002374569023490642
+          },
+          "fixed_investment_pct_gdp": {
+            "mean": -0.12463294861954433,
+            "n": 32,
+            "mcse": 0.024967400369287098
+          },
+          "equipment_imports_pct_gdp": {
+            "mean": 0.6154920735107721,
+            "n": 32,
+            "mcse": 0.001395360267384014
+          },
+          "equipment_import_approved_lots_not_delivered": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          },
+          "imported_input_order_shortfalls": {
+            "mean": 0.0,
+            "n": 32,
+            "mcse": 0.0
+          }
+        }
+      }
+    }
+  }
+}

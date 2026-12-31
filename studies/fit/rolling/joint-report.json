@@ -1,0 +1,467 @@
+{
+  "method": "funded-inputs-market-net-opening-v1",
+  "training_sha256": "862430ddcb57daaca6cffdf74b4a3de6f38895ba976fe5efefc073e33b243dcc",
+  "calibration_sha256": "5ebf47b439f54852875464e4eb6c72363722f556756c5056f35dee4c1f41f6e5",
+  "training_draws": 128,
+  "development_draws": 128,
+  "results": {
+    "uniform": {
+      "parameters": {
+        "drift": 0.006,
+        "wage_response": 0.5,
+        "repricing": 0.35,
+        "technology_sd": 0.00075,
+        "demand_sd": 0.0,
+        "cost_sd": 0.002
+      },
+      "training": {
+        "passes": false,
+        "estimates": {
+          "C_mean": {
+            "mean": 0.03469875362355051,
+            "n": 128,
+            "mcse": 0.0005061876615754986
+          },
+          "C_sd": {
+            "mean": 1.0587211543374928,
+            "n": 128,
+            "mcse": 0.0013298173791813105
+          },
+          "Y_mean": {
+            "mean": -0.0022928394736127485,
+            "n": 128,
+            "mcse": 0.0004568740331016403
+          },
+          "Y_sd": {
+            "mean": 1.5722571927355484,
+            "n": 128,
+            "mcse": 0.0018686968924087586
+          },
+          "C_minus_Y_mean": {
+            "mean": 0.03699159309716326,
+            "n": 128,
+            "mcse": 0.00014973807665017143
+          },
+          "C_minus_Y_sd": {
+            "mean": 1.5488061904613004,
+            "n": 128,
+            "mcse": 0.0035053373554072296
+          },
+          "inflation_4q_mean": {
+            "mean": 2.21763199614328,
+            "n": 128,
+            "mcse": 0.00364278897318588
+          },
+          "inflation_4q_sd": {
+            "mean": 1.491908588816264,
+            "n": 128,
+            "mcse": 0.004450820191068493
+          },
+          "productivity_mean": {
+            "mean": 0.13109240345906115,
+            "n": 128,
+            "mcse": 0.002762822492475111
+          },
+          "real_wage_mean": {
+            "mean": 0.1218125934746347,
+            "n": 128,
+            "mcse": 0.0027395094412546624
+          }
+        },
+        "checks": {
+          "C_mean": {
+            "residual": -0.7142324162718808,
+            "passes": false
+          },
+          "C_sd": {
+            "residual": 0.5956621854269581,
+            "passes": false
+          },
+          "Y_mean": {
+            "residual": -0.6380939353432049,
+            "passes": false
+          },
+          "Y_sd": {
+            "residual": 0.9336661268823616,
+            "passes": false
+          },
+          "C_minus_Y_mean": {
+            "residual": -0.07613848092867587,
+            "passes": true
+          },
+          "C_minus_Y_sd": {
+            "residual": 0.9178787944125001,
+            "passes": false
+          },
+          "inflation_4q_mean": {
+            "residual": 0.27744678591187233,
+            "passes": false
+          },
+          "inflation_4q_sd": {
+            "residual": 0.5729161310283708,
+            "passes": false
+          }
+        },
+        "score": 51.041407944052104
+      },
+      "development": {
+        "C": {
+          "mean": 0.4595617635627249,
+          "n": 128,
+          "mcse": 0.00254732825011858
+        },
+        "Y": {
+          "mean": 0.3537296528153735,
+          "n": 128,
+          "mcse": 0.003911768587034191
+        },
+        "C_minus_Y": {
+          "mean": 0.10583211074735138,
+          "n": 128,
+          "mcse": 0.0018506072676366366
+        },
+        "inflation_4q": {
+          "mean": 0.5071234093321185,
+          "n": 128,
+          "mcse": 0.018703578270782412
+        },
+        "I_2014_16": {
+          "mean": 0.814770379896553,
+          "n": 128,
+          "mcse": 0.10586034701779735
+        },
+        "asset_residential_2014_16": {
+          "mean": 26.45716109471585,
+          "n": 128,
+          "mcse": 0.1869692586960243
+        },
+        "asset_business_structures_equipment_2014_16": {
+          "mean": -14.038341372496568,
+          "n": 128,
+          "mcse": 0.08045583575511439
+        },
+        "asset_business_ip_2014_16": {
+          "mean": -12.601376473549344,
+          "n": 128,
+          "mcse": 0.09057875483322529
+        },
+        "asset_government_2014_16": {
+          "mean": 67.88554052295531,
+          "n": 128,
+          "mcse": 0.19309059127157513
+        },
+        "asset_npish_2014_16": {
+          "mean": -10.530207594656085,
+          "n": 128,
+          "mcse": 0.09756754483269063
+        },
+        "opening_qoq_gdp_pp": {
+          "mean": 0.7351221333551698,
+          "n": 128,
+          "mcse": 0.003134176287745979
+        },
+        "inventory_contribution_pp": {
+          "mean": -0.025247152639958196,
+          "n": 128,
+          "mcse": 0.0023411117897630886
+        },
+        "inventory_contribution_sd_pp": {
+          "mean": 2.093907435460536,
+          "n": 128,
+          "mcse": 0.0033072077942804274
+        },
+        "finished_stock_over_market_output": {
+          "mean": 1.9749882869492141,
+          "n": 128,
+          "mcse": 0.00205493649511141
+        },
+        "intermediate_stock_over_quarterly_use": {
+          "mean": 1.5708286032596541,
+          "n": 128,
+          "mcse": 0.001436374801890355
+        },
+        "all_imports_pct_gdp": {
+          "mean": 26.511699746159746,
+          "n": 128,
+          "mcse": 0.0015773376513302504
+        },
+        "business_imports_pct_gdp": {
+          "mean": 10.510531328275924,
+          "n": 128,
+          "mcse": 0.0029568649466301692
+        },
+        "fixed_investment_pct_gdp": {
+          "mean": 12.71287532459946,
+          "n": 128,
+          "mcse": 0.005428140033836634
+        },
+        "equipment_imports_pct_gdp": {
+          "mean": 0.29295879006381714,
+          "n": 128,
+          "mcse": 0.0012119517916981744
+        },
+        "equipment_import_approved_lots_not_delivered": {
+          "mean": 0.0,
+          "n": 128,
+          "mcse": 0.0
+        },
+        "imported_input_order_shortfalls": {
+          "mean": 0.0,
+          "n": 128,
+          "mcse": 0.0
+        }
+      },
+      "errors": {
+        "C": {
+          "bias": -0.08049177993142809,
+          "mae": 0.41863567098644894,
+          "rmse": 0.5906687923941155
+        },
+        "Y": {
+          "bias": -0.06875332983956361,
+          "mae": 0.8691244188981212,
+          "rmse": 1.218615959297352
+        },
+        "C_minus_Y": {
+          "bias": -0.011738450091864428,
+          "mae": 1.1390497293757798,
+          "rmse": 1.3812989729177714
+        },
+        "inflation_4q": {
+          "bias": -1.1445060267047584,
+          "mae": 1.3129208801066699,
+          "rmse": 1.760265830311768
+        }
+      }
+    },
+    "downturn": {
+      "parameters": {
+        "drift": 0.006,
+        "wage_response": 0.5,
+        "repricing": 0.35,
+        "technology_sd": 0.00075,
+        "demand_sd": 0.0,
+        "cost_sd": 0.002
+      },
+      "training": {
+        "passes": false,
+        "estimates": {
+          "C_mean": {
+            "mean": 0.03446260245044026,
+            "n": 128,
+            "mcse": 0.0005653796809315075
+          },
+          "C_sd": {
+            "mean": 1.058250697571467,
+            "n": 128,
+            "mcse": 0.0013714730033944672
+          },
+          "Y_mean": {
+            "mean": -0.0024705759267600125,
+            "n": 128,
+            "mcse": 0.00048725563112763954
+          },
+          "Y_sd": {
+            "mean": 1.571031753914098,
+            "n": 128,
+            "mcse": 0.0017837683319039035
+          },
+          "C_minus_Y_mean": {
+            "mean": 0.036933178377200275,
+            "n": 128,
+            "mcse": 0.0001628385833736026
+          },
+          "C_minus_Y_sd": {
+            "mean": 1.54830797781894,
+            "n": 128,
+            "mcse": 0.003317654470104046
+          },
+          "inflation_4q_mean": {
+            "mean": 2.2206104514075973,
+            "n": 128,
+            "mcse": 0.00357324658127305
+          },
+          "inflation_4q_sd": {
+            "mean": 1.4957843232403973,
+            "n": 128,
+            "mcse": 0.004394889255838474
+          },
+          "productivity_mean": {
+            "mean": 0.13073725589720608,
+            "n": 128,
+            "mcse": 0.0030370786430536987
+          },
+          "real_wage_mean": {
+            "mean": 0.12128356877624735,
+            "n": 128,
+            "mcse": 0.0030071366000934906
+          }
+        },
+        "checks": {
+          "C_mean": {
+            "residual": -0.714468567444991,
+            "passes": false
+          },
+          "C_sd": {
+            "residual": 0.5951917286609323,
+            "passes": false
+          },
+          "Y_mean": {
+            "residual": -0.6382716717963522,
+            "passes": false
+          },
+          "Y_sd": {
+            "residual": 0.9324406880609113,
+            "passes": false
+          },
+          "C_minus_Y_mean": {
+            "residual": -0.07619689564863885,
+            "passes": true
+          },
+          "C_minus_Y_sd": {
+            "residual": 0.9173805817701396,
+            "passes": false
+          },
+          "inflation_4q_mean": {
+            "residual": 0.2804252411761894,
+            "passes": false
+          },
+          "inflation_4q_sd": {
+            "residual": 0.5767918654525042,
+            "passes": false
+          }
+        },
+        "score": 51.085035269688404
+      },
+      "development": {
+        "C": {
+          "mean": 0.4582553636807254,
+          "n": 128,
+          "mcse": 0.0022584104600635356
+        },
+        "Y": {
+          "mean": 0.3505657885134443,
+          "n": 128,
+          "mcse": 0.0035480415788994384
+        },
+        "C_minus_Y": {
+          "mean": 0.10768957516728113,
+          "n": 128,
+          "mcse": 0.0017635771351846765
+        },
+        "inflation_4q": {
+          "mean": 0.5233798366706852,
+          "n": 128,
+          "mcse": 0.01718870346256252
+        },
+        "I_2014_16": {
+          "mean": 0.8667706412207323,
+          "n": 128,
+          "mcse": 0.11112866384976552
+        },
+        "asset_residential_2014_16": {
+          "mean": 26.563973604133423,
+          "n": 128,
+          "mcse": 0.19624344255795736
+        },
+        "asset_business_structures_equipment_2014_16": {
+          "mean": -14.011165901385354,
+          "n": 128,
+          "mcse": 0.08340287255053164
+        },
+        "asset_business_ip_2014_16": {
+          "mean": -12.6577287378106,
+          "n": 128,
+          "mcse": 0.0966986719515388
+        },
+        "asset_government_2014_16": {
+          "mean": 68.10832888363005,
+          "n": 128,
+          "mcse": 0.20097876324796432
+        },
+        "asset_npish_2014_16": {
+          "mean": -10.528039230825007,
+          "n": 128,
+          "mcse": 0.09958221163724006
+        },
+        "opening_qoq_gdp_pp": {
+          "mean": 0.7345001586489183,
+          "n": 128,
+          "mcse": 0.003078463551087815
+        },
+        "inventory_contribution_pp": {
+          "mean": -0.026305074204108703,
+          "n": 128,
+          "mcse": 0.002323545269683712
+        },
+        "inventory_contribution_sd_pp": {
+          "mean": 2.0936260119246306,
+          "n": 128,
+          "mcse": 0.003412357619527342
+        },
+        "finished_stock_over_market_output": {
+          "mean": 1.9764744596338595,
+          "n": 128,
+          "mcse": 0.00167781736226129
+        },
+        "intermediate_stock_over_quarterly_use": {
+          "mean": 1.569872914544265,
+          "n": 128,
+          "mcse": 0.0013341610246591499
+        },
+        "all_imports_pct_gdp": {
+          "mean": 26.51067172523719,
+          "n": 128,
+          "mcse": 0.0012813013093709727
+        },
+        "business_imports_pct_gdp": {
+          "mean": 10.50627962914262,
+          "n": 128,
+          "mcse": 0.0026244803242358953
+        },
+        "fixed_investment_pct_gdp": {
+          "mean": 12.712745474409214,
+          "n": 128,
+          "mcse": 0.005519376494574857
+        },
+        "equipment_imports_pct_gdp": {
+          "mean": 0.29147441709895505,
+          "n": 128,
+          "mcse": 0.000875290736338954
+        },
+        "equipment_import_approved_lots_not_delivered": {
+          "mean": 0.0,
+          "n": 128,
+          "mcse": 0.0
+        },
+        "imported_input_order_shortfalls": {
+          "mean": 0.0,
+          "n": 128,
+          "mcse": 0.0
+        }
+      },
+      "errors": {
+        "C": {
+          "bias": -0.0817981798134276,
+          "mae": 0.4222242868116992,
+          "rmse": 0.5942403514478386
+        },
+        "Y": {
+          "bias": -0.07191719414149286,
+          "mae": 0.8685914897217778,
+          "rmse": 1.2228552475800103
+        },
+        "C_minus_Y": {
+          "bias": -0.009880985671934683,
+          "mae": 1.1402534320459363,
+          "rmse": 1.3821898137188888
+        },
+        "inflation_4q": {
+          "bias": -1.1282495993661918,
+          "mae": 1.3029825460637756,
+          "rmse": 1.7504213071571646
+        }
+      }
+    }
+  }
+}
