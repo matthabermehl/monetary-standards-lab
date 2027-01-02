@@ -53,6 +53,7 @@ DATA = {
          "Installation needs orders for H2. Alberta fabrication winding down even as a new mine site approaches.", 1304, 28),
         (2017, "2018-03-06", 19, 838.1, 845.1, 759.7, 685.0, 41, False, "preferred bidder",
          "Site C and REM preferred bidder. Mining ramp expected. Timing of new mining projects uncertain.", 1497, 14),
+        # Sheet 19 in 2018 shows 759.8 for Q3 2017. Preserve 759.7 as originally reported.
         (2018, "2019-03-05", 19, 759.8, 685.0, 1019.7, 948.5),
     ],
     "Calian": [

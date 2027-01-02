@@ -172,7 +172,8 @@ def cohort(panels, rows):
     gross = sum(abs(r["revision"]) for r in changes)
     pair = [r["revision"] for r in changes if r["release"] in selected]
     return endpoints, dict(net=net, gross=gross, two_net=sum(pair), two_gross=sum(map(abs, pair)),
-                           net_share=sum(pair)/net, gross_share=sum(map(abs, pair))/gross)
+                           net_share=sum(pair)/net if net else None,
+                           gross_share=sum(map(abs, pair))/gross if gross else None)
 
 
 def predict(releases):

@@ -41,7 +41,8 @@ def clock(issuer, issue):
         elif issue < date(2017, 5, 9):
             y, m = 2017, 5
         else:
-            y, m = 2021, 5 if issue < date(2017, 11, 2) else 10
+            # Both regular dates were in 2021. The 2020 snap election was unknown.
+            y, m = (2021, 5) if issue < date(2017, 11, 2) else (2021, 10)
     elif issuer == "Calgary":
         y, m = (2013 if issue < date(2013, 10, 21) else 2017), 10
     elif issuer in ("Toronto", "Vancouver"):
@@ -182,6 +183,9 @@ def concentration(records):
         if r.months == 9 and r.issuer in ("Toronto", "Vancouver"):
             benchmark = 25.
         elif r.months == 6 and r.issuer == "BC":
+            if (r.authority is None or not 0 < r.authority < float("inf")
+                    or r.scheduled is None or not isfinite(r.scheduled)):
+                raise ValueError(f"incomplete BC schedule for {r.end}")
             benchmark = 100*(1-r.scheduled/r.authority)
         else:
             continue

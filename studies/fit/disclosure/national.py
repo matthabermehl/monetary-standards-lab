@@ -134,7 +134,8 @@ def main():
         for key in report:
             altered = evaluate(replay(panels, readings() | changes, key))
             report[key].setdefault("interpretations", {})[case] = dict(
-                mae=altered["all"]["mae"]["survey"], eligible=altered["eligible"])
+                mae=altered["all"]["mae"]["survey"] if altered["all"] else None,
+                eligible=altered["eligible"])
     a.out.mkdir(parents=True, exist_ok=False)
     with (a.out/"calls.csv").open("x", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(data["B"][0]))

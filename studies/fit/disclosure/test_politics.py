@@ -14,6 +14,18 @@ class PoliticsTest(unittest.TestCase):
         self.assertEqual(p.clock("ON", date(2017, 4, 27)), (14, False))
         self.assertEqual(p.clock("AB", date(2019, 2, 27)), (1, False))
 
+    def test_regular_bc_date_as_known_before_snap_election(self):
+        self.assertEqual(p.clock("BC", date(2017, 9, 1)), (44, True))
+        self.assertEqual(p.clock("BC", date(2017, 11, 10)), (47, True))
+
+    def test_missing_half_year_schedule(self):
+        r = p.Record("BC", "Q2", date(2015, 11, 10), date(2016, 3, 31),
+                     100, 20, date(2016, 6, 1), 80, 6, 100, 30)
+        self.assertEqual(list(p.concentration([r]))[0]["benchmark"], 70)
+        for row in (replace(r, authority=None), replace(r, authority=0), replace(r, scheduled=None)):
+            with self.assertRaisesRegex(ValueError, "BC schedule"):
+                list(p.concentration([row]))
+
     def test_before_and_after_transfer(self):
         self.assertEqual(p.clock("BC", date(2017, 2, 21)), (3, False))
         self.assertFalse(p.clock("BC", date(2017, 7, 17))[1])
