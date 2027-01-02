@@ -10,6 +10,8 @@ This is a **research prototype**. It includes worked financial examples, a sourc
 
 **Research priority from PR #17 onward** · Improve the Canadian fiat backtest first. The [saved Bitcoin experiments](PLAN.md#bitcoin-experiments-at-pr-17) remain exploratory. Bitcoin may lag behind new fiat work until we bring both models back to the same level of detail and rerun them together.
 
+**[What do new releases tell us about Canada?](studies/fit/pulse/README.md)** · The first month of GDP data improved estimates of quarterly growth. Follow [the changing odds of contraction](studies/fit/pulse/conditional.md), [what markets expected](studies/fit/pulse/pricing.md) and [what a delayed investment decision earned](studies/fit/pulse/returns.md).
+
 **[Where does delayed spending go?](studies/fit/execution/README.md)** · A department’s history helps predict the quarterly split of its capital spending. The annual amount remains uncertain. Compare documented transfers with actual use, follow [new indicators](studies/fit/execution/pulse.md) separately and [test the next annual revision](studies/fit/execution/prospective.md). The growth forecast is unchanged.
 
 **[Can disclosure timing improve the Canadian forecast?](studies/fit/disclosure/README.md)** · Earlier figures in the provincial accounts helped anticipate revisions. Individual project dates helped locally. Political timing and investment commentary failed to improve the broader forecasts. [Check revisions separately](studies/fit/disclosure/watch.md) while keeping the one-year forecast intact.
