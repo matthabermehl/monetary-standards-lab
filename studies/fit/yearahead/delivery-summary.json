@@ -1,0 +1,415 @@
+{
+  "calls": {
+    "BC health 2015-02-17": {
+      "issuer": "BC",
+      "account": "health",
+      "issued": "2015-02-17",
+      "end": "2016-03-31",
+      "pct": 5.954603376435941,
+      "sources": [
+        "https://www.bcbudget.gov.bc.ca/2015/bfp/2015_Budget_and_Fiscal_Plan.pdf#page=35",
+        "https://www.bcbudget.gov.bc.ca/2015/bfp/2015_Budget_and_Fiscal_Plan.pdf#page=41",
+        "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/quarterly-reports/2014-15-q2-report.pdf#page=27"
+      ]
+    },
+    "BC transport 2015-02-17": {
+      "issuer": "BC",
+      "account": "transport",
+      "issued": "2015-02-17",
+      "end": "2016-03-31",
+      "pct": -10.979830273820724,
+      "sources": [
+        "https://www.bcbudget.gov.bc.ca/2015/bfp/2015_Budget_and_Fiscal_Plan.pdf#page=35",
+        "https://www.bcbudget.gov.bc.ca/2015/bfp/2015_Budget_and_Fiscal_Plan.pdf#page=41",
+        "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/quarterly-reports/2014-15-q2-report.pdf#page=27"
+      ]
+    },
+    "Toronto Total 2015-11-13": {
+      "issuer": "Toronto",
+      "account": "Total",
+      "issued": "2015-11-13",
+      "end": "2015-12-31",
+      "pct": -7.1475340772333755,
+      "sources": [
+        "https://www.toronto.ca/legdocs/mmis/2015/ex/bgrd/backgroundfile-85867.pdf#page=11"
+      ]
+    },
+    "BC health 2015-11-24": {
+      "issuer": "BC",
+      "account": "health",
+      "issued": "2015-11-24",
+      "end": "2016-03-31",
+      "pct": -9.907001500832536,
+      "sources": [
+        "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/quarterly-reports/2015-16-q2-report.pdf#page=25",
+        "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/financial-economic-review/financial-economic-review-2015.pdf#page=40"
+      ]
+    },
+    "BC transport 2015-11-24": {
+      "issuer": "BC",
+      "account": "transport",
+      "issued": "2015-11-24",
+      "end": "2016-03-31",
+      "pct": -8.711572282454561,
+      "sources": [
+        "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/quarterly-reports/2015-16-q2-report.pdf#page=25",
+        "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/financial-economic-review/financial-economic-review-2015.pdf#page=40"
+      ]
+    },
+    "BC health 2016-02-16": {
+      "issuer": "BC",
+      "account": "health",
+      "issued": "2016-02-16",
+      "end": "2017-03-31",
+      "pct": -19.012121225761902,
+      "sources": [
+        "https://www.bcbudget.gov.bc.ca/2016/bfp/2016_Budget_and_Fiscal_Plan.pdf#page=36",
+        "https://www.bcbudget.gov.bc.ca/2016/bfp/2016_Budget_and_Fiscal_Plan.pdf#page=42",
+        "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/quarterly-reports/2015-16-q2-report.pdf#page=25"
+      ]
+    },
+    "BC transport 2016-02-16": {
+      "issuer": "BC",
+      "account": "transport",
+      "issued": "2016-02-16",
+      "end": "2017-03-31",
+      "pct": -16.469513910704126,
+      "sources": [
+        "https://www.bcbudget.gov.bc.ca/2016/bfp/2016_Budget_and_Fiscal_Plan.pdf#page=36",
+        "https://www.bcbudget.gov.bc.ca/2016/bfp/2016_Budget_and_Fiscal_Plan.pdf#page=42",
+        "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/quarterly-reports/2015-16-q2-report.pdf#page=25"
+      ]
+    },
+    "Toronto Total 2016-11-18": {
+      "issuer": "Toronto",
+      "account": "Total",
+      "issued": "2016-11-18",
+      "end": "2016-12-31",
+      "pct": -8.57142732116285,
+      "sources": [
+        "https://www.toronto.ca/legdocs/mmis/2016/ex/bgrd/backgroundfile-98505.pdf#page=2"
+      ]
+    },
+    "BC health 2016-11-29": {
+      "issuer": "BC",
+      "account": "health",
+      "issued": "2016-11-29",
+      "end": "2017-03-31",
+      "pct": -19.45945488507227,
+      "sources": [
+        "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/quarterly-reports/2016-17-q2-report.pdf#page=27",
+        "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/financial-economic-review/financial-economic-review-2016.pdf#page=44"
+      ]
+    },
+    "BC transport 2016-11-29": {
+      "issuer": "BC",
+      "account": "transport",
+      "issued": "2016-11-29",
+      "end": "2017-03-31",
+      "pct": -14.84176586227578,
+      "sources": [
+        "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/quarterly-reports/2016-17-q2-report.pdf#page=27",
+        "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/financial-economic-review/financial-economic-review-2016.pdf#page=44"
+      ]
+    },
+    "BC health 2017-02-21": {
+      "issuer": "BC",
+      "account": "health",
+      "issued": "2017-02-21",
+      "end": "2018-03-31",
+      "pct": 7.152208463162624,
+      "sources": [
+        "https://www.bcbudget.gov.bc.ca/2017/bfp/2017_Budget_and_Fiscal_Plan.pdf#page=38",
+        "https://www.bcbudget.gov.bc.ca/2017/bfp/2017_Budget_and_Fiscal_Plan.pdf#page=45",
+        "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/quarterly-reports/2016-17-q2-report.pdf#page=27"
+      ]
+    },
+    "BC transport 2017-02-21": {
+      "issuer": "BC",
+      "account": "transport",
+      "issued": "2017-02-21",
+      "end": "2018-03-31",
+      "pct": -44.94447300094541,
+      "sources": [
+        "https://www.bcbudget.gov.bc.ca/2017/bfp/2017_Budget_and_Fiscal_Plan.pdf#page=38",
+        "https://www.bcbudget.gov.bc.ca/2017/bfp/2017_Budget_and_Fiscal_Plan.pdf#page=46",
+        "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/quarterly-reports/2016-17-q2-report.pdf#page=27"
+      ]
+    },
+    "Halifax Reported portfolio 2017-09-20": {
+      "issuer": "Halifax",
+      "account": "Reported portfolio",
+      "issued": "2017-09-20",
+      "end": "2018-03-31",
+      "pct": -11.215189253497904,
+      "sources": [
+        "https://www.halifax.ca/media/40981#page=142"
+      ]
+    },
+    "Toronto Total 2017-11-27": {
+      "issuer": "Toronto",
+      "account": "Total",
+      "issued": "2017-11-27",
+      "end": "2017-12-31",
+      "pct": -8.946965416804343,
+      "sources": [
+        "https://www.toronto.ca/legdocs/mmis/2017/ex/bgrd/backgroundfile-109281.pdf#page=2"
+      ]
+    },
+    "BC health 2017-11-28": {
+      "issuer": "BC",
+      "account": "health",
+      "issued": "2017-11-28",
+      "end": "2018-03-31",
+      "pct": -18.947142165787767,
+      "sources": [
+        "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/quarterly-reports/2017-18-q2-report.pdf#page=27",
+        "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/financial-economic-review/financial-economic-review-2017.pdf#page=37"
+      ]
+    },
+    "BC transport 2017-11-28": {
+      "issuer": "BC",
+      "account": "transport",
+      "issued": "2017-11-28",
+      "end": "2018-03-31",
+      "pct": -22.746414218158183,
+      "sources": [
+        "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/quarterly-reports/2017-18-q2-report.pdf#page=27",
+        "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/financial-economic-review/financial-economic-review-2017.pdf#page=38"
+      ]
+    },
+    "BC health 2018-02-20": {
+      "issuer": "BC",
+      "account": "health",
+      "issued": "2018-02-20",
+      "end": "2019-03-31",
+      "pct": -14.150591292889525,
+      "sources": [
+        "https://www.bcbudget.gov.bc.ca/2018/bfp/2018_Budget_and_Fiscal_Plan.pdf#page=44",
+        "https://www.bcbudget.gov.bc.ca/2018/bfp/2018_Budget_and_Fiscal_Plan.pdf#page=52",
+        "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/quarterly-reports/2017-18-q2-report.pdf#page=27"
+      ]
+    },
+    "Halifax Reported portfolio 2018-03-06": {
+      "issuer": "Halifax",
+      "account": "Reported portfolio",
+      "issued": "2018-03-06",
+      "end": "2018-03-31",
+      "pct": -20.21408489077141,
+      "sources": [
+        "https://cdn.halifax.ca/sites/default/files/documents/city-hall/regional-council/180306rci01.pdf#page=157"
+      ]
+    },
+    "Halifax Reported portfolio 2018-10-02": {
+      "issuer": "Halifax",
+      "account": "Reported portfolio",
+      "issued": "2018-10-02",
+      "end": "2019-03-31",
+      "pct": -27.040000011088626,
+      "sources": [
+        "https://cdn.halifax.ca/sites/default/files/documents/city-hall/regional-council/181002rci08.pdf#page=149"
+      ]
+    },
+    "BC health 2018-11-26": {
+      "issuer": "BC",
+      "account": "health",
+      "issued": "2018-11-26",
+      "end": "2019-03-31",
+      "pct": -27.900945773221764,
+      "sources": [
+        "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/quarterly-reports/2018-19-q2-report.pdf#page=28",
+        "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/financial-economic-review/financial-economic-review-2018.pdf#page=38"
+      ]
+    },
+    "Toronto Total 2018-12-13": {
+      "issuer": "Toronto",
+      "account": "Total",
+      "issued": "2018-12-13",
+      "end": "2018-12-31",
+      "pct": -9.916181515574207,
+      "sources": [
+        "https://www.toronto.ca/legdocs/mmis/2019/cc/bgrd/backgroundfile-122406.pdf#page=2"
+      ]
+    },
+    "BC health 2019-02-19": {
+      "issuer": "BC",
+      "account": "health",
+      "issued": "2019-02-19",
+      "end": "2020-03-31",
+      "pct": -18.29461456672038,
+      "sources": [
+        "https://www.bcbudget.gov.bc.ca/2019/pdf/2019_budget_and_fiscal_plan.pdf#page=44",
+        "https://www.bcbudget.gov.bc.ca/2019/pdf/2019_budget_and_fiscal_plan.pdf#page=53",
+        "https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/government-finances/quarterly-reports/2018-19-q2-report.pdf#page=28",
+        "https://www.bcbudget.gov.bc.ca/2019/pdf/2019_budget_and_fiscal_plan.pdf#page=47",
+        "https://www.bcbudget.gov.bc.ca/2019/pdf/2019_budget_and_fiscal_plan.pdf#page=48"
+      ]
+    },
+    "Halifax Reported portfolio 2019-02-20": {
+      "issuer": "Halifax",
+      "account": "Reported portfolio",
+      "issued": "2019-02-20",
+      "end": "2019-03-31",
+      "pct": -1.0871677602941499,
+      "sources": [
+        "https://www.halifax.ca/media/64643#page=156"
+      ]
+    }
+  },
+  "issues": {
+    "2015Q1": {
+      "public_delivery": -2.5126134486923917,
+      "public_delivery_n": 1,
+      "contributors": [
+        "BC health 2015-02-17",
+        "BC transport 2015-02-17"
+      ]
+    },
+    "2015Q2": {
+      "public_delivery": -2.5126134486923917,
+      "public_delivery_n": 1,
+      "contributors": [
+        "BC health 2015-02-17",
+        "BC transport 2015-02-17"
+      ]
+    },
+    "2015Q3": {
+      "public_delivery": -2.5126134486923917,
+      "public_delivery_n": 1,
+      "contributors": [
+        "BC health 2015-02-17",
+        "BC transport 2015-02-17"
+      ]
+    },
+    "2015Q4": {
+      "public_delivery": -8.228410484438463,
+      "public_delivery_n": 2,
+      "contributors": [
+        "BC health 2015-11-24",
+        "BC transport 2015-11-24",
+        "Toronto Total 2015-11-13"
+      ]
+    },
+    "2016Q1": {
+      "public_delivery": -17.740817568233012,
+      "public_delivery_n": 1,
+      "contributors": [
+        "BC health 2016-02-16",
+        "BC transport 2016-02-16"
+      ]
+    },
+    "2016Q2": {
+      "public_delivery": -17.740817568233012,
+      "public_delivery_n": 1,
+      "contributors": [
+        "BC health 2016-02-16",
+        "BC transport 2016-02-16"
+      ]
+    },
+    "2016Q3": {
+      "public_delivery": -17.740817568233012,
+      "public_delivery_n": 1,
+      "contributors": [
+        "BC health 2016-02-16",
+        "BC transport 2016-02-16"
+      ]
+    },
+    "2016Q4": {
+      "public_delivery": -12.861018847418437,
+      "public_delivery_n": 2,
+      "contributors": [
+        "BC health 2016-11-29",
+        "BC transport 2016-11-29",
+        "Toronto Total 2016-11-18"
+      ]
+    },
+    "2017Q1": {
+      "public_delivery": -18.896132268891392,
+      "public_delivery_n": 1,
+      "contributors": [
+        "BC health 2017-02-21",
+        "BC transport 2017-02-21"
+      ]
+    },
+    "2017Q2": {
+      "public_delivery": -18.896132268891392,
+      "public_delivery_n": 1,
+      "contributors": [
+        "BC health 2017-02-21",
+        "BC transport 2017-02-21"
+      ]
+    },
+    "2017Q3": {
+      "public_delivery": -15.055660761194648,
+      "public_delivery_n": 2,
+      "contributors": [
+        "BC health 2017-02-21",
+        "BC transport 2017-02-21",
+        "Halifax Reported portfolio 2017-09-20"
+      ]
+    },
+    "2017Q4": {
+      "public_delivery": -13.669644287425074,
+      "public_delivery_n": 3,
+      "contributors": [
+        "BC health 2017-11-28",
+        "BC transport 2017-11-28",
+        "Halifax Reported portfolio 2017-09-20",
+        "Toronto Total 2017-11-27"
+      ]
+    },
+    "2018Q1": {
+      "public_delivery": -17.182338091830466,
+      "public_delivery_n": 2,
+      "contributors": [
+        "BC health 2018-02-20",
+        "Halifax Reported portfolio 2018-03-06"
+      ]
+    },
+    "2018Q2": {
+      "public_delivery": -14.150591292889525,
+      "public_delivery_n": 1,
+      "contributors": [
+        "BC health 2018-02-20"
+      ]
+    },
+    "2018Q3": {
+      "public_delivery": -14.150591292889525,
+      "public_delivery_n": 1,
+      "contributors": [
+        "BC health 2018-02-20"
+      ]
+    },
+    "2018Q4": {
+      "public_delivery": -21.619042433294865,
+      "public_delivery_n": 3,
+      "contributors": [
+        "BC health 2018-11-26",
+        "Halifax Reported portfolio 2018-10-02",
+        "Toronto Total 2018-12-13"
+      ]
+    },
+    "2019Q1": {
+      "public_delivery": -9.690891163507265,
+      "public_delivery_n": 2,
+      "contributors": [
+        "BC health 2019-02-19",
+        "Halifax Reported portfolio 2019-02-20"
+      ]
+    },
+    "2019Q2": {
+      "public_delivery": -18.29461456672038,
+      "public_delivery_n": 1,
+      "contributors": [
+        "BC health 2019-02-19"
+      ]
+    },
+    "2019Q3": {
+      "public_delivery": -18.29461456672038,
+      "public_delivery_n": 1,
+      "contributors": [
+        "BC health 2019-02-19"
+      ]
+    }
+  }
+}
