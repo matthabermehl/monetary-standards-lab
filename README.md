@@ -10,6 +10,8 @@ This is a **research prototype**. It includes worked financial examples, a sourc
 
 **Research priority from PR #17 onward** · Improve the Canadian fiat backtest first. The [saved Bitcoin experiments](PLAN.md#bitcoin-experiments-at-pr-17) remain exploratory. Bitcoin may lag behind new fiat work until we bring both models back to the same level of detail and rerun them together.
 
+**[Which growth forecast survived revision?](studies/fit/signals/README.md)** · Extending the population trend improved the simulation's first-release GDP forecast. A fixed 2% forecast did better on revised data. The tested corrections to the simple forecast failed. [Check new releases](studies/fit/signals/live.md) and [monthly indicators](studies/fit/signals/monthly.md).
+
 **[Can we forecast Canadian growth a year ahead?](studies/fit/yearahead/README.md)** · Across 15 overlapping outcomes, the integrated forecast barely improves on a simple GDP projection. The rolling simulation misses the growth rate but tracks some changes in its direction. [Issue a forecast from one dated snapshot](studies/fit/yearahead/issue.md) with historical error ranges and a review calendar.
 
 **[Why forecasts missed Canadian investment in 2015](studies/fit/rolling/README.md)** · Rolling Canadian starts and archived Bank forecasts show how the errors change as the forecast date approaches. The refitted fiat model captures the sign of the consumption–GDP growth gap but passes only one of eight training checks. [Government finance](studies/fit/rolling/finance.md) and [regional housing](studies/fit/rolling/regions.md) remain separate experiments.
