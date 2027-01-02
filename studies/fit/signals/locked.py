@@ -103,7 +103,7 @@ def score(forecasts, first, revised):
             methods = ["core", "ar", "persist"]
             if k == "Y":
                 methods += ["fixed", "rolling", "step", "trailing", "population"]
-            usable = [q for q in keys if forecasts[q] and first[q] and revised[q]]
+            usable = [q for q in keys if forecasts[q]]
             if any(
                 forecasts[q]["issue"] != q or forecasts[q]["target"] != target(q) for q in usable
             ):
@@ -114,15 +114,21 @@ def score(forecasts, first, revised):
                 table = {}
                 for m in methods:
                     dates = [q for q in sample if m in forecasts[q]["methods"]]
-                    records = [forecasts[q]["methods"][m][k] for q in dates]
-                    table[m] = {
-                        name: metrics(records, [data[q][k] for q in dates], list(map(index, dates)))
-                        for name, data in (("first", first), ("revised", revised))
-                    }
+                    table[m] = {}
+                    for name, data in (("first", first), ("revised", revised)):
+                        valid = [q for q in dates if data[q] is not None]
+                        records = [forecasts[q]["methods"][m][k] for q in valid]
+                        table[m][name] = metrics(
+                            records, [data[q][k] for q in valid], list(map(index, valid))
+                        )
                 return table
 
             result[k] = dict(
-                origins=keys, common=common, all=summarize(usable), paired=summarize(common)
+                origins=keys,
+                common=[q for q in common if first[q] is not None],
+                common_revised=[q for q in common if revised[q] is not None],
+                all=summarize(usable),
+                paired=summarize(common),
             )
         report[role] = result
     return report

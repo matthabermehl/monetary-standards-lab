@@ -25,7 +25,7 @@ Use four public-input warm-up calls before each window. Never use last year's un
 
 ## Decision and recording
 
-Primary loss is mean absolute error in percentage points for the 12 GDP targets. Require strict improvement over **each** of persistence, frozen AR and fixed 2% before claiming a simple-model advantage. To claim added value for a structural adjustment require strictly smaller error than both the simple core and the best of those benchmarks. Report all candidates even on failure. Report the change in signed bias and absolute error against the unmodified simulation for the population experiment. No significance claim or automatic promotion.
+Primary loss is mean absolute error in percentage points for the 12 **first-release** GDP targets. As clarified before retrieval, missing revised values cannot remove eligible first releases or vice versa. Require strict improvement over **each** of persistence, frozen AR and fixed 2% before claiming a simple-model advantage. To claim added value for a structural adjustment require strictly smaller error than both the simple core and the best of those benchmarks. Report all candidates even on failure. Report the change in signed bias and absolute error against the unmodified simulation for the population experiment. No significance claim or automatic promotion.
 
 Report every origin, bias (prediction minus actual), RMSE, absolute error, 80% and 95% interval coverage and width, declines, false alarms, and change-of-growth sign matches between adjacent dates. A tie earns no direction hit. Also show the direction relative to the last published year. Keep revised and stress scores separate. Secondary measures are descriptive. Overlapping growth targets provide few distinct events.
 

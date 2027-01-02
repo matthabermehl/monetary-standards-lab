@@ -31,3 +31,32 @@ class LockTest(unittest.TestCase):
         self.assertEqual(s["width80"], 2)
         self.assertEqual(locked.metrics([], [], []), {"n": 0})
         self.assertEqual(locked.metrics([points[0], points[2]], [-2, -3], [1, 3])["adjacent_n"], 0)
+
+    def test_missing_revision_preserves_first(self):
+        target = {
+            q: dict.fromkeys(locked.model.ALL, 1.0) for v in locked.WINDOWS.values() for q in v
+        }
+        calls = {}
+        for q in target:
+            row = dict(point=2.0, base=2.0, lo80=1.0, hi80=3.0, lo95=0.0, hi95=4.0)
+            calls[q] = dict(
+                issue=q,
+                target=locked.target(q),
+                methods={
+                    k: dict.fromkeys(locked.model.ALL, row)
+                    for k in (
+                        "core",
+                        "persist",
+                        "ar",
+                        "rolling",
+                        "fixed",
+                        "population",
+                        "step",
+                        "trailing",
+                    )
+                },
+            )
+        altered = dict(target, **{"2022Q1": None})
+        result = locked.score(calls, target, altered)["evaluation"]["Y"]
+        self.assertEqual(result["paired"]["core"]["first"]["n"], 12)
+        self.assertEqual(result["paired"]["core"]["revised"]["n"], 11)
