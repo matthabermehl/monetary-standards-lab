@@ -51,6 +51,7 @@ def links(page, url):
 
 def discover(fetch):
     """Reconstruct links for the 15 reporting institutions in this panel."""
+    # Fixed retrospective cohort. Q1 to Q3 all fall in the fiscal start year.
     todo = {}
     for org, base in DIRECTORIES.items():
         index = fetch(str(org), base)
@@ -194,6 +195,7 @@ def annuals(folder):
             checks[key].append((r['vote_type_id'], r['expenditure']))
     with (folder/'annual.csv').open(encoding='utf-8-sig') as f:
         for r in csv.DictReader(f):
+            # The leading year in FY 2025-26 is 2025.
             yr, org, vote = r['fy_ef'][3:7], r['org_id'], r['vote_and_statutory']
             if not vote.isdigit() or int(vote) not in VOTES or not '2016' <= yr <= '2025':
                 continue

@@ -94,6 +94,7 @@ def september(root, stage):
                if r["forecast"] and r["snapshot"]["issue"] == "2027Q3"]
     if not records:
         return None
+    # The archive is in issuance order. Later revisions cannot replace the original.
     path, row = records[0]
     observed = datetime.fromisoformat(row["observed_at"])
     if local(observed) >= OPEN:
@@ -266,6 +267,7 @@ def advance(root, out, stage):
                         check_live_path=today >= OPEN)
         publish(stage, baseline, "pending", awaiting="provincial notice", protocol_sha256=locked["sha256"],
                 **evidence)
+        # publish moved the staged files. Its temporary parent still exists.
         stage.mkdir()
     base = summary(baseline)
     if base["protocol_sha256"] != locked["sha256"]:

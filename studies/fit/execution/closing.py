@@ -100,7 +100,8 @@ def analyse(data):
             continue
         row = calls[key]
         target = panel[key]
-        assert row['q2'] == target['reports'][1]
+        if row['q2'] != target['reports'][1]:
+            raise ValueError(f"September report differs between forecast and outcome for {key}")
         row['actual'] = target['annual'] - target['reports'][2]['ytd']*1000
         row['q3'] = (target['reports'][2]['ytd'] - row['q2']['ytd'])*1000
         row['annual_gap'] = target['annual'] - row['q2']['reference']*1000

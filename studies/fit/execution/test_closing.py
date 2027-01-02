@@ -26,6 +26,13 @@ class Closing(unittest.TestCase):
         past[2]['modified'] = '2025-01-01'
         self.assertNotIn('own', c.forecasts(past + [q2])[2024, 1, 5]['predictions'])
 
+    def test_reject_different_september_report(self):
+        q2 = report(1, 2024, 2, 15, 40, '2024-11-29')
+        panel = dict(year=2024, org=1, vote=5, annual=90000,
+                     reports=[{}, dict(q2, ytd=42), dict(ytd=70, source='q1_20243')])
+        with self.assertRaisesRegex(ValueError, "September report"):
+            c.analyse(dict(quarterly=[q2], panel=[panel]))
+
     def test_vintage_control(self):
         reports = [report(1, 2022, q, 10, q*10, day) for q, day in
                    enumerate(('2022-08-10', '2022-11-10', '2023-02-10'), 1)]
