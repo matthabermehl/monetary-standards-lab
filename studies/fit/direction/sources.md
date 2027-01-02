@@ -1,0 +1,25 @@
+# Canadian trade and expectations archive
+
+From the repository root, choose a private location outside the checkout and run the following commands.
+
+```sh
+python -m studies.fit.direction.sources "$dest/sources"
+python -m studies.fit.direction.sources "$dest/sources" --offline
+python -m unittest studies.fit.direction.test_sources -v
+```
+
+Call `refresh(Path(dest) / "sources", offline=False)` for the same dictionary written to `report.json`. The feed keys under `sources` are `mps`, `coa` and `trade`. Read each `stale` flag and `error` before using `latest`. A failed feed retains its previous values or null on first failure. The process can succeed with partial coverage. Offline mode reads the latest report and recomputes age without network access. Online checks use four HTTPS requests in total, with a pause between Bank requests and a one-hour cache including failed attempts. A file lock serializes concurrent refreshes. A cached status describes the last attempt.
+
+Each distinct set of dates, units and extracted metrics retains its raw responses and snapshot under `<feed>/<id>/`. The identifier hashes the parsed facts, excluding retrieval time, web layout and changing query bounds. Each response has a URL and SHA-256. The UTC run start marks retrieval and check time. An unchanged result keeps the first retrieval timestamp. Toronto dates define the request window. The archive samples the latest available observations when run. It cannot recover missed vintages or establish what was available intraday. Staleness warnings start after 120 days from survey publication, 45 days from trade release or five days from an exchange session. These are age heuristics. In addition, the [trade watch calendar](events.md) flags a missing observation starting at 08:30 Toronto time on each listed date, beginning January 7 for November trade. This alert time follows the observed December WDS release time. It does not guarantee publication by that minute. The report names the newest missing month in `overdue_observation`, including during a cached check. After the final listed release, the age check continues without extrapolating dates. Offline results also warn after 24 hours without a check.
+
+- The [Bank of Canada survey index](https://www.bankofcanada.ca/?content_type=market-participants-survey&post_type%5B0%5D=post&post_type%5B1%5D=page) identifies the newest edition. Read its field period, publication and modification dates separately. GDP and CPI are median four-quarter changes ending in Q4. Rates are policy medians for eight decision months. A meeting can precede publication.
+- [Montréal Exchange summaries](https://www.m-x.ca/en/trading/data/historical) supply the latest session in an eleven-calendar-day window. For the next three calendar months, subtract each settlement from 100 to obtain the implied annualized compounded CORRA percentage. Keep zero-volume marks visible. These rates do not identify meeting probabilities. The file gives no posting timestamp, so publication is null.
+- Adapted from Statistics Canada [Table 12-10-0175-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1210017501) via its [Web Data Service](https://www.statcan.gc.ca/en/developers/wds). Canadian domestic exports are customs-based, unadjusted current CAD thousands. All countries and US vectors begin at 1567083280, 1567083338 and 1567083541 for total, energy and motor vehicles including parts respectively. Each US vector follows its world vector. Subtract energy within each destination before comparing with the same month a year earlier. US contribution divides the change by prior-year total world exports. Publication is the latest reported release date among the compared cells. These data may be revised. Statistics Canada does not endorse this product.
+
+## Revision coverage
+
+A changed current release or its year-earlier comparator can create a new snapshot even when the observation month is unchanged. Compare raw WDS rows by vector and reference month across snapshots to distinguish revised levels from the new month. A revision confined to an older month outside those two inputs does not trigger retention. Earlier survey editions and older exchange sessions are not independently monitored for corrections. Duplicate facts reuse their first snapshot, so a later reversion does not create a second timestamped copy.
+
+## First check on January 2, 2027
+
+The [November 9 survey](https://www.bankofcanada.ca/2026/11/market-participants-survey-third-quarter-of-2026/) gave 1.8% real GDP growth and 2.0% CPI inflation for 2027Q4. The [December 31 session](https://www.m-x.ca/en/trading/data/historical?from=2026-12-23&symbol=COA&to=2027-01-02&dnld=1) implied 2.780%, 2.805% and 2.890% for January through March. January volume was zero. October trade released December 8 showed US domestic exports up 13.39% year over year, energy up 40.09%, vehicles down 8.20% and exports excluding energy up 2.54%. All four sets of metrics matched the earlier full-table extract. The three private snapshots reproduced the parsed results after verifying the file hashes. No fixed historical study was rerun.
