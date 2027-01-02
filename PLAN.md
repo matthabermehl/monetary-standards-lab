@@ -6,6 +6,10 @@
 
 **Primary question** · Under what conditions would a Bitcoin standard leave people better or worse off than feasible fiat systems?
 
+## Execution and release timing
+
+[Spending and release tests](studies/fit/execution/README.md) cover budget changes, local and federal seasonality, restrictions on unused authority and private commitments. The pre-registered comparison will measure the value of the provincial release for four previous quarterly growth estimates. Preserve the original issued forecast and grade the annual target separately. No change to calibration or to the paused monetary comparison.
+
 ## What would make this worth doing?
 
 A useful result could be a boundary. For instance, when wage stickiness, loan maturity and bank liquidity cross particular values, a productivity-driven decline in prices might turn from a gain in purchasing power into a housing crisis. Locating such a boundary, documenting uncertainty about whether real economies sit near it, and testing institutions that move it would be informative even without a universal ranking.

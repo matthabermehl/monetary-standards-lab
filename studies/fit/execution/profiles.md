@@ -1,0 +1,54 @@
+# Can a department’s earlier spending pattern predict its next capital year?
+
+**Yes, on average, in the departments we could match.** Across 42 later federal capital vote-years, the department’s historical average missed each quarter’s share of annual expenditure by **8.70 percentage points**, compared with **10.67** for the same vote in other departments and **15.95** for equal quarters. Its own average beat those alternatives in 27 and 36 cases respectively. A department’s timing gives a useful starting point when allocating an assumed annual total. The test says nothing about the size of that total, when contractors received cash or when construction took place.
+
+## How broadly did it work?
+
+Each fiscal year begins April 1 of the year shown. For each target, the latest eligible year began two years earlier. Its Public Accounts had time to appear before the target year started. We used expanding history from 2016–17 and scored 2022–23 through 2025–26. Mean absolute errors below give equal weight to each vote-year and each of its four quarters. Each row uses the same cases for all six rules. Annual spending enters the measured outcome and a separate weighting check only.
+
+| Vote or fiscal start | Cases | Even | All votes pooled | Other organizations, same vote | Own history | Last eligible own year | Half own, half peers |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 5 Capital | 42 | 15.95 | 10.73 | 10.67 | **8.70** | 10.80 | 8.96 |
+| 2022 | 10 | 16.31 | 10.48 | 10.44 | 8.69 | 15.14 | 8.30 |
+| 2023 | 8 | 17.62 | 9.64 | 8.31 | 6.35 | 7.07 | 6.42 |
+| 2024 | 11 | 15.02 | 12.53 | 13.34 | 11.36 | 12.29 | 12.04 |
+| 2025 | 13 | 15.43 | 10.09 | 10.03 | 7.91 | 8.49 | 8.42 |
+| 1 Operating | 27 | 6.70 | 7.36 | 5.65 | **5.09** | 5.64 | 5.25 |
+| 10 Grants and contributions | 29 | 16.57 | 11.05 | 10.55 | **8.53** | 9.28 | 8.77 |
+
+The averages use one observation per eligible vote-year, including repeated organizations. The pooled rule includes the target’s previous observations. The peer rule excludes that organization entirely. The own and last rules require a previous observation on the same vote. A missing history remains missing. This is a retrospective test with four common fiscal years and changing coverage. It cannot demonstrate the performance of an untested rule on a future release.
+
+The on-average advantage masks large differences. Health’s own history beat the peer rule by 9.56 points. Agriculture lost by 5.79 in its only eligible year. At Crown-Indigenous Relations even the own-history error averaged 25.62 points. Among Fisheries and Oceans’ two years, even quarters did slightly better than own history. The [Coast Guard transfer](https://www.canada.ca/en/department-national-defence/corporate/reports-publications/quarterly-financial/december-31-2025.html) on September 2, 2025 changed both Fisheries and Defence. Removing those two 2025 cases leaves 8.16 points for own history and 10.06 for peers.
+
+| Matched vote | Organizations scored | Apr–Jun | Jul–Sep | Oct–Dec | Jan–Mar residual |
+|---|---:|---:|---:|---:|---:|
+| Operating | 10 | 19.18% | 22.64% | 22.63% | 35.56% |
+| Capital | 14 | 9.29% | 19.78% | 22.79% | 48.14% |
+| Grants and contributions | 9 | 15.72% | 12.98% | 18.09% | 53.21% |
+
+These are observed means in the scoring sample. **The last column includes year-end accounting adjustments.** Restricting the loss to the three directly reported quarters changes the ranking for capital. The half-and-half rule scores 7.22 points, own history 7.54, peers 8.29 and even quarters 12.38. The annual denominator still comes from Public Accounts.
+
+## Who the calculation misses
+
+For the four later years, 25 organizations show 100 Vote 5 Capital records in the annual file. Only 52 had complete, reconciled quarterly profiles. Of those, 42 had eligible history, representing 14 organizations and C$42.054 billion of C$58.402 billion in net expenditure. National Defence alone supplies C$35.814 billion of the matched amount. Dollar-weighted errors are 4.72 points for own history, 7.32 for peers and 9.77 for even quarters. Removing Defence from the **scored targets** gives unweighted errors of 9.22, 11.15 and 16.69 respectively. Defence remains in other organizations’ historical peer averages.
+
+The full 2016–25 panel has 97 capital, 73 operating and 59 grant vote-years. Fifteen organizations contributed capital histories. Some departments have shortened web archives, inaccessible links, unusual table formats or only partial years. The [federal reporting directory](https://www.canada.ca/en/treasury-board-secretariat/services/reporting-government-spending/quarterly-financial-reporting/departments-agencies.html) and a supplemental open-data search did not supply a usable match for every organization. We restricted the comparisons to unambiguous operating, capital or grants labels on votes 1, 5 and 10 respectively. A single vote combining operating and grants is outside the operating sample. Statutory expenditures, other votes, and acquisitions charged elsewhere remain outside this comparison. A capital appropriation cannot be translated directly into aggregate investment.
+
+## How the figures were checked
+
+* [Treasury Board](https://www.canada.ca/en/treasury-board-secretariat/services/reporting-government-spending/quarterly-financial-reporting.html) specifies three reports within 60 days of each quarter end and a year-end result in Public Accounts. We used the statement of authorities, reading the dated quarter and cumulative columns in each report’s current year. The first quarter must agree exactly. Later changes in cumulative use must agree with separately printed quarterly use within C$1,000 for rounding. We retain signed changes. The annual value must agree by organization ID, fiscal year, vote, type and amount between [Public Accounts by vote](https://open.canada.ca/data/en/dataset/a35cf382-690c-4221-a971-cf0fd189a46f/resource/3bafde71-8cb8-460e-93e2-691295221063) and [voted spending](https://open.canada.ca/data/en/dataset/a35cf382-690c-4221-a971-cf0fd189a46f/resource/e62ecde5-36cb-438c-88e2-ce93f97ef302). Both are GC InfoBase extracts with a common upstream source. The fourth quarter closes by construction.
+* For example, National Defence’s 2025 capital use reached C$1,637.269 million in [June](https://www.canada.ca/en/department-national-defence/corporate/reports-publications/quarterly-financial/june-30-2025.html), C$4,507.029 million in [September](https://www.canada.ca/en/department-national-defence/corporate/reports-publications/quarterly-financial/september-30-2025.html) and C$9,700.607 million in [December](https://www.canada.ca/en/department-national-defence/corporate/reports-publications/quarterly-financial/december-31-2025.html). The C$15,546.709073 million annual charge leaves C$5,846.102073 million after December. Quarterly inputs are rounded to thousands.
+* Of 264 unique capital quarter pairs, four changed in the following year’s comparison columns. Two differ by C$1,000. [CRA’s September 2023 table](https://www.canada.ca/en/revenue-agency/programs/about-canada-revenue-agency-cra/canada-revenue-agency-quarterly-financial-report/second-quarter-financial-report-2023.html) prints 42 thousand cumulative against 42,103 thousand in [the next year’s table](https://www.canada.ca/en/revenue-agency/programs/about-canada-revenue-agency-cra/canada-revenue-agency-quarterly-financial-report/second-quarter-financial-report-2024.html). Its prior-year comparison also appears off by a factor of about 1,000. These could reflect unit errors. We rejected the inconsistent 2023 sequence and never substituted later values. Operating and grants show 9 of 213 and 2 of 166 mismatches. Pair counts include individual reports outside complete vote-years.
+* [Housing’s June 2024 reorganization](https://housing-infrastructure.canada.ca/pub/qfr-rft/qfr-rft-2024-12-31-eng.html) restarted its quarterly reporting. We exclude the transition year and keep predecessor and successor own histories separate. [Infrastructure in 2020](https://housing-infrastructure.canada.ca/pub/qfr-rft/qfr-rft-2020-12-31-eng.html) had a negative third quarter and negative residual. [Food Inspection in 2024](https://inspection.canada.ca/en/about-cfia/transparency/corporate-management-reporting/reports-parliament/financial-reporting/quarter-ended-december-31-2024) had a negative third quarter. [Fisheries in 2025](https://www.dfo-mpo.gc.ca/qfr-rft/2025-26/Q3-T3-eng.html) closed C$126.249 million below December use. Excluding every signed-negative case in training and scoring leaves 40 later capital targets, 7.24 points for own history and 9.14 for peers. This diagnostic selects on outcomes.
+* The latest eligible annual reports were tabled in [December 2021](https://www.canada.ca/en/treasury-board-secretariat/corporate/transparency/briefing-documents-treasury-board-canada-secretariat/parliamentary-committee/public-accounts-committee-2021-briefing-book.html), [October 2022](https://www.canada.ca/en/treasury-board-secretariat/corporate/transparency/briefing-documents-treasury-board-canada-secretariat/parliamentary-committee/binder-public-accounts-november-18-22-2022.html), [October 2023](https://www.canada.ca/en/public-services-procurement/services/payments-accounting/public-accounts/2023.html) and [December 2024](https://www.canada.ca/en/public-services-procurement/services/payments-accounting/public-accounts/2024.html). The downloaded annual files are current extracts. Historical web pages can change. Requiring each training page’s modification date to fall between quarter end and the day before the forecast origin leaves 37 capital targets across 13 organizations, with 8.53 points for own history and 10.70 for peers. Modification dates cannot authenticate first releases.
+
+## Reproduction
+
+From the project root, run the following with an external archive path. Omit `--acquire` to replay an existing archive. Keep reports outside the repository.
+
+```sh
+python -B -m studies.fit.execution.profiles --acquire "$PROFILE_ARCHIVE"
+PROFILE_ARCHIVE="$PROFILE_ARCHIVE" python -B -m unittest studies.fit.execution.test_profiles
+```
+
+The collector reads the 15 contributing directories. The January 2, 2027 capture found 373 candidate pages there. A wider search added 57 pages for Global Affairs and Shared Services that supplied no matched years. Replaying only the 373 reproduced the panel, exclusions, comparisons and scores. Live indexes and redirects can change. The local archive contains the two CSVs, downloaded pages, a URL map in `todo.json` and the generated `profiles.json` with hashes, quarterly extraction, exclusions, annual joins, training keys, predictions and sensitivities. The six tests include an archive check when the path is set. This exercise leaves the national forecast and monetary comparisons unchanged.

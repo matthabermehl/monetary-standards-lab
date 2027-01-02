@@ -41,3 +41,4 @@ python3 -B -m unittest discover -s studies/fit/rolling -t . -v
 python3 -B -m unittest discover -s studies/fit/yearahead -t . -v
 python3 -B -m unittest discover -s studies/fit/signals -t . -v
 python3 -B -m unittest discover -s studies/fit/disclosure -t . -v
+python3 -B -m unittest discover -s studies/fit/execution -t . -v
