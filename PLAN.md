@@ -6,6 +6,10 @@
 
 **Primary question** · Under what conditions would a Bitcoin standard leave people better or worse off than feasible fiat systems?
 
+## Canadian release decisions
+
+The [news and contraction studies](studies/fit/direction/README.md) compare matched dates, investment exposure, sectors and overlapping tariff episodes. Retain the prospective registers, check dates against real publications and score outcomes without moving the original forecasts. Do not promote rules on these historical results alone.
+
 ## Growth and market expectations
 
 [Canadian release studies](studies/fit/pulse/README.md) compare quarterly GDP estimates at different stages, forecast surprises, external transmission, economic transitions and subsequent asset returns. Preserve the annual call. Grade first releases and revisions separately, retain all investment comparisons and wait for new outcomes before adopting a rule.
