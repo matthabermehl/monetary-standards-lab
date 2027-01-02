@@ -6,6 +6,10 @@
 
 **Primary question** · Under what conditions would a Bitcoin standard leave people better or worse off than feasible fiat systems?
 
+## Growth and market expectations
+
+[Canadian release studies](studies/fit/pulse/README.md) compare quarterly GDP estimates at different stages, forecast surprises, external transmission, economic transitions and subsequent asset returns. Preserve the annual call. Grade first releases and revisions separately, retain all investment comparisons and wait for new outcomes before adopting a rule.
+
 ## Execution and release timing
 
 [Spending and release tests](studies/fit/execution/README.md) cover budget changes, local and federal seasonality, restrictions on unused authority and private commitments. The pre-registered comparison will measure the value of the provincial release for four previous quarterly growth estimates. Preserve the original issued forecast and grade the annual target separately. No change to calibration or to the paused monetary comparison.
